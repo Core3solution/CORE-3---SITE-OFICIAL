@@ -28,7 +28,6 @@ Abra http://localhost:8080. Rode em primeiro plano, sem esconder a saída.
 | `docs/` | `setup.md` (ferramentas e pendências), `quality.md` (checagens), `deploy.md` (publicação) |
 | `scripts/` | `medir.mjs` (medição no Chrome), `checks/`, `servidor-teste.py` |
 | `.claude/` | skills e agentes de revisão (instalados com `--copy`; ver `skills-lock.json`) |
-| `chats/`, `project/uploads/` | **temporários**: saem da branch `limpeza-estrutura` quando os sócios confirmarem que salvaram no Drive |
 
 ## Regras
 - **Não publicar, não fazer deploy, não mexer em DNS, não fazer merge na `main` sem pedido explícito.** Entregue em branch + PR.

@@ -42,4 +42,5 @@ Hover de botão branco → fundo `#22D3EE` + texto `#02131A` (regra global em `i
 
 ## Imagens e ícones
 - Ícones Lucide em SVG (`assets/icons/`), recoloridos por `filter: invert(1)`; versões ciano prontas em `icons/cy/` e `icons/cyd/`.
-- Personagens MAX, CLARA, CORE em PNG; fundos do hero em WebP.
+- Personagem **CLARA** em PNG (`clara.png`, no diagnóstico). `max.png` e `core.png` (MAX e CORE) estão guardados, mas **não aparecem no site hoje**; voltar com eles é decisão pendente dos sócios.
+- Fundo do hero em WebP: só `hero-horizon.webp` é usado. `hero-mobile.webp` e `hero-ribbons.webp` não são referenciados e ficam em espera, aguardando o design.

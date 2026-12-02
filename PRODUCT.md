@@ -24,7 +24,7 @@ Métrica de sucesso: diagnósticos concluídos e contatos recebidos. **[suposiç
 3. **E-mail** — `c3tec.solution@gmail.com` (mailto). **[prompt]**
 4. **Redes** — Instagram `https://www.instagram.com/core3.solutions/`. LinkedIn, YouTube, TikTok não informados → ocultos. **[prompt]**
 
-Agentes apresentados: MAX (estratégia, planejado), CLARA (comercial, diagnóstico funcional no site), CORE (desenvolvimento, planejado). Método PILOTO em 6 etapas. **[site]**
+Agente apresentado hoje: só a **CLARA** (comercial, diagnóstico funcional no site). **MAX** (estratégia) e **CORE** (desenvolvimento) **não aparecem no site**: o template não renderiza a seção de agentes. Os dados e as imagens (`max.png`, `core.png`) ficam guardados; **decisão de voltar com a seção: pendente (sócios)**. **[site]** Método PILOTO em 6 etapas. **[site]**
 
 ## Restrições
 - **LGPD**: coleta só com consentimento explícito; política de privacidade publicada antes de ativar o envio; controlador identificado (razão social/CNPJ — **pendente**). **[prompt]**

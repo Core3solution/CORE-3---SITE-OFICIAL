@@ -4,7 +4,8 @@
 // coleta console, exceções, requisições com falha, bytes transferidos e salva screenshots.
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const [label = 'run', siteDir = 'site', portArg = '8080'] = process.argv.slice(2);
@@ -62,8 +63,10 @@ async function run(width, height, mobile, opts = {}) {
   const info = await p.eval(`({ scrollH: document.documentElement.scrollHeight, doctypes: document.documentElement.outerHTML.length, lang: document.documentElement.lang, title: document.title, bodyBg: getComputedStyle(document.body).backgroundColor, imgs: document.images.length })`);
   for (const r of Object.values(log.requests)) if (r.status >= 400) log.failed.push(`${r.url} HTTP ${r.status}`);
   if (opts.after) await opts.after(p, shot, log);
+  // CHECK=arquivo.mjs: export default async (page, { width, shot, sleep }) => resultado — roda verificações extras
+  const check = process.env.CHECK ? await (await import(pathToFileURL(resolve(process.env.CHECK)).href)).default(p, { width, shot, sleep }) : undefined;
   const byType = {}; for (const r of Object.values(log.requests)) { const k = r.type || '?'; byType[k] = (byType[k] || 0) + (r.bytes || 0); }
-  const res = { viewport: tag, ...info, requests: Object.keys(log.requests).length, transferredKB: +(log.bytes / 1024).toFixed(1), byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1024).toFixed(1)])), console: log.console, exceptions: log.exceptions, failed: log.failed };
+  const res = { viewport: tag, ...info, requests: Object.keys(log.requests).length, transferredKB: +(log.bytes / 1024).toFixed(1), byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1024).toFixed(1)])), console: log.console, exceptions: log.exceptions, failed: log.failed, check };
   p.ws.close();
   return res;
 }

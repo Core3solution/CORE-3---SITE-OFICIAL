@@ -80,6 +80,11 @@ input::placeholder{color:#8B95A1}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition-duration:0.01ms !important}*{animation:none !important}}
 </style>
 <style>#app{overflow-x:clip}</style>
+<!-- defer: baixam em paralelo e executam nesta ordem, depois do HTML pronto (#app já existe) -->
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="dc-lite.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -92,9 +97,5 @@ input::placeholder{color:#8B95A1}
 <p style="font-size:14px;">Ative o JavaScript para ver o site completo e fazer o diagnóstico com a CLARA. <a href="privacidade.html" style="color:#D1D1D1;text-decoration:underline;">Política de Privacidade</a></p>
 </div>
 </noscript>
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="dc-lite.js"></script>
-<script src="app.js"></script>
 </body>
 </html>

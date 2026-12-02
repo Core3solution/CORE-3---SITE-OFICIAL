@@ -2,6 +2,9 @@
 
 Atualizado em 02/12/2026 (branch `lancamento-2026-12-02`).
 
+## Fonte da verdade
+Desde 02/12/2026 a pasta `site/` é a versão atual do site, copiada do artefato publicado do Claude Design "CORE 3 — Tecnologia que impulsiona seu negócio" (versão `1796224494-48f7`). As mudanças seguintes foram feitas direto em `site/`. O export antigo (`project/`) e o script que recriava `site/` a partir dele (`build.mjs`) foram removidos do repositório. Esta nota veio do `site/README.md`, que saiu da pasta publicada para não ir ao ar em `/README.md`.
+
 ## Ferramentas usadas
 | Ferramenta | Versão | Para quê |
 |---|---|---|

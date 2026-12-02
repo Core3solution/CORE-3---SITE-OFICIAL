@@ -79,8 +79,9 @@
   }
   function applyStyle(el) {
     var s = el.__base == null ? null : (el.__hov && el.__hover ? el.__base + ';' + el.__hover : el.__base);
-    if (s == null) { if (el.hasAttribute('style')) el.removeAttribute('style'); return; }
-    if (el.getAttribute('style') !== s) el.setAttribute('style', s);
+    if (s == null) { if (el.hasAttribute('style')) el.removeAttribute('style'); el.__ls = null; return; }
+    /* compare with what we last wrote, not the live attribute, so styles set by animation code (GSAP) on elements whose template style is unchanged survive re-renders */
+    if (el.__ls !== s) { el.__ls = s; el.setAttribute('style', s); }
   }
   function update(el, v, isNew) {
     var a = v.a, name;

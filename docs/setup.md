@@ -27,7 +27,7 @@ O npm da máquina aponta para um mirror interno inacessível (`npm config get re
 - **Hook do impeccable: recusado** (`--no-hooks`).
 - **Telemetria do impeccable vem ligada por padrão.** Os comandos rodaram com `DO_NOT_TRACK=1`. Para desligar de vez, cada pessoa roda `npx impeccable telemetry off`.
 - O impeccable também instala um binário **fora do projeto**: `~/.impeccable/bin/0.1.34/impeccable.exe` (nível de usuário).
-- Descoberta pelo Claude Code: os arquivos estão no local que o Claude Code lê (`.claude/skills/<nome>/SKILL.md`, com frontmatter `name`/`description`). **A sessão que instalou não passou a listá-las**: elas só aparecem numa sessão nova. Confirmar com `/skills` ao abrir a próxima sessão.
+- Descoberta pelo Claude Code, em 02/12/2026: os arquivos ficam em `.claude/skills/<nome>/SKILL.md` e, na mesma sessão que instalou, a lista de skills só apareceu depois de algum tempo. Foram listadas **8 de 10**: impeccable, improve-animations, animation-performance, remove-animations, fix-layout-shift, mobile-native, break-ui e web-design-guidelines, mais os 5 agentes do impeccable. **`review-animations` e `learn-taste` não apareceram na lista** (a pasta existe em `.claude/skills/`); conferir com `/skills` numa sessão nova.
 - Arquivo estranho vindo do upstream: `.claude/skills/fix-layout-shift/Untitled` (46 bytes de texto). Inofensivo; mantido para bater com o hash do lock.
 
 ## O que foi feito (branch `lancamento-2026-12-02`)

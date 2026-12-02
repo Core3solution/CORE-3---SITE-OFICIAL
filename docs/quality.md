@@ -46,6 +46,8 @@ NETLIFY_TOML=netlify.toml SERVER=scripts/servidor-teste.py CHECK=scripts/checks/
 ```
 Testar o envio da CLARA ligado: copie `site/` para uma pasta temporária, troque `LEADS = { netlify: false` por `true` e rode com `SERVER=scripts/servidor-teste.py CHECK=scripts/checks/clara.mjs` (sucesso) e `POST_STATUS=500` (falha). Os POSTs ficam em `%TEMP%/core3-posts.log`.
 
+Variação conhecida entre rodadas (medida também no site antigo, 02/12/2026): `cls.load` em 390 px oscila entre 0 e ~0,011 e uma captura de 1440 px (`1440-s05.png`) pode diferir. Rode de novo antes de concluir que algo mudou.
+
 Comparar duas versões ao pixel: rode `REDUCE=1 SHOTS=1` em cada uma e compare os PNGs. Rodadas do mesmo código podem variar no anti-aliasing de texto em 1440 px; repita antes de concluir que algo mudou.
 
 ## 5. Manual (antes de cada lançamento)

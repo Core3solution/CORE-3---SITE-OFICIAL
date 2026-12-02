@@ -11,6 +11,6 @@ Plain HTML/CSS/JS, no framework. Open `index.html` or serve the folder with any 
 "CORE 3 — Tecnologia que impulsiona seu negócio" (version `1796224494-48f7`).
 Those changes were made directly here, not in `project/`.
 
-> ⚠️ Do **not** run `node tools/build.mjs` — it deletes `site/` and rebuilds it from the older Claude Design export in `project/`, which would discard the current version.
+> ⚠️ Do **not** run `node archive/tools/build.mjs` (moved from `tools/`) — it deletes `site/` and rebuilds it from the older Claude Design export in `project/`, which would discard the current version.
 
 Contact channels (WhatsApp, e-mail, social links, legal docs) are still placeholders; see `CONTACT` and the toasts in the Home logic.

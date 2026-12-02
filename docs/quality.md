@@ -27,14 +27,38 @@ du -sb site/assets/icons                                            # tamanho da
 node scripts/medir.mjs <rotulo>                                     # sobe o servidor em primeiro plano, abre 1440 e 390 px
 REDUCE=1 SHOTS=1 node scripts/medir.mjs <rotulo>                    # determinístico: reduced motion + screenshot a cada passo de rolagem
 ```
-Requer Python e Google Chrome (caminho via `CHROME=` se for outro). Saída: JSON no terminal + screenshots em `<tmp>/core3-medicoes/<rotulo>/`.
+Requer Python e Google Chrome (caminho via `CHROME=` se for outro). Saída: JSON no terminal + `result.json` e screenshots em `<tmp>/core3-medicoes/<rotulo>/`.
+Cada resultado traz: bytes transferidos por tipo, requisições com falha, console, exceções, violações de CSP (`csp`) e CLS (`cls.load` na carga, `cls.total` somado durante a rolagem).
 Esperado: `exceptions: []`, `failed: []`, nenhum `console` de erro.
 
+Opções (variáveis de ambiente):
+| Variável | Efeito |
+|---|---|
+| `REDUCE=1` | emula `prefers-reduced-motion: reduce` (screenshots determinísticos) |
+| `SHOTS=1` | screenshot a cada passo da rolagem (comparar versões ao pixel) |
+| `NOJS=1` | JavaScript desligado (testa o `<noscript>`) |
+| `CHECK=arquivo.mjs` | roda verificações na página (ver abaixo) |
+| `SERVER=scripts/servidor-teste.py` | servidor que aceita POST (simula Netlify Forms) e, com `NETLIFY_TOML=netlify.toml`, envia os cabeçalhos do toml |
+
+Verificação completa (menu, Esc, Tab com foco visível, Enter/Espaço na CLARA, links, CLARA de ponta a ponta, cabeçalhos/CSP):
+```bash
+NETLIFY_TOML=netlify.toml SERVER=scripts/servidor-teste.py CHECK=scripts/checks/verificacao.mjs node scripts/medir.mjs verif
+```
+Testar o envio da CLARA ligado: copie `site/` para uma pasta temporária, troque `LEADS = { netlify: false` por `true` e rode com `SERVER=scripts/servidor-teste.py CHECK=scripts/checks/clara.mjs` (sucesso) e `POST_STATUS=500` (falha). Os POSTs ficam em `%TEMP%/core3-posts.log`.
+
+Comparar duas versões ao pixel: rode `REDUCE=1 SHOTS=1` em cada uma e compare os PNGs. Rodadas do mesmo código podem variar no anti-aliasing de texto em 1440 px; repita antes de concluir que algo mudou.
+
 ## 5. Manual (antes de cada lançamento)
+- Celular real (iPhone e Android): CLARA, campos sem zoom ao focar, menu.
 - 1440 px e 390 px: menu, todas as seções, CLARA do início ao fim, links de contato, privacidade.
-- Teclado: Tab percorre tudo com foco visível, Enter ativa, Esc fecha o menu móvel.
+- Teclado: Tab percorre tudo com foco visível, Enter ativa. (Esc ainda **não** fecha o menu móvel: pendência.)
 - Reduced motion (DevTools → Rendering → `prefers-reduced-motion: reduce`): nada se move, conteúdo todo visível.
 
 ## 6. Revisões por skill (só leitura, achados vão para o PR)
-- `impeccable detect http://localhost:8080` e `/impeccable audit` na home.
-- `review-animations`, `fix-layout-shift`, `web-design-guidelines` (home e CLARA).
+```bash
+python -m http.server 8080 --directory site        # em outro terminal
+DO_NOT_TRACK=1 .claude/skills/impeccable/scripts/impeccable.cmd detect --json --viewport 1440x900 http://localhost:8080/
+DO_NOT_TRACK=1 .claude/skills/impeccable/scripts/impeccable.cmd detect --json --viewport 390x844 http://localhost:8080/
+```
+No Claude Code: `/impeccable audit` na home; skills `review-animations`, `fix-layout-shift`, `web-design-guidelines` (home e CLARA).
+Achados que mexem em cor, fonte, selo ou estilo de animação são **decisão de marca** (ver `DESIGN.md`).

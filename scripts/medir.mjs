@@ -52,6 +52,8 @@ async function run(width, height, mobile, opts = {}) {
   await p.send('Network.setCacheDisabled', { cacheDisabled: true });
   // coleta violações de CSP (inclusive Report-Only) direto na página
   await p.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push((e.disposition||'')+' '+e.violatedDirective+' '+(e.blockedURI||'')))" });
+  // CLS: soma dos layout-shift sem input recente, com o elemento que mais mexeu
+  await p.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__cls={load:0,total:0,top:[]};try{new PerformanceObserver(l=>{for(const e of l.getEntries()){if(e.hadRecentInput)continue;window.__cls.total+=e.value;if(performance.now()<window.__clsLoadEnd)window.__cls.load+=e.value;const n=(e.sources||[])[0]&&e.sources[0].node;window.__cls.top.push([+e.value.toFixed(4),Math.round(e.startTime),n?(n.id?'#'+n.id:n.nodeName)+(n.getAttribute&&n.getAttribute('data-screen-label')?'['+n.getAttribute('data-screen-label')+']':''):'?'])}}).observe({type:'layout-shift',buffered:true})}catch(e){};window.__clsLoadEnd=3500" });
   await p.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
   if (process.env.NOJS) await p.send('Emulation.setScriptExecutionDisabled', { value: true }); // NOJS=1 testa o <noscript>
   if (opts.reduce || process.env.REDUCE) await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -66,12 +68,13 @@ async function run(width, height, mobile, opts = {}) {
   await sleep(1500);
   const info = await p.eval(`({ scrollH: document.documentElement.scrollHeight, doctypes: document.documentElement.outerHTML.length, lang: document.documentElement.lang, title: document.title, bodyBg: getComputedStyle(document.body).backgroundColor, imgs: document.images.length })`);
   const csp = await p.eval('window.__csp || []');
+  const cls = await p.eval('(() => { const c = window.__cls || {}; return { load: +(c.load||0).toFixed(4), total: +(c.total||0).toFixed(4), maiores: (c.top||[]).sort((a,b)=>b[0]-a[0]).slice(0,5) }; })()');
   for (const r of Object.values(log.requests)) if (r.status >= 400) log.failed.push(`${r.url} HTTP ${r.status}`);
   if (opts.after) await opts.after(p, shot, log);
   // CHECK=arquivo.mjs: export default async (page, { width, shot, sleep }) => resultado — roda verificações extras
   const check = process.env.CHECK ? await (await import(pathToFileURL(resolve(process.env.CHECK)).href)).default(p, { width, shot, sleep }) : undefined;
   const byType = {}; for (const r of Object.values(log.requests)) { const k = r.type || '?'; byType[k] = (byType[k] || 0) + (r.bytes || 0); }
-  const res = { viewport: tag, ...info, requests: Object.keys(log.requests).length, transferredKB: +(log.bytes / 1024).toFixed(1), byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1024).toFixed(1)])), console: log.console, exceptions: log.exceptions, failed: log.failed, csp, check };
+  const res = { viewport: tag, ...info, requests: Object.keys(log.requests).length, transferredKB: +(log.bytes / 1024).toFixed(1), byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1024).toFixed(1)])), console: log.console, exceptions: log.exceptions, failed: log.failed, csp, cls, check };
   p.ws.close();
   return res;
 }

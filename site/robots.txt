@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /__forms.html
+
+# Sitemap: adicionar a linha abaixo no deploy, com o domínio principal (ver docs/deploy.md)
+# Sitemap: https://DOMINIO-PRINCIPAL/sitemap.xml

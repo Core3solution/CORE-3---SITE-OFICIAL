@@ -1,0 +1,46 @@
+# Netlify — site estático, sem build. Ver docs/deploy.md.
+[build]
+  publish = "site"
+  # sem "command": não há build
+
+# Cabeçalhos de segurança para todas as respostas.
+# CSP só como Report-Only: as violações aparecem no console e nada é bloqueado.
+# 'unsafe-inline' em style-src é necessário: o template usa style="" em tudo.
+# Testado localmente (02/12/2026): Google Fonts e GSAP sem violação. Aparecem 46 avisos
+# "script-src-attr inline" = os onClick/onChange do template que o dc-lite lê de um <template>;
+# eles nunca rodam inline (viram addEventListener). Com a CSP obrigatória o site seguiu funcionando.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+
+# Cache longo para assets/. HTML, app.js e dc-lite.js ficam com o padrão do Netlify
+# (max-age=0, must-revalidate): mudam a cada deploy.
+# Os nomes em assets/ não têm hash: ao TROCAR o conteúdo de um arquivo, mude o nome (ex.: clara-v2.png).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Redirecionamento entre raiz e www: descomente UMA opção quando o domínio principal for decidido.
+# (Com os dois domínios no painel, o Netlify já costuma redirecionar o alternativo para o principal;
+#  a regra abaixo deixa isso explícito.)
+#
+# Opção A — principal www.core3solution.com.br:
+# [[redirects]]
+#   from = "https://core3solution.com.br/*"
+#   to = "https://www.core3solution.com.br/:splat"
+#   status = 301
+#   force = true
+#
+# Opção B — principal core3solution.com.br:
+# [[redirects]]
+#   from = "https://www.core3solution.com.br/*"
+#   to = "https://core3solution.com.br/:splat"
+#   status = 301
+#   force = true
+
+# 404: site/404.html é usado automaticamente pelo Netlify para caminhos inexistentes.

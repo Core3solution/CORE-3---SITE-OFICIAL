@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,14 +6,27 @@
 <title>CORE 3 — Tecnologia que impulsiona seu negócio</title>
 <meta name="description" content="Sites, automações, inteligência artificial e um sistema completo para organizar, atender, vender e crescer.">
 <link rel="icon" href="assets/c3-symbol.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="CORE 3">
+<meta property="og:title" content="CORE 3 — Tecnologia que impulsiona seu negócio">
+<meta property="og:description" content="Sites, automações, inteligência artificial e um sistema completo para organizar, atender, vender e crescer.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Dependem do domínio principal (decidir no deploy): canonical, og:url, og:image absoluto
+     (assets/og-image.jpg, 1200x630) e JSON-LD Organization. Trechos prontos em docs/deploy.md. -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light}
 html{scroll-behavior:smooth}
-body{margin:0;background:#000000;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;padding:0;background:#000000;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 *{box-sizing:border-box}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
 a{color:inherit;text-decoration:none}
 a:hover{color:inherit;opacity:.8}
 button{font-family:inherit}
@@ -41,6 +53,8 @@ html{scrollbar-color:#1E3A4A #03070C}
 @keyframes c3msg{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes c3type{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
 #diagnostico-form input:focus{border-color:#22D3EE !important;box-shadow:0 0 0 3px rgba(34,211,238,0.18);outline:none}
+/* iOS dá zoom em campos com fonte < 16px: no celular/tablet de toque os campos da CLARA usam 16px (desktop segue com 15px) */
+@media (max-width: 819px), (hover: none) and (pointer: coarse){#diagnostico-form input:not([type=checkbox]){font-size:16px !important}}
 [data-chat-log]::-webkit-scrollbar{width:6px}[data-chat-log]::-webkit-scrollbar-thumb{background:rgba(34,211,238,0.25);border-radius:6px}
 [data-c3d="1"]{transition-delay:.08s}[data-c3d="2"]{transition-delay:.16s}[data-c3d="3"]{transition-delay:.24s}[data-c3d="4"]{transition-delay:.32s}
 @keyframes c3cue{0%{transform:translateY(-6px);opacity:0}40%{opacity:1}100%{transform:translateY(10px);opacity:0}}
@@ -66,15 +80,22 @@ input::placeholder{color:#8B95A1}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition-duration:0.01ms !important}*{animation:none !important}}
 </style>
 <style>#app{overflow-x:clip}</style>
+<!-- defer: baixam em paralelo e executam nesta ordem, depois do HTML pronto (#app já existe) -->
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="dc-lite.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
 <div id="app"></div>
-<noscript>Ative o JavaScript para ver o site da CORE 3.</noscript>
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="dc-lite.js"></script>
-<script src="app.js"></script>
+<noscript>
+<div style="max-width:720px;margin:0 auto;padding:48px 24px;font-size:16px;line-height:1.6;color:#D1D1D1;">
+<p style="margin:0 0 8px;font-family:Orbitron,sans-serif;font-weight:800;font-size:26px;letter-spacing:0.04em;color:#FFFFFF;">CORE 3</p>
+<p>Tecnologia que impulsiona seu negócio: sites, automações, inteligência artificial e um sistema completo para organizar, atender, vender e crescer.</p>
+<p>Presença digital, anúncios, automação do atendimento, sistema de gestão (clientes, vendas, compras, estoque e financeiro) e suporte contínuo para clínicas e saúde, imobiliárias, comércios e prestadores de serviços.</p>
+<p>Fale com a gente: <a href="mailto:c3tec.solution@gmail.com" style="color:#22D3EE;text-decoration:underline;">c3tec.solution@gmail.com</a> · <a href="https://www.instagram.com/core3.solutions/" style="color:#22D3EE;text-decoration:underline;">Instagram</a></p>
+<p style="font-size:14px;">Ative o JavaScript para ver o site completo e fazer o diagnóstico com a CLARA. <a href="privacidade.html" style="color:#D1D1D1;text-decoration:underline;">Política de Privacidade</a></p>
+</div>
+</noscript>
 </body>
 </html>
-
-</body></html>

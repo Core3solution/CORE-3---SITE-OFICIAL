@@ -36,4 +36,5 @@ Abra http://localhost:8080. Rode em primeiro plano, sem esconder a saída.
 - **Não inventar** números, links, preços, endereço, CNPJ, depoimentos nem texto jurídico. Faltou dado: esconda o elemento e registre a pendência em `docs/setup.md`.
 - Identidade aprovada (layout, cores, fontes, animações): **não mudar sem pedido**. Ver `DESIGN.md`.
 - Um commit por item, mensagem em português dizendo o quê e por quê.
+- `site/assets/` tem cache de 1 ano (`netlify.toml`) e os nomes não têm hash: ao trocar o conteúdo de um arquivo, **mude o nome**.
 - Skills de design/animação em `.claude/skills/` servem para **revisar**. Mudança visual só com pedido.

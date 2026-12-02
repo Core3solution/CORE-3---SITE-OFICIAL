@@ -50,6 +50,8 @@ async function run(width, height, mobile, opts = {}) {
   });
   for (const d of ['Runtime', 'Log', 'Network', 'Page']) await p.send(d + '.enable');
   await p.send('Network.setCacheDisabled', { cacheDisabled: true });
+  // coleta violações de CSP (inclusive Report-Only) direto na página
+  await p.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push((e.disposition||'')+' '+e.violatedDirective+' '+(e.blockedURI||'')))" });
   await p.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
   if (process.env.NOJS) await p.send('Emulation.setScriptExecutionDisabled', { value: true }); // NOJS=1 testa o <noscript>
   if (opts.reduce || process.env.REDUCE) await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -63,12 +65,13 @@ async function run(width, height, mobile, opts = {}) {
   for (let y = 0, k = 0; y < H; y += Math.round(height * 0.7), k++) { await p.eval(`window.scrollTo(0, ${y})`); await sleep(120); if (process.env.SHOTS) { await sleep(500); await shot("s" + String(k).padStart(2, "0")); } }
   await sleep(1500);
   const info = await p.eval(`({ scrollH: document.documentElement.scrollHeight, doctypes: document.documentElement.outerHTML.length, lang: document.documentElement.lang, title: document.title, bodyBg: getComputedStyle(document.body).backgroundColor, imgs: document.images.length })`);
+  const csp = await p.eval('window.__csp || []');
   for (const r of Object.values(log.requests)) if (r.status >= 400) log.failed.push(`${r.url} HTTP ${r.status}`);
   if (opts.after) await opts.after(p, shot, log);
   // CHECK=arquivo.mjs: export default async (page, { width, shot, sleep }) => resultado — roda verificações extras
   const check = process.env.CHECK ? await (await import(pathToFileURL(resolve(process.env.CHECK)).href)).default(p, { width, shot, sleep }) : undefined;
   const byType = {}; for (const r of Object.values(log.requests)) { const k = r.type || '?'; byType[k] = (byType[k] || 0) + (r.bytes || 0); }
-  const res = { viewport: tag, ...info, requests: Object.keys(log.requests).length, transferredKB: +(log.bytes / 1024).toFixed(1), byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1024).toFixed(1)])), console: log.console, exceptions: log.exceptions, failed: log.failed, check };
+  const res = { viewport: tag, ...info, requests: Object.keys(log.requests).length, transferredKB: +(log.bytes / 1024).toFixed(1), byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1024).toFixed(1)])), console: log.console, exceptions: log.exceptions, failed: log.failed, csp, check };
   p.ws.close();
   return res;
 }

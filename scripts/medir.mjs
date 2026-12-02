@@ -49,7 +49,7 @@ async function run(width, height, mobile, opts = {}) {
   for (const d of ['Runtime', 'Log', 'Network', 'Page']) await p.send(d + '.enable');
   await p.send('Network.setCacheDisabled', { cacheDisabled: true });
   await p.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
-  if (opts.reduce) await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  if (opts.reduce || process.env.REDUCE) await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await p.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/${opts.path || ''}` });
   await sleep(3500);
   const tag = `${width}${opts.reduce ? '-reduce' : ''}${opts.path ? '-' + opts.path.replace(/\W/g, '_') : ''}`;
@@ -57,7 +57,7 @@ async function run(width, height, mobile, opts = {}) {
   await shot('top');
   // rola a página inteira para disparar reveals e cargas tardias
   const H = await p.eval('document.documentElement.scrollHeight');
-  for (let y = 0; y < H; y += Math.round(height * 0.7)) { await p.eval(`window.scrollTo(0, ${y})`); await sleep(120); }
+  for (let y = 0, k = 0; y < H; y += Math.round(height * 0.7), k++) { await p.eval(`window.scrollTo(0, ${y})`); await sleep(120); if (process.env.SHOTS) { await sleep(500); await shot("s" + String(k).padStart(2, "0")); } }
   await sleep(1500);
   const info = await p.eval(`({ scrollH: document.documentElement.scrollHeight, doctypes: document.documentElement.outerHTML.length, lang: document.documentElement.lang, title: document.title, bodyBg: getComputedStyle(document.body).backgroundColor, imgs: document.images.length })`);
   for (const r of Object.values(log.requests)) if (r.status >= 400) log.failed.push(`${r.url} HTTP ${r.status}`);

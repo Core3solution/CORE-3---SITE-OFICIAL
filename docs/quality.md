@@ -25,6 +25,7 @@ du -sb site/assets/icons                                            # tamanho da
 ## 4. Navegador (console, rede, peso, screenshots)
 ```bash
 node scripts/medir.mjs <rotulo>                                     # sobe o servidor em primeiro plano, abre 1440 e 390 px
+REDUCE=1 SHOTS=1 node scripts/medir.mjs <rotulo>                    # determinístico: reduced motion + screenshot a cada passo de rolagem
 ```
 Requer Python e Google Chrome (caminho via `CHROME=` se for outro). Saída: JSON no terminal + screenshots em `<tmp>/core3-medicoes/<rotulo>/`.
 Esperado: `exceptions: []`, `failed: []`, nenhum `console` de erro.

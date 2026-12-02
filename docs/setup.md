@@ -30,6 +30,19 @@ O npm da máquina aponta para um mirror interno inacessível (`npm config get re
 - Descoberta pelo Claude Code: os arquivos estão no local que o Claude Code lê (`.claude/skills/<nome>/SKILL.md`, com frontmatter `name`/`description`). **A sessão que instalou não passou a listá-las**: elas só aparecem numa sessão nova. Confirmar com `/skills` ao abrir a próxima sessão.
 - Arquivo estranho vindo do upstream: `.claude/skills/fix-layout-shift/Untitled` (46 bytes de texto). Inofensivo; mantido para bater com o hash do lock.
 
+## O que foi feito (branch `lancamento-2026-12-02`)
+- Base do agente: `AGENTS.md`, `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `docs/`; `tools/` → `archive/tools/`; skills instaladas (acima).
+- P0: envelope duplicado removido do `index.html` (página idêntica ao pixel); contatos reais ligados e os sem dado ocultos; CLARA com envio via Netlify Forms pronto e **desligado**; `privacidade.html` com `[PREENCHER]`; 7 ícones ciano que davam 404.
+- P1: metadados de compartilhamento + `og-image.jpg` + `apple-touch-icon`; `robots.txt`; `<noscript>`; C2PA removido dos SVGs (514 KB → 32 KB); width/height em todas as `<img>` e lazy só abaixo da 1ª tela; campos da CLARA com 16 px no celular; scripts com `defer`; `netlify.toml` (cabeçalhos, cache, CSP Report-Only) e `404.html`.
+- Medição final × `main`: transferido 1.021,6 → 677,3 KB (1440 px) e 908,0 → 651,2 KB (390 px); erros de console 5 → 0; requisições com falha 5 → 0.
+- Ferramentas de verificação: `scripts/medir.mjs`, `scripts/checks/`, `scripts/servidor-teste.py` (ver `docs/quality.md`).
+
+## Próximo passo
+1. Sócios revisam o PR e decidem: destino dos leads, domínio principal, dados de razão social/CNPJ/DPO, texto da política (jurídico).
+2. Com os dados: preencher a política, ligar `LEADS.netlify`, aplicar os trechos de domínio de `docs/deploy.md`.
+3. Gustavo Rodrigues segue `docs/deploy.md` (Netlify + Registro.br). Não publicar antes do item 2.
+4. Achados P1 das revisões (lista no PR) — os que não mexem no visual podem entrar num PR seguinte; os que mexem precisam de pedido.
+
 ## Pendências (dados reais e decisões)
 | Pendência | Responsável | Efeito enquanto falta |
 |---|---|---|

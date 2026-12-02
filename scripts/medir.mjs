@@ -14,7 +14,8 @@ const OUT = join(tmpdir(), 'core3-medicoes', label); mkdirSync(OUT, { recursive:
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const srv = spawn('python', ['-m', 'http.server', String(PORT), '--directory', siteDir], { stdio: 'inherit' });
+// SERVER=script.py troca o http.server por outro servidor (recebe porta e pasta), ex.: para testar POST do formulário
+const srv = spawn('python', process.env.SERVER ? [process.env.SERVER, String(PORT), siteDir] : ['-m', 'http.server', String(PORT), '--directory', siteDir], { stdio: 'inherit' });
 const prof = join(tmpdir(), 'core3-medicoes', 'chrome-prof-' + label); rmSync(prof, { recursive: true, force: true });
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${DBG}`, `--user-data-dir=${prof}`, '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 
@@ -50,6 +51,7 @@ async function run(width, height, mobile, opts = {}) {
   for (const d of ['Runtime', 'Log', 'Network', 'Page']) await p.send(d + '.enable');
   await p.send('Network.setCacheDisabled', { cacheDisabled: true });
   await p.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+  if (process.env.NOJS) await p.send('Emulation.setScriptExecutionDisabled', { value: true }); // NOJS=1 testa o <noscript>
   if (opts.reduce || process.env.REDUCE) await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await p.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/${opts.path || ''}` });
   await sleep(3500);

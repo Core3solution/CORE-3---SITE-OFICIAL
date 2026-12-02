@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Formulário de detecção (Netlify Forms)</title>
+</head>
+<body>
+<!--
+  Só para o Netlify DETECTAR o formulário da CLARA no deploy (ele é montado por JavaScript em app.js).
+  Os campos precisam ter exatamente os mesmos nomes enviados por leadData() em site/app.js.
+  Não é linkado em lugar nenhum e não deve ser usado por visitantes.
+-->
+<form name="diagnostico-clara" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="diagnostico-clara">
+  <input name="bot-field">
+  <input name="subject">
+  <input name="desafio">
+  <input name="segmento">
+  <input name="equipe">
+  <input name="pergunta_1">
+  <input name="resposta_1">
+  <input name="pergunta_2">
+  <input name="resposta_2">
+  <input name="direcionamento">
+  <input name="nome">
+  <input name="empresa">
+  <input name="telefone">
+  <input name="email" type="email">
+  <input name="preferencia">
+  <input name="consentimento">
+  <textarea name="resumo"></textarea>
+</form>
+</body>
+</html>

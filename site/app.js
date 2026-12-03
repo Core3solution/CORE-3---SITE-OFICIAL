@@ -118,7 +118,7 @@ class Component extends DCLogic {
       const pin = !this.reduce && !!(window.gsap && window.ScrollTrigger) && window.innerWidth >= 1180 && window.innerHeight >= 600;
       this.setState({ isMobile: window.innerWidth < 820, vw: window.innerWidth, vh: window.innerHeight, hsPin: pin });
       setTimeout(() => this.ensureObservers(), 60);
-      clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); }, 140);
+      clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); }, 140);
     };
     window.addEventListener('resize', this.onResize);
     this.onResize();
@@ -133,8 +133,8 @@ class Component extends DCLogic {
     const form = document.getElementById('diagnostico-form');
     if (this.reduce || !form || !('IntersectionObserver' in window)) this.setState({ chatTyping: false });
     else { this.chatIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; this.chatIO.disconnect(); this.typeT = setTimeout(() => { this.setState({ chatTyping: false }); this.chatOptsIn(); }, 1300); }), { threshold: 0.3 }); this.chatIO.observe(form); }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); }, 60); });
-    window.addEventListener('load', () => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); }, 60); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); }, 60); });
+    window.addEventListener('load', () => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); }, 60); });
     this.obsT = setTimeout(() => this.ensureObservers(), 400);
     if (this.reduce) this.setStatText(1);
   }
@@ -263,6 +263,7 @@ class Component extends DCLogic {
     clearTimeout(this.cuT); this.cuT = setTimeout(() => { if (!this.armed) this.setStatText(1); }, D + 120);
   }
   componentWillUnmount() {
+    this.worldOff();
     if (this.heroIO) this.heroIO.disconnect();
     if (this.revIO) this.revIO.disconnect();
     (this.hsKill || []).forEach(k => k.kill && k.kill()); document.removeEventListener('click', this.onAnchor); clearTimeout(this.hsT); cancelAnimationFrame(this.glRaf);
@@ -274,6 +275,7 @@ class Component extends DCLogic {
     this.ensureObservers();
     const y = window.scrollY;
     if (this.heroParallax.current && !this.reduce && y < 1000) this.heroParallax.current.style.transform = `translateY(${(Math.min(y, 700) * 0.06).toFixed(1)}px)`;
+    this.world();
     const el = this.pilotoRef.current;
     if (el && !this.state.isMobile) {
       const r = el.getBoundingClientRect(), range = r.height - window.innerHeight;
@@ -300,6 +302,52 @@ class Component extends DCLogic {
     let active = '';
     ids.forEach(id => { const s = document.getElementById(id); if (s) { const r = s.getBoundingClientRect(); if (r.top < 140 && r.bottom > 140) active = id; } });
     if (active !== this.state.navActive) this.setState({ navActive: active });
+  }
+  /* Mundo atravessando a página (variação B, docs/mundo-scroll.md). No topo nada muda; depois do 1º scroll (no celular, depois que a
+     imagem aparece inteira) o horizonte vira camada fixa atrás do conteúdo, desce 0,15 × altura da tela ao longo da página e apaga
+     seção a seção. Só transform e a variável --c3wo (opacidade, via c3glow). Com reduced motion fica parado no hero. */
+  WORLD_OP = [['inicio', 1], ['problemas', 0.85], ['operacao', 0.7], ['diagnostico', 0.55]];
+  setupWorld() {
+    this.worldOff();
+    const img = document.querySelector('#inicio img[src*="hero-horizon"]');
+    if (this.reduce || !img) return;
+    const mobile = !img.id, H = window.innerHeight, r = img.getBoundingClientRect(), docTop = r.top + window.scrollY;
+    /* no celular a imagem vive dentro do bloco de conteúdo (z-index:2): fica intocada e um clone (mesmo arquivo, sem novo download) assume */
+    let el = img;
+    if (mobile) { el = this.worldClone || (this.worldClone = img.cloneNode()); el.removeAttribute('fetchpriority'); el.setAttribute('aria-hidden', 'true'); }
+    const detachY = mobile ? Math.max(0, docTop - (H - r.height)) : 0;
+    const base = mobile ? img.style.cssText : el.style.cssText;
+    if (mobile) { el.style.cssText = base + ';display:none;'; if (!el.isConnected) document.body.appendChild(el); }
+    ['problemas', 'operacao', 'diagnostico', 'contato'].forEach(id => { const s = document.getElementById(id); if (s) s.style.setProperty('--c3wbg', s.style.background); });
+    this.W = { img, el, mobile, H, detachY, base, on: false,
+      fixed: `;position:fixed;left:${r.left}px;top:${docTop - detachY}px;bottom:auto;width:${r.width}px;height:auto;z-index:-1;transform:none;pointer-events:none;` };
+    this.world();
+  }
+  worldOff() {
+    const W = this.W; if (!W) return; this.W = null;
+    document.documentElement.classList.remove('c3w');
+    if (W.mobile) { W.el.style.cssText = W.base + ';display:none;'; W.img.style.visibility = ''; } else W.el.style.cssText = W.base;
+  }
+  world() {
+    const W = this.W; if (!W) return;
+    if (!W.img.isConnected) return this.setupWorld();
+    const y = window.scrollY, H = W.H;
+    if (y <= W.detachY) { if (W.on) { W.on = false; document.documentElement.classList.remove('c3w'); if (W.mobile) { W.el.style.cssText = W.base + ';display:none;'; W.img.style.visibility = ''; } else W.el.style.cssText = W.base; } return; }
+    /* leituras primeiro, escritas depois */
+    const max = document.documentElement.scrollHeight - H, mid = y + H / 2;
+    const cl = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+    let o = 0;
+    this.WORLD_OP.forEach(([id, v]) => { const s = document.getElementById(id); if (!s) return; const b = s.getBoundingClientRect(), t = b.top + y, e = b.bottom + y; o = Math.max(o, Math.min(cl(mid, t - H * 0.35, t + H * 0.15), 1 - cl(mid, e - H * 0.15, e + H * 0.35)) * v); });
+    const paused = W.mobile && document.getElementById('inicio').hasAttribute('data-paused');
+    if (!W.on) {
+      W.on = true; document.documentElement.classList.add('c3w'); W.el.style.cssText = W.base + W.fixed;
+      if (W.mobile) { W.img.style.visibility = 'hidden'; const a = W.img.getAnimations()[0], b = W.el.getAnimations()[0]; if (a && b) b.currentTime = a.currentTime; }
+    }
+    const p = Math.min(1, (y - W.detachY) / Math.max(1, max - W.detachY));
+    W.el.style.transform = `translate3d(0,${(p * H * 0.15).toFixed(1)}px,0)`;
+    W.el.style.setProperty('--c3wo', o.toFixed(3));
+    W.el.style.visibility = o < 0.005 ? 'hidden' : '';
+    if (W.mobile) W.el.style.animationPlayState = paused ? 'paused' : '';
   }
   scrollToId(id, offset = 64) {
     const el = document.getElementById(id); if (!el) return;

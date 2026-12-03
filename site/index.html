@@ -71,11 +71,18 @@ input::placeholder{color:#8B95A1}
 @keyframes c3popOnce{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes c3barOnce{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
 @keyframes c3float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
-@keyframes c3glow{from{opacity:0.78}to{opacity:1}}
+@keyframes c3glow{from{opacity:calc(0.78 * var(--c3wo,1))}to{opacity:var(--c3wo,1)}}
 @keyframes c3drift{0%{transform:translate3d(0,0,0) scale(1.01)}100%{transform:translate3d(-1.4%,-1.2%,0) scale(1.06)}}
 @keyframes c3sweep{0%{transform:translateX(-140%)}55%,100%{transform:translateX(330%)}}
 @keyframes c3tw{0%,100%{opacity:0.15;transform:scale(0.6)}50%{opacity:1;transform:scale(1)}}
 #inicio[data-paused] *{animation-play-state:paused !important}
+/* mundo atravessando a página: html.c3w só entra depois do 1º scroll. O horizonte vira camada fixa (z-index:-1) atrás do conteúdo;
+   os fundos das seções escuras descem para ::before (z-index:-2), abaixo dele. As seções brancas seguem opacas e o cobrem. */
+html.c3w #inicio{background:transparent !important}
+html.c3w #problemas,html.c3w #operacao,html.c3w #diagnostico,html.c3w #contato{background:transparent !important;isolation:auto !important;position:relative}
+html.c3w #problemas::before,html.c3w #operacao::before,html.c3w #diagnostico::before,html.c3w #contato::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--c3wbg)}
+html.c3w #inicio>div[aria-hidden]>div{z-index:-2}
+html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 @keyframes c3wob{0%,100%{transform:scaleY(1)}28%{transform:scaleY(.66)}64%{transform:scaleY(1.14)}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition-duration:0.01ms !important}*{animation:none !important}}
 </style>

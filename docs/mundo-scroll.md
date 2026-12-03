@@ -1,7 +1,7 @@
 # docs/mundo-scroll.md — "mundo atravessando a página" (branch `design-mundo-scroll`)
 
-Estado em 02/12/2026: **Fase 0 e Fase 1 concluídas. Nenhum arquivo de `site/` foi alterado.**
-Próximo passo: **sócios escolhem A, B ou C** → Fase 2 (implementar).
+Estado em 02/12/2026: **Fases 0, 1 e 2 concluídas.** Escolhida a **variação B** (sócios, 02/12/2026), implementada em `site/`.
+Próximo passo: FPS em aparelho real (iPhone e Android) e Fases 3–5.
 
 ## Fase 0 — linha de base (medida, `main` em 3a5a7c9)
 Comando: `REDUCE=1 SHOTS=1 node scripts/medir.mjs base site` + FPS com `scripts/prototipo-mundo.mjs base <pasta>`.
@@ -57,8 +57,30 @@ Leitura honesta: as três ficam dentro do ruído da base no headless; nenhuma mo
 - Sem reduced motion, com animações congeladas em t=5 s: A 1440 = 0; B 1440 = 11 px (1 nível); C 1440 = 4.121 px (1 nível); 390 = 0 a 42 px (1 nível). Base contra base = 0.
 - **Na implementação** a troca de camadas só acontece **depois** do primeiro scroll, para o topo ficar idêntico por construção (sem os resíduos de 1 nível).
 
+## Fase 2 — implementação da variação B
+**Onde**: `site/app.js` (métodos `setupWorld`, `world`, `worldOff` da Home, fora da linha 1) e `site/index.html` (regras `html.c3w` e keyframe `c3glow`). Linha 1 do `app.js` intacta.
+
+Decisões (diferentes do plano, com motivo):
+- **Opacidade via `--c3wo` dentro do `c3glow`.** Fato: a animação `c3glow` anima `opacity` e sobrepõe a opacidade inline; no protótipo a opacidade da B **não tinha efeito real**. O keyframe passou a `calc(0.78 * var(--c3wo,1))` → `var(--c3wo,1)`: sem a variável, o valor é o mesmo de antes.
+- **Camadas por classe `c3w` no `<html>`**, não por estilo inline nas seções. Entra só depois do 1º scroll e sai ao voltar ao topo. Os fundos vão para `::before` via `--c3wbg` (copiado do estilo da própria seção, sem duplicar gradientes).
+- **Mobile com clone** (mesmo arquivo, sem novo download), anexado ao `body` e com `display:none` enquanto ocioso. Não tentei a instância única: tirar a `<img>` do bloco `z-index:2` mexe no layout do hero mobile, e o ganho é só um nó a menos.
+- **Sem ScrollTrigger**: usa o laço `scroll`+`rAF` que a página já tem (`handleScroll`). É recalculado no mesmo ponto de `setupHScroll` (resize, fontes, load).
+- Quando a opacidade calculada fica < 0,005, a imagem recebe `visibility:hidden` (não compõe a camada à toa). O clone pausa o brilho junto com o hero (`data-paused`).
+
+Verificação: `node scripts/checks/mundo-scroll.mjs <main exportada>/site site <saída> fps`.
+| Medida | 1440 | 390 |
+|---|---|---|
+| Topo (scrollY=0), novo × base | 4 px, 1 nível | 61 px, 1 nível |
+| Ruído base × base (mesmo comando) | até 44.434 px, 4 níveis | 0 |
+| Reduced motion, 8 posições, novo × base | 0–6 px, 1 nível (muda de lugar a cada rodada) | 0–2 px, 1 nível |
+| Opacidade calculada (Problemas / Operação / Diagnóstico) | 0,85 / 0,70 / 0,55 × brilho | igual |
+| FPS médio / p1 (3 rodadas; headless a ~180 Hz) | base 147–179 / 22–175 · novo 175–179 / 90–175 | 180 / 175 nos dois |
+| Console, exceções, rolagem lateral | vazio, 0 | vazio, 0 |
+
+Leitura: no topo e com reduced motion a página é a mesma (diferenças dentro do ruído e de 1 nível). Pela classe `c3w` dá para provar por construção que a camada só existe depois do 1º scroll. FPS sem regressão no headless, **o que não substitui aparelho real**.
+
 ## Pendências
-- [ ] **Sócios**: escolher A, B ou C (e se a descida deve ser mais lenta/rápida).
-- [ ] Fase 2: implementar com GSAP/ScrollTrigger `scrub`; provar regra de ouro com `REDUCE=1 SHOTS=1 node scripts/medir.mjs`.
+- [x] **Sócios**: escolhida a B (02/12/2026). Ajustar a descida (hoje 0,15 × altura) só se pedirem.
+- [x] Fase 2: implementada e verificada (seção acima).
 - [ ] Fases 3–5 (componentes, afordância, persona, verificação, PR) não iniciadas.
 - [ ] FPS em aparelho real (iPhone e Android) antes de aprovar.

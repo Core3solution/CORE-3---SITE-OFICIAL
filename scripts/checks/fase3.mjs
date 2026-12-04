@@ -42,20 +42,21 @@ const TARGETS = `(() => { const out = []; for (const e of document.querySelector
   const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue; const cs = getComputedStyle(e); if (cs.visibility === 'hidden') continue;
   if (r.width < 44 || r.height < 44) out.push(Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + (e.getAttribute('aria-label') || e.textContent.trim().replace(/\\s+/g, ' ').slice(0, 26))); } return out; })()`;
 
-// Tab a partir do último botão de abas da seção: onde o foco cai, com que opacidade e se o slide ativo acompanha
-async function tabWalk(p, sleep, id) {
+// Tab a partir do 1º botão de abas da seção: onde o foco cai, com que opacidade e se o slide ativo acompanha.
+// "ruins" = foco num controle apagado (<0,5), fora da tela ou num slide que não é o ativo. Usado também por verificacao.mjs.
+export async function tabWalk(p, sleep, id) {
   await p.eval(`window.scrollTo(0, document.getElementById('${id}').getBoundingClientRect().top + scrollY - 64)`); await sleep(1500);
   await p.eval(`(() => { const s = document.getElementById('${id}'); const b = [...s.querySelectorAll('button[aria-pressed]')].filter(b => !b.closest('[data-hs-view]')); b[0].focus(); })()`);
   const seq = [];
   for (let k = 0; k < 24; k++) {
-    await key(p, 'Tab', 'Tab', 9); await sleep(1300);
+    await key(p, 'Tab', 'Tab', 9); await sleep(+(process.env.TABWAIT || 2500));
     const r = await p.eval(`(() => { const e = document.activeElement, s = document.getElementById('${id}'); if (!s.contains(e)) return null;
       const sl = e.closest('[data-hs-slide]'); if (!sl) return { fora: true };
       const all = [...s.querySelectorAll('[data-hs-slide]')], j = all.indexOf(sl);
       let o = 1; for (let n = e; n && n !== document.body; n = n.parentElement) o *= +getComputedStyle(n).opacity;
       const tabs = [...s.querySelectorAll('button[aria-pressed]')].filter(b => !b.closest('[data-hs-view]')), ativo = tabs.findIndex(b => b.getAttribute('aria-pressed') === 'true');
-      const b = e.getBoundingClientRect(), dentro = b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight;
-      return { slide: j, ativo, op: +o.toFixed(2), naTela: dentro, scrollLeft: Math.round(s.querySelector('[data-hs-view]').scrollLeft) }; })()`);
+      const b = e.getBoundingClientRect(), dentro = b.left >= 0 && b.right <= innerWidth && b.top >= 64 && b.bottom <= innerHeight + 1;
+      return { slide: j, ativo, op: +o.toFixed(2), naTela: dentro, el: e.textContent.trim().slice(0, 24), box: [b.left, b.top, b.right, b.bottom].map(Math.round), scrollLeft: Math.round(s.querySelector('[data-hs-view]').scrollLeft) }; })()`);
     if (r === null) break; if (!r.fora) seq.push(r);
   }
   const ruins = seq.filter(r => r.op < 0.5 || !r.naTela || r.slide !== r.ativo);

@@ -186,8 +186,14 @@ class Component extends DCLogic {
   }
   /* arrastar com o mouse (carrossel e modo trava) e rolagem lateral do trackpad no modo trava; no toque o arrasto segue nativo */
   hsBind(id, view) {
-    view.addEventListener('scroll', () => { if (!this.state.hsPin) this.onHs(id, null); }, { passive: true });
-    const cur = () => this.state.hsPin ? (this.hsIdx[id] || 0) : this.hsNearest(this.hsParts(id));
+    /* no modo trava quem anda é o GSAP: a rolagem nativa da área fica sempre em 0 (o foco do navegador tentava rolá-la) */
+    view.addEventListener('scroll', () => { if (!this.state.hsPin) this.onHs(id, null); else if (view.scrollLeft) view.scrollLeft = 0; }, { passive: true });
+    /* Tab num slide apagado ou fora da tela: traz esse slide para o centro e o acende */
+    view.addEventListener('focusin', e => {
+      const j = this.hsParts(id).slides.indexOf(e.target.closest('[data-hs-slide]')); if (j < 0) return;
+      if (this.state.hsPin) { view.scrollLeft = 0; if (j !== this.hsIdx[id]) this.goHs(id, j); } else if (e.target.matches(':focus-visible')) this.goHs(id, j);
+    });
+    const cur =() => this.state.hsPin ? (this.hsIdx[id] || 0) : this.hsNearest(this.hsParts(id));
     const to = i => { const q = this.hsParts(id); this.goHs(id, Math.max(0, Math.min(q.slides.length - 1, i))); };
     view.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0 || this.state.isMobile || e.target.closest('a,button,input,label,select,textarea')) return;

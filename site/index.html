@@ -28,20 +28,20 @@ body{margin:0;padding:0;background:#000000;color:#FFFFFF;font-family:Inter,syste
 img{max-width:100%}
 [hidden]:not([hidden=until-found i]){display:none!important}
 a{color:inherit;text-decoration:none}
-@media (hover:hover){a:hover{color:inherit;opacity:.8}}
+@media (hover:hover) and (pointer:fine){a:hover{color:inherit;opacity:.8}}
 button{font-family:inherit}
 :focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
 a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-@media (hover:hover){a:hover{opacity:1 !important}}
-@media (hover:hover){header nav a:hover,footer a:hover{color:#22D3EE !important}}
+@media (hover:hover) and (pointer:fine){a:hover{opacity:1 !important}}
+@media (hover:hover) and (pointer:fine){header nav a:hover,footer a:hover{color:#22D3EE !important}}
 :is(a,button)[style*="background:#FFFFFF"] > span[aria-hidden="true"],:is(a,button)[style*="#E4E4E8 48%"] > span[aria-hidden="true"]{color:#0E7490}
-@media (hover:hover){:is(a,button)[style*="background:#FFFFFF"]:hover{background:#22D3EE !important;color:#02131A !important;box-shadow:0 10px 30px rgba(34,211,238,0.28) !important}}
-@media (hover:hover){:is(a,button)[style*="background:#FFFFFF"]:hover > span[aria-hidden="true"]{color:#02131A}}
+@media (hover:hover) and (pointer:fine){:is(a,button)[style*="background:#FFFFFF"]:hover{background:#22D3EE !important;color:#02131A !important;box-shadow:0 10px 30px rgba(34,211,238,0.28) !important}}
+@media (hover:hover) and (pointer:fine){:is(a,button)[style*="background:#FFFFFF"]:hover > span[aria-hidden="true"]{color:#02131A}}
 :is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"],[style*="border:1px solid #FFFFFF"]){border-color:rgba(34,211,238,0.5) !important}
-@media (hover:hover){:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"],[style*="border:1px solid #FFFFFF"]):hover{border-color:#22D3EE !important;box-shadow:0 0 0 1px rgba(34,211,238,0.35),0 0 24px rgba(34,211,238,0.18) !important}}
+@media (hover:hover) and (pointer:fine){:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"],[style*="border:1px solid #FFFFFF"]):hover{border-color:#22D3EE !important;box-shadow:0 0 0 1px rgba(34,211,238,0.35),0 0 24px rgba(34,211,238,0.18) !important}}
 :is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"]) > span[aria-hidden="true"]{color:#22D3EE}
-@media (hover:hover){#problemas button[aria-pressed]:hover,#solucoes :is(button,a)[style*="border"]:hover,#segmentos :is(button,a)[style*="border"]:hover{border-color:#22D3EE !important}}
-@media (hover:hover){#faq button:hover{color:#0E7490 !important}}
+@media (hover:hover) and (pointer:fine){#problemas button[aria-pressed]:hover,#solucoes :is(button,a)[style*="border"]:hover,#segmentos :is(button,a)[style*="border"]:hover{border-color:#22D3EE !important}}
+@media (hover:hover) and (pointer:fine){#faq button:hover{color:#0E7490 !important}}
 nav[aria-label="Seções da página"] a:hover [data-dotl],nav[aria-label="Seções da página"] a:focus-visible [data-dotl]{opacity:1 !important}
 ::selection{background:#22D3EE;color:#02131A}
 html{scrollbar-color:#1E3A4A #03070C}
@@ -58,7 +58,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #solucoes :focus-visible,#segmentos :focus-visible,#faq :focus-visible{outline-color:#0E7490}
 [data-hs-inner] :focus-visible{outline-width:calc(2px / var(--hsz,1));outline-offset:calc(3px / var(--hsz,1))}
 /* hover que faltava: botão do menu, Instagram e Retomar fluxo (borda), seta de rolar, link de privacidade da CLARA, fechar aviso, nós da Operação */
-@media (hover:hover){:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.25)"],[style*="border:1px solid rgba(255,255,255,0.4)"]):hover{border-color:#22D3EE !important}a[aria-label="Rolar para a próxima seção"]:hover{color:#FFFFFF !important}#diagnostico-form a:hover{color:#67E8F9 !important}button[aria-label="Fechar aviso"]:hover{background:rgba(255,255,255,0.1) !important;border-radius:50%}#operacao button[aria-pressed]:hover{border-color:#22D3EE !important}}
+@media (hover:hover) and (pointer:fine){:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.25)"],[style*="border:1px solid rgba(255,255,255,0.4)"]):hover{border-color:#22D3EE !important}a[aria-label="Rolar para a próxima seção"]:hover{color:#FFFFFF !important}#diagnostico-form a:hover{color:#67E8F9 !important}button[aria-label="Fechar aviso"]:hover{background:rgba(255,255,255,0.1) !important;border-radius:50%}#operacao button[aria-pressed]:hover{border-color:#22D3EE !important}}
 [data-c3r]{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
 [data-c3r="in"]{opacity:1;transform:none}
 [data-msg]{animation:c3msg .42s cubic-bezier(.23,1,.32,1) both}

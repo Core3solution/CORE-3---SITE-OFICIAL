@@ -152,6 +152,7 @@ class Component extends DCLogic {
       if (!q.view.__hs) { q.view.__hs = true; this.hsBind(id, q.view); }
       if (g) { g.set(q.track, { clearProps: 'transform' }); g.killTweensOf(q.sec.querySelectorAll('[data-a],[data-hs-slide],[data-hs-slide] > *')); g.set(q.sec.querySelectorAll('[data-a],[data-hs-slide],[data-hs-slide] > *'), { clearProps: 'opacity,transform' }); }
       q.inner.style.zoom = ''; q.inner.style.removeProperty('--hsz'); q.sec.style.height = '';
+      if (q.view.__wheel) { q.view.removeEventListener('wheel', q.view.__wheel); if (pin) q.view.addEventListener('wheel', q.view.__wheel, { passive: false }); }
       if (!pin || !g || !ST) return;
       q.view.scrollLeft = 0;
       let z = 1;
@@ -180,7 +181,7 @@ class Component extends DCLogic {
       };
       show(0, true);
       const st = ST.create({ trigger: q.sec, start: 'top 64px', end: '+=' + len, snap: { snapTo: 1 / (n - 1), duration: { min: 0.3, max: 0.7 }, delay: 0.08, ease: 'power2.inOut' }, onUpdate: self => { const i = Math.round(self.progress * (n - 1)); if (i !== this.hsIdx[id]) show(i); } });
-      this.hsKill.push(st);
+      this.hsKill.push(st); (this.hsST = this.hsST || {})[id] = st;
       const first = id === 'problemas' ? q.slides[0].querySelectorAll('[data-a]') : q.slides[0].children;
       const t2 = g.fromTo(first, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: q.sec, start: 'top 70%', toggleActions: 'play none none none' } });
       this.hsKill.push(t2.scrollTrigger, t2);
@@ -194,32 +195,38 @@ class Component extends DCLogic {
     /* Tab num slide apagado ou fora da tela: traz esse slide para o centro e o acende */
     view.addEventListener('focusin', e => {
       const j = this.hsParts(id).slides.indexOf(e.target.closest('[data-hs-slide]')); if (j < 0) return;
-      if (this.state.hsPin) { view.scrollLeft = 0; if (j !== this.hsIdx[id]) this.goHs(id, j); } else if (e.target.matches(':focus-visible')) this.goHs(id, j);
+      if (this.state.hsPin) { view.scrollLeft = 0; if (j !== this.hsIdx[id]) this.goHs(id, j, true); } else if (e.target.matches(':focus-visible')) this.goHs(id, j, true);
     });
     const cur =() => this.state.hsPin ? (this.hsIdx[id] || 0) : this.hsNearest(this.hsParts(id));
     const to = i => { const q = this.hsParts(id); this.goHs(id, Math.max(0, Math.min(q.slides.length - 1, i))); };
     view.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || this.state.isMobile || e.target.closest('a,button,input,label,select,textarea')) return;
+      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button,input,label,select,textarea')) return;
       e.preventDefault();
       const x0 = e.clientX, s0 = view.scrollLeft, i0 = cur(), pin = this.state.hsPin, snap0 = view.style.scrollSnapType, cur0 = view.style.cursor; let moved = false;
       view.setPointerCapture(e.pointerId); view.style.cursor = 'grabbing'; if (!pin) view.style.scrollSnapType = 'none';
       const mv = ev => { const dx = ev.clientX - x0; if (Math.abs(dx) > 5) moved = true; if (!pin) view.scrollLeft = s0 - dx; };
       const up = ev => {
         view.removeEventListener('pointermove', mv); view.removeEventListener('pointerup', up); view.removeEventListener('pointercancel', up);
-        view.style.cursor = cur0; if (!pin) view.style.scrollSnapType = snap0;
+        view.style.cursor = cur0;
         const dx = ev.clientX - x0;
         to(Math.abs(dx) > 50 ? i0 + (dx < 0 ? 1 : -1) : (pin ? i0 : this.hsNearest(this.hsParts(id))));
+        if (!pin) { let t; const done = () => { clearTimeout(t); view.removeEventListener('scrollend', done); view.style.scrollSnapType = snap0; }; t = setTimeout(done, 900); view.addEventListener('scrollend', done); }
         if (moved) { const kill = c => { c.preventDefault(); c.stopPropagation(); }; view.addEventListener('click', kill, true); setTimeout(() => view.removeEventListener('click', kill, true), 0); }
       };
       view.addEventListener('pointermove', mv); view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
     });
-    let acc = 0, lock = 0;
-    view.addEventListener('wheel', e => {
+    /* um gesto = um slide: depois de avançar, só rearma num gesto novo (pausa de 160 ms e delta voltando a crescer; a inércia só decresce) */
+    let acc = 0, armed = true, lastT = 0, lastAbs = 0;
+    view.__wheel = e => {
       if (!this.state.hsPin || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault(); if (Date.now() < lock) return; acc += e.deltaX;
-      if (Math.abs(acc) > 40) { to(cur() + (acc > 0 ? 1 : -1)); acc = 0; lock = Date.now() + 700; }
-    }, { passive: false });
+      e.preventDefault(); const now = performance.now(), abs = Math.abs(e.deltaX);
+      if (!armed && now - lastT > 160 && abs > lastAbs) { armed = true; acc = 0; }
+      lastT = now; lastAbs = abs; if (!armed) return; acc += e.deltaX;
+      if (Math.abs(acc) > 40) { to(cur() + (acc > 0 ? 1 : -1)); acc = 0; armed = false; }
+    };
   }
+  /* seta: anda a partir do alvo pendente, para dois cliques rápidos andarem dois slides */
+  hsStep(id, d) { const t = this.hsTgt && this.hsTgt[id], c = id === 'problemas' ? this.state.problem : this.state.solIdx; this.goHs(id, Math.max(0, Math.min(3, (t && Date.now() - t.at < 1200 ? t.i : c) + d))); }
   hsNearest(q) {
     const vr = q.view.getBoundingClientRect(), c = vr.left + vr.width / 2; let best = 0, bd = 1e9;
     q.slides.forEach((sl, i) => { const r = sl.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = i; } });
@@ -235,16 +242,20 @@ class Component extends DCLogic {
     if (id === 'problemas') { if (i !== this.state.problem) this.setState({ problem: i }); }
     else { if (i !== this.state.solIdx) this.setState({ solIdx: i }); if (i === 2 && this.state.autoStep < 0 && !this.state.autoRunning) this.simulateAuto(); }
   }
-  goHs(id, i) {
+  goHs(id, i, instant) {
     const q = this.hsParts(id); if (!q || !q.slides[i]) return;
+    (this.hsTgt = this.hsTgt || {})[id] = { i, at: Date.now() };
+    const beh = this.reduce ? 'auto' : (instant ? 'instant' : 'smooth');
     const tr = q.track.getBoundingClientRect(), sr = q.slides[i].getBoundingClientRect();
     const off = Math.max(0, (sr.left - tr.left) + sr.width / 2 - q.view.clientWidth / 2);
     if (this.state.hsPin && this.hsLen && this.hsLen[id]) {
       const n = this.hsN[id] || q.slides.length;
-      window.scrollTo({ top: q.sec.getBoundingClientRect().top + window.scrollY - 64 + (i / Math.max(1, n - 1)) * this.hsLen[id] + 1, behavior: this.reduce ? 'auto' : 'smooth' });
+      /* um snap ainda em curso atropelava o novo alvo (dois cliques rápidos na seta andavam um slide só) */
+      const sn = this.hsST && this.hsST[id] && this.hsST[id].getTween && this.hsST[id].getTween(true); if (sn) sn.kill();
+      window.scrollTo({ top: q.sec.getBoundingClientRect().top + window.scrollY - 64 + (i / Math.max(1, n - 1)) * this.hsLen[id] + 1, behavior: beh });
     } else {
       const top = q.sec.getBoundingClientRect().top; if (top > window.innerHeight * 0.5 || top < -q.sec.offsetHeight + 200) this.scrollToId(id);
-      q.view.scrollTo({ left: off, behavior: this.reduce ? 'auto' : 'smooth' });
+      q.view.scrollTo({ left: off, behavior: beh });
     }
   }
   setupFlow() {
@@ -300,6 +311,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     this.worldOff();
+    document.removeEventListener('keydown', this.onKey);
     if (this.heroIO) this.heroIO.disconnect();
     if (this.revIO) this.revIO.disconnect();
     (this.hsKill || []).forEach(k => k.kill && k.kill()); document.removeEventListener('click', this.onAnchor); clearTimeout(this.hsT); cancelAnimationFrame(this.glRaf);
@@ -667,14 +679,14 @@ class Component extends DCLogic {
       probSlideW: isMobile ? 'calc(100vw - 72px)' : `min(1224px, calc((100vw - ${S.hsPin ? 248 : 160}px) / var(--hsz,1)))`,
       hsArrows: !isMobile, hsCursor: isMobile ? 'auto' : 'grab',
       probCount: `0${S.problem + 1} / 04`, solCount: `0${S.solIdx + 1} / 04`,
-      probPrev: () => this.goHs('problemas', Math.max(0, S.problem - 1)), probNext: () => this.goHs('problemas', Math.min(3, S.problem + 1)),
-      solPrev: () => this.goHs('solucoes', Math.max(0, S.solIdx - 1)), solNext: () => this.goHs('solucoes', Math.min(3, S.solIdx + 1)),
+      probPrev: () => this.hsStep('problemas', -1), probNext: () => this.hsStep('problemas', 1),
+      solPrev: () => this.hsStep('solucoes', -1), solNext: () => this.hsStep('solucoes', 1),
       probPrevV: S.problem > 0 ? 'visible' : 'hidden', probNextV: S.problem < 3 ? 'visible' : 'hidden',
       solPrevV: S.solIdx > 0 ? 'visible' : 'hidden', solNextV: S.solIdx < 3 ? 'visible' : 'hidden',
       probWrap: S.vw >= 1180 ? 'nowrap' : 'wrap', probZoom: S.vw >= 1180 ? '1.36' : '1', probCardW: S.vw >= 1180 ? '272px' : 'auto', probCardFlex: S.vw >= 1180 ? 'none' : '1 1 280px',
       ps0: ps[0], ps1: ps[1], ps2: ps[2], ps3: ps[3],
       scFs: isMobile ? '12px' : '13.5px',
-      solW0: isMobile ? 'calc(100vw - 72px)' : 'min(1120px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))', solW1: isMobile ? 'calc(100vw - 72px)' : '500px', solW2: isMobile ? 'calc(100vw - 72px)' : '520px', solW3: isMobile ? 'calc(100vw - 72px)' :'min(1000px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))',
+      solW0: isMobile ? 'calc(100vw - 72px)' : (S.hsPin ? 'min(1120px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))' : 'min(1120px, calc((100vw - 160px) / var(--hsz,1)))'), solW1: isMobile ? 'calc(100vw - 72px)' : '500px', solW2: isMobile ? 'calc(100vw - 72px)' : '520px', solW3: isMobile ? 'calc(100vw - 72px)' :'min(1000px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))',
       solSteps: [['Sites', 'monitor'], ['Anúncios', 'target'], ['Atendimento', 'message-square'], ['Gestão', 'layers']].map(([label, ic], i) => { const on = S.solIdx === i; return { label, icon: I(ic), pressed: on, bg: on ? '#03070C' : 'transparent', fg: on ? '#FFFFFF' : '#03070C', bd: on ? '#03070C' : 'rgba(14,116,144,0.45)', filter: on ? 'invert(1)' : 'none', onClick: () => this.goHs('solucoes', i) }; }),
       probSteps: ['Presença', 'Clientes', 'Atendimento', 'Gestão'].map((label, i) => { const on = S.problem === i; return { label, n: `0${i + 1}`, pressed: on, bg: on ? '#22D3EE' : 'transparent', fg: on ? '#02131A' : '#C7D0DA', bd: on ? '#22D3EE' : 'rgba(34,211,238,0.35)', onClick: () => this.goHs('problemas', i) }; }),
       pA: pcard(0), pE: pcard(1), pB: pcard(2), pD: pcard(3), probCols, probRows, adsDests, adsDest, problemSol: { title: P.sol, text: P.text, cta: P.cta, benefits: this.PROB_BEN[S.problem], chips: P.chips.map(([label, icon, href]) => ({ label, icon: I(icon), href })) },

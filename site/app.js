@@ -129,6 +129,9 @@ class Component extends DCLogic {
     this.setupReveal();
     this.onAnchor = e => { const a = e.target.closest && e.target.closest('a[href^="#sol-"]'); if (!a) return; const i = ['#sol-sites', '#sol-ads', '#sol-auto', '#sol-gestao'].indexOf(a.getAttribute('href')); if (i < 0) return; e.preventDefault(); this.goHs('solucoes', i); };
     document.addEventListener('click', this.onAnchor);
+    /* Esc fecha o menu do celular e devolve o foco ao botão que o abriu */
+    this.onKey = e => { if (e.key !== 'Escape' || !this.state.menuOpen) return; this.setState({ menuOpen: false }); const b = document.querySelector('header button[aria-expanded]'); if (b) b.focus(); };
+    document.addEventListener('keydown', this.onKey);
     /* a CLARA "digita" a saudação quando a conversa aparece na tela */
     const form = document.getElementById('diagnostico-form');
     if (this.reduce || !form || !('IntersectionObserver' in window)) this.setState({ chatTyping: false });

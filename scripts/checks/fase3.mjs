@@ -37,10 +37,12 @@ const SPACE = `[...document.querySelectorAll('#solucoes [data-hs-slide] > articl
   const r = a.getBoundingClientRect();
   return { id: a.id, w: Math.round(r.width), h: Math.round(r.height), pad: cs.paddingTop, gap: cs.rowGap, vaoMaxPx: Math.round(gapMax), zoom: z }; })`;
 
-// alvos de toque menores que 44 px (só visíveis, fora de slide inativo)
+// alvos de toque menores que 44 px, contando a área de toque do ::after (Fase 3) e o zoom de Soluções
 const TARGETS = `(() => { const out = []; for (const e of document.querySelectorAll('a[href], button, [role=tab], [role=radio], input, summary')) {
   const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue; const cs = getComputedStyle(e); if (cs.visibility === 'hidden') continue;
-  if (r.width < 44 || r.height < 44) out.push(Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + (e.getAttribute('aria-label') || e.textContent.trim().replace(/\\s+/g, ' ').slice(0, 26))); } return out; })()`;
+  const af = getComputedStyle(e, '::after'), zi = e.closest('[data-hs-inner]'), z = zi ? (parseFloat(zi.style.zoom) || 1) : 1, hit = af.content !== 'none' && af.position === 'absolute';
+  const w = hit ? Math.max(r.width, parseFloat(af.width) * z) : r.width, h = hit ? Math.max(r.height, parseFloat(af.height) * z) : r.height;
+  if (w < 43.5 || h < 43.5) out.push(Math.round(w) + 'x' + Math.round(h) + ' ' + (e.getAttribute('aria-label') || e.textContent.trim().replace(/\\s+/g, ' ').slice(0, 26))); } return out; })()`;
 
 // Tab a partir do 1º botão de abas da seção: onde o foco cai, com que opacidade e se o slide ativo acompanha.
 // "ruins" = foco num controle apagado (<0,5), fora da tela ou num slide que não é o ativo. Usado também por verificacao.mjs.

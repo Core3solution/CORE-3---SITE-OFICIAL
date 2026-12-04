@@ -95,7 +95,8 @@
     el.__hover = v.hover;
     if (v.hover && !el.__hl) {
       el.__hl = true;
-      el.addEventListener('mouseenter', function () { el.__hov = true; applyStyle(el); });
+      /* só com mouse de verdade: no toque o hover "grudava" depois do toque */
+      el.addEventListener('mouseenter', function () { if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return; el.__hov = true; applyStyle(el); });
       el.addEventListener('mouseleave', function () { el.__hov = false; applyStyle(el); });
     }
     applyStyle(el);

@@ -22,31 +22,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;padding:0;background:#000000;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 *{box-sizing:border-box}
 img{max-width:100%}
 [hidden]:not([hidden=until-found i]){display:none!important}
 a{color:inherit;text-decoration:none}
-a:hover{color:inherit;opacity:.8}
+@media (hover:hover) and (pointer:fine){a:hover{color:inherit;opacity:.8}}
 button{font-family:inherit}
 :focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
 a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-a:hover{opacity:1 !important}
-header nav a:hover,footer a:hover{color:#22D3EE !important}
+@media (hover:hover) and (pointer:fine){a:hover{opacity:1 !important}}
+@media (hover:hover) and (pointer:fine){header nav a:hover,footer a:hover{color:#22D3EE !important}}
 :is(a,button)[style*="background:#FFFFFF"] > span[aria-hidden="true"],:is(a,button)[style*="#E4E4E8 48%"] > span[aria-hidden="true"]{color:#0E7490}
-:is(a,button)[style*="background:#FFFFFF"]:hover{background:#22D3EE !important;color:#02131A !important;box-shadow:0 10px 30px rgba(34,211,238,0.28) !important}
-:is(a,button)[style*="background:#FFFFFF"]:hover > span[aria-hidden="true"]{color:#02131A}
+@media (hover:hover) and (pointer:fine){:is(a,button)[style*="background:#FFFFFF"]:hover{background:#22D3EE !important;color:#02131A !important;box-shadow:0 10px 30px rgba(34,211,238,0.28) !important}}
+@media (hover:hover) and (pointer:fine){:is(a,button)[style*="background:#FFFFFF"]:hover > span[aria-hidden="true"]{color:#02131A}}
 :is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"],[style*="border:1px solid #FFFFFF"]){border-color:rgba(34,211,238,0.5) !important}
-:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"],[style*="border:1px solid #FFFFFF"]):hover{border-color:#22D3EE !important;box-shadow:0 0 0 1px rgba(34,211,238,0.35),0 0 24px rgba(34,211,238,0.18) !important}
+@media (hover:hover) and (pointer:fine){:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"],[style*="border:1px solid #FFFFFF"]):hover{border-color:#22D3EE !important;box-shadow:0 0 0 1px rgba(34,211,238,0.35),0 0 24px rgba(34,211,238,0.18) !important}}
 :is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"]) > span[aria-hidden="true"]{color:#22D3EE}
-#problemas button[aria-pressed]:hover,#solucoes :is(button,a)[style*="border"]:hover,#segmentos :is(button,a)[style*="border"]:hover{border-color:#22D3EE !important}
-#faq button:hover{color:#0E7490 !important}
+@media (hover:hover) and (pointer:fine){#problemas button[aria-pressed]:hover,#solucoes :is(button,a)[style*="border"]:hover,#segmentos :is(button,a)[style*="border"]:hover{border-color:#22D3EE !important}}
+@media (hover:hover) and (pointer:fine){#faq button:hover{color:#0E7490 !important}}
 nav[aria-label="Seções da página"] a:hover [data-dotl],nav[aria-label="Seções da página"] a:focus-visible [data-dotl]{opacity:1 !important}
 ::selection{background:#22D3EE;color:#02131A}
 html{scrollbar-color:#1E3A4A #03070C}
 [data-hs-view]::-webkit-scrollbar{display:none}
-:is(button,a[style*="border-radius:999px"]):active{transform:scale(0.97)}
+:is(button,a[style*="border-radius:999px"]):not([style*="translate("]):active{transform:scale(0.97)}
+/* Fase 3, estados de clique: área de toque ≥44 px sem mexer no layout (::after invisível centrado no próprio controle; dentro do zoom de Soluções compensa o zoom) */
+:is(header a,header button,#problemas button,#solucoes button,#operacao button,#diagnostico-form button,footer a:not(ul a),button[aria-label="Fechar aviso"],button[style*="padding:8px 14px"]){position:relative}
+:is(header a,header button,#problemas button,#solucoes button,#operacao button,#diagnostico-form button,footer a:not(ul a),button[aria-label="Fechar aviso"],button[style*="padding:8px 14px"])::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,calc(44px / var(--hsz,1)));height:max(100%,calc(44px / var(--hsz,1)));transform:translate(-50%,-50%)}
+/* links do rodapé empilhados: no toque, cada um com 44 px de altura (mais espaço entre eles, sem sobrepor áreas) */
+@media (hover:none) and (pointer:coarse){footer ul{gap:0 !important}footer ul a{display:block;padding:14px 0}}
+/* sem o flash azul padrão no toque (o :active acima já dá retorno) e sem atraso de toque duplo */
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* foco visível: escuro sobre fundo branco (ciano dá ~1,8:1) e espessura constante dentro do zoom de Soluções */
+#solucoes :focus-visible,#segmentos :focus-visible,#faq :focus-visible{outline-color:#0E7490}
+[data-hs-inner] :focus-visible{outline-width:calc(2px / var(--hsz,1));outline-offset:calc(3px / var(--hsz,1))}
+/* hover que faltava: botão do menu, Instagram e Retomar fluxo (borda), seta de rolar, link de privacidade da CLARA, fechar aviso, nós da Operação */
+@media (hover:hover) and (pointer:fine){:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.25)"],[style*="border:1px solid rgba(255,255,255,0.4)"]):hover{border-color:#22D3EE !important}a[aria-label="Rolar para a próxima seção"]:hover{color:#FFFFFF !important}#diagnostico-form a:hover{color:#67E8F9 !important}button[aria-label="Fechar aviso"]:hover{background:rgba(255,255,255,0.1) !important;border-radius:50%}#operacao button[aria-pressed]:hover{border-color:#22D3EE !important}}
 [data-c3r]{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
 [data-c3r="in"]{opacity:1;transform:none}
 [data-msg]{animation:c3msg .42s cubic-bezier(.23,1,.32,1) both}
@@ -71,11 +83,18 @@ input::placeholder{color:#8B95A1}
 @keyframes c3popOnce{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes c3barOnce{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
 @keyframes c3float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
-@keyframes c3glow{from{opacity:0.78}to{opacity:1}}
+@keyframes c3glow{from{opacity:calc(0.78 * var(--c3wo,1))}to{opacity:var(--c3wo,1)}}
 @keyframes c3drift{0%{transform:translate3d(0,0,0) scale(1.01)}100%{transform:translate3d(-1.4%,-1.2%,0) scale(1.06)}}
 @keyframes c3sweep{0%{transform:translateX(-140%)}55%,100%{transform:translateX(330%)}}
 @keyframes c3tw{0%,100%{opacity:0.15;transform:scale(0.6)}50%{opacity:1;transform:scale(1)}}
 #inicio[data-paused] *{animation-play-state:paused !important}
+/* mundo atravessando a página: html.c3w só entra depois do 1º scroll. O horizonte vira camada fixa (z-index:-1) atrás do conteúdo;
+   os fundos das seções escuras descem para ::before (z-index:-2), abaixo dele. As seções brancas seguem opacas e o cobrem. */
+html.c3w #inicio{background:transparent !important}
+html.c3w #problemas,html.c3w #operacao,html.c3w #diagnostico,html.c3w #contato{background:transparent !important;isolation:auto !important;position:relative}
+html.c3w #problemas::before,html.c3w #operacao::before,html.c3w #diagnostico::before,html.c3w #contato::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--c3wbg)}
+html.c3w #inicio>div[aria-hidden]>div{z-index:-2}
+html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 @keyframes c3wob{0%,100%{transform:scaleY(1)}28%{transform:scaleY(.66)}64%{transform:scaleY(1.14)}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition-duration:0.01ms !important}*{animation:none !important}}
 </style>

@@ -1,5 +1,6 @@
 // Verificação da Fase 4 (uso: CHECK=scripts/checks/verificacao.mjs node scripts/medir.mjs <rotulo>).
 import clara from './clara.mjs';
+import { tabWalk } from './fase3.mjs';
 const TXT = { Enter: String.fromCharCode(13), ' ': ' ' };
 const key = async (p, k, code, vk) => { await p.send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, ...(TXT[k] ? { text: TXT[k] } : {}) }); await p.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); };
 export default async (p, ctx) => {
@@ -29,6 +30,9 @@ export default async (p, ctx) => {
     seq.push(await p.eval(`(() => { const e = document.activeElement; if (!e || e === document.body) return 'body'; const cs = getComputedStyle(e); const vis = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0; const b = e.getBoundingClientRect(); return (vis ? '' : '[SEM FOCO VISÍVEL] ') + e.tagName.toLowerCase() + ':' + (e.getAttribute('aria-label') || e.textContent.trim().replace(/\\s+/g, ' ').slice(0, 28)) + (b.width === 0 ? ' [0px]' : ''); })()`));
   }
   r.tab = seq;
+  // Tab dentro dos carrosséis de Problemas e Soluções: todo controle focado tem de estar no slide ativo, aceso e na tela
+  r.tabCarrossel = { problemas: await tabWalk(p, sleep, 'problemas'), solucoes: await tabWalk(p, sleep, 'solucoes') };
+  r.tabCarrossel.ok = r.tabCarrossel.problemas.ruins === 0 && r.tabCarrossel.solucoes.ruins === 0;
   // Enter numa opção da CLARA
   await p.eval(`document.getElementById('diagnostico-form').scrollIntoView()`); await sleep(1800);
   r.enter = [];

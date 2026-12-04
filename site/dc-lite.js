@@ -95,8 +95,9 @@
     el.__hover = v.hover;
     if (v.hover && !el.__hl) {
       el.__hl = true;
-      el.addEventListener('mouseenter', function () { el.__hov = true; applyStyle(el); });
-      el.addEventListener('mouseleave', function () { el.__hov = false; applyStyle(el); });
+      /* só com mouse de verdade (pointerType): no toque, inclusive em notebook híbrido, o hover "grudava" */
+      el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; el.__hov = true; applyStyle(el); });
+      el.addEventListener('pointerleave', function () { el.__hov = false; applyStyle(el); });
     }
     applyStyle(el);
     for (var p in v.p) { if (el[p] !== v.p[p]) el[p] = v.p[p] == null ? '' : v.p[p]; }

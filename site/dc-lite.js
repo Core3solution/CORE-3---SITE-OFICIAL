@@ -153,10 +153,19 @@
   var React = { createRef: function () { return { current: null }; } };
 
   window.DC = {
+    /* templateHtml: string de HTML ou "#id" de um <template> da página (ex.: "#tpl-home" no index.html).
+       HTML começa com "<" ou quebra de linha, então não se confunde com o seletor. */
     register: function (name, templateHtml, factory) {
-      var tpl = document.createElement('template'); tpl.innerHTML = templateHtml;
+      var content;
+      if (/^#[\w-]+$/.test(templateHtml)) {
+        var t = document.getElementById(templateHtml.slice(1));
+        if (!t || t.localName !== 'template') throw new Error('template não encontrado: ' + templateHtml);
+        content = t.content;
+      } else {
+        var tpl = document.createElement('template'); tpl.innerHTML = templateHtml; content = tpl.content;
+      }
       var Cls = factory(DCLogic, React);
-      registry[name] = function (props) { var inst = new Cls(props); inst._tpl = tpl.content; return inst; };
+      registry[name] = function (props) { var inst = new Cls(props); inst._tpl = content; return inst; };
     },
     mount: function (name, el) { var inst = registry[name]({}); inst.mountInto(el); return inst; }
   };

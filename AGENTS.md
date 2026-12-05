@@ -17,8 +17,8 @@ Abra http://localhost:8080. Rode em primeiro plano, sem esconder a saída.
 | Caminho | O quê |
 |---|---|
 | `site/index.html` | casca: metadados, fontes, CSS base e keyframes, ordem dos scripts |
-| `site/app.js` linha 1 | **template inteiro da Home (~177 KB numa linha só)** |
-| `site/app.js` linha 3 em diante | lógica da Home (estado, CLARA, animações), GlassCube, ChromeKnot |
+| `site/index.html`, `<template id="tpl-home">` | **template inteiro da Home** (HTML com `<sc-if>`, `<sc-for>`, `{{ }}`) |
+| `site/app.js` | lógica da Home (estado, CLARA, animações; a linha 1 registra a Home com `"#tpl-home"`), GlassCube, ChromeKnot |
 | `site/dc-lite.js` | mini-runtime: `<sc-if>`, `<sc-for>`, `{{ }}`, handlers `on*`, diffing |
 | `site/assets/` | imagens, `hero/`, `icons/` (Lucide; `cy/` e `cyd/` = versões ciano) e `vendor/` |
 | `site/privacidade.html`, `site/404.html` | páginas avulsas no mesmo visual |
@@ -31,7 +31,6 @@ Abra http://localhost:8080. Rode em primeiro plano, sem esconder a saída.
 
 ## Regras
 - **Não publicar, não fazer deploy, não mexer em DNS, não fazer merge na `main` sem pedido explícito.** Entregue em branch + PR.
-- Linha 1 do `app.js`: edite **só por substituição exata de trechos**, nunca reescreva a linha. Depois de cada edição, confira com `grep` (e `node --check site/app.js`).
 - Meça antes de mudar e mostre antes/depois com comandos reais. Separe **fato, suposição e decisão**.
 - Menor mudança completa. Sem framework, bundler, dependência de produção ou serviço pago.
 - **Não inventar** números, links, preços, endereço, CNPJ, depoimentos nem texto jurídico. Faltou dado: esconda o elemento e registre a pendência em `docs/setup.md`.

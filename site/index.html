@@ -172,9 +172,11 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <div style="position:absolute;left:0;right:0;top:0;height:60%;background-image:linear-gradient(rgba(125,211,252,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,0.045) 1px,transparent 1px);background-size:48px 48px;background-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,transparent 100%);"></div>
     </sc-if>
   </div>
+  <div style="display:contents">
   <sc-if value="{{ showCue }}" hint-placeholder-val="{{ true }}">
     <a href="#problemas" aria-label="Rolar para a próxima seção" style="position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10.5px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#C7D6E2;text-shadow:0 1px 10px rgba(0,0,0,0.9);">Role para explorar<span aria-hidden="true" style="position:relative;width:1px;height:34px;overflow:hidden;background:rgba(255,255,255,0.14);"><span style="position:absolute;left:0;top:0;width:1px;height:14px;background:#22D3EE;animation:c3cue 1.8s ease-in-out infinite;"></span></span></a>
   </sc-if>
+  </div>
   <div style="position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:{{ heroPadTop }} clamp(20px,4vw,48px) {{ heroPadBot }};flex:1;display:flex;flex-direction:column;">
     <div style="flex:1;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:clamp(4px,2vw,24px);">
       <div data-hero-copy style="flex:1 1 440px;min-width:0;max-width:640px;position:relative;z-index:2;text-align:{{ heroAlign }};margin:{{ heroMx }};">

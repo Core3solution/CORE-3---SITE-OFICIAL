@@ -80,3 +80,14 @@ O npm da máquina aponta para um mirror interno inacessível (`npm config get re
 | Voltar com a seção de agentes MAX e CORE? | sócios | só a CLARA aparece; `max.png` e `core.png` ficam guardados |
 | Destino dos hero-mobile/hero-ribbons | sócios + design | arquivos em espera, sem uso |
 | `@c3.soutions` × URL `instagram.com/core3.solutions` | Augusto | usada a URL informada; confirmar o @ |
+
+## Pendências técnicas conhecidas (branch `organizacao-template`, 05/12/2026)
+Levantadas nas Fases 1 a 3; nenhuma foi corrigida. FATO = medido ou conferido no código; SUPOSIÇÃO = ainda sem medida.
+- **Botão "Perco oportunidades" da CLARA só aparece ~5,1 s depois do reload com o Google Fonts bloqueado** (FATO, medido em 390 px). O código da CLARA não espera fontes: o `document.fonts.ready` (`app.js:139`) só atrasa `setupFlow`/`setupHScroll`/`setupWorld`; as opções aparecem 1,3 s depois que o formulário fica 30% visível (`app.js:138`). Causa provável: `html{scroll-behavior:smooth}` (`index.html:25`) deixa o `scrollIntoView` animado (SUPOSIÇÃO, sem medida).
+- **`verificacao.mjs` a 390 px: o passo da CLARA após o reload falha igual na base** (FATO): o teste clica ~4,8 s depois do reload e o botão aparece ~5,1 s. O passo do menu passa (Esc fecha, link fecha).
+- **CLS da persona** (`scripts/checks/persona.mjs`, Fast 3G): ~0,25 em 1440 px e ~0,61 em 390 px, igual na base (FATO); causa não investigada.
+- **`GlassCube` e `ChromeKnot`** são registrados (`app.js:784` e `:847`), mas nenhum `<dc-import>` do template os usa (FATO).
+- **Regra 42 do CSS** (`:is(a,button).c3-contorno > span[aria-hidden]`) não casa nada com `LEADS.netlify = false`: só pegaria a seta do link "Enviar por e-mail" do erro de envio (FATO). A borda `rgba(255,255,255,0.35)` que fazia parte dela não existe em nenhum `a`/`button` (FATO). Mantidas de propósito.
+- **`showToast()`** (`app.js:439`) não é chamado em lugar nenhum (FATO).
+- **"Fale com a Clara" (cabeçalho) fica com fundo ciano preso depois de um toque** em notebook com tela de toque ou com caneta, porque o hover vem do `:hover` do CSS (decisão aprovada na Fase 2). FATO em emulação no Chrome; SUPOSIÇÃO em aparelho real (não testado).
+- **`data-dc-static`** (dc-lite): limitações descritas no cabeçalho de `site/dc-lite.js` (recriação quando o bloco ou um ancestral muda de posição, `sc-for` por posição, `style-hover` ignorado) (FATO).

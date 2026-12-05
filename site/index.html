@@ -130,6 +130,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </button>
     </sc-if>
   </div>
+  <div style="display:contents">
   <sc-if value="{{ menuVisible }}" hint-placeholder-val="{{ false }}">
     <nav aria-label="Menu móvel" style="border-top:1px solid rgba(255,255,255,0.1);padding:12px 20px 24px;display:flex;flex-direction:column;gap:4px;background:#000000;">
       <sc-for list="{{ navLinks }}" as="n" hint-placeholder-count="5">
@@ -138,8 +139,10 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <button class="c3-fundo-branco" onClick="{{ openDiagTop }}" style="margin-top:14px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;">Fale com a Clara →</button>
     </nav>
   </sc-if>
+  </div>
   <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;overflow:hidden;"><div ref="{{ progRef }}" style="height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0E7490,#22D3EE);box-shadow:0 0 10px rgba(34,211,238,0.6);"></div></div>
 </header>
+<div style="display:contents">
 <sc-if value="{{ showDots }}" hint-placeholder-val="{{ true }}">
   <nav aria-label="Seções da página" style="position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
     <sc-for list="{{ dots }}" as="d" hint-placeholder-count="8">
@@ -150,6 +153,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
     </sc-for>
   </nav>
 </sc-if>
+</div>
 
 <main>
 <!-- 02 HERO -->

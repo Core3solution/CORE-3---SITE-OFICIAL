@@ -5,7 +5,7 @@
    da criação), para um script externo (ex.: GSAP Flip) mexer DENTRO dele sem o re-render desfazer.
    Limitações: style-hover é ignorado dentro do bloco (console.warn uma vez; use :hover no CSS). O diff é por posição:
    o bloco é recriado do zero se ele OU um ancestral mudar de posição (sc-if/sc-for que mude de tamanho antes dele em
-   qualquer nível; na Home, o sc-if showDots antes de <main> troca o <main> ao cruzar 1180 px), se o pai o remover e
+   qualquer nível; por isso a Home põe esses sc-if num <div style="display:contents"> fixo), se o pai o remover e
    mostrar de novo, ou se um script mover o próprio elemento ou inserir irmãos ao lado dele. Dentro de <sc-for>
    congela por posição: itens novos no fim são criados; reordenar ou remover um item que não seja o último deixa
    conteúdo antigo. */

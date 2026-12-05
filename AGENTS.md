@@ -19,7 +19,7 @@ Abra http://localhost:8080. Rode em primeiro plano, sem esconder a saída.
 | `site/index.html` | casca: metadados, fontes, CSS base e keyframes, ordem dos scripts |
 | `site/index.html`, `<template id="tpl-home">` | **template inteiro da Home** (HTML com `<sc-if>`, `<sc-for>`, `{{ }}`) |
 | `site/app.js` | lógica da Home (estado, CLARA, animações; a linha 1 registra a Home com `"#tpl-home"`), GlassCube, ChromeKnot |
-| `site/dc-lite.js` | mini-runtime: `<sc-if>`, `<sc-for>`, `{{ }}`, handlers `on*`, diffing |
+| `site/dc-lite.js` | mini-runtime: `<sc-if>`, `<sc-for>`, `{{ }}`, handlers `on*`, diffing, `data-dc-static` (ver cabeçalho do arquivo) |
 | `site/assets/` | imagens, `hero/`, `icons/` (Lucide; `cy/` e `cyd/` = versões ciano) e `vendor/` |
 | `site/privacidade.html`, `site/404.html` | páginas avulsas no mesmo visual |
 | `site/__forms.html` | só para a Netlify detectar o formulário da CLARA. **Não apagar.** |

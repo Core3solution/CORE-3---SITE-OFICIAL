@@ -271,7 +271,7 @@ class Component extends DCLogic {
   }
   setupReveal() {
     if (this.reduce || !('IntersectionObserver' in window)) return;
-    const sel = 'main section:not(#inicio) h2, main section:not(#inicio) p[style*="text-transform:uppercase"][style*="letter-spacing:0.16em"]';
+    const sel = 'main section:not(#inicio) h2, main section:not(#inicio) p.c3-rotulo-secao'; // antes: p[style*="text-transform:uppercase"][style*="letter-spacing:0.16em"]; a classe deve andar junto com o estilo inline
     const els = [...document.querySelectorAll(sel)].filter(e => !e.closest('[data-c3r]') && !e.closest('[data-hs-view]') && !e.closest('[data-rv]') && e.getBoundingClientRect().top > window.innerHeight * 0.9);
     this.revIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.setAttribute('data-c3r', 'in'); this.revIO.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     els.forEach(e => { const sib = e.parentElement ? [...e.parentElement.children].indexOf(e) : 0; e.setAttribute('data-c3r', ''); if (e.parentElement && e.parentElement.getAttribute('role') === 'group') e.setAttribute('data-c3d', String(Math.min(4, sib))); this.revIO.observe(e); });
@@ -566,7 +566,7 @@ class Component extends DCLogic {
     const siteCats = this.SITE_CATS.map(([label, icon], i) => { const on = S.siteCat === i; return { label, icon: I(icon), pressed: on, bg: on ? '#22D3EE' : 'transparent', fg: on ? '#02131A' : '#FFFFFF', bd: on ? '#22D3EE' : 'transparent', filter: on ? 'none' : 'invert(1)', onClick: () => this.setState({ siteCat: i }) }; });
     const svcItems = this.SVC.map(([icon, t]) => ({ icon: I(icon), t }));
     const catItems = this.CAT.map(([n, p, tone, shape, ink]) => ({ n, p, tone, shape, ink }));
-    const solAdsDests = [['Site', 'monitor'], ['WhatsApp', 'social-whatsapp'], ['Loja física', 'store']].map(([label, icon], i) => { const on = S.solAds === i; return { label, icon: I(icon), pressed: on, bg: on ? '#0E7490' : '#FFFFFF', fg: on ? '#FFFFFF' : '#000000', bd: on ? '#0E7490' : 'rgba(14,116,144,0.45)', filter: on ? 'brightness(0) invert(1)' : 'none', onClick: () => this.setState({ solAds: i }) }; });
+    const solAdsDests = [['Site', 'monitor'], ['WhatsApp', 'social-whatsapp'], ['Loja física', 'store']].map(([label, icon], i) => { const on = S.solAds === i; return { label, icon: I(icon), pressed: on, bg: on ? '#0E7490' : '#FFFFFF', cls: on ? '' : 'c3-fundo-branco', fg: on ? '#FFFFFF' : '#000000', bd: on ? '#0E7490' : 'rgba(14,116,144,0.45)', filter: on ? 'brightness(0) invert(1)' : 'none', onClick: () => this.setState({ solAds: i }) }; });
     const adsNodes = this.ADS_PATHS[S.solAds].map(([icon, t, s], i) => ({ icon: I(icon), t, s, bg: i === 2 ? '#0E7490' : '#FFFFFF', filter: i === 2 ? 'brightness(0) invert(1)' : 'none', line: i < 2 ? '#0E7490' : 'transparent' }));
     const ast = S.autoStep;
 
@@ -575,7 +575,7 @@ class Component extends DCLogic {
     const flowNodes = this.FLOW.map((f, i) => {
       const k = i + 1, act = fs === k, done = fs > k, on = act || allLit;
       return { label: f.label, sub: f.sub, cap: f.cap, icon: I(f.icon), x: f.x, y: f.y, active: act, isAds: i === 1, showSub: S.vw >= 1180, sc: act ? 1.05 : 1,
-        bg: act ? 'rgba(40,40,40,0.92)' : 'rgba(12,12,12,0.88)', bd: on ? '#FFFFFF' : done ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.2)',
+        bg: act ? 'rgba(40,40,40,0.92)' : 'rgba(12,12,12,0.88)', bd: on ? '#FFFFFF' : done ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.2)', cls: on ? 'c3-contorno-branco' : '',
         glow: act ? '0 0 0 4px rgba(255,255,255,0.06), 0 0 28px rgba(255,255,255,0.22)' : 'none',
         tile: act ? '#FFFFFF' : 'rgba(255,255,255,0.06)', mTile: act ? '#FFFFFF' : '#111111', tileBd: on || done ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.18)',
         iconF: act ? 'none' : 'invert(1)', mBg: act ? 'rgba(255,255,255,0.06)' : 'transparent',

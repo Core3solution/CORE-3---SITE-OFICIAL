@@ -34,22 +34,22 @@ button{font-family:inherit}
 a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
 @media (hover:hover) and (pointer:fine){a:hover{opacity:1 !important}}
 @media (hover:hover) and (pointer:fine){header nav a:hover,footer a:hover{color:#22D3EE !important}}
-:is(a,button)[style*="background:#FFFFFF"] > span[aria-hidden="true"],:is(a,button)[style*="#E4E4E8 48%"] > span[aria-hidden="true"]{color:#0E7490}
-@media (hover:hover) and (pointer:fine){:is(a,button)[style*="background:#FFFFFF"]:hover{background:#22D3EE !important;color:#02131A !important;box-shadow:0 10px 30px rgba(34,211,238,0.28) !important}}
-@media (hover:hover) and (pointer:fine){:is(a,button)[style*="background:#FFFFFF"]:hover > span[aria-hidden="true"]{color:#02131A}}
-:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"],[style*="border:1px solid #FFFFFF"]){border-color:rgba(34,211,238,0.5) !important}
-@media (hover:hover) and (pointer:fine){:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"],[style*="border:1px solid #FFFFFF"]):hover{border-color:#22D3EE !important;box-shadow:0 0 0 1px rgba(34,211,238,0.35),0 0 24px rgba(34,211,238,0.18) !important}}
-:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.55)"],[style*="border:1px solid rgba(255,255,255,0.3)"],[style*="border:1px solid rgba(255,255,255,0.35)"]) > span[aria-hidden="true"]{color:#22D3EE}
-@media (hover:hover) and (pointer:fine){#problemas button[aria-pressed]:hover,#solucoes :is(button,a)[style*="border"]:hover,#segmentos :is(button,a)[style*="border"]:hover{border-color:#22D3EE !important}}
+/* antes: [style*="background:#FFFFFF"] e [style*="#E4E4E8 48%"]; a classe deve andar junto com o estilo inline */ :is(a,button).c3-fundo-branco > span[aria-hidden="true"],:is(a,button).c3-fundo-prata > span[aria-hidden="true"]{color:#0E7490}
+/* antes: :is(a,button)[style*="background:#FFFFFF"]:hover; a classe deve andar junto com o estilo inline (-hover: fundo branco só no style-hover) */ @media (hover:hover) and (pointer:fine){:is(a,button):is(.c3-fundo-branco,.c3-fundo-branco-hover):hover{background:#22D3EE !important;color:#02131A !important;box-shadow:0 10px 30px rgba(34,211,238,0.28) !important}}
+/* antes: :is(a,button)[style*="background:#FFFFFF"]:hover > span; a classe deve andar junto com o estilo inline */ @media (hover:hover) and (pointer:fine){:is(a,button):is(.c3-fundo-branco,.c3-fundo-branco-hover):hover > span[aria-hidden="true"]{color:#02131A}}
+/* antes: :is([style*="border:1px solid rgba(255,255,255,0.55|0.3|0.35)"],[style*="border:1px solid #FFFFFF"]); a classe deve andar junto com o estilo inline */ :is(a,button):is(.c3-contorno,.c3-contorno-branco){border-color:rgba(34,211,238,0.5) !important}
+/* antes: o mesmo :is de bordas + :hover; a classe deve andar junto com o estilo inline */ @media (hover:hover) and (pointer:fine){:is(a,button):is(.c3-contorno,.c3-contorno-branco):hover{border-color:#22D3EE !important;box-shadow:0 0 0 1px rgba(34,211,238,0.35),0 0 24px rgba(34,211,238,0.18) !important}}
+/* antes: :is([style*="border:1px solid rgba(255,255,255,0.55|0.3|0.35)"]) > span (sem a borda #FFFFFF); a classe deve andar junto com o estilo inline */ :is(a,button).c3-contorno > span[aria-hidden="true"]{color:#22D3EE}
+/* antes: #solucoes e #segmentos :is(button,a)[style*="border"]:hover; a classe deve andar junto com o estilo inline (o :is mantém a especificidade 1,2,1) */ @media (hover:hover) and (pointer:fine){#problemas button[aria-pressed]:hover,#solucoes :is(button,a).c3-controle:hover,#segmentos :is(button,a).c3-controle:hover{border-color:#22D3EE !important}}
 @media (hover:hover) and (pointer:fine){#faq button:hover{color:#0E7490 !important}}
 nav[aria-label="Seções da página"] a:hover [data-dotl],nav[aria-label="Seções da página"] a:focus-visible [data-dotl]{opacity:1 !important}
 ::selection{background:#22D3EE;color:#02131A}
 html{scrollbar-color:#1E3A4A #03070C}
 [data-hs-view]::-webkit-scrollbar{display:none}
-:is(button,a[style*="border-radius:999px"]):not([style*="translate("]):active{transform:scale(0.97)}
+/* antes: :is(button,a[style*="border-radius:999px"]):not([style*="translate("]):active; a classe deve andar junto com o estilo inline */ :is(button,a.c3-pilula):not(.c3-no-fluxo):active{transform:scale(0.97)}
 /* Fase 3, estados de clique: área de toque ≥44 px sem mexer no layout (::after invisível centrado no próprio controle; dentro do zoom de Soluções compensa o zoom) */
-:is(header a,header button,#problemas button,#solucoes button,#operacao button,#diagnostico-form button,footer a:not(ul a),button[aria-label="Fechar aviso"],button[style*="padding:8px 14px"]){position:relative}
-:is(header a,header button,#problemas button,#solucoes button,#operacao button,#diagnostico-form button,footer a:not(ul a),button[aria-label="Fechar aviso"],button[style*="padding:8px 14px"])::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,calc(44px / var(--hsz,1)));height:max(100%,calc(44px / var(--hsz,1)));transform:translate(-50%,-50%)}
+/* antes: ...,button[style*="padding:8px 14px"]; a classe deve andar junto com o estilo inline */ :is(header a,header button,#problemas button,#solucoes button,#operacao button,#diagnostico-form button,footer a:not(ul a),button[aria-label="Fechar aviso"],button.c3-toque){position:relative}
+/* antes: ...,button[style*="padding:8px 14px"]; a classe deve andar junto com o estilo inline */ :is(header a,header button,#problemas button,#solucoes button,#operacao button,#diagnostico-form button,footer a:not(ul a),button[aria-label="Fechar aviso"],button.c3-toque)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,calc(44px / var(--hsz,1)));height:max(100%,calc(44px / var(--hsz,1)));transform:translate(-50%,-50%)}
 /* links do rodapé empilhados: no toque, cada um com 44 px de altura (mais espaço entre eles, sem sobrepor áreas) */
 @media (hover:none) and (pointer:coarse){footer ul{gap:0 !important}footer ul a{display:block;padding:14px 0}}
 /* sem o flash azul padrão no toque (o :active acima já dá retorno) e sem atraso de toque duplo */
@@ -58,7 +58,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #solucoes :focus-visible,#segmentos :focus-visible,#faq :focus-visible{outline-color:#0E7490}
 [data-hs-inner] :focus-visible{outline-width:calc(2px / var(--hsz,1));outline-offset:calc(3px / var(--hsz,1))}
 /* hover que faltava: botão do menu, Instagram e Retomar fluxo (borda), seta de rolar, link de privacidade da CLARA, fechar aviso, nós da Operação */
-@media (hover:hover) and (pointer:fine){:is(a,button):is([style*="border:1px solid rgba(255,255,255,0.25)"],[style*="border:1px solid rgba(255,255,255,0.4)"]):hover{border-color:#22D3EE !important}a[aria-label="Rolar para a próxima seção"]:hover{color:#FFFFFF !important}#diagnostico-form a:hover{color:#67E8F9 !important}button[aria-label="Fechar aviso"]:hover{background:rgba(255,255,255,0.1) !important;border-radius:50%}#operacao button[aria-pressed]:hover{border-color:#22D3EE !important}}
+/* antes (1ª regra do bloco): :is(a,button):is([style*="border:1px solid rgba(255,255,255,0.25|0.4)"]):hover; a classe deve andar junto com o estilo inline */ @media (hover:hover) and (pointer:fine){:is(a,button).c3-contorno-sutil:hover{border-color:#22D3EE !important}a[aria-label="Rolar para a próxima seção"]:hover{color:#FFFFFF !important}#diagnostico-form a:hover{color:#67E8F9 !important}button[aria-label="Fechar aviso"]:hover{background:rgba(255,255,255,0.1) !important;border-radius:50%}#operacao button[aria-pressed]:hover{border-color:#22D3EE !important}}
 [data-c3r]{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
 [data-c3r="in"]{opacity:1;transform:none}
 [data-msg]{animation:c3msg .42s cubic-bezier(.23,1,.32,1) both}
@@ -121,10 +121,10 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           <a href="{{ n.href }}" onClick="{{ n.onClick }}" style="font-size:14px;font-weight:500;color:{{ n.color }};padding:8px 0;border-bottom:1px solid {{ n.line }};transition:color .2s, border-color .2s;">{{ n.label }}</a>
         </sc-for>
       </nav>
-      <button onClick="{{ openDiagTop }}" style="display:inline-flex;align-items:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid #FFFFFF;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s;" style-hover="background:#FFFFFF;color:#000000;">Fale com a Clara <span aria-hidden="true">→</span></button>
+      <button class="c3-fundo-branco-hover c3-contorno-branco" onClick="{{ openDiagTop }}" style="display:inline-flex;align-items:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid #FFFFFF;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s;" style-hover="background:#FFFFFF;color:#000000;">Fale com a Clara <span aria-hidden="true">→</span></button>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:12px;cursor:pointer;">
+      <button class="c3-contorno-sutil" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:12px;cursor:pointer;">
         <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><img width="24" height="24" src="assets/icons/x.svg" alt="" style="height:auto;width:20px;filter:invert(1);"></sc-if>
         <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><img width="24" height="24" src="assets/icons/menu.svg" alt="" style="height:auto;width:20px;filter:invert(1);"></sc-if>
       </button>
@@ -135,7 +135,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <sc-for list="{{ navLinks }}" as="n" hint-placeholder-count="5">
         <a href="{{ n.href }}" onClick="{{ n.onClick }}" style="font-size:17px;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,0.08);color:#FFFFFF;">{{ n.label }}</a>
       </sc-for>
-      <button onClick="{{ openDiagTop }}" style="margin-top:14px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;">Fale com a Clara →</button>
+      <button class="c3-fundo-branco" onClick="{{ openDiagTop }}" style="margin-top:14px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;">Fale com a Clara →</button>
     </nav>
   </sc-if>
   <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;overflow:hidden;"><div ref="{{ progRef }}" style="height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0E7490,#22D3EE);box-shadow:0 0 10px rgba(34,211,238,0.6);"></div></div>
@@ -178,8 +178,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         <h1 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:{{ heroH1Sz }};line-height:1.06;letter-spacing:-0.02em;color:#FFFFFF;background:linear-gradient(178deg,#FFFFFF 0%,#FFFFFF 38%,#A4A4AA 52%,#F4F4F6 64%,#C4C4C9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-wrap:balance;max-width:{{ heroH1Max }};margin:{{ heroMx }};filter:drop-shadow(0 2px 18px rgba(255,255,255,0.12));">Seu negócio no próximo nível.</h1>
         <p style="margin:22px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#D1D1D1;max-width:520px;text-wrap:pretty;margin-left:{{ heroMl }};margin-right:{{ heroMl }};">Sites, automações, inteligência artificial e um sistema completo para organizar, atender, vender e crescer.</p>
         <div style="display:flex;flex-wrap:wrap;flex-direction:{{ heroBtnDir }};align-items:{{ heroBtnAlign }};gap:12px;margin-top:{{ heroBtnMt }};justify-content:{{ heroJustify }};">
-          <button onClick="{{ openDiagTop }}" style="display:inline-flex;align-items:center;justify-content:center;width:{{ heroBtnW }};gap:10px;background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E8 48%,#C9C9CE 52%,#F2F2F4 100%);color:#000000;border:0;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -1px 0 rgba(0,0,0,0.25),0 0 30px rgba(255,255,255,0.18);transition:transform .2s, box-shadow .2s;" style-hover="transform:translateY(-1px);box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -1px 0 rgba(0,0,0,0.25),0 0 46px rgba(255,255,255,0.36);">Solicitar diagnóstico <span aria-hidden="true">→</span></button>
-          <a href="#solucoes" style="display:inline-flex;align-items:center;justify-content:center;width:{{ heroBtnW }};gap:10px;background:rgba(255,255,255,0.04);color:#FFFFFF;border:1px solid rgba(255,255,255,0.55);border-radius:999px;padding:13px 24px;font-size:15px;font-weight:600;transition:background .2s;" style-hover="background:rgba(255,255,255,0.12);opacity:1;">Conhecer soluções</a>
+          <button class="c3-fundo-prata" onClick="{{ openDiagTop }}" style="display:inline-flex;align-items:center;justify-content:center;width:{{ heroBtnW }};gap:10px;background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E8 48%,#C9C9CE 52%,#F2F2F4 100%);color:#000000;border:0;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -1px 0 rgba(0,0,0,0.25),0 0 30px rgba(255,255,255,0.18);transition:transform .2s, box-shadow .2s;" style-hover="transform:translateY(-1px);box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -1px 0 rgba(0,0,0,0.25),0 0 46px rgba(255,255,255,0.36);">Solicitar diagnóstico <span aria-hidden="true">→</span></button>
+          <a class="c3-contorno c3-pilula" href="#solucoes" style="display:inline-flex;align-items:center;justify-content:center;width:{{ heroBtnW }};gap:10px;background:rgba(255,255,255,0.04);color:#FFFFFF;border:1px solid rgba(255,255,255,0.55);border-radius:999px;padding:13px 24px;font-size:15px;font-weight:600;transition:background .2s;" style-hover="background:rgba(255,255,255,0.12);opacity:1;">Conhecer soluções</a>
         </div>
         <sc-if value="{{ hasWhats }}" hint-placeholder-val="{{ false }}">
         <a href="{{ waHref }}" target="_blank" rel="noopener noreferrer" style="margin:24px {{ heroMl }} 0;width:fit-content;display:flex;flex-direction:{{ heroWaDir }};align-items:{{ heroWaAlign }};justify-content:{{ heroJustify }};gap:8px;background:transparent;border:0;color:#D1D1D1;font-size:{{ heroWaFs }};white-space:{{ heroWaWs }};line-height:1.45;text-align:{{ heroAlign }};cursor:pointer;padding:6px 0;" style-hover="color:#FFFFFF;">
@@ -342,7 +342,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
           <div style="flex:1 1 420px;min-width:0;position:relative;border-radius:24px;background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 60%),linear-gradient(160deg,#0D1218 0%,#080B10 55%,#06080B 100%);color:#FFFFFF;border:1px solid rgba(125,211,252,0.14);display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 24px 48px rgba(0,0,0,0.45);">
             <div style="flex:1 1 280px;min-width:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;">
-              <p data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
+              <p class="c3-rotulo-secao" data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
               <p data-a style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;">{{ ps0.title }}</p>
               <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;">
                 <sc-for list="{{ ps0.benefits }}" as="bn" hint-placeholder-count="3">
@@ -350,7 +350,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
                 </sc-for>
               </ul>
               <div data-a style="margin-top:auto;padding-top:14px;">
-                <button onClick="{{ ps0.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps0.cta }} <span aria-hidden="true">→</span></button>
+                <button class="c3-fundo-branco" onClick="{{ ps0.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps0.cta }} <span aria-hidden="true">→</span></button>
               </div>
             </div>
             <div data-a style="flex:1.15 1 320px;min-width:0;border-left:1px solid rgba(255,255,255,0.08);padding:clamp(16px,2vw,26px);display:flex;align-items:center;">
@@ -448,7 +448,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
           <div style="flex:1 1 420px;min-width:0;position:relative;border-radius:24px;background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 60%),linear-gradient(160deg,#0D1218 0%,#080B10 55%,#06080B 100%);color:#FFFFFF;border:1px solid rgba(125,211,252,0.14);display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 24px 48px rgba(0,0,0,0.45);">
             <div style="flex:1 1 280px;min-width:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;">
-              <p data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
+              <p class="c3-rotulo-secao" data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
               <p data-a style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;">{{ ps1.title }}</p>
               <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;">
                 <sc-for list="{{ ps1.benefits }}" as="bn" hint-placeholder-count="3">
@@ -456,7 +456,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
                 </sc-for>
               </ul>
               <div data-a style="margin-top:auto;padding-top:14px;">
-                <button onClick="{{ ps1.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps1.cta }} <span aria-hidden="true">→</span></button>
+                <button class="c3-fundo-branco" onClick="{{ ps1.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps1.cta }} <span aria-hidden="true">→</span></button>
               </div>
             </div>
             <div data-a style="flex:1.15 1 320px;min-width:0;border-left:1px solid rgba(255,255,255,0.08);padding:clamp(16px,2vw,26px);display:flex;align-items:center;">
@@ -516,7 +516,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
           <div style="flex:1 1 420px;min-width:0;position:relative;border-radius:24px;background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 60%),linear-gradient(160deg,#0D1218 0%,#080B10 55%,#06080B 100%);color:#FFFFFF;border:1px solid rgba(125,211,252,0.14);display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 24px 48px rgba(0,0,0,0.45);">
             <div style="flex:1 1 280px;min-width:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;">
-              <p data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
+              <p class="c3-rotulo-secao" data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
               <p data-a style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;">{{ ps2.title }}</p>
               <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;">
                 <sc-for list="{{ ps2.benefits }}" as="bn" hint-placeholder-count="3">
@@ -524,7 +524,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
                 </sc-for>
               </ul>
               <div data-a style="margin-top:auto;padding-top:14px;">
-                <button onClick="{{ ps2.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps2.cta }} <span aria-hidden="true">→</span></button>
+                <button class="c3-fundo-branco" onClick="{{ ps2.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps2.cta }} <span aria-hidden="true">→</span></button>
               </div>
             </div>
             <div data-a style="flex:1.15 1 320px;min-width:0;border-left:1px solid rgba(255,255,255,0.08);padding:clamp(16px,2vw,26px);display:flex;align-items:center;">
@@ -596,7 +596,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
           <div style="flex:1 1 420px;min-width:0;position:relative;border-radius:24px;background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 60%),linear-gradient(160deg,#0D1218 0%,#080B10 55%,#06080B 100%);color:#FFFFFF;border:1px solid rgba(125,211,252,0.14);display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 24px 48px rgba(0,0,0,0.45);">
             <div style="flex:1 1 280px;min-width:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;">
-              <p data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
+              <p class="c3-rotulo-secao" data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
               <p data-a style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;">{{ ps3.title }}</p>
               <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;">
                 <sc-for list="{{ ps3.benefits }}" as="bn" hint-placeholder-count="3">
@@ -604,7 +604,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
                 </sc-for>
               </ul>
               <div data-a style="margin-top:auto;padding-top:14px;">
-                <button onClick="{{ ps3.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps3.cta }} <span aria-hidden="true">→</span></button>
+                <button class="c3-fundo-branco" onClick="{{ ps3.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps3.cta }} <span aria-hidden="true">→</span></button>
               </div>
             </div>
             <div data-a style="flex:1.15 1 320px;min-width:0;border-left:1px solid rgba(255,255,255,0.08);padding:clamp(16px,2vw,26px);display:flex;align-items:center;">
@@ -644,7 +644,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
       <div role="group" aria-label="Escolher solução" style="flex:none;max-width:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;">
         <sc-for list="{{ solSteps }}" as="t" hint-placeholder-count="4">
-          <button onClick="{{ t.onClick }}" aria-pressed="{{ t.pressed }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;"><img width="24" height="24" src="{{ t.icon }}" alt="" style="height:auto;width:15px;filter:{{ t.filter }};">{{ t.label }}</button>
+          <button class="c3-controle" onClick="{{ t.onClick }}" aria-pressed="{{ t.pressed }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;"><img width="24" height="24" src="{{ t.icon }}" alt="" style="height:auto;width:15px;filter:{{ t.filter }};">{{ t.label }}</button>
         </sc-for>
       </div>
     </div>
@@ -667,13 +667,13 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;"><span style="width:20px;height:20px;flex:none;border-radius:50%;border:1px solid rgba(34,211,238,0.6);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:11px;"></span>Feito para gerar pedidos de orçamento.</li>
         </ul>
         <div style="margin-top:auto;padding-top:6px;">
-          <button onClick="{{ diagSite }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:15px 24px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:#22D3EE;color:#02131A;">Quero criar meu site <span aria-hidden="true">→</span></button>
+          <button class="c3-fundo-branco c3-controle" onClick="{{ diagSite }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:15px 24px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:#22D3EE;color:#02131A;">Quero criar meu site <span aria-hidden="true">→</span></button>
         </div>
       </div>
       <div style="position:relative;flex:1.5 1 480px;min-width:0;padding:clamp(16px,2vw,28px) clamp(16px,2vw,28px) clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px);justify-content:center;">
         <div role="group" aria-label="Tipo de site" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;border-radius:16px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);">
           <sc-for list="{{ siteCats }}" as="sc" hint-placeholder-count="3">
-            <button onClick="{{ sc.onClick }}" aria-pressed="{{ sc.pressed }}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 8px;border-radius:12px;border:1px solid {{ sc.bd }};background:{{ sc.bg }};color:{{ sc.fg }};font-size:{{ scFs }};line-height:1.2;font-weight:600;cursor:pointer;transition:background .25s,color .25s,border-color .25s;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="{{ sc.icon }}" alt="" style="height:auto;width:16px;filter:{{ sc.filter }};">{{ sc.label }}</button>
+            <button class="c3-controle" onClick="{{ sc.onClick }}" aria-pressed="{{ sc.pressed }}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 8px;border-radius:12px;border:1px solid {{ sc.bd }};background:{{ sc.bg }};color:{{ sc.fg }};font-size:{{ scFs }};line-height:1.2;font-weight:600;cursor:pointer;transition:background .25s,color .25s,border-color .25s;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="{{ sc.icon }}" alt="" style="height:auto;width:16px;filter:{{ sc.filter }};">{{ sc.label }}</button>
           </sc-for>
         </div>
         <div aria-hidden="true" style="position:relative;padding:0 8% 6% 0;width:100%;max-width:640px;align-self:center;">
@@ -803,7 +803,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </div>
           <div role="group" aria-label="Destino do anúncio" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
             <sc-for list="{{ solAdsDests }}" as="ad" hint-placeholder-count="3">
-              <button onClick="{{ ad.onClick }}" aria-pressed="{{ ad.pressed }}" style="display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 6px;border-radius:10px;background:{{ ad.bg }};color:{{ ad.fg }};border:1px solid {{ ad.bd }};font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="{{ ad.icon }}" alt="" style="height:auto;width:15px;filter:{{ ad.filter }};">{{ ad.label }}</button>
+              <button class="{{ ad.cls }} c3-controle" onClick="{{ ad.onClick }}" aria-pressed="{{ ad.pressed }}" style="display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 6px;border-radius:10px;background:{{ ad.bg }};color:{{ ad.fg }};border:1px solid {{ ad.bd }};font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="{{ ad.icon }}" alt="" style="height:auto;width:15px;filter:{{ ad.filter }};">{{ ad.label }}</button>
             </sc-for>
           </div>
           <ol aria-label="Caminho do interessado" aria-live="polite" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
@@ -817,7 +817,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </ol>
         </div>
         <div style="margin-top:auto;padding-top:2px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
-          <button onClick="{{ diagAds }}" style="display:inline-flex;align-items:center;gap:10px;background:#000000;color:#FFFFFF;border:0;border-radius:999px;padding:13px 20px;font-size:14px;font-weight:600;cursor:pointer;" style-hover="background:#0E7490;">Quero atrair mais clientes <span aria-hidden="true">→</span></button>
+          <button class="c3-controle" onClick="{{ diagAds }}" style="display:inline-flex;align-items:center;gap:10px;background:#000000;color:#FFFFFF;border:0;border-radius:999px;padding:13px 20px;font-size:14px;font-weight:600;cursor:pointer;" style-hover="background:#0E7490;">Quero atrair mais clientes <span aria-hidden="true">→</span></button>
           <span style="font-size:12px;line-height:1.45;color:#6B6B6B;">Os resultados variam conforme mercado, oferta e investimento.</span>
         </div>
       </article>
@@ -849,8 +849,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </div>
         </div>
         <div style="margin-top:auto;padding-top:2px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <button onClick="{{ diagAuto }}" style="display:inline-flex;align-items:center;gap:10px;background:#000000;color:#FFFFFF;border:0;border-radius:999px;padding:13px 20px;font-size:14px;font-weight:600;cursor:pointer;" style-hover="background:#0E7490;">Quero organizar meu atendimento <span aria-hidden="true">→</span></button>
-          <button onClick="{{ simulateAuto }}" style="display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #000000;color:#000000;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;" style-hover="background:#000000;color:#FFFFFF;"><img width="24" height="24" src="assets/icons/play.svg" alt="" style="height:auto;width:14px;">{{ autoLabel }}</button>
+          <button class="c3-controle" onClick="{{ diagAuto }}" style="display:inline-flex;align-items:center;gap:10px;background:#000000;color:#FFFFFF;border:0;border-radius:999px;padding:13px 20px;font-size:14px;font-weight:600;cursor:pointer;" style-hover="background:#0E7490;">Quero organizar meu atendimento <span aria-hidden="true">→</span></button>
+          <button class="c3-controle" onClick="{{ simulateAuto }}" style="display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #000000;color:#000000;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;" style-hover="background:#000000;color:#FFFFFF;"><img width="24" height="24" src="assets/icons/play.svg" alt="" style="height:auto;width:14px;">{{ autoLabel }}</button>
         </div>
       </article>
         </div>
@@ -860,7 +860,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         <span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6B6B6B;"><img width="24" height="24" src="assets/icons/cyd/layers.svg" alt="" style="height:auto;width:16px;">Gestão empresarial</span>
         <h3 style="margin:0;font-weight:700;font-size:clamp(18px,1.6vw,21px);line-height:1.3;letter-spacing:-0.01em;text-wrap:balance;">Sua empresa organizada em um só sistema.</h3>
         <p style="margin:0;font-size:14.5px;line-height:1.55;color:#6B6B6B;text-wrap:pretty;">Clientes, vendas, compras, estoque, financeiro e resultados reunidos para facilitar o controle da operação.</p>
-        <div style="margin-top:auto;"><button onClick="{{ diagGestao }}" style="display:inline-flex;align-items:center;gap:10px;background:#000000;color:#FFFFFF;border:0;border-radius:999px;padding:13px 20px;font-size:14px;font-weight:600;cursor:pointer;" style-hover="background:#0E7490;">Quero organizar minha empresa <span aria-hidden="true">→</span></button></div>
+        <div style="margin-top:auto;"><button class="c3-controle" onClick="{{ diagGestao }}" style="display:inline-flex;align-items:center;gap:10px;background:#000000;color:#FFFFFF;border:0;border-radius:999px;padding:13px 20px;font-size:14px;font-weight:600;cursor:pointer;" style-hover="background:#0E7490;">Quero organizar minha empresa <span aria-hidden="true">→</span></button></div>
       </div>
       <div style="flex:2 1 480px;min-width:0;border-radius:16px;background:radial-gradient(ellipse 60% 70% at 100% 0%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 65%),#05090E;color:#FFFFFF;border:1px solid #12202C;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px rgba(0,0,0,0.16);">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,0.1);">
@@ -869,7 +869,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         </div>
         <div role="tablist" aria-label="Módulos da empresa" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:6px;padding:8px;border-bottom:1px solid rgba(255,255,255,0.08);">
           <sc-for list="{{ solTabs }}" as="t" hint-placeholder-count="6">
-            <button role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.onClick }}" style="display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px;border-radius:10px;background:{{ t.bg }};border:1px solid {{ t.bd }};color:{{ t.fg }};font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="{{ t.icon }}" alt="" style="height:auto;width:16px;filter:{{ t.filter }};">{{ t.label }}</button>
+            <button class="c3-controle" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.onClick }}" style="display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px;border-radius:10px;background:{{ t.bg }};border:1px solid {{ t.bd }};color:{{ t.fg }};font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="{{ t.icon }}" alt="" style="height:auto;width:16px;filter:{{ t.filter }};">{{ t.label }}</button>
           </sc-for>
         </div>
         <div role="tabpanel" aria-live="polite" style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
@@ -882,7 +882,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
               </div>
             </sc-for>
           </div>
-          <button onClick="{{ toggleGest }}" aria-expanded="{{ gestOpen }}" aria-controls="gest-detalhes" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);font-size:13px;font-weight:600;cursor:pointer;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="{{ gestIcon }}" alt="" style="height:auto;width:14px;filter:invert(1);">{{ gestToggleLabel }}</button>
+          <button class="c3-contorno c3-controle c3-toque" onClick="{{ toggleGest }}" aria-expanded="{{ gestOpen }}" aria-controls="gest-detalhes" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);font-size:13px;font-weight:600;cursor:pointer;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="{{ gestIcon }}" alt="" style="height:auto;width:14px;filter:invert(1);">{{ gestToggleLabel }}</button>
           <div id="gest-detalhes">
             <sc-if value="{{ gestOpen }}" hint-placeholder-val="{{ false }}">
               <div style="animation:c3rise .4s ease both;">
@@ -916,8 +916,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
     </div>
     <sc-if value="{{ hsArrows }}" hint-placeholder-val="{{ false }}">
-      <button data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ solPrev }}" style="position:absolute;left:clamp(8px,1.6vw,28px);top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ solPrevV }};background:#FFFFFF;border:1px solid rgba(14,116,144,0.45);box-shadow:0 8px 20px rgba(3,7,12,0.12);cursor:pointer;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="assets/icons/chevron-left.svg" alt="" style="width:20px;height:20px;"></button>
-      <button data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ solNext }}" style="position:absolute;right:clamp(8px,1.6vw,28px);top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ solNextV }};background:#FFFFFF;border:1px solid rgba(14,116,144,0.45);box-shadow:0 8px 20px rgba(3,7,12,0.12);cursor:pointer;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="assets/icons/chevron-right.svg" alt="" style="width:20px;height:20px;"></button>
+      <button class="c3-fundo-branco c3-controle" data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ solPrev }}" style="position:absolute;left:clamp(8px,1.6vw,28px);top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ solPrevV }};background:#FFFFFF;border:1px solid rgba(14,116,144,0.45);box-shadow:0 8px 20px rgba(3,7,12,0.12);cursor:pointer;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="assets/icons/chevron-left.svg" alt="" style="width:20px;height:20px;"></button>
+      <button class="c3-fundo-branco c3-controle" data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ solNext }}" style="position:absolute;right:clamp(8px,1.6vw,28px);top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ solNextV }};background:#FFFFFF;border:1px solid rgba(14,116,144,0.45);box-shadow:0 8px 20px rgba(3,7,12,0.12);cursor:pointer;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="assets/icons/chevron-right.svg" alt="" style="width:20px;height:20px;"></button>
     </sc-if>
     </div>
   </div>
@@ -943,7 +943,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </li>
         </sc-for>
         </ul>
-        <a href="#diagnostico" style="margin-top:24px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;">Converse com a CLARA <span aria-hidden="true">→</span></a>
+        <a class="c3-fundo-branco c3-pilula" href="#diagnostico" style="margin-top:24px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;">Converse com a CLARA <span aria-hidden="true">→</span></a>
       </div>
       <div data-rv style="flex:1.8 1 560px;min-width:0;">
         <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
@@ -966,7 +966,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
             </div>
           </div>
           <sc-for list="{{ flowNodes }}" as="f" hint-placeholder-count="0">
-            <button onClick="{{ f.onClick }}" aria-pressed="{{ f.active }}" style="position:absolute;left:{{ f.x }}%;top:{{ f.y }}%;transform:translate(-50%,-50%) scale({{ f.sc }});z-index:4;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:14px;background:{{ f.bg }};border:1px solid {{ f.bd }};box-shadow:{{ f.glow }};-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-family:inherit;text-align:left;white-space:nowrap;cursor:pointer;transition:background .5s ease, border-color .5s ease, box-shadow .5s ease, transform .5s ease;">
+            <button class="{{ f.cls }} c3-no-fluxo" onClick="{{ f.onClick }}" aria-pressed="{{ f.active }}" style="position:absolute;left:{{ f.x }}%;top:{{ f.y }}%;transform:translate(-50%,-50%) scale({{ f.sc }});z-index:4;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:14px;background:{{ f.bg }};border:1px solid {{ f.bd }};box-shadow:{{ f.glow }};-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-family:inherit;text-align:left;white-space:nowrap;cursor:pointer;transition:background .5s ease, border-color .5s ease, box-shadow .5s ease, transform .5s ease;">
               <span style="width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:{{ f.tile }};border:1px solid {{ f.tileBd }};transition:background .5s ease, border-color .5s ease;"><img width="24" height="24" src="{{ f.icon }}" alt="" style="height:auto;width:17px;filter:{{ f.iconF }};"></span>
               <span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:600;line-height:1.2;">{{ f.label }}</span><sc-if value="{{ f.showSub }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;line-height:1.2;color:#BDBDBD;">{{ f.sub }}</span></sc-if></span>
             </button>
@@ -984,7 +984,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
             </span>
           </sc-if>
           <sc-if value="{{ flowPaused }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ flowResume }}" style="flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;"><img width="24" height="24" src="assets/icons/play.svg" alt="" style="height:auto;width:12px;filter:invert(1);">Retomar fluxo</button>
+            <button class="c3-toque c3-contorno-sutil" onClick="{{ flowResume }}" style="flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;"><img width="24" height="24" src="assets/icons/play.svg" alt="" style="height:auto;width:12px;filter:invert(1);">Retomar fluxo</button>
           </sc-if>
         </div>
         </sc-if>
@@ -1031,7 +1031,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
             <span style="flex:none;font-family:Orbitron,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">{{ flowTitle }}</span>
             <span style="flex:1 1 220px;font-size:14px;line-height:1.5;color:#D1D1D1;text-wrap:pretty;">{{ mFoot }}</span>
             <sc-if value="{{ flowPaused }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ flowResume }}" style="flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;"><img width="24" height="24" src="assets/icons/play.svg" alt="" style="height:auto;width:12px;filter:invert(1);">Retomar fluxo</button>
+              <button class="c3-contorno-sutil" onClick="{{ flowResume }}" style="flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;"><img width="24" height="24" src="assets/icons/play.svg" alt="" style="height:auto;width:12px;filter:invert(1);">Retomar fluxo</button>
             </sc-if>
           </div>
         </div>
@@ -1069,7 +1069,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
     <div data-rv style="margin-top:clamp(20px,2.4vw,30px);border-radius:28px;background:radial-gradient(ellipse 50% 70% at 100% 0%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 62%),#05090E;color:#FFFFFF;border:1px solid #12202C;box-shadow:0 30px 60px rgba(3,7,12,0.20);display:flex;flex-wrap:wrap;overflow:hidden;">
       <div role="group" aria-label="Escolher segmento" style="flex:{{ segListFlex }};min-width:0;padding:clamp(12px,1.5vw,18px);display:flex;flex-direction:{{ segListDir }};gap:8px;overflow-x:auto;scrollbar-width:none;border-right:{{ segListBr }};border-bottom:{{ segListBb }};">
         <sc-for list="{{ segments }}" as="sg" hint-placeholder-count="4">
-          <button onClick="{{ sg.onClick }}" aria-pressed="{{ sg.pressed }}" style="flex:none;display:flex;align-items:{{ sg.align }};gap:12px;padding:{{ sg.pad }};border-radius:14px;border:1px solid {{ sg.bd }};background:{{ sg.bg }};color:{{ sg.fg }};font-size:15px;font-weight:600;text-align:left;cursor:pointer;white-space:{{ sg.ws }};">
+          <button class="c3-controle" onClick="{{ sg.onClick }}" aria-pressed="{{ sg.pressed }}" style="flex:none;display:flex;align-items:{{ sg.align }};gap:12px;padding:{{ sg.pad }};border-radius:14px;border:1px solid {{ sg.bd }};background:{{ sg.bg }};color:{{ sg.fg }};font-size:15px;font-weight:600;text-align:left;cursor:pointer;white-space:{{ sg.ws }};">
           <span style="width:36px;height:36px;flex:none;border-radius:10px;border:1px solid {{ sg.ibd }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="{{ sg.icon }}" alt="" style="height:auto;width:18px;filter:{{ sg.filter }};"></span>
           <span style="display:flex;flex-direction:column;gap:3px;min-width:0;">
             <span style="display:block;line-height:1.25;">{{ sg.title }}</span>
@@ -1077,7 +1077,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </span>
         </button>
         </sc-for>
-        <button onClick="{{ segOther }}" style="flex:none;margin-top:{{ segOtherMt }};display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(34,211,238,0.45);background:transparent;color:#A5F3FC;font-size:14px;font-weight:600;text-align:left;cursor:pointer;white-space:nowrap;">Outro segmento <span aria-hidden="true">→</span></button>
+        <button class="c3-controle" onClick="{{ segOther }}" style="flex:none;margin-top:{{ segOtherMt }};display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(34,211,238,0.45);background:transparent;color:#A5F3FC;font-size:14px;font-weight:600;text-align:left;cursor:pointer;white-space:nowrap;">Outro segmento <span aria-hidden="true">→</span></button>
       </div>
       <div aria-live="polite" style="flex:2.4 1 420px;min-width:0;padding:clamp(20px,2.6vw,36px);display:flex;flex-direction:column;gap:18px;">
         <div data-sa style="display:flex;align-items:center;gap:14px;">
@@ -1091,7 +1091,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </sc-for>
         </ul>
         <div data-sa style="margin-top:auto;padding-top:6px;">
-          <button onClick="{{ seg.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 22px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ seg.cta }} <span aria-hidden="true">→</span></button>
+          <button class="c3-fundo-branco c3-controle" onClick="{{ seg.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 22px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ seg.cta }} <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
@@ -1235,7 +1235,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         </div>
         <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}">
           <p role="alert" style="margin:0;padding:10px 14px;border-radius:10px;background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.5);color:#FECACA;font-size:14px;">{{ dErr }}</p>
-          <sc-if value="{{ dFallback }}" hint-placeholder-val="{{ false }}"><a href="{{ dFallbackHref }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);font-size:15px;font-weight:600;" style-hover="border-color:#22D3EE;">{{ dFallbackLabel }} <span aria-hidden="true">→</span></a></sc-if>
+          <sc-if value="{{ dFallback }}" hint-placeholder-val="{{ false }}"><a class="c3-contorno c3-pilula" href="{{ dFallbackHref }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);font-size:15px;font-weight:600;" style-hover="border-color:#22D3EE;">{{ dFallbackLabel }} <span aria-hidden="true">→</span></a></sc-if>
         </sc-if>
         <div style="flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;">
           <sc-if value="{{ dNotDone }}" hint-placeholder-val="{{ true }}">
@@ -1244,7 +1244,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </sc-if>
           <sc-if value="{{ dDone }}" hint-placeholder-val="{{ false }}">
             <span></span>
-            <button onClick="{{ dRestart }}" style="min-height:46px;padding:11px 22px;border-radius:999px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);font-size:15px;font-weight:600;cursor:pointer;" style-hover="border-color:#22D3EE;">Recomeçar diagnóstico</button>
+            <button class="c3-contorno" onClick="{{ dRestart }}" style="min-height:46px;padding:11px 22px;border-radius:999px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);font-size:15px;font-weight:600;cursor:pointer;" style-hover="border-color:#22D3EE;">Recomeçar diagnóstico</button>
           </sc-if>
         </div>
       </div>
@@ -1281,8 +1281,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <p style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:20px;">Ainda com dúvidas?</p>
       <p style="margin:8px 0 20px;font-size:15px;color:#D1D1D1;">Fale diretamente com a nossa equipe.</p>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <sc-if value="{{ hasWhats }}" hint-placeholder-val="{{ false }}"><a href="{{ waHref }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:#22D3EE;color:#02131A;"><img width="24" height="24" src="assets/icons/message-circle.svg" alt="" style="height:auto;width:18px;">Conversar no WhatsApp</a></sc-if>
-        <sc-if value="{{ hasMail }}" hint-placeholder-val="{{ true }}"><a href="{{ mailHref }}" style="display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.5);border-radius:999px;padding:13px 18px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:rgba(255,255,255,0.1);"><img width="24" height="24" src="assets/icons/mail.svg" alt="" style="height:auto;width:18px;filter:invert(1);">Enviar um e-mail</a></sc-if>
+        <sc-if value="{{ hasWhats }}" hint-placeholder-val="{{ false }}"><a class="c3-fundo-branco c3-pilula" href="{{ waHref }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:#22D3EE;color:#02131A;"><img width="24" height="24" src="assets/icons/message-circle.svg" alt="" style="height:auto;width:18px;">Conversar no WhatsApp</a></sc-if>
+        <sc-if value="{{ hasMail }}" hint-placeholder-val="{{ true }}"><a class="c3-pilula" href="{{ mailHref }}" style="display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.5);border-radius:999px;padding:13px 18px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:rgba(255,255,255,0.1);"><img width="24" height="24" src="assets/icons/mail.svg" alt="" style="height:auto;width:18px;filter:invert(1);">Enviar um e-mail</a></sc-if>
       </div>
     </aside>
   </div>
@@ -1311,7 +1311,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
     <div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;">
       <div style="display:flex;gap:8px;" aria-label="Redes sociais">
         <sc-for list="{{ socials }}" as="so" hint-placeholder-count="0">
-          <a href="{{ so.href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ so.label }}" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:rgba(255,255,255,0.1);"><img width="24" height="24" src="{{ so.icon }}" alt="" style="width:17px;height:17px;filter:{{ so.filter }};"></a>
+          <a class="c3-contorno-sutil" href="{{ so.href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ so.label }}" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:rgba(255,255,255,0.1);"><img width="24" height="24" src="{{ so.icon }}" alt="" style="width:17px;height:17px;filter:{{ so.filter }};"></a>
         </sc-for>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:#D1D1D1;align-items:center;">
@@ -1326,7 +1326,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
   <div role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;width:min(520px,calc(100% - 32px));display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:#1A1A1A;color:#FFFFFF;border:1px solid rgba(255,255,255,0.2);box-shadow:0 20px 40px rgba(0,0,0,0.4);">
     <img width="24" height="24" src="assets/icons/info.svg" alt="" style="height:auto;width:20px;filter:invert(1);flex:none;">
     <span style="flex:1;font-size:14px;line-height:1.45;">{{ toast }}</span>
-    <button onClick="{{ toastAction }}" style="flex:none;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;">Diagnóstico</button>
+    <button class="c3-fundo-branco c3-toque" onClick="{{ toastAction }}" style="flex:none;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;">Diagnóstico</button>
     <button onClick="{{ toastClose }}" aria-label="Fechar aviso" style="flex:none;width:32px;height:32px;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/x.svg" alt="" style="height:auto;width:16px;filter:invert(1);"></button>
   </div>
 </sc-if>

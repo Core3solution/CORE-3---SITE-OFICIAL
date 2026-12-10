@@ -4,10 +4,10 @@ class Component extends DCLogic {
   I = n => `assets/icons/${n}.svg`;
   /* Contatos oficiais. Campo vazio = elemento oculto no site (não inventar dados).
      whatsapp: só dígitos com DDI+DDD, ex.: '5511999999999'. */
-  CONTACT = { whatsapp: '', email: 'c3tec.solution@gmail.com', instagram: 'https://www.instagram.com/core3.solutions/', linkedin: '', youtube: '', tiktok: '' };
+  CONTACT = { whatsapp: '5511959443337', email: 'c3tec.solution@gmail.com', instagram: 'https://www.instagram.com/core3.solutions/', linkedin: '', youtube: '', tiktok: '' };
   WA_TEXT = 'Olá! Vim pelo site da CORE 3 e gostaria de conversar.';
-  /* Destino dos leads da CLARA. Desligado até decidirem o destino e completarem a política (ver finishDiag). */
-  LEADS = { netlify: false, form: 'diagnostico-clara' };
+  /* Destino dos leads da CLARA: Netlify Forms, com aviso por e-mail configurado no painel (ver finishDiag e docs/deploy.md). */
+  LEADS = { netlify: true, form: 'diagnostico-clara' };
   state = {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
@@ -443,9 +443,9 @@ class Component extends DCLogic {
   }
   setD(patch) { this.setState(s => ({ d: { ...s.d, ...patch }, dErr: '', dFail: false })); }
   /* ---------- Envio do diagnóstico (Netlify Forms) ----------
-     LEADS.netlify = false: nada sai do navegador; a CLARA diz isso ao final (estado atual).
-     Para ligar: (1) ativar "Form detection" no painel do Netlify, (2) publicar a política de privacidade
-     completa, (3) trocar para true. O formulário estático de detecção está em site/__forms.html e
+     LEADS.netlify = true (estado atual): envia por POST para o Netlify Forms; se falhar, mostra o caminho alternativo.
+     LEADS.netlify = false: nada sai do navegador e a CLARA diz isso ao final.
+     Exige "Form detection" ligado no painel do Netlify. O formulário estático de detecção está em site/__forms.html e
      precisa ter exatamente os mesmos campos enviados aqui. */
   leadData(d, rows) {
     const cond = this.COND[d.challenge ?? 0], R = this.rec(d);
@@ -618,6 +618,8 @@ class Component extends DCLogic {
       { k: 'Direcionamento', v: R.items.map(i => i.title).join(' + ') },
       { k: 'Contato', v: [d.name, d.company, d.phone, d.email].filter(Boolean).join(' · ') + ` (prefere ${d.pref})` }
     ];
+    /* Envio falhou: o link alternativo segue o canal escolhido (E-mail → e-mail; os outros → WhatsApp), com o outro como reserva. */
+    const fbMail = !!C.email && (d.pref === 'E-mail' || !waHref);
     const dNext = () => {
       const err = this.validate(S.dStep, d);
       if (err) return this.setState({ dErr: err });
@@ -756,8 +758,8 @@ class Component extends DCLogic {
       hasErr: !!S.dErr, dErr: S.dErr,
       dBack: () => { if (S.dStep > 0 && !S.chatTyping) { clearTimeout(this.typeT); this.setState({ dStep: S.dStep - 1, dErr: '', chatTyping: false }); this.chatScroll(); this.chatOptsIn(); } }, dBackDisabled: S.dStep === 0, dBackOp: S.dStep === 0 ? 0.35 : 1,
       dNext, dNextLabel: S.dStep === 3 ? 'Quero receber o contato' : S.dStep === 4 ? (S.dSending ? 'Enviando…' : 'Enviar solicitação') : 'Continuar',
-      dFallback: S.dFail && !!S.dErr && !!(waHref || C.email), dFallbackLabel: waHref ? 'Enviar pelo WhatsApp' : 'Enviar por e-mail',
-      dFallbackHref: (() => { const txt = `Olá! Fiz o diagnóstico com a CLARA no site da CORE 3.\n\n${dSummary.map(r => `${r.k}: ${r.v}`).join('\n')}`; return waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(txt)}` : C.email ? `mailto:${C.email}?subject=${encodeURIComponent('Diagnóstico CLARA')}&body=${encodeURIComponent(txt)}` : ''; })(),
+      dFallback: S.dFail && !!S.dErr && !!(waHref || C.email), dFallbackLabel: fbMail ? 'Enviar por e-mail' : 'Enviar pelo WhatsApp',
+      dFallbackHref: (() => { const txt = `Olá! Fiz o diagnóstico com a CLARA no site da CORE 3.\n\n${dSummary.map(r => `${r.k}: ${r.v}`).join('\n')}`; return !fbMail && waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(txt)}` : C.email ? `mailto:${C.email}?subject=${encodeURIComponent('Diagnóstico CLARA')}&body=${encodeURIComponent(txt)}` : ''; })(),
       dSummary, dFirstName: d.name.trim().split(' ')[0] || '',
       dRestart: () => this.chatType({ dDone: false, dSent: false, dFail: false, dStep: 0, d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false } }),
       faqs: [

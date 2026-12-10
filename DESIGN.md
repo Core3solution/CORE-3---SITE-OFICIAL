@@ -2,7 +2,7 @@
 
 > **Identidade em revisão: preto, branco e azul; tom de azul ainda não decidido.**
 >
-> Tudo abaixo descreve o que **está no código hoje** (`site/index.html` e o template na linha 1 de `site/app.js`), medido em 02/12/2026.
+> Tudo abaixo descreve o que **está no código hoje** (`site/index.html`, incluindo o template da Home em `<template id="tpl-home">`), medido em 02/12/2026.
 > São **decisões de marca**: nenhuma skill, agente ou revisão automática troca cor, fonte, raio ou animação **sem pedido explícito** dos sócios.
 
 ## Cores (contagem de ocorrências no template + index.html)

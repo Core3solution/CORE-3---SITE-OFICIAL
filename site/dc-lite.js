@@ -1,8 +1,18 @@
 /* dc-lite: tiny dependency-free runtime for the CORE 3 component templates.
-   Supports <sc-if>, <sc-for>, {{ path }} bindings, on* handlers, style-hover, ref, <dc-import>. */
+   Supports <sc-if>, <sc-for>, {{ path }} bindings, on* handlers, style-hover, ref, <dc-import>.
+   data-dc-static (só presença, num elemento real; em <sc-if>/<sc-for> é ignorado): o bloco é criado normalmente na
+   renderização em que aparece e depois fica congelado (atributos, estilo, filhos, {{ }}, sc-if/sc-for, handlers e ref
+   da criação), para um script externo (ex.: GSAP Flip) mexer DENTRO dele sem o re-render desfazer.
+   Limitações: style-hover é ignorado dentro do bloco (console.warn uma vez; use :hover no CSS). O diff é por posição:
+   o bloco é recriado do zero se ele OU um ancestral mudar de posição (sc-if/sc-for que mude de tamanho antes dele em
+   qualquer nível; por isso a Home põe esses sc-if num <div style="display:contents"> fixo), se o pai o remover e
+   mostrar de novo, ou se um script mover o próprio elemento ou inserir irmãos ao lado dele. Dentro de <sc-for>
+   congela por posição: itens novos no fim são criados; reordenar ou remover um item que não seja o último deixa
+   conteúdo antigo. */
 (function () {
   'use strict';
   var registry = {};
+  var stDepth = 0, stWarned = false; /* profundidade dentro de data-dc-static durante o build; aviso único de style-hover */
   var HANDLERS = { onclick: 'click', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onfocus: 'focus', onblur: 'blur', onchange: 'input' };
   var PROPS = { value: 1, checked: 1 };
   var RE = /\{\{\s*([^}]*?)\s*\}\}/g, RE1 = /^\{\{\s*([^}]*?)\s*\}\}$/;
@@ -38,12 +48,17 @@
       out.push({ c: 1 }); return;
     }
     var v = { tag: tag, ns: node.namespaceURI, a: {}, p: {}, h: {}, hover: null, ref: null, k: [] };
+    var st = node.hasAttribute('data-dc-static'); if (st) v.st = node; /* identidade do bloco = o nó do template */
     var attrs = node.attributes;
     for (var j = 0; j < attrs.length; j++) {
       var n = attrs[j].name, val = attrs[j].value;
       if (n.indexOf('hint-') === 0) continue;
       if (HANDLERS[n]) { var b = bound(val, scope); if (typeof b.v === 'function') v.h[HANDLERS[n]] = b.v; continue; }
-      if (n === 'style-hover') { v.hover = interp(val, scope); continue; }
+      if (n === 'style-hover') {
+        if (st || stDepth) { if (!stWarned) { stWarned = true; console.warn('dc-lite: style-hover ignorado dentro de data-dc-static (use :hover no CSS)'); } }
+        else v.hover = interp(val, scope);
+        continue;
+      }
       if (n === 'ref') { v.ref = bound(val, scope).v; continue; }
       var bb = bound(val, scope), x = bb.v;
       if (tag === 'dc-import') { v.a[n] = bb.raw ? x : x; continue; }
@@ -55,7 +70,9 @@
       v.a[n] = String(x);
     }
     if (tag === 'dc-import') { v.imp = v.a.name; v.props = {}; for (var key in v.a) if (key !== 'name' && key !== 'style') v.props[key] = v.a[key]; v.a = v.a.style != null ? { style: String(v.a.style) } : {}; v.tag = 'div'; v.ns = 'http://www.w3.org/1999/xhtml'; out.push(v); return; }
+    if (st) stDepth++;
     kids(node, scope, v.k);
+    if (st) stDepth--;
     out.push(v);
   }
   function kids(node, scope, out) { for (var c = node.firstChild; c; c = c.nextSibling) build(c, scope, out); }
@@ -67,6 +84,7 @@
     if (v.c) return document.createComment('');
     var el = v.ns && v.ns !== HTML ? document.createElementNS(v.ns, v.tag) : document.createElement(v.tag);
     el.__a = {}; el.__l = {};
+    if (v.st) el.__st = v.st;
     if (v.imp) { el.__impName = v.imp; el.__imp = registry[v.imp](v.props); el.__imp.mountInto(el); }
     update(el, v, true);
     if (!v.imp) for (var i = 0; i < v.k.length; i++) el.appendChild(create(v.k[i]));
@@ -112,7 +130,11 @@
     for (; i < vk.length; i++) {
       var cur = el.childNodes[i], v = vk[i];
       if (!cur) el.appendChild(create(v));
-      else if (same(cur, v)) { if (typeof v === 'string') { if (cur.nodeValue !== v) cur.nodeValue = v; } else if (!v.c) update(cur, v); }
+      else if (same(cur, v)) {
+        if (typeof v === 'string') { if (cur.nodeValue !== v) cur.nodeValue = v; }
+        /* data-dc-static: mesmo bloco não é tocado; identidade diferente (ou só um lado estático) recria o nó */
+        else if (!v.c) { if (cur.__st !== v.st) el.replaceChild(create(v), cur); else if (!v.st) update(cur, v); }
+      }
       else el.replaceChild(create(v), cur);
     }
     while (el.childNodes.length > vk.length) el.removeChild(el.lastChild);
@@ -136,7 +158,7 @@
   };
   DCLogic.prototype.mountInto = function (el) { this._root = el; this._render(); };
   DCLogic.prototype._render = function () {
-    var vals = this.renderVals(), out = [], t = this._tpl;
+    var vals = this.renderVals(), out = [], t = this._tpl; stDepth = 0;
     for (var c = t.firstChild; c; c = c.nextSibling) build(c, vals, out);
     var host = this._root;
     if (!this._mounted) {
@@ -153,10 +175,19 @@
   var React = { createRef: function () { return { current: null }; } };
 
   window.DC = {
+    /* templateHtml: string de HTML ou "#id" de um <template> da página (ex.: "#tpl-home" no index.html).
+       HTML começa com "<" ou quebra de linha, então não se confunde com o seletor. */
     register: function (name, templateHtml, factory) {
-      var tpl = document.createElement('template'); tpl.innerHTML = templateHtml;
+      var content;
+      if (/^#[\w-]+$/.test(templateHtml)) {
+        var t = document.getElementById(templateHtml.slice(1));
+        if (!t || t.localName !== 'template') throw new Error('template não encontrado: ' + templateHtml);
+        content = t.content;
+      } else {
+        var tpl = document.createElement('template'); tpl.innerHTML = templateHtml; content = tpl.content;
+      }
       var Cls = factory(DCLogic, React);
-      registry[name] = function (props) { var inst = new Cls(props); inst._tpl = tpl.content; return inst; };
+      registry[name] = function (props) { var inst = new Cls(props); inst._tpl = content; return inst; };
     },
     mount: function (name, el) { var inst = registry[name]({}); inst.mountInto(el); return inst; }
   };

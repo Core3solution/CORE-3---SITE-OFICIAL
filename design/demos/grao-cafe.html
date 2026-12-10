@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grão Café (empresa fictícia)</title>
+<!-- Site-demo de empresa FICTÍCIA, só para gerar as capturas de site/assets/demos/. Não é publicado. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:#F5ECDF;color:#2A1E17;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{background:#2A1E17;color:#F5ECDF}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"DM Serif Display",serif;font-size:27px}
+.status{display:flex;gap:22px;align-items:center;font-size:14.5px;color:#D9C6AE}
+.open{display:flex;align-items:center;gap:7px;color:#9FD3A6;font-weight:600}
+.open:before{content:"";width:8px;height:8px;border-radius:50%;background:#5DBB6A}
+.hero{padding:26px 0 34px}
+.hero h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:52px;line-height:1.05;margin:0 0 10px}
+.hero p{margin:0;color:#D9C6AE;font-size:17px}
+.search{margin-top:22px;display:flex;align-items:center;gap:10px;height:50px;max-width:460px;padding:0 18px;border-radius:12px;background:#3A2B22;color:#B59E85;font-size:15px}
+.layout{display:grid;grid-template-columns:200px 1fr 330px;gap:40px;padding-top:30px}
+.cats{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+.cats a{padding:11px 14px;border-radius:10px;color:#6B5646}
+.cats a.on{background:#2A1E17;color:#F5ECDF}
+h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;margin:0 0 6px}
+.sec p.s{margin:0 0 14px;color:#7A6656;font-size:14.5px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E4D6C3}
+.th{width:64px;height:64px;border-radius:14px;display:grid;place-items:center}
+.item h3{margin:0 0 3px;font-size:16.5px;font-weight:600}
+.item p{margin:0;font-size:14px;color:#7A6656;line-height:1.45}
+.pr{display:flex;align-items:center;gap:14px;font-weight:700;font-size:16px}
+.add{width:36px;height:36px;border-radius:50%;background:#2A1E17;color:#F5ECDF;display:grid;place-items:center}
+.order{background:#fff;border-radius:20px;padding:24px;align-self:start;box-shadow:0 24px 50px -30px rgba(42,30,23,0.45)}
+.order h4{margin:0 0 4px;font-size:18px}.order .m{color:#7A6656;font-size:14px;margin-bottom:12px}
+.ol{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #F0E6D8;font-size:15px}
+.tot{display:flex;justify-content:space-between;padding:14px 0 18px;border-top:1px solid #E4D6C3;font-weight:700;font-size:17px}
+.send{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;background:#C8894B;color:#2A1E17;font-weight:700;font-size:15.5px}
+.chips,.mbar{display:none}
+@media (max-width:820px){
+  .wrap{padding:0 18px}.bar{height:62px}.logo{font-size:23px}.status .t{display:none}
+  .hero{padding:12px 0 22px}.hero h1{font-size:32px}.hero p{font-size:15px}.search{height:46px;margin-top:16px}
+  .layout{display:block;padding-top:0}.cats,.order{display:none}
+  .chips{display:flex;gap:8px;overflow:hidden;padding:16px 18px 6px;margin:0}
+  .chips a{flex:none;padding:9px 15px;border-radius:999px;font-weight:600;font-size:14px;background:#EADBC6;color:#6B5646}.chips a.on{background:#2A1E17;color:#F5ECDF}
+  h2{font-size:25px;margin-top:10px}.item{grid-template-columns:56px 1fr auto;gap:12px}.th{width:56px;height:56px}
+  .item h3{font-size:15.5px}.item p{font-size:13px}.pr{flex-direction:column;align-items:flex-end;gap:8px;font-size:14.5px}.add{width:32px;height:32px}
+  .sec{padding-bottom:96px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:14px;height:58px;border-radius:14px;background:#2A1E17;color:#F5ECDF;align-items:center;justify-content:space-between;padding:0 18px;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px rgba(0,0,0,0.45)}
+  .mbar b{color:#E7B67F}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <header class="bar">
+      <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="10" ry="13" transform="rotate(30 16 16)" fill="#C8894B"/><path d="M11 6c6 6 4 14 10 20" stroke="#2A1E17" stroke-width="2" stroke-linecap="round"/></svg>Grão Café</a>
+      <div class="status"><span class="open">Aberto agora</span><span class="t">Mesa 4</span></div>
+    </header>
+    <div class="hero">
+      <h1>Cardápio</h1>
+      <p>Peça pela mesa ou retire no balcão. Cafés especiais torrados toda semana.</p>
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Buscar no cardápio</div>
+    </div>
+  </div>
+</div>
+<nav class="chips"><a class="on" href="#">Cafés</a><a href="#">Gelados</a><a href="#">Chás</a><a href="#">Doces</a><a href="#">Salgados</a></nav>
+<div class="wrap layout">
+  <nav class="cats"><a class="on" href="#">Cafés</a><a href="#">Bebidas geladas</a><a href="#">Chás</a><a href="#">Doces</a><a href="#">Salgados</a></nav>
+  <section class="sec">
+    <h2>Cafés</h2><p class="s">Grãos selecionados, moídos na hora.</p>
+    <div class="item"><div class="th" style="background:#E8D5BC"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6B4A33" stroke-width="1.8" stroke-linecap="round"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 010 5H16"/></svg></div><div><h3>Espresso</h3><p>Curto e encorpado, com notas de chocolate.</p></div><div class="pr">R$ 7,00<span class="add">+</span></div></div>
+    <div class="item"><div class="th" style="background:#EFDCC5"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6B4A33" stroke-width="1.8" stroke-linecap="round"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 010 5H16"/><path d="M8 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2"/></svg></div><div><h3>Cappuccino</h3><p>Espresso, leite vaporizado e espuma cremosa.</p></div><div class="pr">R$ 13,00<span class="add">+</span></div></div>
+    <div class="item"><div class="th" style="background:#E4CBAE"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6B4A33" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10l-1.5 16h-7z"/><path d="M7.6 9h8.8"/></svg></div><div><h3>Latte de baunilha</h3><p>Leite vaporizado com xarope da casa.</p></div><div class="pr">R$ 15,00<span class="add">+</span></div></div>
+    <div class="item"><div class="th" style="background:#EBD8C0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6B4A33" stroke-width="1.8" stroke-linecap="round"><path d="M6 8h12l-2 12H8z"/><path d="M9 4h6l1 4H8z"/></svg></div><div><h3>Coado do dia</h3><p>Método V60, grão escolhido pelo barista.</p></div><div class="pr">R$ 11,00<span class="add">+</span></div></div>
+    <div class="item"><div class="th" style="background:#E2C8A8"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6B4A33" stroke-width="1.8" stroke-linecap="round"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 010 5H16"/><path d="M7 12h7"/></svg></div><div><h3>Mocha</h3><p>Espresso, chocolate meio amargo e leite.</p></div><div class="pr">R$ 16,00<span class="add">+</span></div></div>
+  </section>
+  <aside class="order">
+    <h4>Seu pedido</h4><div class="m">Mesa 4 · pedido pela mesa</div>
+    <div class="ol"><span>1 × Cappuccino</span><span>R$ 13,00</span></div>
+    <div class="ol"><span>1 × Pão de queijo</span><span>R$ 8,00</span></div>
+    <div class="tot"><span>Total</span><span>R$ 21,00</span></div>
+    <a class="send" href="#">Enviar pedido</a>
+  </aside>
+</div>
+<div class="mbar"><span>Ver pedido · 2 itens</span><b>R$ 21,00</b></div>
+</body>
+</html>

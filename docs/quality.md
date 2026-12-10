@@ -53,7 +53,7 @@ Comparar duas versões ao pixel: rode `REDUCE=1 SHOTS=1` em cada uma e compare o
 ## 5. Manual (antes de cada lançamento)
 - Celular real (iPhone e Android): CLARA, campos sem zoom ao focar, menu.
 - 1440 px e 390 px: menu, todas as seções, CLARA do início ao fim, links de contato, privacidade.
-- Teclado: Tab percorre tudo com foco visível, Enter ativa. (Esc ainda **não** fecha o menu móvel: pendência.)
+- Teclado: Tab percorre tudo com foco visível, Enter ativa, Esc fecha o menu móvel e devolve o foco ao botão que o abriu (`app.js:133`).
 - Reduced motion (DevTools → Rendering → `prefers-reduced-motion: reduce`): nada se move, conteúdo todo visível.
 
 ## 6. Revisões por skill (só leitura, achados vão para o PR)

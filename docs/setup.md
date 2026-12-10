@@ -72,7 +72,7 @@ O npm da máquina aponta para um mirror interno inacessível (`npm config get re
 |---|---|---|
 | Número de WhatsApp | Gustavo Carlotti (comercial) | botões de WhatsApp e ícone no rodapé **ocultos** |
 | LinkedIn, YouTube, TikTok | Augusto (conteúdo) | ícones **ocultos** |
-| Razão social e CNPJ | sócios | política de privacidade com `[PREENCHER]` |
+| Razão social e CNPJ | sócios | política **provisória** desde 08/12/2026 (branch `lancamento-v1`): CORE 3 como projeto em formação, sem CNPJ, sem encarregado indicado; atualizar quando a empresa for constituída |
 | Destino dos leads (Netlify Forms + e-mail?) | sócios | CLARA **não envia** (código pronto, desligado em `LEADS.netlify`) |
 | Domínio principal (www ou raiz) | Gustavo Rodrigues (técnico), no deploy | sem canonical/og:url/sitemap/redirecionamento (ver checklist no PR) |
 | Revisão jurídica da política | sócios + jurídico | não publicar antes |

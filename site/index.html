@@ -1162,7 +1162,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
                   </div>
                 </sc-if>
                 <sc-if value="{{ m.isSum }}" hint-placeholder-val="{{ false }}">
-                  <dl style="margin:0;display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);font-size:14px;line-height:1.45;">
+                  <dl style="margin:0;display:grid;grid-template-columns:fit-content(42%) minmax(0,1fr);font-size:14px;line-height:1.45;">
                     <sc-for list="{{ m.rows }}" as="sr" hint-placeholder-count="5">
                       <dt style="padding:8px 12px 8px 0;border-top:1px solid rgba(255,255,255,0.08);color:#8FA3B5;">{{ sr.k }}</dt>
                       <dd style="margin:0;padding:8px 0;border-top:1px solid rgba(255,255,255,0.08);color:#E8EEF3;overflow-wrap:anywhere;">{{ sr.v }}</dd>

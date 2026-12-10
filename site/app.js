@@ -11,7 +11,7 @@ class Component extends DCLogic {
   state = {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
-    menuOpen: false, navActive: '', secActive: 'inicio', hsPin: false, solIdx: 0, problem: 0, probHover: -1, adsDest: 0, solTab: 0, siteCat: 0, solAds: 0, gestOpen: false, autoStep: -1, autoRunning: false,
+    menuOpen: false, navActive: '', secActive: 'inicio', hsPin: false, solIdx: 0, problem: 0, probHover: -1, adsDest: 0, solTab: 0, siteCat: 0, solAds: 0, autoStep: -1, autoRunning: false,
     flowStep: 0, flowPaused: false, segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
@@ -147,6 +147,14 @@ class Component extends DCLogic {
   setupHScroll() {
     const g = window.gsap, ST = window.ScrollTrigger, pin = this.state.hsPin;
     (this.hsKill || []).forEach(k => k.kill && k.kill()); this.hsKill = []; this.hsLen = {}; this.hsN = {}; this.hsIdx = {};
+    /* gesto da pessoa (roda, toque, tecla, ponteiro; não conta a rolagem do próprio snap): começa depois de 250 ms sem
+       entrada; y0 é a posição da página nesse momento (usado no snap do trilho) */
+    if (!this.hsGest) {
+      this.hsGest = { y0: window.scrollY, t: 0 };
+      this.onHsGest = () => { const G = this.hsGest, now = performance.now(); if (now - G.t > 250) G.y0 = window.scrollY; G.t = now; };
+      this.hsGestEv = ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown'];
+      this.hsGestEv.forEach(t => window.addEventListener(t, this.onHsGest, { passive: true, capture: true }));
+    }
     ['problemas', 'solucoes'].forEach(id => {
       const q = this.hsParts(id); if (!q || !q.view || !q.track || !q.inner) return;
       if (!q.view.__hs) { q.view.__hs = true; this.hsBind(id, q.view); }
@@ -180,7 +188,21 @@ class Component extends DCLogic {
         this.onHs(id, null, i);
       };
       show(0, true);
-      const st = ST.create({ trigger: q.sec, start: 'top 64px', end: '+=' + len, snap: { snapTo: 1 / (n - 1), duration: { min: 0.3, max: 0.7 }, delay: 0.08, ease: 'power2.inOut' }, onUpdate: self => { const i = Math.round(self.progress * (n - 1)); if (i !== this.hsIdx[id]) show(i); } });
+      /* Snap: o snapTo numérico do GSAP é direcional e soma inércia, então um gesto que entrava na seção e passava
+         poucos pixels do início ia direto ao cartão 2 (medido com scripts/checks/salto-problemas.mjs).
+         Gesto que começou fora da seção: para no primeiro cartão do lado por onde entrou (1 vindo de cima, o último vindo
+         de baixo), a menos que tenha passado um passo inteiro. Gesto que começou dentro: um cartão por gesto, no sentido
+         da rolagem. O início do gesto vem de this.hsGest (onEnter não serve: parar no início exato do pin deixa a seção
+         inativa, e o gesto seguinte, já dentro dela, dispararia onEnter de novo). */
+      const k = n - 1;
+      const entry = (raw, self) => { const y0 = this.hsGest.y0; if (y0 < self.start - 2) return raw < 1 ? 0 : Math.round(raw); if (y0 > self.end + 2) return raw > k - 1 ? k : Math.round(raw); return null; };
+      const snapTo = (v, self) => {
+        /* sem entrada da pessoa há mais de 1 s (ex.: arrastar a barra de rolagem): vai ao cartão mais próximo */
+        const raw = v * k, e = performance.now() - this.hsGest.t > 1000 ? Math.round(raw) : entry(raw, self);
+        const t = e != null ? e : self.direction > 0 ? Math.ceil(raw - 0.02) : Math.floor(raw + 0.02);
+        return Math.max(0, Math.min(k, t)) / k;
+      };
+      const st = ST.create({ trigger: q.sec, start: 'top 64px', end: '+=' + len, snap: { snapTo, inertia: false, duration: { min: 0.3, max: 0.7 }, delay: 0.08, ease: 'power2.inOut' }, onUpdate: self => { const raw = self.progress * k, e = entry(raw, self), i = e != null ? e : Math.round(raw); if (i !== this.hsIdx[id]) show(i); } });
       this.hsKill.push(st); (this.hsST = this.hsST || {})[id] = st;
       const first = id === 'problemas' ? q.slides[0].querySelectorAll('[data-a]') : q.slides[0].children;
       const t2 = g.fromTo(first, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: q.sec, start: 'top 70%', toggleActions: 'play none none none' } });
@@ -252,7 +274,10 @@ class Component extends DCLogic {
       const n = this.hsN[id] || q.slides.length;
       /* um snap ainda em curso atropelava o novo alvo (dois cliques rápidos na seta andavam um slide só) */
       const sn = this.hsST && this.hsST[id] && this.hsST[id].getTween && this.hsST[id].getTween(true); if (sn) sn.kill();
-      window.scrollTo({ top: q.sec.getBoundingClientRect().top + window.scrollY - 64 + (i / Math.max(1, n - 1)) * this.hsLen[id] + 1, behavior: beh });
+      const top = q.sec.getBoundingClientRect().top + window.scrollY - 64 + (i / Math.max(1, n - 1)) * this.hsLen[id] + 1;
+      /* navegação por aba/seta/link: o snap trata como gesto que começou no destino, então fica exatamente no cartão i */
+      if (this.hsGest) { this.hsGest.y0 = top; this.hsGest.t = performance.now(); }
+      window.scrollTo({ top, behavior: beh });
     } else {
       const top = q.sec.getBoundingClientRect().top; if (top > window.innerHeight * 0.5 || top < -q.sec.offsetHeight + 200) this.scrollToId(id);
       q.view.scrollTo({ left: off, behavior: beh });
@@ -290,24 +315,25 @@ class Component extends DCLogic {
         items.forEach(n => this.pIO.observe(n));
       }
     }
-    if (!this.statIO && this.statsRef.current) {
-      this.armed = true;
+    /* contadores de mercado: contam uma vez, na primeira vez que aparecem, e mantêm o valor final (antes zeravam ao sair da tela) */
+    if (!this.statDone && this.statsRef.current && this.statsRef.current !== this.statEl) {
+      if (this.statIO) this.statIO.disconnect(); this.statEl = this.statsRef.current;
       this.statIO = new IntersectionObserver(es => es.forEach(e => {
-        if (this.reduce) return this.setStatText(1);
-        if (e.intersectionRatio >= 0.35 && this.armed) { this.armed = false; this.countUp(); }
-        else if (!e.isIntersecting) { this.armed = true; cancelAnimationFrame(this.cuRaf); this.setStatText(0); }
+        if (this.reduce) { this.statDone = this.statFinal = true; this.statIO.disconnect(); return this.setStatText(1); }
+        if (e.intersectionRatio >= 0.35) { this.statDone = true; this.statIO.disconnect(); this.countUp(); }
       }), { threshold: [0, 0.35] });
-      this.statIO.observe(this.statsRef.current);
+      this.statIO.observe(this.statEl);
     }
   }
   setStatText(k) { this.STATS.forEach((s, i) => { const el = this.statRefs[i].current; if (el) el.textContent = String(Math.round(s.n * k)); }); }
   countUp() {
     cancelAnimationFrame(this.cuRaf);
     const t0 = performance.now(), D = 800;
-    const step = now => { const p = Math.min(1, (now - t0) / D); this.setStatText(1 - Math.pow(1 - p, 3)); if (p < 1) this.cuRaf = requestAnimationFrame(step); };
+    /* statFinal: o template passa a escrever o valor final (se o elemento for recriado); durante a contagem continua 0 para não piscar */
+    const step = now => { const p = Math.min(1, (now - t0) / D); this.setStatText(1 - Math.pow(1 - p, 3)); if (p < 1) this.cuRaf = requestAnimationFrame(step); else this.statFinal = true; };
     this.setStatText(0);
     this.cuRaf = requestAnimationFrame(step);
-    clearTimeout(this.cuT); this.cuT = setTimeout(() => { if (!this.armed) this.setStatText(1); }, D + 120);
+    clearTimeout(this.cuT); this.cuT = setTimeout(() => { this.statFinal = true; this.setStatText(1); }, D + 120);
   }
   componentWillUnmount() {
     this.worldOff();
@@ -315,7 +341,7 @@ class Component extends DCLogic {
     if (this.heroIO) this.heroIO.disconnect();
     if (this.revIO) this.revIO.disconnect();
     (this.hsKill || []).forEach(k => k.kill && k.kill()); document.removeEventListener('click', this.onAnchor); clearTimeout(this.hsT); cancelAnimationFrame(this.glRaf);
-    window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); if (this.onHsGest) this.hsGestEv.forEach(t => window.removeEventListener(t, this.onHsGest, { capture: true }));
     clearInterval(this.flowTimer); clearTimeout(this.toastT); clearTimeout(this.focusT); (this.autoT || []).forEach(clearTimeout);
     cancelAnimationFrame(this.cuRaf); [this.opIO, this.statIO, this.pIO].forEach(o => o && o.disconnect());
   }
@@ -703,7 +729,6 @@ class Component extends DCLogic {
       continueProblem: () => this.openDiag({ challenge: P.chal, intent: ['site', 'ads', 'auto', 'gest'][S.problem], intentChal: P.chal, q1: d.challenge === P.chal ? d.q1 : [], q2: d.challenge === P.chal ? d.q2 : null }, 1),
       siteCats, siteC0: S.siteCat === 0, siteC1: S.siteCat === 1, siteC2: S.siteCat === 2, siteNote: this.SITE_CATS[S.siteCat][2], svcItems, svcPhone: svcItems.slice(0, 3), catItems, catPhone: catItems.slice(0, 4), solAdsDests, adsNodes,
       chatOp1: ast >= 0 ? 1 : 0.35, chatOp2: ast >= 1 ? 1 : 0, chatOp3: ast >= 2 ? 1 : 0, autoProgress: `${Math.max(0, ast + 1)}/4`,
-      gestOpen: S.gestOpen, toggleGest: () => this.setState(s => ({ gestOpen: !s.gestOpen })), gestToggleLabel: S.gestOpen ? 'Ocultar detalhes' : 'Ver detalhes do módulo', gestIcon: I(S.gestOpen ? 'minus' : 'plus'),
       diagSite: () => this.openDiag({ challenge: 0, intent: 'site', intentChal: 0, q1: [], q2: null }, 1),
       diagAds: () => this.openDiag({ challenge: 0, intent: 'ads', intentChal: 0, q1: [], q2: null }, 1),
       diagAuto: () => this.openDiag({ challenge: 2, intent: 'auto', intentChal: 2, q1: [], q2: null }, 1),
@@ -723,7 +748,7 @@ class Component extends DCLogic {
         { t: 'Acompanhe sua operação em tempo real.', d: 'Acompanhe vendas, despesas e resultados.' },
         { t: 'Cresce junto com o seu negócio, sem recomeçar do zero.', d: 'Amplie suas soluções conforme sua evolução.' }
       ],
-      stats: this.STATS.map((s, i) => ({ ...s, ref: this.statRefs[i], init: (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? s.n : 0 })),
+      stats: this.STATS.map((s, i) => ({ ...s, ref: this.statRefs[i], init: this.statFinal || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? s.n : 0 })),
       segListFlex: isMobile ? '1 1 100%' : '0 0 320px', segListDir: isMobile ? 'row' : 'column', segListBr: isMobile ? '0' : '1px solid rgba(255,255,255,0.08)', segListBb: isMobile ? '1px solid rgba(255,255,255,0.08)' : '0', segOtherMt: isMobile ? '0' : 'auto',
       segOther: () => this.openDiag({ segment: 4 }, d.challenge === null ? 0 : 1),
       segments, seg,

@@ -170,14 +170,12 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
   <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
     <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse 42% 48% at 72% 42%,rgba(37,99,235,0.22) 0%,rgba(37,99,235,0.07) 45%,rgba(0,0,0,0) 72%),radial-gradient(ellipse 26% 30% at 84% 26%,rgba(34,211,238,0.10) 0%,rgba(0,0,0,0) 70%);"></div>
-      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,0.05) 1px,transparent 1px);background-size:72px 72px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 0%,rgba(0,0,0,0.4) 50%,transparent 80%);mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 0%,rgba(0,0,0,0.4) 50%,transparent 80%);"></div>
       <img width="2400" height="1351" id="c3horizon" src="assets/hero/hero-horizon.webp" alt="" fetchpriority="high" style="position:absolute;left:0;width:100%;height:auto;bottom:calc(170px - 16.9vw);mix-blend-mode:screen;filter:sepia(1) hue-rotate(160deg) saturate(2.6) brightness(1.02);opacity:1;animation:c3glow 7s ease-in-out infinite alternate;">
       <div style="position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,rgba(3,7,12,0) 0%,rgba(3,7,12,0.5) 55%,#03070C 100%);"></div>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse 100% 45% at 50% 0%,rgba(37,99,235,0.16) 0%,rgba(0,0,0,0) 70%);"></div>
       <div style="position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(3,7,12,0) 0%,#03070C 100%);"></div>
-      <div style="position:absolute;left:0;right:0;top:0;height:60%;background-image:linear-gradient(rgba(125,211,252,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,0.045) 1px,transparent 1px);background-size:48px 48px;background-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,transparent 100%);"></div>
     </sc-if>
   </div>
   <div style="display:contents">
@@ -188,8 +186,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
   <div style="position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:{{ heroPadTop }} clamp(20px,4vw,48px) {{ heroPadBot }};flex:1;display:flex;flex-direction:column;">
     <div style="flex:1;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:clamp(4px,2vw,24px);">
       <div data-hero-copy style="flex:1 1 440px;min-width:0;max-width:640px;position:relative;z-index:2;text-align:{{ heroAlign }};margin:{{ heroMx }};">
-        <p style="margin:0 0 20px;display:inline-flex;width:fit-content;align-items:center;gap:10px;padding:9px 20px 9px 15px;border-radius:999px;background:rgba(34,211,238,0.12);border:1px solid rgba(103,232,249,0.4);font-size:{{ heroEyeSz }};font-weight:800;letter-spacing:{{ heroEyeLs }};text-transform:uppercase;color:#67E8F9;"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;flex:none;background:#22D3EE;box-shadow:0 0 10px rgba(34,211,238,0.85);"></span>Tecnologia que impulsiona seu negócio</p>
-        <h1 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:{{ heroH1Sz }};line-height:1.06;letter-spacing:-0.02em;color:#FFFFFF;background:linear-gradient(178deg,#FFFFFF 0%,#FFFFFF 38%,#A4A4AA 52%,#F4F4F6 64%,#C4C4C9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-wrap:balance;max-width:{{ heroH1Max }};margin:{{ heroMx }};filter:drop-shadow(0 2px 18px rgba(255,255,255,0.12));">Seu negócio no próximo nível.</h1>
+        <p style="margin:0 0 20px;font-size:{{ heroEyeSz }};font-weight:600;letter-spacing:{{ heroEyeLs }};text-transform:uppercase;color:#22D3EE;">Tecnologia que impulsiona seu negócio</p>
+        <h1 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:{{ heroH1Sz }};line-height:1.06;letter-spacing:-0.02em;color:#FFFFFF;text-wrap:balance;max-width:{{ heroH1Max }};margin:{{ heroMx }};">Seu negócio no próximo nível.</h1>
         <p style="margin:22px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#D1D1D1;max-width:520px;text-wrap:pretty;margin-left:{{ heroMl }};margin-right:{{ heroMl }};">Sites, automações, inteligência artificial e um sistema completo para organizar, atender, vender e crescer.</p>
         <div style="display:flex;flex-wrap:wrap;flex-direction:{{ heroBtnDir }};align-items:{{ heroBtnAlign }};gap:12px;margin-top:{{ heroBtnMt }};justify-content:{{ heroJustify }};">
           <button class="c3-fundo-prata" onClick="{{ openDiagTop }}" style="display:inline-flex;align-items:center;justify-content:center;width:{{ heroBtnW }};gap:10px;background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E8 48%,#C9C9CE 52%,#F2F2F4 100%);color:#000000;border:0;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -1px 0 rgba(0,0,0,0.25),0 0 30px rgba(255,255,255,0.18);transition:transform .2s, box-shadow .2s;" style-hover="transform:translateY(-1px);box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -1px 0 rgba(0,0,0,0.25),0 0 46px rgba(255,255,255,0.36);">Solicitar diagnóstico <span aria-hidden="true">→</span></button>
@@ -308,8 +306,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
   </div>
     <div style="position:relative;z-index:1;width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end;justify-content:space-between;">
       <div style="flex:1 1 380px;min-width:0;">
-        <p style="margin:0 0 14px;display:inline-flex;width:fit-content;align-items:center;gap:9px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(34,211,238,0.10);border:1px solid rgba(34,211,238,0.35);font-size:13.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#67E8F9;"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;flex:none;background:#22D3EE;box-shadow:0 0 10px rgba(34,211,238,0.65);"></span>Problemas que resolvemos</p>
-        <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(24px,2.5vw,36px);line-height:1.14;letter-spacing:-0.01em;text-wrap:balance;">Seu negócio merece mais do que improviso.</h2>
+        <p style="margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Problemas que resolvemos</p>
+        <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Seu negócio merece mais do que improviso.</h2>
       </div>
       <div role="group" aria-label="Escolher problema" style="flex:none;max-width:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;">
         <sc-for list="{{ probSteps }}" as="t" hint-placeholder-count="4">
@@ -653,8 +651,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
   <div data-hs-pin style="position:{{ hsPos }};top:{{ hsTop }};height:{{ hsPinH }};overflow:hidden;display:flex;flex-direction:column;padding:{{ hsPadY }};background:radial-gradient(ellipse 50% 36% at 100% 0%,rgba(14,116,144,0.07) 0%,rgba(14,116,144,0) 70%),radial-gradient(ellipse 40% 30% at 0% 100%,rgba(37,99,235,0.05) 0%,rgba(37,99,235,0) 70%),#FFFFFF;">
     <div style="position:relative;z-index:1;width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end;justify-content:space-between;">
       <div style="flex:1 1 380px;min-width:0;">
-        <p style="margin:0 0 14px;display:inline-flex;width:fit-content;align-items:center;gap:9px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(14,116,144,0.07);border:1px solid rgba(14,116,144,0.28);font-size:13.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#0E7490;"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;flex:none;background:#0E7490;box-shadow:0 0 7px rgba(14,116,144,0.4);"></span>Nossas soluções</p>
-        <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(24px,2.5vw,36px);line-height:1.14;letter-spacing:-0.01em;text-wrap:balance;">Tudo o que seu negócio precisa para evoluir.</h2>
+        <p style="margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#0E7490;">Nossas soluções</p>
+        <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Tudo o que seu negócio precisa para evoluir.</h2>
       </div>
       <div role="group" aria-label="Escolher solução" style="flex:none;max-width:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;">
         <sc-for list="{{ solSteps }}" as="t" hint-placeholder-count="4">
@@ -671,7 +669,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
     <article id="sol-sites" style="flex:1;min-width:0;scroll-margin-top:80px;position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse 50% 70% at 76% 38%,#262626 0%,#0B0B0B 55%,#000000 100%);color:#FFFFFF;border:1px solid #1A1A1A;box-shadow:0 40px 80px rgba(0,0,0,0.24);display:flex;flex-wrap:wrap;">
       <div aria-hidden="true" style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.025) 0 1px,transparent 1px 56px);pointer-events:none;"></div>
       <div style="position:relative;flex:1 1 320px;min-width:0;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:12px;">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#D1D1D1;"><img width="24" height="24" src="assets/icons/cy/monitor.svg" alt="" style="height:auto;width:16px;">Sites profissionais</span><span style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(34,211,238,0.10);color:#67E8F9;border:1px solid rgba(34,211,238,0.55);">Oferta principal</span></div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#D1D1D1;"><img width="24" height="24" src="assets/icons/cy/monitor.svg" alt="" style="height:auto;width:16px;">Sites profissionais</span></div>
         <h3 style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(24px,2.5vw,34px);line-height:1.15;letter-spacing:-0.01em;text-wrap:balance;">Sua empresa merece um site à altura do seu negócio.</h3>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
           <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;"><span style="width:20px;height:20px;flex:none;border-radius:50%;border:1px solid rgba(34,211,238,0.6);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:11px;"></span>Design profissional e responsivo.</li>
@@ -896,29 +894,24 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
               </div>
             </sc-for>
           </div>
-          <button class="c3-contorno c3-controle c3-toque" onClick="{{ toggleGest }}" aria-expanded="{{ gestOpen }}" aria-controls="gest-detalhes" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);font-size:13px;font-weight:600;cursor:pointer;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="{{ gestIcon }}" alt="" style="height:auto;width:14px;filter:invert(1);">{{ gestToggleLabel }}</button>
-          <div id="gest-detalhes">
-            <sc-if value="{{ gestOpen }}" hint-placeholder-val="{{ false }}">
-              <div style="animation:c3rise .4s ease both;">
-                <sc-if value="{{ mod.hasBars }}" hint-placeholder-val="{{ false }}">
-                  <div style="height:104px;display:flex;align-items:flex-end;gap:10px;padding:10px;border-radius:10px;background:#1A1A1A;">
-                    <sc-for list="{{ mod.bars }}" as="b" hint-placeholder-count="6">
-                      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;">
-                        <div style="width:100%;height:{{ b.h }}%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#FFFFFF,#6B6B6B);"></div>
-                        <span style="font-size:12px;color:#D1D1D1;">{{ b.m }}</span>
-                      </div>
-                    </sc-for>
+          <div>
+            <sc-if value="{{ mod.hasBars }}" hint-placeholder-val="{{ false }}">
+              <div style="height:104px;display:flex;align-items:flex-end;gap:10px;padding:10px;border-radius:10px;background:#1A1A1A;">
+                <sc-for list="{{ mod.bars }}" as="b" hint-placeholder-count="6">
+                  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;">
+                    <div style="width:100%;height:{{ b.h }}%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#FFFFFF,#6B6B6B);"></div>
+                    <span style="font-size:12px;color:#D1D1D1;">{{ b.m }}</span>
                   </div>
-                </sc-if>
-                <sc-if value="{{ mod.hasRows }}" hint-placeholder-val="{{ true }}">
-                  <div style="display:flex;flex-direction:column;">
-                    <sc-for list="{{ mod.rows }}" as="r" hint-placeholder-count="3">
-                      <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) auto;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;">
-                        <span style="font-weight:600;">{{ r.a }}</span><span style="color:#D1D1D1;">{{ r.b }}</span><span style="color:#D1D1D1;text-align:right;">{{ r.c }}</span>
-                      </div>
-                    </sc-for>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ mod.hasRows }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;">
+                <sc-for list="{{ mod.rows }}" as="r" hint-placeholder-count="3">
+                  <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) auto;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;">
+                    <span style="font-weight:600;">{{ r.a }}</span><span style="color:#D1D1D1;">{{ r.b }}</span><span style="color:#D1D1D1;text-align:right;">{{ r.c }}</span>
                   </div>
-                </sc-if>
+                </sc-for>
               </div>
             </sc-if>
           </div>
@@ -941,8 +934,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 <section id="operacao" data-screen-label="06 Operação conectada" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 36% 40% at 64% 34%,rgba(34,211,238,0.09) 0%,rgba(34,211,238,0) 70%),radial-gradient(ellipse 30% 50% at -4% 78%,rgba(37,99,235,0.09) 0%,rgba(37,99,235,0) 70%),linear-gradient(180deg,#05080D 0%,#03070C 100%);color:#FFFFFF;padding:clamp(52px,6vw,84px) 0;scroll-margin-top:64px;">
   <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
     <div data-rv style="max-width:720px;margin:0 0 clamp(32px,4vw,52px);">
-      <p style="margin:0 0 18px;display:inline-flex;width:fit-content;align-items:center;gap:9px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(34,211,238,0.10);border:1px solid rgba(34,211,238,0.35);font-size:13.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#67E8F9;"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;flex:none;background:#22D3EE;box-shadow:0 0 10px rgba(34,211,238,0.65);"></span>Operação conectada</p>
-      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(26px,2.8vw,38px);line-height:1.14;letter-spacing:-0.01em;text-wrap:balance;">Do primeiro contato ao resultado, tudo no mesmo lugar.</h2>
+      <p style="margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Operação conectada</p>
+      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Do primeiro contato ao resultado, tudo no mesmo lugar.</h2>
       <p style="margin:18px 0 0;font-size:16px;line-height:1.6;color:#D1D1D1;text-wrap:pretty;">Hoje a jornada do seu cliente passa por ferramentas separadas. Aqui, cada etapa alimenta a próxima — e você acompanha tudo em um só painel.</p>
     </div>
     <div style="position:relative;border-radius:28px;border:1px solid rgba(255,255,255,0.10);background:linear-gradient(180deg,rgba(255,255,255,0.035) 0%,rgba(255,255,255,0.015) 100%);padding:clamp(24px,3.4vw,44px);overflow:hidden;">
@@ -1056,7 +1049,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
     <!-- 07 MERCADO -->
     <div id="mercado" ref="{{ statsRef }}" data-screen-label="07 Dados do mercado" style="position:relative;margin-top:clamp(32px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(255,255,255,0.10);display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,32px);align-items:center;">
       <div data-rv style="flex:1 1 240px;max-width:320px;">
-        <p style="margin:0 0 10px;display:inline-flex;width:fit-content;align-items:center;gap:7px;padding:5px 13px 5px 10px;border-radius:999px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.3);font-size:11.5px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#67E8F9;"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;flex:none;background:#22D3EE;box-shadow:0 0 8px rgba(34,211,238,0.6);"></span>Por que conectar importa</p>
+        <p style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Por que conectar importa</p>
         <p style="margin:0;font-size:15px;line-height:1.55;color:#D1D1D1;text-wrap:pretty;">As ferramentas já chegaram às empresas brasileiras. Conectá-las é o que ainda falta.</p>
       </div>
       <div data-rv style="flex:3 1 420px;min-width:0;display:flex;flex-wrap:wrap;gap:12px;">
@@ -1077,8 +1070,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 <section id="segmentos" data-screen-label="08 Segmentos" style="background:radial-gradient(ellipse 40% 40% at 0% 0%,rgba(14,116,144,0.06) 0%,rgba(14,116,144,0) 70%),#FFFFFF;color:#000000;padding:clamp(52px,6vw,88px) 0;scroll-margin-top:64px;">
   <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
     <div style="max-width:640px;">
-      <p style="margin:0 0 14px;display:inline-flex;width:fit-content;align-items:center;gap:9px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(14,116,144,0.07);border:1px solid rgba(14,116,144,0.28);font-size:13.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#0E7490;"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;flex:none;background:#0E7490;box-shadow:0 0 7px rgba(14,116,144,0.4);"></span>Segmentos</p>
-      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(24px,2.5vw,36px);line-height:1.14;letter-spacing:-0.01em;text-wrap:balance;">Soluções sob medida para o seu negócio.</h2>
+      <p style="margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#0E7490;">Segmentos</p>
+      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Soluções sob medida para o seu negócio.</h2>
     </div>
     <div data-rv style="margin-top:clamp(20px,2.4vw,30px);border-radius:28px;background:radial-gradient(ellipse 50% 70% at 100% 0%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 62%),#05090E;color:#FFFFFF;border:1px solid #12202C;box-shadow:0 30px 60px rgba(3,7,12,0.20);display:flex;flex-wrap:wrap;overflow:hidden;">
       <div role="group" aria-label="Escolher segmento" style="flex:{{ segListFlex }};min-width:0;padding:clamp(12px,1.5vw,18px);display:flex;flex-direction:{{ segListDir }};gap:8px;overflow-x:auto;scrollbar-width:none;border-right:{{ segListBr }};border-bottom:{{ segListBb }};">
@@ -1116,8 +1109,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 <section id="diagnostico" data-screen-label="11 Diagnóstico" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 40% 50% at 10% 85%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 70%),radial-gradient(ellipse 50% 70% at 80% 10%,rgba(37,99,235,0.10) 0%,rgba(37,99,235,0) 70%),#03070C;color:#FFFFFF;padding:clamp(52px,6vw,88px) 0;scroll-margin-top:64px;">
   <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:stretch;">
     <div data-rv style="flex:1 1 320px;min-width:0;max-width:470px;display:flex;flex-direction:column;">
-      <p style="margin:0 0 16px;display:inline-flex;width:fit-content;align-items:center;gap:9px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(34,211,238,0.10);border:1px solid rgba(34,211,238,0.35);font-size:13.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#67E8F9;"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;flex:none;background:#22D3EE;box-shadow:0 0 10px rgba(34,211,238,0.65);"></span>Diagnóstico gratuito</p>
-      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(26px,3vw,42px);line-height:1.1;letter-spacing:-0.01em;text-wrap:balance;">Prazer, eu sou a CLARA.</h2>
+      <p style="margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Diagnóstico gratuito</p>
+      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Prazer, eu sou a CLARA.</h2>
       <p style="margin:16px 0 0;font-size:16.5px;line-height:1.6;color:#B4BCC6;text-wrap:pretty;">Sou a atendente da CORE 3. Responda algumas perguntas rápidas e eu indico por onde começar.</p>
       <div style="margin-top:clamp(20px,2.4vw,30px);display:flex;align-items:flex-end;gap:16px;">
         <div style="position:relative;flex:none;width:{{ claraW }};border-radius:24px;overflow:hidden;background:#060707;border:1px solid rgba(34,211,238,0.28);box-shadow:0 24px 50px rgba(0,0,0,0.5);">
@@ -1270,8 +1263,8 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 <section id="faq" data-screen-label="12 FAQ" style="background:radial-gradient(ellipse 45% 40% at 100% 0%,rgba(14,116,144,0.06) 0%,rgba(14,116,144,0) 70%),#FFFFFF;color:#000000;padding:clamp(48px,5.5vw,76px) 0;scroll-margin-top:64px;">
   <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);align-items:flex-start;">
     <div style="flex:1 1 260px;max-width:340px;">
-      <p style="margin:0 0 18px;display:inline-flex;width:fit-content;align-items:center;gap:9px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(14,116,144,0.07);border:1px solid rgba(14,116,144,0.28);font-size:13.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#0E7490;"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;flex:none;background:#0E7490;box-shadow:0 0 7px rgba(14,116,144,0.4);"></span>Dúvidas frequentes</p>
-      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(26px,2.8vw,38px);line-height:1.14;letter-spacing:-0.01em;text-wrap:balance;">Tire suas dúvidas e fale com a gente.</h2>
+      <p style="margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#0E7490;">Dúvidas frequentes</p>
+      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Tire suas dúvidas e fale com a gente.</h2>
       <p style="margin:18px 0 0;font-size:16px;line-height:1.6;color:#6B6B6B;">Respostas para as perguntas mais comuns sobre a CORE 3, nossos serviços e como podemos ajudar o seu negócio.</p>
     </div>
     <div data-rv style="flex:2 1 400px;min-width:0;display:flex;flex-direction:column;gap:8px;">

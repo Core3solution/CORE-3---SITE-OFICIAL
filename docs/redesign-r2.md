@@ -29,6 +29,11 @@ Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/202
 - Medido (linhas do h2, 1440 px): antes Operação 3 e FAQ 4. Com 44 px Operação continuou em 3 no bloco de 720 px; precisava de 780 px, então o bloco do título passou para 800 px e o parágrafo ficou em 720 px: Operação voltou a 2 linhas (1440 e 1280). O FAQ continua em 4 linhas a 1440 e 1280: a coluna do título tem 312 px reais (três colunas flexíveis, 260/400/260 de base) e precisaria de 360 px; aumentar o `max-width` não muda nada, e rebalancear as colunas muda a largura em que o layout quebra (de ~1208 para ~1281 px). Não mexido; pendência abaixo.
 - Outras larguras (linhas): 1024 px (36,9 px) Problemas 3, Soluções 3, Operação 2, FAQ 3; 820 px tudo em 1–3; 390 px (28 px) Soluções 3, Operação 3, FAQ 2. Sem erros no console.
 
+## Fase 3: sites-demo e capturas
+- `design/demos/` (não publicado): Vértice Contabilidade (institucional), Norte Climatização (serviços), Trama Moda (catálogo com pedido pelo WhatsApp), Grão Café (cardápio digital). Empresas fictícias, cada uma com paleta e fonte próprias (Fraunces, Manrope, Playfair Display, DM Serif), sem fotos: ilustrações em SVG. Sem telefone, endereço nem número de clientes; preços de produto e cardápio são fictícios, só para a tela parecer real.
+- `scripts/capturar-demos.mjs` (Chrome via CDP, sem dependências) gera `site/assets/demos/demo-{institucional,servicos,catalogo,cardapio}-{1440,390}-v1.webp`. Pesos: desktop 46–76 KB (meta 120), celular 27–37 KB (meta 60), todos na qualidade 86. Para mudar uma demo: editar, rodar com `v2` e trocar os nomes no template (cache de 1 ano).
+- As imagens entram no cartão Sites na Fase 4 (abas Institucional / Serviços / Catálogo / Cardápio), com `loading="lazy"`, width/height e a etiqueta "Exemplo ilustrativo com empresa fictícia.". Até lá ficam no repositório sem uso, dentro da mesma branch.
+
 ## Decisões e suposições
 - "Fundos decorativos dos títulos" = o fundo e a borda das pílulas. Os brilhos radiais das seções não foram mexidos na Fase 2 (a transição B, na Fase 7, trata dos fundos).
 - O tamanho maior dos títulos (prancha 09) foi aplicado já na Fase 2 a todos os h2 de seção. Custo medido no trilho com pin: zoom de Soluções a 1440×900 foi de 0,93 para 0,92; a 1180×600 já estava no mínimo (0,68) antes.

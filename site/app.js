@@ -11,7 +11,7 @@ class Component extends DCLogic {
   state = {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
-    menuOpen: false, navActive: '', secActive: 'inicio', hsPin: false, solIdx: 0, problem: 0, probHover: -1, adsDest: 0, solTab: 0, siteCat: 0, solAds: 0, autoStep: -1, autoRunning: false,
+    menuOpen: false, navActive: '', secActive: 'inicio', hsPin: false, solIdx: 0, problem: 0, probHover: -1, adsDest: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
     flowStep: 0, flowPaused: false, segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
@@ -52,15 +52,9 @@ class Component extends DCLogic {
     { label: 'Financeiro', icon: 'wallet', desc: 'Contas a pagar, a receber e saldo.', kpis: [['R$ 18,4 mil', 'entradas'], ['R$ 11,2 mil', 'saídas'], ['R$ 7,2 mil', 'saldo do mês']], rows: [['Aluguel', 'Vence em 3 dias', 'R$ 2.400'], ['Pedido 1042', 'Recebido', 'R$ 420'], ['Fornecedor A', 'Agendado', 'R$ 1.150']] },
     { label: 'Resultados', icon: 'trending-up', desc: 'Visão geral do desempenho da empresa.', kpis: [['+12%', 'vendas vs. mês anterior'], ['3,1x', 'giro de estoque'], ['92%', 'contas em dia']], bars: [[38, 'Jan'], [52, 'Fev'], [47, 'Mar'], [64, 'Abr'], [72, 'Mai'], [88, 'Jun']] }
   ];
-  AUTO = [['message-circle', 'Mensagem recebida', 'WhatsApp · 09:12'], ['inbox', 'Solicitação registrada', 'Ficha criada com histórico'], ['calendar', 'Agendamento organizado', 'Qui, 14h · confirmado'], ['bell', 'Equipe notificada', 'Recepção recebeu o aviso']];
-  SITE_CATS = [['Site institucional', 'building-2', 'Apresenta a empresa, seus diferenciais e formas de contato.'], ['Site para serviços', 'wrench', 'Destaca cada serviço e leva o visitante ao pedido de orçamento.'], ['Catálogo digital', 'shopping-bag', 'Organiza produtos por categoria, com pedido direto pelo WhatsApp.']];
-  SVC = [['zap', 'Elétrica'], ['wrench', 'Hidráulica'], ['layers', 'Pintura'], ['box', 'Montagem']];
-  CAT = [['Luminária Arco', 'R$ 289', '#F3E7D3', '50% 50% 8% 8%', '#C8894F'], ['Vaso Duna', 'R$ 119', '#D9E8F5', '40% 40% 30% 30%', '#5B8DB8'], ['Manta Linho', 'R$ 159', '#E9E1D4', '6%', '#B9A88C'], ['Jogo Americano', 'R$ 89', '#DDEBE2', '50%', '#6FA088'], ['Pendente Globo', 'R$ 349', '#F6E3C5', '50%', '#E0A53A'], ['Vaso Seixo', 'R$ 99', '#DCE6EF', '45% 45% 40% 40%', '#7C93A8'], ['Almofada Trama', 'R$ 79', '#EAD9CF', '18%', '#B86F52'], ['Bandeja Oval', 'R$ 139', '#D7E7E4', '50% / 30%', '#4C9A93']];
-  ADS_PATHS = [
-    [['target', 'Anúncio', 'Google, Instagram ou Facebook'], ['monitor', 'Página de serviços', 'Conhece sua empresa'], ['inbox', 'Pedido de orçamento', 'Chega à sua equipe']],
-    [['target', 'Anúncio', 'Google, Instagram ou Facebook'], ['social-whatsapp', 'Conversa iniciada', 'Já com interesse'], ['users', 'Atendimento', 'Sua equipe responde']],
-    [['target', 'Anúncio', 'Google, Instagram ou Facebook'], ['compass', 'Mapa e rota', 'Endereço e horário'], ['store', 'Visita à loja', 'Atendimento presencial']]
-  ];
+  AUTO = [['message-circle', 'Mensagem recebida', 'WhatsApp · 09:12'], ['inbox', 'Solicitação registrada', 'Ficha criada com histórico'], ['calendar', 'Agenda atualizada', 'Qui, 14h · confirmado'], ['bell', 'Equipe avisada', 'Recepção recebeu o aviso']];
+  /* cartão Sites: abas que trocam as capturas dos sites-demo (design/demos/, empresas fictícias; scripts/capturar-demos.mjs) */
+  SITE_CATS = [['Institucional', 'institucional', 'Vértice Contabilidade', 'Site institucional: apresenta a empresa, os serviços e as formas de contato.'], ['Serviços', 'servicos', 'Norte Climatização', 'Site de serviços: destaca cada serviço e leva ao pedido de orçamento.'], ['Catálogo', 'catalogo', 'Trama Moda', 'Catálogo digital: produtos por categoria, com pedido pelo WhatsApp.'], ['Cardápio', 'cardapio', 'Grão Café', 'Cardápio digital: pedido pela mesa ou retirada no balcão.']];
   FLOW_DONE = 'Tudo conectado: a empresa inteira trabalha com as mesmas informações.';
   FLOW_CORE = 'A CORE 3 no centro. Cada solução funciona sozinha e se conecta às outras quando sua empresa precisar.';
   FLOW = [
@@ -109,6 +103,8 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* só na branch redesign-r2: ?fundo=grafite troca o fundo dos cartões de Soluções (padrão: claro) */
+    this.fundo = /[?&]fundo=grafite(&|$)/.test(location.search) ? 'grafite' : 'claro';
     const hero = document.getElementById('inicio');
     if (hero && 'IntersectionObserver' in window) {
       this.heroIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? hero.removeAttribute('data-paused') : hero.setAttribute('data-paused', '')), { threshold: 0 });
@@ -180,7 +176,8 @@ class Component extends DCLogic {
       const show = (i, instant) => {
         const prev = this.hsIdx[id]; this.hsIdx[id] = i;
         g.to(q.track, { x: -xs[i], duration: instant ? 0 : 0.95, ease: 'expo.inOut', overwrite: true });
-        q.slides.forEach((sl, j) => g.to(sl, { opacity: j === i ? 1 : 0.2, scale: j === i ? 1 : 0.95, duration: instant ? 0 : 0.75, ease: 'power2.out', overwrite: 'auto' }));
+        const dim = id === 'problemas' ? 0.2 : 1, sc = id === 'problemas' ? 0.95 : 1; /* Soluções: vizinhos opacos, como na prancha 04 */
+        q.slides.forEach((sl, j) => g.to(sl, { opacity: j === i ? 1 : dim, scale: j === i ? 1 : sc, duration: instant ? 0 : 0.75, ease: 'power2.out', overwrite: 'auto' }));
         if (!instant && i !== prev) {
           const els = id === 'problemas' ? q.slides[i].querySelectorAll('[data-a]') : q.slides[i].children;
           g.fromTo(els, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.75, delay: 0.28, ease: 'expo.out', stagger: 0.06, overwrite: true });
@@ -262,7 +259,15 @@ class Component extends DCLogic {
     if (q.bar) q.bar.style.transform = `scaleX(${fill.toFixed(4)})`;
     const i = idx != null ? idx : this.hsNearest(q);
     if (id === 'problemas') { if (i !== this.state.problem) this.setState({ problem: i }); }
-    else { if (i !== this.state.solIdx) this.setState({ solIdx: i }); if (i === 2 && this.state.autoStep < 0 && !this.state.autoRunning) this.simulateAuto(); }
+    else {
+      if (i !== this.state.solIdx) {
+        this.setState({ solIdx: i });
+        /* fileira de abas rolável (celular): traz a aba ativa para dentro da tela */
+        const row = q.sec.querySelector('[data-sol-abas]'), b = row && row.querySelectorAll('button')[i];
+        if (b && row.scrollWidth > row.clientWidth) { const l = b.offsetLeft - row.offsetLeft, r = l + b.offsetWidth; if (l < row.scrollLeft || r > row.scrollLeft + row.clientWidth) row.scrollTo({ left: Math.max(0, l - 20), behavior: this.reduce ? 'auto' : 'smooth' }); }
+      }
+      if (i === 2 && this.state.autoStep < 0 && !this.state.autoRunning) this.simulateAuto();
+    }
   }
   goHs(id, i, instant) {
     const q = this.hsParts(id); if (!q || !q.slides[i]) return;
@@ -502,6 +507,14 @@ class Component extends DCLogic {
     }
   }
 
+  /* capturas dos sites-demo: o nome leva a versão (cache de 1 ano em assets/) */
+  demoSrc(key, w) { return `assets/demos/demo-${key}-${w}-v1.webp`; }
+  /* ao passar o mouse ou focar as abas do cartão Sites, baixa as outras capturas para a troca não piscar (só uma vez) */
+  preloadDemos() {
+    if (this.demoPre) return; this.demoPre = true;
+    const w = this.state.isMobile ? [390] : [1440, 390];
+    this.SITE_CATS.forEach(([, k]) => w.forEach(x => { const im = new Image(); im.decoding = 'async'; im.src = this.demoSrc(k, x); }));
+  }
   simulateAuto() {
     if (this.state.autoRunning) return;
     (this.autoT || []).forEach(clearTimeout);
@@ -587,13 +600,11 @@ class Component extends DCLogic {
     const P = this.PROBLEMS[S.problem];
     const m = this.MODULES[S.solTab];
     const mod = { label: m.label, desc: m.desc, kpis: m.kpis.map(([v, l]) => ({ v, l })), rows: (m.rows || []).map(([a, b, c]) => ({ a, b, c })), hasRows: !!m.rows, hasBars: !!m.bars, bars: (m.bars || []).map(([h, mm]) => ({ h, m: mm })) };
-    const solTabs = this.MODULES.map((t, i) => { const on = S.solTab === i; return { label: t.label, icon: I(t.icon), selected: on, bg: on ? '#22D3EE' : 'rgba(255,255,255,0.04)', fg: on ? '#02131A' : '#FFFFFF', bd: on ? '#22D3EE' : 'rgba(255,255,255,0.14)', filter: on ? 'none' : 'invert(1)', onClick: () => this.setState({ solTab: i }) }; });
-    const autoSteps = this.AUTO.map(([icon, label, sub], i) => { const on = i <= S.autoStep; return { icon: I(icon), label, sub, sub2: on ? '#D5F3FA' : '#6B6B6B', bg: on ? '#0E7490' : '#FFFFFF', fg: on ? '#FFFFFF' : '#000000', bd: on ? '#0E7490' : '#D1D1D1', filter: on ? 'invert(1)' : 'none', checkOp: on ? 1 : 0 }; });
-    const siteCats = this.SITE_CATS.map(([label, icon], i) => { const on = S.siteCat === i; return { label, icon: I(icon), pressed: on, bg: on ? '#22D3EE' : 'transparent', fg: on ? '#02131A' : '#FFFFFF', bd: on ? '#22D3EE' : 'transparent', filter: on ? 'none' : 'invert(1)', onClick: () => this.setState({ siteCat: i }) }; });
-    const svcItems = this.SVC.map(([icon, t]) => ({ icon: I(icon), t }));
-    const catItems = this.CAT.map(([n, p, tone, shape, ink]) => ({ n, p, tone, shape, ink }));
-    const solAdsDests = [['Site', 'monitor'], ['WhatsApp', 'social-whatsapp'], ['Loja física', 'store']].map(([label, icon], i) => { const on = S.solAds === i; return { label, icon: I(icon), pressed: on, bg: on ? '#0E7490' : '#FFFFFF', cls: on ? '' : 'c3-fundo-branco', fg: on ? '#FFFFFF' : '#000000', bd: on ? '#0E7490' : 'rgba(14,116,144,0.45)', filter: on ? 'brightness(0) invert(1)' : 'none', onClick: () => this.setState({ solAds: i }) }; });
-    const adsNodes = this.ADS_PATHS[S.solAds].map(([icon, t, s], i) => ({ icon: I(icon), t, s, bg: i === 2 ? '#0E7490' : '#FFFFFF', filter: i === 2 ? 'brightness(0) invert(1)' : 'none', line: i < 2 ? '#0E7490' : 'transparent' }));
+    const solTabs = this.MODULES.map((t, i) => { const on = S.solTab === i; return { label: t.label, icon: I(t.icon), selected: on, bg: on ? '#FFFFFF' : 'rgba(255,255,255,0.04)', fg: on ? '#03070C' : '#FFFFFF', bd: on ? '#FFFFFF' : 'rgba(255,255,255,0.14)', filter: on ? 'none' : 'invert(1)', onClick: () => this.setState({ solTab: i }) }; });
+    const autoSteps = this.AUTO.map(([icon, label], i) => { const on = i <= S.autoStep; return { label, fg: on ? 'var(--sc-fg)' : 'var(--sc-mut)', bd: on ? 'var(--sc-num)' : 'var(--sc-tbd)', checkOp: on ? 1 : 0.25 }; });
+    const siteCats = this.SITE_CATS.map(([label], i) => { const on = S.siteCat === i; return { label, pressed: on, bg: on ? 'var(--sc-btn)' : 'transparent', fg: on ? 'var(--sc-btnfg)' : 'var(--sc-mut)', onClick: () => { this.preloadDemos(); this.setState({ siteCat: i }); } }; });
+    const [, sKey, sBrand, sNote] = this.SITE_CATS[S.siteCat];
+    const solShort = S.hsPin && S.vh < 760;
     const ast = S.autoStep;
 
     const fs = S.flowStep, allLit = fs === 6, hiCube = fs === 0 || allLit;
@@ -706,7 +717,7 @@ class Component extends DCLogic {
       /* slide um pouco mais estreito que a tela para o seguinte "espiar" na borda (pista de que arrasta) */
       probSlideW: isMobile ? 'calc(100vw - 72px)' : `min(1224px, calc((100vw - ${S.hsPin ? 248 : 160}px) / var(--hsz,1)))`,
       hsArrows: !isMobile, hsCursor: isMobile ? 'auto' : 'grab',
-      probCount: `0${S.problem + 1} / 04`, solCount: `0${S.solIdx + 1} / 04`,
+      probCount: `0${S.problem + 1} / 04`,
       probPrev: () => this.hsStep('problemas', -1), probNext: () => this.hsStep('problemas', 1),
       solPrev: () => this.hsStep('solucoes', -1), solNext: () => this.hsStep('solucoes', 1),
       probPrevV: S.problem > 0 ? 'visible' : 'hidden', probNextV: S.problem < 3 ? 'visible' : 'hidden',
@@ -714,8 +725,17 @@ class Component extends DCLogic {
       probWrap: S.vw >= 1180 ? 'nowrap' : 'wrap', probZoom: S.vw >= 1180 ? '1.36' : '1', probCardW: S.vw >= 1180 ? '272px' : 'auto', probCardFlex: S.vw >= 1180 ? 'none' : '1 1 280px',
       ps0: ps[0], ps1: ps[1], ps2: ps[2], ps3: ps[3],
       scFs: isMobile ? '12px' : '13.5px',
-      solW0: isMobile ? 'calc(100vw - 72px)' : (S.hsPin ? 'min(1120px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))' : 'min(1120px, calc((100vw - 160px) / var(--hsz,1)))'), solW1: isMobile ? 'calc(100vw - 72px)' : '500px', solW2: isMobile ? 'calc(100vw - 72px)' : '520px', solW3: isMobile ? 'calc(100vw - 72px)' :'min(1000px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))',
-      solSteps: [['Sites', 'monitor'], ['Anúncios', 'target'], ['Atendimento', 'message-square'], ['Gestão', 'layers']].map(([label, ic], i) => { const on = S.solIdx === i; return { label, icon: I(ic), pressed: on, bg: on ? '#03070C' : 'transparent', fg: on ? '#FFFFFF' : '#03070C', bd: on ? '#03070C' : 'rgba(14,116,144,0.45)', filter: on ? 'invert(1)' : 'none', onClick: () => this.goHs('solucoes', i) }; }),
+      /* Soluções B: cartões de larguras diferentes (Sites, Anúncios e Gestão largos; Atendimento mais estreito) */
+      solW0: isMobile ? 'calc(100vw - 56px)' : (S.hsPin ? 'min(1160px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))' : 'min(1160px, calc((100vw - 160px) / var(--hsz,1)))'),
+      solW1: isMobile ? 'calc(100vw - 56px)' : 'min(860px, calc((100vw - 160px) / var(--hsz,1)))',
+      solW2: isMobile ? 'calc(100vw - 56px)' : 'min(600px, calc((100vw - 160px) / var(--hsz,1)))',
+      solW3: isMobile ? 'calc(100vw - 56px)' : 'min(1060px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))',
+      solPad: isMobile ? '24px 18px' : solShort ? '22px 28px' : 'clamp(24px,2.6vw,40px)', solAlign: isMobile ? 'flex-start' : 'stretch', solFundo: this.fundo, solCurto: solShort ? 'sim' : 'nao',
+      /* tela baixa com pin (ex.: 1180x600, 1366x657): cabeçalho e cartões compactos para o trilho caber sem zoom pequeno */
+      solH2: solShort ? 'clamp(26px,2.6vw,34px)' : 'clamp(28px,3.6vw,44px)', solRotMb: solShort ? '8px' : '14px', solAbasMt: solShort ? '18px' : 'clamp(14px,2.6vh,30px)',
+      solAbaH: solShort ? '36px' : '44px', solAbaPad: solShort ? '8px 18px 2px 0' : '12px 18px 6px 0',
+      solGap: solShort ? '12px' : '18px', siteColMax: solShort ? '470px' : 'none', siteColGap: solShort ? '10px' : '14px', solPD: solShort ? 'none' : 'block',
+      solSteps: ['Sites', 'Anúncios', 'Atendimento', 'Gestão'].map((label, i) => { const on = S.solIdx === i; return { label, n: `0${i + 1}`, pressed: on, line: i <= S.solIdx ? '#03070C' : '#DDE1E4', fg: on ? '#03070C' : '#5B636B', fw: on ? 700 : 500, onClick: () => this.goHs('solucoes', i) }; }),
       probSteps: ['Presença', 'Clientes', 'Atendimento', 'Gestão'].map((label, i) => { const on = S.problem === i; return { label, n: `0${i + 1}`, pressed: on, bg: on ? '#22D3EE' : 'transparent', fg: on ? '#02131A' : '#C7D0DA', bd: on ? '#22D3EE' : 'rgba(34,211,238,0.35)', onClick: () => this.goHs('problemas', i) }; }),
       pA: pcard(0), pE: pcard(1), pB: pcard(2), pD: pcard(3), probCols, probRows, adsDests, adsDest, problemSol: { title: P.sol, text: P.text, cta: P.cta, benefits: this.PROB_BEN[S.problem], chips: P.chips.map(([label, icon, href]) => ({ label, icon: I(icon), href })) },
       probV0: S.problem === 0, probV1: S.problem === 1, probV2: S.problem === 2, probV3: S.problem === 3,
@@ -727,12 +747,15 @@ class Component extends DCLogic {
       autoSeq: [['file-text', 'Orçamento criado em formulário digital', 'digital'], ['send', 'Enviado ao cliente', 'automático'], ['list-checks', 'Etapas acompanhadas pela equipe', 'organizado'], ['bell', 'Lembrete de retorno programado', 'automático']].map(([ic, t, s], i) => ({ icon: I(ic), t, s, bg: i === 0 ? '#22D3EE' : 'transparent', filter: i === 0 ? 'none' : 'invert(1)', line: i === 3 ? 'transparent' : 'rgba(255,255,255,0.25)' })),
       hubMods: this.MODULES.map(m => ({ label: m.label, icon: I(m.icon) })),
       continueProblem: () => this.openDiag({ challenge: P.chal, intent: ['site', 'ads', 'auto', 'gest'][S.problem], intentChal: P.chal, q1: d.challenge === P.chal ? d.q1 : [], q2: d.challenge === P.chal ? d.q2 : null }, 1),
-      siteCats, siteC0: S.siteCat === 0, siteC1: S.siteCat === 1, siteC2: S.siteCat === 2, siteNote: this.SITE_CATS[S.siteCat][2], svcItems, svcPhone: svcItems.slice(0, 3), catItems, catPhone: catItems.slice(0, 4), solAdsDests, adsNodes,
-      chatOp1: ast >= 0 ? 1 : 0.35, chatOp2: ast >= 1 ? 1 : 0, chatOp3: ast >= 2 ? 1 : 0, autoProgress: `${Math.max(0, ast + 1)}/4`,
+      siteCats, siteNote: sNote, sitePre: () => this.preloadDemos(), siteCatCols: isMobile ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      siteImgD: this.demoSrc(sKey, 1440), siteImgM: this.demoSrc(sKey, 390), siteAltD: `Página inicial da ${sBrand}, empresa fictícia, no computador`, siteAltM: `Página inicial da ${sBrand}, empresa fictícia, no celular`,
+      chatOp1: ast >= 0 ? 1 : 0.35, chatOp2: ast >= 1 ? 1 : 0, chatOp3: ast >= 2 ? 1 : 0,
       diagSite: () => this.openDiag({ challenge: 0, intent: 'site', intentChal: 0, q1: [], q2: null }, 1),
       diagAds: () => this.openDiag({ challenge: 0, intent: 'ads', intentChal: 0, q1: [], q2: null }, 1),
       diagAuto: () => this.openDiag({ challenge: 2, intent: 'auto', intentChal: 2, q1: [], q2: null }, 1),
-      solTabs, mod, autoSteps, simulateAuto: () => this.simulateAuto(), autoLabel: S.autoStep >= 3 && !S.autoRunning ? 'Simular de novo' : 'Simular atendimento',
+      solTabs, mod, autoSteps, simulateAuto: () => { this.autoUser = true; this.simulateAuto(); },
+      /* leitor de tela: um aviso só, no fim, e só quando a pessoa pediu a simulação */
+      autoStatus: this.autoUser && S.autoStep >= 3 && !S.autoRunning ? 'Simulação concluída: mensagem recebida, solicitação registrada, agenda atualizada e equipe avisada.' : '', autoLabel: S.autoStep >= 3 && !S.autoRunning ? 'Simular de novo' : 'Simular atendimento',
       diagGestao: () => this.openDiag({ challenge: 3, intent: 'gest', intentChal: 3, q1: [], q2: null }, 1),
       opRef: this.opRef, statsRef: this.statsRef, formRef: this.formRef, pilotoListRef: this.pilotoListRef,
       flowNodes, flowLinks, adsChips, flowTitle: FT.label, flowCaption: FT.cap, flowAds: fs === 2, mFoot: fs === 0 || allLit ? FT.cap : '', mFootD: (fs === 0 || allLit || S.flowPaused) ? 'flex' : 'none',

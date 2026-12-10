@@ -74,7 +74,7 @@ O npm da máquina aponta para um mirror interno inacessível (`npm config get re
 | LinkedIn, YouTube, TikTok | Augusto (conteúdo) | ícones **ocultos** |
 | Razão social e CNPJ | sócios | política **provisória** desde 08/12/2026 (branch `lancamento-v1`): CORE 3 como projeto em formação, sem CNPJ, sem encarregado indicado; atualizar quando a empresa for constituída |
 | Destino dos leads (Netlify Forms + e-mail?) | sócios | **resolvido** em 08/12/2026: Netlify Forms com aviso por e-mail, `LEADS.netlify = true`; falta ligar *Form detection* e a notificação no painel (`docs/deploy.md`, passo 2) |
-| Domínio principal (www ou raiz) | Gustavo Rodrigues (técnico), no deploy | sem canonical/og:url/sitemap/redirecionamento (ver checklist no PR) |
+| Domínio principal (www ou raiz) | Gustavo Rodrigues (técnico), no deploy | **decidido** em 08/12/2026: `https://www.core3solution.com.br`; canonical, og:url, og:image, robots e `sitemap.xml` aplicados; a raiz redireciona pelo painel do Netlify (a regra do `netlify.toml` continua comentada). og:image:width/height/alt e JSON-LD `Organization` (e-mail, WhatsApp, Instagram; sem CNPJ e sem endereço) aplicados em 09/12/2026 |
 | Revisão jurídica da política | sócios + jurídico | não publicar antes |
 | Tom do azul da marca | sócios | `DESIGN.md` registra o atual |
 | Voltar com a seção de agentes MAX e CORE? | sócios | só a CLARA aparece; `max.png` e `core.png` ficam guardados |

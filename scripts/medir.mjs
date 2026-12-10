@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const [label = 'run', siteDir = 'site', portArg = '8080'] = process.argv.slice(2);
-const PORT = Number(portArg), DBG = 9333;
+const PORT = Number(portArg), DBG = Number(process.env.DBG || 9333); // DBG=porta de depuração, para rodar vários Chromes em paralelo
 const OUT = join(tmpdir(), 'core3-medicoes', label); mkdirSync(OUT, { recursive: true });
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -74,7 +74,7 @@ async function run(width, height, mobile, opts = {}) {
   // CHECK=arquivo.mjs: export default async (page, { width, shot, sleep }) => resultado — roda verificações extras
   const check = process.env.CHECK ? await (await import(pathToFileURL(resolve(process.env.CHECK)).href)).default(p, { width, shot, sleep }) : undefined;
   const byType = {}; for (const r of Object.values(log.requests)) { const k = r.type || '?'; byType[k] = (byType[k] || 0) + (r.bytes || 0); }
-  const res = { viewport: tag, ...info, requests: Object.keys(log.requests).length, transferredKB: +(log.bytes / 1024).toFixed(1), byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1024).toFixed(1)])), console: log.console, exceptions: log.exceptions, failed: log.failed, csp, cls, check };
+  const res = { viewport: tag, ...info, requests: Object.keys(log.requests).length, transferredKB: +(log.bytes / 1024).toFixed(1), byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1024).toFixed(1)])), console: [...log.console], exceptions: [...log.exceptions], failed: [...log.failed], /* cópias: eventos que chegam depois de derrubar o servidor não entram */ csp, cls, check };
   p.ws.close();
   return res;
 }
@@ -83,8 +83,10 @@ export async function main(extra) {
   const results = [];
   try {
     await getJSON(`http://127.0.0.1:${DBG}/json/version`);
-    results.push(await run(1440, 900, false));
-    results.push(await run(390, 844, true));
+    if (!process.env.ONLY) { // ONLY=1: só as larguras de extra (usado pelo disparador paralelo)
+      results.push(await run(1440, 900, false));
+      results.push(await run(390, 844, true));
+    }
     if (extra) for (const e of extra) results.push(await run(e.w, e.h, e.mobile, e));
   } finally { chrome.kill(); srv.kill(); }
   writeFileSync(join(OUT, 'result.json'), JSON.stringify(results, null, 2));

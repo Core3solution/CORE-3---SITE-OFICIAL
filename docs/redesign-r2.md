@@ -127,6 +127,22 @@ Em seguida, Fases 7 e 8, como no prompt original.
 - Medido: sem erros; nada transborda dos cartões; zoom do trilho 1440×900 1,0, 1366×657 0,90, 1180×600 0,81 (sem corte); 1024 cartões de 596 px; 820 688 px; 390 940 px; 360 964 px. Salto: 11 de 11 cenários corretos. Teclado: os 4 CTAs recebem foco sempre no cartão ativo e visível. Trocar de aba não gera deslocamento (1440, 390, 390 com movimento reduzido).
 - Saiu o código dos cartões antigos (pcard, probHover, ADS_DEST/adsDest, problemSol, probV*, leadRows, autoSeq, hubMods, continueProblem, probCount, probZoom etc.), os keyframes que só eles usavam (c3cyc, c3blink, c3dash, c3inOnce, c3popOnce, c3barOnce, c3wob) e 7 ícones que ficaram sem uso.
 - `scripts/checks/salto-problemas.mjs` lia a barra de progresso de Soluções, que saiu na Fase 4: agora lê a aba marcada quando não há barra.
+- **Fechamento (10/12/2026), com as decisões do Gustavo sobre os itens 5 e 8 do revisor:**
+  - Pin de Problemas e Soluções só com altura >= 700 px (antes 600). 1366×657 e 1180×600 viram trilho horizontal comum, com snap nativo e sem pin; 1180×700 continua com pin (zoom 0,97 em Problemas e 0,93 em Soluções).
+  - Setas sobre o trilho só a partir de 1180 px. Entre 820 e 1179 px a navegação é pelas abas, pelo arrasto e pelo teclado; a regra provisória da seta direita perto da borda saiu.
+  - CTA de Problemas até 400 px: quebra em duas linhas equilibradas. Antes ficava em uma linha só e, a 360 px, "Quero colocar minha empresa no digital →" passava 3 px da borda do cartão e o texto saía do botão.
+- Medido no fechamento (7 larguras em paralelo, `design/rascunhos-r2/par.mjs`):
+  - Cartões: sem transbordo em nenhuma largura. Aba ativa sempre visível.
+  - Alturas: 1440 458 px; 1366×657 464 (sem pin); 1180×700 442; 1024 652; 820 743; 390 971; 360 996.
+  - Zoom: 1440 1,0; 1180×700 0,97.
+  - Salto (`salto-problemas.mjs`): 11 de 11 corretos a 1440×900 e 1180×700. A 1180×700, a inércia longa assenta no cartão 2 porque a entrada passou um passo inteiro (progresso 0,343), como manda a regra.
+  - Teclado (`fase3.mjs`): Problemas 4 focos e Soluções 15 focos, nenhum fora da tela, a 1440 e a 390.
+  - Console e rede: sem erros.
+
+## DECISÕES TOMADAS SEM O USUÁRIO
+(Modo autônomo, 10/12/2026. Em cada uma, a opção conservadora, a descartada e o motivo.)
+- **Fase 5, zoom de Soluções em telas de 1280–1366 px com altura de 768–800 px:** a varredura mostra zoom 0,78 a 1366×768 e 0,83 a 1280×800 (o modo compacto só vale abaixo de 760 px). **Mantido como está.** Descartado: estender o modo compacto até 800 px de altura. Motivo: a decisão aprovada só fala da altura abaixo de 700 px, e mudar o modo compacto mexe no visual de Soluções. Fica como pendência.
+- **Fase 5, CTA a 360 px:** quebra em duas linhas com `text-wrap: balance`. Descartado: diminuir a fonte, que já está em 14 px. Motivo: é a menor mudança que conserta o transbordo sem perder legibilidade.
 
 ## Decisões e suposições
 - "Fundos decorativos dos títulos" = o fundo e a borda das pílulas. Os brilhos radiais das seções não foram mexidos na Fase 2 (a transição B, na Fase 7, trata dos fundos).
@@ -134,6 +150,7 @@ Em seguida, Fases 7 e 8, como no prompt original.
 - Não há Playwright no repositório: as medições e capturas usam o Chrome via CDP (`scripts/medir.mjs`), que também gera WebP. Nada foi instalado.
 
 ## Pendências
+- Zoom de Soluções com pin a 1366×768 (0,78) e 1280×800 (0,83). Ver "Decisões tomadas sem o usuário".
 - FAQ em 4 linhas a 1440/1280 px com o teto de 44 px (ver Fechamento da R1). Decidir: aceitar, ou dar 360 px à coluna do título (ex.: bases 360/400/220), o que faz as três colunas quebrarem abaixo de ~1281 px em vez de ~1208 px.
 - Arquivos já sem uso antes da R2 (não mexidos): `assets/icons/box.svg`, `check.svg`, `compass.svg`, `social-tiktok.svg`, `assets/hero/hero-mobile.webp`, `hero-ribbons.webp` e os keyframes c3in, c3pop, c3bar, c3drift, c3sweep, c3tw. Rever na Fase 7 (hero) e apagar o que continuar sem uso.
 - A 820 px o cabeçalho do site quebra "CORE 3" e "Fale com a Clara" em duas linhas (já era assim). Ver na Fase 8.

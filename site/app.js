@@ -106,7 +106,7 @@ class Component extends DCLogic {
       this.heroIO.observe(hero);
     }
     this.onResize = () => {
-      const pin = !this.reduce && !!(window.gsap && window.ScrollTrigger) && window.innerWidth >= 1180 && window.innerHeight >= 600;
+      const pin = !this.reduce && !!(window.gsap && window.ScrollTrigger) && window.innerWidth >= 1180 && window.innerHeight >= 700; /* abaixo de 700 px de altura o zoom do trilho ficava < 0,9: trilho comum (decisão 10/12) */
       this.setState({ isMobile: window.innerWidth < 820, vw: window.innerWidth, vh: window.innerHeight, hsPin: pin });
       setTimeout(() => this.ensureObservers(), 60);
       clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); }, 140);
@@ -684,8 +684,8 @@ class Component extends DCLogic {
       probSlideW: isMobile ? 'calc(100vw - 56px)' : S.hsPin ? 'calc(min(1224px, 100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1))' : 'calc(100vw - 160px)',
       probPadX: isMobile ? '20px' : S.hsPin ? 'calc(max(clamp(20px,4vw,48px), (100vw - 1224px) / 2) / var(--hsz,1))' : 'calc(max(clamp(20px,4vw,48px), (100vw - 1224px * var(--hsz,1)) / 2) / var(--hsz,1))',
       probMask: S.hsPin ? 'linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%)' : 'none',
-      hsArrR: S.vw >= 1180 ? 'clamp(48px,4vw,64px)' : 'clamp(8px,1.6vw,28px)',
-      hsArrows: !isMobile, hsCursor: isMobile ? 'auto' : 'grab',
+      hsArrR: 'clamp(48px,4vw,64px)',
+      hsArrows: S.vw >= 1180, /* entre 820 e 1179 px: sem setas, navegação pelas abas e pelo deslize (decisão 10/12) */ hsCursor: isMobile ? 'auto' : 'grab',
       probPrev: () => this.hsStep('problemas', -1), probNext: () => this.hsStep('problemas', 1),
       solPrev: () => this.hsStep('solucoes', -1), solNext: () => this.hsStep('solucoes', 1),
       probPrevV: S.problem > 0 ? 'visible' : 'hidden', probNextV: S.problem < 3 ? 'visible' : 'hidden',

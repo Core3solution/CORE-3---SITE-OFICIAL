@@ -11,7 +11,7 @@ class Component extends DCLogic {
   state = {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
-    menuOpen: false, navActive: '', secActive: 'inicio', hsPin: false, solIdx: 0, problem: 0, probHover: -1, adsDest: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
+    menuOpen: false, navActive: '', secActive: 'inicio', hsPin: false, solIdx: 0, problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
     flowStep: 0, flowPaused: false, segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
@@ -31,18 +31,13 @@ class Component extends DCLogic {
     { n: 31, t: 'usam sistemas para organizar o relacionamento com clientes', r: 'Acompanhar contatos e oportunidades ainda não é rotina na maioria das empresas.' },
     { n: 17, t: 'utilizam tecnologias de inteligência artificial', r: 'Ainda há espaço para automatizar processos com estratégia e ganhar eficiência.' }
   ];
-  PROB_BEN = [
-    ['Mais visibilidade para apresentar sua empresa.', 'Mais confiança na primeira impressão.', 'Mais facilidade para receber contatos e orçamentos.'],
-    ['Alcance pessoas com interesse nos seus produtos ou serviços.', 'Direcione contatos ao seu site, WhatsApp ou estabelecimento.', 'Acompanhe o desempenho dos anúncios.'],
-    ['Histórico de conversas e solicitações.', 'Cadastros e etapas organizados em fluxos digitais.', 'Menos retrabalho e contatos esquecidos.'],
-    ['Informações centralizadas.', 'Indicadores mais acessíveis.', 'Mais clareza para tomar decisões.']
-  ];
 
+  /* Problemas: o texto dos cartões fica no template (#problemas); aqui só o que abre a CLARA a partir de cada cartão */
   PROBLEMS = [
-    { chal: 0, cta: 'Quero colocar minha empresa no digital', sol: 'Seu site deixa de ser vitrine parada e passa a trabalhar pelo seu negócio.', text: 'Criamos sites profissionais que apresentam sua empresa com clareza, transmitem confiança e facilitam o contato de quem procura seus produtos ou serviços.', chips: [['Sites', 'monitor', '#sol-sites'], ['Presença digital', 'globe', '#solucoes']] },
-    { chal: 0, cta: 'Quero atrair mais clientes', sol: 'Coloque seu negócio na frente de quem pode se tornar seu cliente.', text: 'Criamos e gerenciamos campanhas no Google, Instagram e Facebook para alcançar pessoas interessadas no que você oferece e direcioná-las ao seu site, WhatsApp ou loja física.', chips: [['Tráfego pago', 'target', '#solucoes'], ['Google Ads', 'globe', '#solucoes'], ['Meta Ads', 'instagram', '#solucoes']] },
-    { chal: 0, cta: 'Quero organizar meu atendimento', sol: 'Organize o atendimento e tire a rotina do papel.', text: 'Reúna contatos, acompanhe solicitações e transforme atividades manuais em fluxos digitais, para sua equipe atender com mais organização e menos retrabalho.', chips: [['Atendimento', 'message-square', '#sol-auto'], ['Processos digitais', 'file-text', '#sol-auto'], ['Automação', 'zap', '#sol-auto']] },
-    { chal: 3, cta: 'Quero organizar minha empresa', sol: 'Enxergue sua operação com mais clareza.', text: 'Organize informações sobre clientes, vendas, compras, estoque e financeiro para acompanhar melhor o que acontece no seu negócio.', chips: [['Sistema de gestão', 'layout-dashboard', '#sol-gestao'], ['Operação conectada', 'layers', '#operacao']] }
+    { chal: 0, cta: 'Quero colocar minha empresa no digital' },
+    { chal: 0, cta: 'Quero atrair mais clientes' },
+    { chal: 0, cta: 'Quero organizar meu atendimento' },
+    { chal: 3, cta: 'Quero organizar minha empresa' }
   ];
   MODULES = [
     { label: 'Clientes', icon: 'users', desc: 'Cadastro e histórico de cada cliente.', kpis: [['128', 'clientes cadastrados'], ['14', 'novos no mês'], ['32', 'retornos agendados']], rows: [['Cliente A', 'Orçamento enviado', 'Hoje'], ['Cliente B', 'Atendimento concluído', 'Ontem'], ['Cliente C', 'Aguardando retorno', '2 dias']] },
@@ -258,14 +253,15 @@ class Component extends DCLogic {
     const fill = idx != null ? (idx + 1) / n : 1 / n + progress * (1 - 1 / n);
     if (q.bar) q.bar.style.transform = `scaleX(${fill.toFixed(4)})`;
     const i = idx != null ? idx : this.hsNearest(q);
+    /* fileira de abas rolável (celular): traz a aba ativa para dentro da tela, venha a troca do deslize, da seta ou da aba */
+    const cur = id === 'problemas' ? this.state.problem : this.state.solIdx;
+    if (i !== cur) {
+      const row = q.sec.querySelector('[data-hs-abas]'), b = row && row.querySelectorAll('button')[i];
+      if (b && row.scrollWidth > row.clientWidth) { const rr = row.getBoundingClientRect(), br = b.getBoundingClientRect(), l = br.left - rr.left + row.scrollLeft, r = l + br.width; if (l < row.scrollLeft || r > row.scrollLeft + row.clientWidth) row.scrollTo({ left: Math.max(0, l - 20), behavior: this.reduce ? 'auto' : 'smooth' }); }
+    }
     if (id === 'problemas') { if (i !== this.state.problem) this.setState({ problem: i }); }
     else {
-      if (i !== this.state.solIdx) {
-        this.setState({ solIdx: i });
-        /* fileira de abas rolável (celular): traz a aba ativa para dentro da tela */
-        const row = q.sec.querySelector('[data-sol-abas]'), b = row && row.querySelectorAll('button')[i];
-        if (b && row.scrollWidth > row.clientWidth) { const l = b.offsetLeft - row.offsetLeft, r = l + b.offsetWidth; if (l < row.scrollLeft || r > row.scrollLeft + row.clientWidth) row.scrollTo({ left: Math.max(0, l - 20), behavior: this.reduce ? 'auto' : 'smooth' }); }
-      }
+      if (i !== this.state.solIdx) this.setState({ solIdx: i });
       if (i === 2 && this.state.autoStep < 0 && !this.state.autoRunning) this.simulateAuto();
     }
   }
@@ -566,38 +562,7 @@ class Component extends DCLogic {
     const C = this.CONTACT, waDigits = (C.whatsapp || '').replace(/\D/g, '');
     const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(this.WA_TEXT)}` : '';
 
-    const probCols = S.vw >= 1200 ? 'repeat(4,minmax(0,1fr))' : S.vw >= 640 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)';
-    const probRows = S.vw >= 640 ? '1fr' : 'auto';
-    const ps = this.PROBLEMS.map((P2, i) => ({ title: P2.sol, cta: P2.cta, benefits: this.PROB_BEN[i], onCta: () => this.openDiag({ challenge: P2.chal, intent: ['site', 'ads', 'auto', 'gest'][i], intentChal: P2.chal, q1: d.challenge === P2.chal ? d.q1 : [], q2: d.challenge === P2.chal ? d.q2 : null }, 1) }));
-    const pcard = i => {
-      const on = S.problem === i, act = on && !this.reduce;
-      const A = s => act ? s : 'none';
-      return {
-        pressed: on,
-        bg: on ? 'linear-gradient(165deg,rgba(14,38,54,0.96) 0%,rgba(8,16,24,0.97) 55%,rgba(6,10,15,0.98) 100%)' : 'linear-gradient(165deg,rgba(22,26,32,0.86) 0%,rgba(11,13,17,0.92) 100%)', fg: '#FFFFFF', bd: on ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.10)',
-        dim: on ? '#C7D0DA' : '#A3ABB5', line: on ? 'rgba(34,211,238,0.28)' : 'rgba(255,255,255,0.10)', scene: on ? 'rgba(34,211,238,0.035)' : 'rgba(255,255,255,0.025)',
-        chip: on ? 'rgba(34,211,238,0.08)' : 'rgba(255,255,255,0.05)', chipBd: on ? 'rgba(34,211,238,0.24)' : 'rgba(255,255,255,0.10)', dashc: on ? 'rgba(34,211,238,0.6)' : 'rgba(255,255,255,0.32)', barc: on ? '#22D3EE' : 'rgba(255,255,255,0.42)', inner: 'inset 0 1px 0 rgba(255,255,255,0.05)',
-        filter: 'invert(1)', shadow: on ? '0 0 0 1px rgba(34,211,238,0.12),0 24px 50px rgba(0,0,0,0.5),0 0 44px rgba(34,211,238,0.10)' : '0 20px 40px rgba(0,0,0,0.42)',
-        onClick: () => this.setState({ problem: i }),
-        onEnter: () => { if (this.state.probHover !== i) this.setState({ probHover: i }); },
-        onLeave: () => { if (this.state.probHover === i) this.setState({ probHover: -1 }); },
-        a1: A('c3inOnce .45s ease both'), a2: A('c3inOnce .45s ease .18s both'), a3: A('c3inOnce .45s ease .36s both'),
-        b1: A('c3cyc 5.1s linear infinite'), b2: A('c3cyc 5.1s linear 1.7s infinite'), b3: A('c3cyc 5.1s linear 3.4s infinite'),
-        bl: A('c3blink 1.3s ease-in-out 6'),
-        p1: A('c3popOnce .45s ease both'), p2: A('c3popOnce .45s ease .15s both'), p3: A('c3popOnce .45s ease .3s both'), p4: A('c3popOnce .45s ease .45s both'),
-        d1: A('c3dash .7s linear infinite'),
-        g1: A('c3barOnce .5s ease both'), g2: A('c3barOnce .5s ease .1s both'), g3: A('c3barOnce .5s ease .2s both'), g4: A('c3barOnce .5s ease .3s both'),
-                w1: A('c3wob 1.5s ease-in-out 2'), w2: A('c3wob 1.5s ease-in-out .2s 2'), w3: A('c3wob 1.5s ease-in-out .4s 2'), w4: A('c3wob 1.5s ease-in-out .6s 2')
-      };
-    };
-    const ADS_DEST = [
-      { label: 'Site', icon: 'monitor', t: 'Página de serviços', s: 'A pessoa conhece sua empresa e pede orçamento pelo site.', m: 'as visitas ao site' },
-      { label: 'WhatsApp', icon: 'social-whatsapp', t: 'Conversa no WhatsApp', s: 'A pessoa inicia a conversa já interessada no que você oferece.', m: 'as conversas iniciadas' },
-      { label: 'Loja física', icon: 'store', t: 'Rota até a loja', s: 'A pessoa recebe o endereço e o caminho até o seu estabelecimento.', m: 'os pedidos de rota' }
-    ];
-    const adsDests = ADS_DEST.map((a, i) => { const on = S.adsDest === i; return { label: a.label, icon: I(a.icon), pressed: on, bg: on ? '#22D3EE' : 'transparent', fg: on ? '#02131A' : '#FFFFFF', bd: on ? '#22D3EE' : 'rgba(255,255,255,0.22)', filter: on ? 'none' : 'invert(1)', onClick: () => this.setState({ adsDest: i }) }; });
-    const adsDest = { ...ADS_DEST[S.adsDest], icon: I(ADS_DEST[S.adsDest].icon) };
-    const P = this.PROBLEMS[S.problem];
+    const ps = this.PROBLEMS.map((P2, i) => ({ cta: P2.cta, onCta: () => this.openDiag({ challenge: P2.chal, intent: ['site', 'ads', 'auto', 'gest'][i], intentChal: P2.chal, q1: d.challenge === P2.chal ? d.q1 : [], q2: d.challenge === P2.chal ? d.q2 : null }, 1) }));
     const m = this.MODULES[S.solTab];
     const mod = { label: m.label, desc: m.desc, kpis: m.kpis.map(([v, l]) => ({ v, l })), rows: (m.rows || []).map(([a, b, c]) => ({ a, b, c })), hasRows: !!m.rows, hasBars: !!m.bars, bars: (m.bars || []).map(([h, mm]) => ({ h, m: mm })) };
     const solTabs = this.MODULES.map((t, i) => { const on = S.solTab === i; return { label: t.label, icon: I(t.icon), selected: on, bg: on ? '#FFFFFF' : 'rgba(255,255,255,0.04)', fg: on ? '#03070C' : '#FFFFFF', bd: on ? '#FFFFFF' : 'rgba(255,255,255,0.14)', filter: on ? 'none' : 'invert(1)', onClick: () => this.setState({ solTab: i }) }; });
@@ -715,14 +680,16 @@ class Component extends DCLogic {
       hsGap: isMobile ? '12px' : 'clamp(16px,2vw,28px)',
       hsPadX: isMobile ? '20px' : 'calc(max(clamp(20px,4vw,48px), (100vw - 1224px * var(--hsz,1)) / 2) / var(--hsz,1))',
       /* slide um pouco mais estreito que a tela para o seguinte "espiar" na borda (pista de que arrasta) */
-      probSlideW: isMobile ? 'calc(100vw - 72px)' : `min(1224px, calc((100vw - ${S.hsPin ? 248 : 160}px) / var(--hsz,1)))`,
+      /* no pin a largura VISUAL do slide é a do conteúdo do cabeçalho (com qualquer zoom), então o cartão fica alinhado ao título */
+      probSlideW: isMobile ? 'calc(100vw - 56px)' : S.hsPin ? 'calc(min(1224px, 100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1))' : 'calc(100vw - 160px)',
+      probPadX: isMobile ? '20px' : S.hsPin ? 'calc(max(clamp(20px,4vw,48px), (100vw - 1224px) / 2) / var(--hsz,1))' : 'calc(max(clamp(20px,4vw,48px), (100vw - 1224px * var(--hsz,1)) / 2) / var(--hsz,1))',
+      probMask: S.hsPin ? 'linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%)' : 'none',
+      hsArrR: S.vw >= 1180 ? 'clamp(48px,4vw,64px)' : 'clamp(8px,1.6vw,28px)',
       hsArrows: !isMobile, hsCursor: isMobile ? 'auto' : 'grab',
-      probCount: `0${S.problem + 1} / 04`,
       probPrev: () => this.hsStep('problemas', -1), probNext: () => this.hsStep('problemas', 1),
       solPrev: () => this.hsStep('solucoes', -1), solNext: () => this.hsStep('solucoes', 1),
       probPrevV: S.problem > 0 ? 'visible' : 'hidden', probNextV: S.problem < 3 ? 'visible' : 'hidden',
       solPrevV: S.solIdx > 0 ? 'visible' : 'hidden', solNextV: S.solIdx < 3 ? 'visible' : 'hidden',
-      probWrap: S.vw >= 1180 ? 'nowrap' : 'wrap', probZoom: S.vw >= 1180 ? '1.36' : '1', probCardW: S.vw >= 1180 ? '272px' : 'auto', probCardFlex: S.vw >= 1180 ? 'none' : '1 1 280px',
       ps0: ps[0], ps1: ps[1], ps2: ps[2], ps3: ps[3],
       scFs: isMobile ? '12px' : '13.5px',
       /* Soluções B: cartões de larguras diferentes (Sites, Anúncios e Gestão largos; Atendimento mais estreito) */
@@ -736,17 +703,7 @@ class Component extends DCLogic {
       solAbaH: solShort ? '36px' : '44px', solAbaPad: solShort ? '8px 18px 2px 0' : '12px 18px 6px 0',
       solGap: solShort ? '12px' : '18px', siteColMax: solShort ? '470px' : 'none', siteColGap: solShort ? '10px' : '14px', solPD: solShort ? 'none' : 'block',
       solSteps: ['Sites', 'Anúncios', 'Atendimento', 'Gestão'].map((label, i) => { const on = S.solIdx === i; return { label, n: `0${i + 1}`, pressed: on, line: i <= S.solIdx ? '#03070C' : '#DDE1E4', fg: on ? '#03070C' : '#5B636B', fw: on ? 700 : 500, onClick: () => this.goHs('solucoes', i) }; }),
-      probSteps: ['Presença', 'Clientes', 'Atendimento', 'Gestão'].map((label, i) => { const on = S.problem === i; return { label, n: `0${i + 1}`, pressed: on, bg: on ? '#22D3EE' : 'transparent', fg: on ? '#02131A' : '#C7D0DA', bd: on ? '#22D3EE' : 'rgba(34,211,238,0.35)', onClick: () => this.goHs('problemas', i) }; }),
-      pA: pcard(0), pE: pcard(1), pB: pcard(2), pD: pcard(3), probCols, probRows, adsDests, adsDest, problemSol: { title: P.sol, text: P.text, cta: P.cta, benefits: this.PROB_BEN[S.problem], chips: P.chips.map(([label, icon, href]) => ({ label, icon: I(icon), href })) },
-      probV0: S.problem === 0, probV1: S.problem === 1, probV2: S.problem === 2, probV3: S.problem === 3,
-      leadRows: [
-        { icon: I('message-square'), t: 'Nova mensagem', s: 'Cliente A · agora', tag: 'Respondida', bg: '#22D3EE', fg: '#02131A' },
-        { icon: I('globe'), t: 'Pedido de orçamento', s: 'Site · há 2 min', tag: 'Registrado', bg: 'transparent', fg: '#FFFFFF' },
-        { icon: I('bell'), t: 'Equipe avisada', s: 'Vendas · há 3 min', tag: 'Em andamento', bg: 'transparent', fg: '#FFFFFF' }
-      ],
-      autoSeq: [['file-text', 'Orçamento criado em formulário digital', 'digital'], ['send', 'Enviado ao cliente', 'automático'], ['list-checks', 'Etapas acompanhadas pela equipe', 'organizado'], ['bell', 'Lembrete de retorno programado', 'automático']].map(([ic, t, s], i) => ({ icon: I(ic), t, s, bg: i === 0 ? '#22D3EE' : 'transparent', filter: i === 0 ? 'none' : 'invert(1)', line: i === 3 ? 'transparent' : 'rgba(255,255,255,0.25)' })),
-      hubMods: this.MODULES.map(m => ({ label: m.label, icon: I(m.icon) })),
-      continueProblem: () => this.openDiag({ challenge: P.chal, intent: ['site', 'ads', 'auto', 'gest'][S.problem], intentChal: P.chal, q1: d.challenge === P.chal ? d.q1 : [], q2: d.challenge === P.chal ? d.q2 : null }, 1),
+      probSteps: ['Presença', 'Clientes', 'Atendimento', 'Gestão'].map((label, i) => { const on = S.problem === i; return { label, n: `0${i + 1}`, pressed: on, bg: on ? '#22D3EE' : 'transparent', fg: on ? '#02131A' : '#C7D0DA', bd: on ? '#22D3EE' : 'rgba(255,255,255,0.18)', dotW: on ? '22px' : '8px', dotBg: on ? '#22D3EE' : '#3A4248', onClick: () => this.goHs('problemas', i) }; }),
       siteCats, siteNote: sNote, sitePre: () => this.preloadDemos(), siteCatCols: isMobile ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
       siteImgD: this.demoSrc(sKey, 1440), siteImgM: this.demoSrc(sKey, 390), siteAltD: `Página inicial da ${sBrand}, empresa fictícia, no computador`, siteAltM: `Página inicial da ${sBrand}, empresa fictícia, no celular`,
       chatOp1: ast >= 0 ? 1 : 0.35, chatOp2: ast >= 1 ? 1 : 0, chatOp3: ast >= 2 ? 1 : 0,

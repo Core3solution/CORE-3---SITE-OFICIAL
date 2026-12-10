@@ -82,6 +82,63 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-ads-topo{display:contents}.c3-ads-nota{order:2}.c3-ads-cta{order:3}
   .c3-sc-cta{width:100%;justify-content:center}
 }
+/* Problemas (R2, prancha 02/03): um cartão por problema, "hoje" à esquerda e "como resolvemos" à direita; no celular, um cartão só, "hoje" em cima */
+.c3-pb{width:100%;display:grid;grid-template-columns:minmax(0,0.62fr) 56px minmax(0,1fr);grid-template-rows:auto 1fr;row-gap:16px;text-align:left}
+.c3-pb-rot{margin:0;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase}
+.c3-pb-ext{grid-row:1}.c3-pb-int{display:none}
+.c3-pb-hoje{grid-column:1;grid-row:2;min-width:0;display:flex;flex-direction:column;gap:20px;padding:clamp(22px,2vw,28px);border-radius:20px;background:#0B0F12;border:1px solid rgba(255,255,255,0.08)}
+.c3-pb-t{margin:0;font-size:clamp(20px,1.7vw,24px);line-height:1.22;font-weight:700;letter-spacing:-0.01em;text-wrap:balance}
+.c3-pb-hoje .c3-pb-t{color:#E3E6E9}
+.c3-pb-txt{margin:0;font-size:15px;line-height:1.55;color:#A3AAB1}
+.c3-pb-cena{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:#10161A;font-size:13px;color:#C8CDD2}
+.c3-pb-busca{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 14px;border-radius:999px;background:#1A2126;color:#A3AAB1}
+.c3-pb-busca>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c3-pb-res{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c3-pb-res i{font-style:normal;font-size:11px;color:#8B929A;white-space:nowrap}
+/* busca que alterna segmentos: só opacidade e transform; com movimento reduzido a regra global desliga a animação e fica a primeira */
+.c3-pb-q{position:relative;flex:1;height:1.45em}
+.c3-pb-q>span{position:absolute;inset:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;animation:c3q4 10s linear infinite both}
+.c3-pb-q>span:first-child{opacity:1}
+.c3-pb-q>span:nth-child(2){animation-delay:2.5s}.c3-pb-q>span:nth-child(3){animation-delay:5s}.c3-pb-q>span:nth-child(4){animation-delay:7.5s}
+@keyframes c3q4{0%{opacity:0;transform:translateY(6px)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-6px)}}
+.c3-pb-msg{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:#141B20}
+.c3-pb-msg b{font-size:11.5px;font-weight:600;color:#9AA6B2}
+.c3-pb-msg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c3-pb-msg i{font-style:normal;font-size:11px;color:#8B929A;border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.c3-pb-doc{padding:9px 12px;border-radius:8px;background:#141B20;border:1px solid rgba(255,255,255,0.1);font-size:12.5px;color:#C8CDD2}
+.c3-pb-seta{grid-column:2;grid-row:2;align-self:center;justify-self:center;color:#22D3EE;display:flex}
+.c3-pb-sol{grid-column:3;grid-row:2;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,250px);grid-template-rows:1fr auto;column-gap:28px;row-gap:18px;padding:clamp(22px,2vw,28px);border-radius:20px;background:#0E1317;border:1px solid rgba(34,211,238,0.35);color:#FFFFFF}
+.c3-pb-solcol{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.c3-pb-vis{grid-column:2;grid-row:1/span 2;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:13px}
+.c3-pb-cta{grid-column:1;grid-row:2}
+.c3-pb-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45;color:#D6DADE}
+.c3-pb-lista li{display:flex;gap:10px;align-items:flex-start}.c3-pb-lista svg{margin-top:3px}
+.c3-pb-ok{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.35;color:#D6DADE}
+.c3-pb-mod{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:#141B20;border:1px solid rgba(255,255,255,0.08)}
+.c3-pb-mod b{font-size:12px;font-weight:600}.c3-pb-mod>span{display:block;height:4px;border-radius:2px;background:#22D3EE;opacity:0.7}
+.c3-pb-cel{display:none}
+/* sem pin (abaixo de 1180 px): um cartão só por problema, "hoje" em cima e "como resolvemos" embaixo */
+@media (max-width:1179px){
+  .c3-pb{display:flex;flex-direction:column;row-gap:0;border:1px solid rgba(255,255,255,0.10);border-radius:20px;overflow:hidden}
+  .c3-pb-ext,.c3-pb-seta{display:none}
+  .c3-pb-int{display:block}
+  .c3-pb-hoje{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;row-gap:12px;border:0;border-radius:0}
+  .c3-pb-hoje>.c3-pb-rot{grid-column:1;grid-row:1}.c3-pb-hoje>.c3-pb-t{grid-column:1;grid-row:2}.c3-pb-hoje>.c3-pb-txt{grid-column:1;grid-row:3;margin-top:0}
+  .c3-pb-cena{grid-column:2;grid-row:1/span 3;align-self:start}
+  .c3-pb-msg{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:8px 10px}.c3-pb-msg span{grid-column:1/-1;grid-row:2;white-space:normal}
+  .c3-pb-sol{flex:1;border:0;border-top:1px solid rgba(34,211,238,0.35);border-radius:0}
+}
+@media (max-width:819px){
+  .c3-pb-lista,.c3-pb-hoje .c3-pb-txt,.c3-pb-ok{display:none}
+  .c3-pb-rot{font-size:11px}
+  .c3-pb-hoje{display:flex;flex-direction:column;padding:20px;gap:14px}
+  .c3-pb-cena{align-self:stretch}  .c3-pb-sol{display:flex;flex-direction:column;gap:14px;padding:20px}
+  .c3-pb-t{font-size:20px}
+  .c3-pb-cta button{width:100%;justify-content:center}
+  @media (max-width:400px){.c3-pb-cta button{font-size:14px;padding:14px 16px;gap:8px;white-space:nowrap}}
+  .c3-pb-topo{align-items:flex-start !important}.c3-pb-barra{display:none}
+  .c3-pb-cel{display:flex}
+}
 /* antes: :is(button,a[style*="border-radius:999px"]):not([style*="translate("]):active; a classe deve andar junto com o estilo inline */ :is(button,a.c3-pilula):not(.c3-no-fluxo):active{transform:scale(0.97)}
 /* Fase 3, estados de clique: área de toque ≥44 px sem mexer no layout (::after invisível centrado no próprio controle; dentro do zoom de Soluções compensa o zoom) */
 /* antes: ...,button[style*="padding:8px 14px"]; a classe deve andar junto com o estilo inline */ :is(header a,header button,#problemas button,#solucoes button,#operacao button,#diagnostico-form button,footer a:not(ul a),button[aria-label="Fechar aviso"],button.c3-toque){position:relative}
@@ -111,15 +168,9 @@ button{-webkit-user-select:none;user-select:none}
 
 input::placeholder{color:#8B95A1}
 @keyframes c3in{0%{opacity:0;transform:translateY(8px)}14%,82%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
-@keyframes c3cyc{0%,2%{opacity:0}6%,30%{opacity:1}34%,100%{opacity:0}}
-@keyframes c3blink{0%,100%{opacity:1}50%{opacity:.2}}
 @keyframes c3pop{0%{opacity:0;transform:scale(.9)}16%,84%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.94)}}
-@keyframes c3dash{from{background-position-x:0}to{background-position-x:8px}}
 @keyframes c3bar{0%{transform:scaleY(.18)}48%,100%{transform:scaleY(1)}}
 @keyframes c3rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes c3inOnce{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes c3popOnce{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-@keyframes c3barOnce{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
 @keyframes c3float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 @keyframes c3glow{from{opacity:calc(0.78 * var(--c3wo,1))}to{opacity:var(--c3wo,1)}}
 @keyframes c3drift{0%{transform:translate3d(0,0,0) scale(1.01)}100%{transform:translate3d(-1.4%,-1.2%,0) scale(1.06)}}
@@ -133,7 +184,6 @@ html.c3w #problemas,html.c3w #operacao,html.c3w #diagnostico,html.c3w #contato{b
 html.c3w #problemas::before,html.c3w #operacao::before,html.c3w #diagnostico::before,html.c3w #contato::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--c3wbg)}
 html.c3w #inicio>div[aria-hidden]>div{z-index:-2}
 html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
-@keyframes c3wob{0%,100%{transform:scaleY(1)}28%{transform:scaleY(.66)}64%{transform:scaleY(1.14)}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition-duration:0.01ms !important}*{animation:none !important}}
 </style>
 <style>#app{overflow-x:clip}</style>
@@ -338,338 +388,185 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         <p class="c3-rotulo-secao" style="margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Problemas que resolvemos</p>
         <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Seu negócio merece mais do que improviso.</h2>
       </div>
-      <div role="group" aria-label="Escolher problema" style="flex:none;max-width:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;">
-        <sc-for list="{{ probSteps }}" as="t" hint-placeholder-count="4">
-          <button onClick="{{ t.onClick }}" aria-pressed="{{ t.pressed }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;"><span style="font-family:Orbitron,sans-serif;font-size:11px;opacity:0.75;">{{ t.n }}</span>{{ t.label }}</button>
-        </sc-for>
+      <div class="c3-pb-topo" style="flex:none;max-width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
+        <div role="group" aria-label="Escolher problema" data-hs-abas style="max-width:100%;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px;">
+          <sc-for list="{{ probSteps }}" as="t" hint-placeholder-count="4">
+            <button onClick="{{ t.onClick }}" aria-pressed="{{ t.pressed }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:9px 14px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;"><span style="font-variant-numeric:tabular-nums;opacity:0.75;">{{ t.n }}</span>{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <div class="c3-pb-barra" aria-hidden="true" style="align-self:stretch;height:2px;background:rgba(255,255,255,0.12);overflow:hidden;"><div data-hs-bar style="height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0.25);transition:transform .6s cubic-bezier(.23,1,.32,1);background:#22D3EE;"></div></div>
       </div>
     </div>
-    <div aria-hidden="true" style="position:relative;z-index:1;width:100%;max-width:1320px;margin:clamp(12px,1.8vh,18px) auto 0;padding:0 clamp(20px,4vw,48px);display:flex;align-items:center;gap:12px;"><div style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,0.18);overflow:hidden;"><div data-hs-bar style="height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0.25);transition:transform .6s cubic-bezier(.23,1,.32,1);background:linear-gradient(90deg,#0E7490,#22D3EE);"></div></div><span style="flex:none;font-family:Orbitron,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#C7D0DA;font-variant-numeric:tabular-nums;">{{ probCount }}</span></div>
     <div style="position:relative;z-index:1;flex:1;min-height:0;margin-top:clamp(12px,2vh,22px);display:flex;flex-direction:column;">
-    <div data-hs-view style="position:relative;flex:1;min-height:0;display:flex;align-items:center;overflow-x:{{ hsOv }};overflow-y:hidden;scroll-snap-type:{{ hsSnap }};scrollbar-width:none;overscroll-behavior-x:contain;cursor:{{ hsCursor }};">
+    <div data-hs-view style="position:relative;flex:1;min-height:0;display:flex;align-items:center;-webkit-mask-image:{{ probMask }};mask-image:{{ probMask }};overflow-x:{{ hsOv }};overflow-y:hidden;scroll-snap-type:{{ hsSnap }};scrollbar-width:none;overscroll-behavior-x:contain;cursor:{{ hsCursor }};">
       <div data-hs-track style="flex:none;will-change:transform;">
-      <div data-hs-inner style="display:flex;gap:{{ hsGap }};padding:4px {{ hsPadX }} 8px;width:max-content;align-items:stretch;">
-        <div data-hs-slide style="flex:none;width:{{ probSlideW }};scroll-snap-align:center;display:flex;flex-wrap:{{ probWrap }};gap:clamp(12px,1.4vw,20px);align-items:stretch;">
-<div data-pcard style="zoom:{{ probZoom }};flex:{{ probCardFlex }};width:{{ probCardW }};min-width:0;text-align:left;display:flex;flex-direction:column;gap:13px;padding:18px 16px;border-radius:18px;border:1px solid {{ pA.bd }};background:{{ pA.bg }};color:#FFFFFF;box-shadow:{{ pA.shadow }};transition:background .4s ease,border-color .4s ease,box-shadow .4s ease;">
-        <span style="display:flex;gap:11px;align-items:flex-start;">
-          <span style="flex:none;width:34px;height:34px;border-radius:11px;border:1px solid {{ pA.line }};background:{{ pA.chip }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/globe.svg" alt="" style="height:auto;width:17px;"></span>
-          <span style="font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-0.01em;text-wrap:pretty;">Seus clientes não encontram sua empresa.</span>
-        </span>
-        <span aria-hidden="true" style="flex:1;min-height:176px;border-radius:14px;border:1px solid {{ pA.line }};background:{{ pA.scene }};padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;box-shadow:{{ pA.inner }};">
-          <span style="display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:999px;background:{{ pA.chip }};border:1px solid {{ pA.chipBd }};">
-            <span style="flex:none;position:relative;width:13px;height:13px;"><span style="position:absolute;top:0;left:0;width:9px;height:9px;border-radius:50%;border:1.5px solid {{ pA.fg }};"></span><span style="position:absolute;right:1px;bottom:1px;width:5px;height:1.5px;border-radius:1px;background:{{ pA.fg }};transform:rotate(45deg);"></span></span>
-            <span style="flex:1;min-width:0;font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;">Sua empresa</span>
-            <span style="flex:none;width:1.5px;height:11px;background:{{ pA.fg }};animation:{{ pA.bl }};"></span>
-            <span style="flex:none;font-size:11px;color:{{ pA.dim }};">×</span>
-          </span>
-          <span style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:{{ pA.chip }};border:1px solid {{ pA.chipBd }};animation:{{ pA.a1 }};">
-            <span style="flex:none;width:22px;height:22px;border-radius:7px;border:1px solid {{ pA.line }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/store.svg" alt="" style="height:auto;width:11px;filter:{{ pA.filter }};"></span>
-            <span style="flex:1;min-width:0;">
-              <span style="display:block;font-size:10.5px;font-weight:600;line-height:1.2;">Sua Empresa LTDA</span>
-              <span style="display:block;font-size:9px;line-height:1.3;color:{{ pA.dim }};">Sem site · Poucas informações</span>
-            </span>
-            <span style="flex:none;align-self:flex-start;font-size:7.5px;padding:2px 5px;border-radius:999px;border:1px solid {{ pA.line }};color:{{ pA.dim }};white-space:nowrap;">Não encontrada</span>
-          </span>
-          <span style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:{{ pA.chip }};border:1px solid {{ pA.chipBd }};animation:{{ pA.a2 }};">
-            <span style="flex:none;width:22px;height:22px;border-radius:7px;border:1px solid {{ pA.line }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/store.svg" alt="" style="height:auto;width:11px;filter:{{ pA.filter }};"></span>
-            <span style="flex:1;min-width:0;">
-              <span style="display:block;font-size:10.5px;font-weight:600;line-height:1.2;">Concorrente da região</span>
-              <span style="display:block;font-size:9px;line-height:1.3;color:{{ pA.dim }};">Site profissional · Avaliações (4,8)</span>
-            </span>
-            <img width="24" height="24" src="assets/icons/arrow-up-right.svg" alt="" style="height:auto;flex:none;width:12px;filter:{{ pA.filter }};">
-          </span>
-          <span style="margin-top:auto;padding-top:2px;font-size:9px;line-height:1.3;color:{{ pA.dim }};">Resultado ilustrativo de uma busca local.</span>
-        </span>
-      </div>
-          <div style="flex:1 1 420px;min-width:0;position:relative;border-radius:24px;background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 60%),linear-gradient(160deg,#0D1218 0%,#080B10 55%,#06080B 100%);color:#FFFFFF;border:1px solid rgba(125,211,252,0.14);display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 24px 48px rgba(0,0,0,0.45);">
-            <div style="flex:1 1 280px;min-width:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;">
-              <p class="c3-rotulo-secao" data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
-              <p data-a style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;">{{ ps0.title }}</p>
-              <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;">
-                <sc-for list="{{ ps0.benefits }}" as="bn" hint-placeholder-count="3">
-                  <li data-a style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#D8DEE5;"><span style="width:21px;height:21px;flex:none;border-radius:50%;border:1px solid rgba(34,211,238,0.6);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:12px;"></span>{{ bn }}</li>
-                </sc-for>
-              </ul>
-              <div data-a style="margin-top:auto;padding-top:14px;">
-                <button class="c3-fundo-branco" onClick="{{ ps0.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps0.cta }} <span aria-hidden="true">→</span></button>
+      <div data-hs-inner style="display:flex;gap:{{ hsGap }};padding:4px {{ probPadX }} 8px;width:max-content;align-items:stretch;">
+        <div data-hs-slide style="flex:none;width:{{ probSlideW }};scroll-snap-align:center;display:flex;">
+          <div class="c3-pb">
+            <p class="c3-pb-rot c3-pb-ext" style="grid-column:1;color:#9AA6B2;">Como sua empresa está hoje</p>
+            <p class="c3-pb-rot c3-pb-ext" style="grid-column:3;color:#22D3EE;">Como resolvemos</p>
+            <div class="c3-pb-hoje" data-a>
+              <p class="c3-pb-rot c3-pb-int" style="color:#9AA6B2;">Como sua empresa está hoje</p>
+              <h3 class="c3-pb-t">Sua empresa existe, mas na internet quase ninguém a vê.</h3>
+              <div class="c3-pb-cena" aria-hidden="true">
+                <span class="c3-pb-busca"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="flex:none;"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>sua empresa</span></span>
+                <span class="c3-pb-res"><span>Sua empresa</span><i>sem site</i></span>
+                <span style="font-size:11.5px;line-height:1.4;color:#7F8B97;margin:-4px 0 2px;">Só nome e telefone, sem fotos nem serviços.</span>
+                <span class="c3-pb-res"><span>Concorrente da região</span><i>site profissional</i></span>
+                <span style="font-size:11.5px;line-height:1.4;color:#7F8B97;margin-top:-4px;">Serviços, fotos e WhatsApp num clique.</span>
               </div>
+              <p class="c3-pb-txt">Quem pesquisa encontra só um nome e um telefone, e escolhe a empresa que passa mais confiança.</p>
             </div>
-            <div data-a style="flex:1.15 1 320px;min-width:0;border-left:1px solid rgba(255,255,255,0.08);padding:clamp(16px,2vw,26px);display:flex;align-items:center;">
-              <div style="width:100%;display:flex;flex-direction:column;">
-            <div aria-hidden="true" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">
-              <div style="flex:1 1 280px;min-width:0;position:relative;padding-bottom:16px;">
-                <div style="border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:#0A0A0A;padding:7px 7px 9px;box-shadow:0 24px 40px rgba(0,0,0,0.45);">
-                  <div style="border-radius:7px;overflow:hidden;background:linear-gradient(160deg,#141414 0%,#000000 70%);border:1px solid rgba(255,255,255,0.08);">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.08);">
-                      <span style="display:flex;align-items:center;gap:6px;font-family:Orbitron,sans-serif;font-size:9px;font-weight:700;letter-spacing:0.06em;"><img width="344" height="176" loading="lazy" decoding="async" src="assets/c3-symbol.png" alt="" style="width:auto;height:9px;">CORE 3</span>
-                      <span style="display:flex;align-items:center;gap:9px;font-size:7.5px;color:#D1D1D1;">Início Sobre Serviços Contato<span style="padding:3px 7px;border-radius:999px;background:#22D3EE;color:#02131A;font-weight:600;">Pedir orçamento</span></span>
-                    </div>
-                    <div style="padding:14px 14px 16px;display:flex;flex-direction:column;gap:7px;">
-                      <span style="font-size:7.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#9A9A9A;">Soluções em serviços</span>
-                      <span style="font-size:15px;font-weight:700;line-height:1.18;letter-spacing:-0.01em;max-width:72%;">Soluções completas para o seu negócio.</span>
-                      <span style="font-size:8px;line-height:1.4;color:#D1D1D1;max-width:62%;">Qualidade, agilidade e atendimento de confiança.</span>
-                      <span style="display:flex;gap:7px;margin-top:4px;">
-                        <span style="padding:5px 10px;border-radius:999px;background:#22D3EE;color:#02131A;font-size:8px;font-weight:600;">Pedir orçamento →</span>
-                        <span style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);font-size:8px;">Conhecer serviços</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div style="height:8px;margin:0 -5%;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#3A3A3A,#0E0E0E);border:1px solid rgba(255,255,255,0.12);border-top:0;"></div>
-                <div style="position:absolute;right:-4px;bottom:-6px;width:74px;border-radius:12px;border:1px solid rgba(255,255,255,0.22);background:#0A0A0A;padding:4px;box-shadow:0 18px 30px rgba(0,0,0,0.5);">
-                  <div style="border-radius:9px;overflow:hidden;background:linear-gradient(160deg,#161616,#000000);padding:7px 7px 9px;display:flex;flex-direction:column;gap:5px;">
-                    <span style="align-self:center;width:18px;height:2px;border-radius:2px;background:rgba(255,255,255,0.3);"></span>
-                    <span style="display:flex;align-items:center;justify-content:space-between;font-family:Orbitron,sans-serif;font-size:6px;font-weight:700;"><span style="display:flex;align-items:center;gap:3px;"><img width="344" height="176" loading="lazy" decoding="async" src="assets/c3-symbol.png" alt="" style="width:auto;height:6px;">CORE 3</span><span style="color:#9A9A9A;">≡</span></span>
-                    <span style="font-size:9px;font-weight:700;line-height:1.15;">Soluções completas para o seu negócio.</span>
-                    <span style="margin-top:2px;align-self:flex-start;padding:4px 8px;border-radius:999px;background:#22D3EE;color:#02131A;font-size:6.5px;font-weight:600;">Pedir orçamento →</span>
-                  </div>
-                </div>
+            <span class="c3-pb-seta" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
+            <div class="c3-pb-sol" data-a>
+              <div class="c3-pb-solcol">
+                <p class="c3-pb-rot c3-pb-int" style="color:#22D3EE;">Como resolvemos</p>
+                <h3 class="c3-pb-t">Um site profissional que apresenta o seu trabalho.</h3>
+                <p class="c3-pb-txt" style="color:#D3DAE1;">Criamos sites que mostram sua empresa com clareza, transmitem confiança e facilitam o contato de quem procura seus produtos ou serviços.</p>
+                <ul class="c3-pb-lista">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Mais visibilidade para apresentar sua empresa.</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Mais confiança na primeira impressão.</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Mais facilidade para receber contatos e orçamentos.</span></li>
+                </ul>
               </div>
-              <div style="flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:10px;">
-              <div data-a style="display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);">
-                <span style="flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/send.svg" alt="" style="height:auto;width:14px;filter:invert(1);"></span>
-                <span style="flex:1;min-width:0;"><span style="display:block;font-size:12.5px;font-weight:600;">Pedido de orçamento</span><span style="display:block;font-size:11.5px;color:#D1D1D1;">Novo contato pelo site</span></span>
-                <span style="flex:none;font-size:11px;color:#9A9A9A;white-space:nowrap;">há 2 min</span>
+              <div class="c3-pb-vis" aria-hidden="true">
+                <div style="border-radius:10px 10px 0 0;background:#1A2027;padding:2.2% 2.2% 0;border:1px solid rgba(255,255,255,0.14);border-bottom:0;"><img src="assets/demos/demo-institucional-1440-v1.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" style="display:block;width:100%;height:auto;aspect-ratio:1440/900;border-radius:4px 4px 0 0;background:#E9ECEF;"></div>
+                <div style="height:8px;margin:0 -4%;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#8D9399,#3A4046);"></div>
+                <span class="c3-pb-ok" style="margin-top:14px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg>Pedido de orçamento recebido pelo site</span>
+                <span style="font-size:11.5px;color:#7F8B97;">Exemplo ilustrativo.</span>
               </div>
-              <div data-a style="display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);">
-                <span style="flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/user-round.svg" alt="" style="height:auto;width:14px;filter:invert(1);"></span>
-                <span style="flex:1;min-width:0;"><span style="display:block;font-size:12.5px;font-weight:600;">Contato registrado</span><span style="display:block;font-size:11.5px;color:#D1D1D1;">Cliente: Empresa ABC</span></span>
-                <span style="flex:none;font-size:11px;color:#9A9A9A;white-space:nowrap;">há 2 min</span>
-              </div>
-              <div data-a style="display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);">
-                <span style="flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/check-check.svg" alt="" style="height:auto;width:14px;filter:invert(1);"></span>
-                <span style="flex:1;min-width:0;"><span style="display:block;font-size:12.5px;font-weight:600;">Proposta em andamento</span><span style="display:block;font-size:11.5px;color:#D1D1D1;">Equipe comercial</span></span>
-                <span style="flex:none;font-size:11px;color:#9A9A9A;white-space:nowrap;">há 5 min</span>
-              </div>
-                <span style="font-size:11px;color:#9A9A9A;">Exemplos ilustrativos de site e contatos.</span>
-              </div>
-            </div>
-              </div>
+              <div class="c3-pb-cta"><button class="c3-fundo-branco" onClick="{{ ps0.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps0.cta }} <span aria-hidden="true">→</span></button></div>
             </div>
           </div>
         </div>
-        <div data-hs-slide style="flex:none;width:{{ probSlideW }};scroll-snap-align:center;display:flex;flex-wrap:{{ probWrap }};gap:clamp(12px,1.4vw,20px);align-items:stretch;">
-<div data-pcard style="zoom:{{ probZoom }};flex:{{ probCardFlex }};width:{{ probCardW }};min-width:0;text-align:left;display:flex;flex-direction:column;gap:13px;padding:18px 16px;border-radius:18px;border:1px solid {{ pE.bd }};background:{{ pE.bg }};color:#FFFFFF;box-shadow:{{ pE.shadow }};transition:background .4s ease,border-color .4s ease,box-shadow .4s ease;">
-        <span style="display:flex;gap:11px;align-items:flex-start;">
-          <span style="flex:none;width:34px;height:34px;border-radius:11px;border:1px solid {{ pE.line }};background:{{ pE.chip }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/user-plus.svg" alt="" style="height:auto;width:17px;"></span>
-          <span style="font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-0.01em;text-wrap:pretty;">Seu negócio é bom. Mas onde estão os clientes?</span>
-        </span>
-        <span aria-hidden="true" style="flex:1;min-height:176px;border-radius:14px;border:1px solid {{ pE.line }};background:{{ pE.scene }};padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;box-shadow:{{ pE.inner }};">
-          <span style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span style="font-size:9.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:{{ pE.dim }};">Movimento comercial</span>
-            <span style="font-size:9.5px;color:{{ pE.dim }};">30 dias</span>
-          </span>
-          <span style="display:flex;gap:6px;">
-            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:7px 8px;border-radius:10px;background:{{ pE.chip }};border:1px solid {{ pE.chipBd }};animation:{{ pE.a1 }};">
-              <span style="display:block;font-size:8.5px;line-height:1.2;color:{{ pE.dim }};">Novos contatos</span>
-              <span style="display:flex;align-items:baseline;gap:4px;"><span style="font-family:Orbitron,sans-serif;font-size:15px;font-weight:700;line-height:1;">4</span><span style="font-size:8px;color:{{ pE.dim }};">no mês</span></span>
-            </span>
-            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:7px 8px;border-radius:10px;background:{{ pE.chip }};border:1px solid {{ pE.chipBd }};animation:{{ pE.a2 }};">
-              <span style="display:block;font-size:8.5px;line-height:1.2;color:{{ pE.dim }};">Pedidos de orçamento</span>
-              <span style="display:flex;align-items:baseline;gap:4px;"><span style="font-family:Orbitron,sans-serif;font-size:15px;font-weight:700;line-height:1;">2</span><span style="font-size:8px;color:{{ pE.dim }};">no mês</span></span>
-            </span>
-          </span>
-          <span style="flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:7px 8px;border-radius:10px;background:{{ pE.chip }};border:1px solid {{ pE.chipBd }};">
-            <span style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span style="font-size:9px;font-weight:600;">Procura pelo seu serviço</span><span style="font-size:8.5px;color:{{ pE.dim }};">irregular</span></span>
-            <span style="flex:1;display:flex;align-items:flex-end;gap:3px;min-height:36px;">
-              <span style="flex:1;height:15px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w1 }};"></span>
-              <span style="flex:1;height:7px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w2 }};"></span>
-              <span style="flex:1;height:24px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w3 }};"></span>
-              <span style="flex:1;height:9px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w4 }};"></span>
-              <span style="flex:1;height:5px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w1 }};"></span>
-              <span style="flex:1;height:18px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w2 }};"></span>
-              <span style="flex:1;height:8px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w3 }};"></span>
-              <span style="flex:1;height:13px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w4 }};"></span>
-              <span style="flex:1;height:6px;border-radius:2px 2px 0 0;background:{{ pE.barc }};transform-origin:bottom;animation:{{ pE.w1 }};"></span>
-            </span>
-            <span style="display:flex;align-items:center;gap:5px;font-size:8.5px;color:{{ pE.dim }};"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:{{ pE.dim }};animation:{{ pE.bl }};"></span>Semanas sem novos pedidos</span>
-          </span>
-          <span style="margin-top:auto;padding-top:2px;font-size:9px;line-height:1.3;color:{{ pE.dim }};">Dados ilustrativos de movimento comercial.</span>
-        </span>
-      </div>
-          <div style="flex:1 1 420px;min-width:0;position:relative;border-radius:24px;background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 60%),linear-gradient(160deg,#0D1218 0%,#080B10 55%,#06080B 100%);color:#FFFFFF;border:1px solid rgba(125,211,252,0.14);display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 24px 48px rgba(0,0,0,0.45);">
-            <div style="flex:1 1 280px;min-width:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;">
-              <p class="c3-rotulo-secao" data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
-              <p data-a style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;">{{ ps1.title }}</p>
-              <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;">
-                <sc-for list="{{ ps1.benefits }}" as="bn" hint-placeholder-count="3">
-                  <li data-a style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#D8DEE5;"><span style="width:21px;height:21px;flex:none;border-radius:50%;border:1px solid rgba(34,211,238,0.6);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:12px;"></span>{{ bn }}</li>
-                </sc-for>
-              </ul>
-              <div data-a style="margin-top:auto;padding-top:14px;">
-                <button class="c3-fundo-branco" onClick="{{ ps1.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps1.cta }} <span aria-hidden="true">→</span></button>
+        <div data-hs-slide style="flex:none;width:{{ probSlideW }};scroll-snap-align:center;display:flex;">
+          <div class="c3-pb">
+            <p class="c3-pb-rot c3-pb-ext" style="grid-column:1;color:#9AA6B2;">Como sua empresa está hoje</p>
+            <p class="c3-pb-rot c3-pb-ext" style="grid-column:3;color:#22D3EE;">Como resolvemos</p>
+            <div class="c3-pb-hoje" data-a>
+              <p class="c3-pb-rot c3-pb-int" style="color:#9AA6B2;">Como sua empresa está hoje</p>
+              <h3 class="c3-pb-t">Seu negócio é bom. Mas os clientes não chegam até você.</h3>
+              <div class="c3-pb-cena" aria-hidden="true">
+                <span class="c3-pb-busca"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="flex:none;"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="c3-pb-q"><span>dentista perto de mim</span><span>imobiliária perto de mim</span><span>conserto de ar-condicionado perto de mim</span><span>restaurante perto de mim</span></span></span>
+                <span class="c3-pb-res"><span>Concorrente A</span><i>Patrocinado</i></span>
+                <span class="c3-pb-res"><span>Concorrente B</span><i>Patrocinado</i></span>
+                <span class="c3-pb-res"><span>Concorrente C</span><i>Avaliações</i></span>
+                <span class="c3-pb-res" style="border-top:1px dashed rgba(255,255,255,0.18);padding-top:10px;color:#9AA6B2;"><span>Sua empresa</span><i style="border:1px solid rgba(255,255,255,0.25);border-radius:999px;padding:2px 8px;">não aparece</i></span>
               </div>
+              <p class="c3-pb-txt">Quem procura o que você oferece encontra outras empresas primeiro, e o movimento depende de indicação.</p>
             </div>
-            <div data-a style="flex:1.15 1 320px;min-width:0;border-left:1px solid rgba(255,255,255,0.08);padding:clamp(16px,2vw,26px);display:flex;align-items:center;">
-              <div style="width:100%;display:flex;flex-direction:column;">
-            <div data-a style="border-radius:16px;border:1px solid rgba(255,255,255,0.14);background:rgba(0,0,0,0.6);padding:18px;display:flex;flex-direction:column;gap:12px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><span style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#D1D1D1;">Exemplo de campanha</span><span style="font-size:12px;color:#D1D1D1;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:3px 9px;">Ilustrativo</span></div>
-              <div aria-hidden="true" style="display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-                <span style="display:flex;align-items:center;gap:8px;"><span style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);">Anúncio</span><span style="font-size:11px;color:#9A9A9A;">exemplo de criativo</span></span>
-                <span style="font-size:14px;font-weight:600;line-height:1.3;">Serviços perto de você, com atendimento rápido.</span>
-                <span style="font-size:12px;line-height:1.45;color:#D1D1D1;">Peça seu orçamento e fale com a equipe hoje mesmo.</span>
+            <span class="c3-pb-seta" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
+            <div class="c3-pb-sol" data-a>
+              <div class="c3-pb-solcol">
+                <p class="c3-pb-rot c3-pb-int" style="color:#22D3EE;">Como resolvemos</p>
+                <h3 class="c3-pb-t">Campanhas que levam clientes interessados até você.</h3>
+                <p class="c3-pb-txt" style="color:#D3DAE1;">Criamos e gerenciamos anúncios no Google e no Instagram para quem já procura o que você oferece, e levamos essas pessoas direto para o seu WhatsApp, site ou loja.</p>
+                <ul class="c3-pb-lista">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Anúncios para quem procura o seu serviço na sua região.</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Cada pessoa vai direto para o canal certo.</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Você acompanha quantos contatos cada campanha trouxe.</span></li>
+                </ul>
               </div>
-              <div role="group" aria-label="Destino do anúncio" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
-                <sc-for list="{{ adsDests }}" as="ad" hint-placeholder-count="3">
-                  <button onClick="{{ ad.onClick }}" aria-pressed="{{ ad.pressed }}" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 6px;border-radius:10px;background:{{ ad.bg }};color:{{ ad.fg }};border:1px solid {{ ad.bd }};font-size:12.5px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="{{ ad.icon }}" alt="" style="height:auto;width:15px;filter:{{ ad.filter }};">{{ ad.label }}</button>
-                </sc-for>
+              <div class="c3-pb-vis" aria-hidden="true">
+                <span style="display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;border:1px solid rgba(34,211,238,0.45);background:rgba(255,255,255,0.03);"><span style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#9AA6B2;"><span style="font-weight:700;color:#FFFFFF;">Sua empresa</span>Patrocinado</span><span style="font-size:13px;line-height:1.4;">Atendimento na sua região. Peça um orçamento.</span><span style="align-self:flex-start;padding:6px 12px;border-radius:999px;background:#22D3EE;color:#02131A;font-size:12px;font-weight:600;">Enviar mensagem</span></span>
+                <span class="c3-pb-seta2" style="align-self:center;color:#22D3EE;line-height:1;text-align:center;">↓</span>
+                <span style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);"><span style="align-self:flex-start;max-width:90%;padding:7px 10px;border-radius:12px 12px 12px 3px;background:#1B232A;font-size:12.5px;line-height:1.4;">Vi seu anúncio. Vocês atendem na minha região?</span><span style="align-self:flex-end;max-width:90%;padding:7px 10px;border-radius:12px 12px 3px 12px;background:#0E7490;color:#FFFFFF;font-size:12.5px;line-height:1.4;">Atendemos! Posso te enviar um orçamento?</span></span>
+                <span style="font-size:11.5px;color:#7F8B97;">Exemplo ilustrativo.</span>
               </div>
-              <div aria-live="polite" style="display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);">
-                <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="{{ adsDest.icon }}" alt="" style="height:auto;width:15px;filter:invert(1);"></span>
-                <span style="flex:1;min-width:0;"><span style="display:block;font-size:13px;font-weight:600;">{{ adsDest.t }}</span><span style="display:block;font-size:12px;line-height:1.4;color:#D1D1D1;">{{ adsDest.s }}</span></span>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#D1D1D1;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:14px;">Você acompanha {{ adsDest.m }} ao longo da campanha.</div>
-            </div>
-              </div>
+              <div class="c3-pb-cta"><button class="c3-fundo-branco" onClick="{{ ps1.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps1.cta }} <span aria-hidden="true">→</span></button></div>
             </div>
           </div>
         </div>
-        <div data-hs-slide style="flex:none;width:{{ probSlideW }};scroll-snap-align:center;display:flex;flex-wrap:{{ probWrap }};gap:clamp(12px,1.4vw,20px);align-items:stretch;">
-<div data-pcard style="zoom:{{ probZoom }};flex:{{ probCardFlex }};width:{{ probCardW }};min-width:0;text-align:left;display:flex;flex-direction:column;gap:13px;padding:18px 16px;border-radius:18px;border:1px solid {{ pB.bd }};background:{{ pB.bg }};color:#FFFFFF;box-shadow:{{ pB.shadow }};transition:background .4s ease,border-color .4s ease,box-shadow .4s ease;">
-        <span style="display:flex;gap:11px;align-items:flex-start;">
-          <span style="flex:none;width:34px;height:34px;border-radius:11px;border:1px solid {{ pB.line }};background:{{ pB.chip }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/message-square.svg" alt="" style="height:auto;width:17px;"></span>
-          <span style="font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-0.01em;text-wrap:pretty;">Seu atendimento se perde entre conversas, agenda e papel.</span>
-        </span>
-        <span aria-hidden="true" style="flex:1;min-height:176px;border-radius:14px;border:1px solid {{ pB.line }};background:{{ pB.scene }};padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;box-shadow:{{ pB.inner }};">
-          <span style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span style="font-size:9.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:{{ pB.dim }};">Rotina de hoje</span>
-            <span style="font-size:9.5px;color:{{ pB.dim }};">no improviso</span>
-          </span>
-          <span style="flex:1;display:flex;gap:8px;align-items:stretch;min-height:0;">
-            <span style="flex:none;width:84px;border-radius:12px 12px 10px 10px;border:1px solid {{ pB.line }};background:{{ pB.chip }};padding:7px 6px;display:flex;flex-direction:column;gap:5px;">
-              <span style="align-self:center;width:22px;height:2.5px;border-radius:2px;background:{{ pB.line }};"></span>
-              <span style="align-self:flex-start;max-width:92%;padding:4px 6px;border-radius:8px 8px 8px 2px;border:1px solid {{ pB.chipBd }};font-size:9px;line-height:1.25;animation:{{ pB.a1 }};">Tem orçamento?</span>
-              <span style="align-self:flex-start;max-width:92%;padding:4px 6px;border-radius:8px 8px 8px 2px;border:1px solid {{ pB.chipBd }};font-size:9px;line-height:1.25;animation:{{ pB.a2 }};">Consegue me passar o valor?</span>
-              <span style="margin-top:auto;display:flex;align-items:center;gap:5px;font-size:8.5px;color:{{ pB.dim }};"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:{{ pB.fg }};animation:{{ pB.bl }};"></span>2 sem resposta</span>
-            </span>
-            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;">
-              <span style="transform:rotate(1.4deg);padding:7px 8px;border-radius:9px;background:{{ pB.chip }};border:1px solid {{ pB.chipBd }};display:flex;flex-direction:column;gap:4px;">
-                <span style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:8px;letter-spacing:0.06em;text-transform:uppercase;color:{{ pB.dim }};"><span>Agenda e anotações</span><span style="white-space:nowrap;">14h ?</span></span>
-                <span style="display:flex;align-items:center;gap:6px;font-size:9.5px;animation:{{ pB.a1 }};"><span style="flex:none;width:8px;height:8px;border-radius:2px;border:1px solid {{ pB.line }};"></span>Responder cliente</span>
-                <span style="display:flex;align-items:center;gap:6px;font-size:9.5px;animation:{{ pB.a2 }};"><span style="flex:none;width:8px;height:8px;border-radius:2px;border:1px solid {{ pB.line }};"></span>Montar orçamento</span>
-                <span style="display:flex;align-items:center;gap:6px;font-size:9.5px;animation:{{ pB.a3 }};"><span style="flex:none;width:8px;height:8px;border-radius:2px;border:1px solid {{ pB.line }};"></span>Cadastrar de novo</span>
-              </span>
-              <span style="margin-top:auto;display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:8px;border:1px dashed {{ pB.chipBd }};font-size:9px;color:{{ pB.dim }};"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:{{ pB.dim }};animation:{{ pB.bl }};"></span>Orçamento pendente há 2 dias</span>
-            </span>
-          </span>
-          <span style="font-size:9px;line-height:1.3;color:{{ pB.dim }};">Exemplo ilustrativo de rotina manual.</span>
-        </span>
-      </div>
-          <div style="flex:1 1 420px;min-width:0;position:relative;border-radius:24px;background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 60%),linear-gradient(160deg,#0D1218 0%,#080B10 55%,#06080B 100%);color:#FFFFFF;border:1px solid rgba(125,211,252,0.14);display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 24px 48px rgba(0,0,0,0.45);">
-            <div style="flex:1 1 280px;min-width:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;">
-              <p class="c3-rotulo-secao" data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
-              <p data-a style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;">{{ ps2.title }}</p>
-              <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;">
-                <sc-for list="{{ ps2.benefits }}" as="bn" hint-placeholder-count="3">
-                  <li data-a style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#D8DEE5;"><span style="width:21px;height:21px;flex:none;border-radius:50%;border:1px solid rgba(34,211,238,0.6);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:12px;"></span>{{ bn }}</li>
-                </sc-for>
-              </ul>
-              <div data-a style="margin-top:auto;padding-top:14px;">
-                <button class="c3-fundo-branco" onClick="{{ ps2.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps2.cta }} <span aria-hidden="true">→</span></button>
+        <div data-hs-slide style="flex:none;width:{{ probSlideW }};scroll-snap-align:center;display:flex;">
+          <div class="c3-pb">
+            <p class="c3-pb-rot c3-pb-ext" style="grid-column:1;color:#9AA6B2;">Como sua empresa está hoje</p>
+            <p class="c3-pb-rot c3-pb-ext" style="grid-column:3;color:#22D3EE;">Como resolvemos</p>
+            <div class="c3-pb-hoje" data-a>
+              <p class="c3-pb-rot c3-pb-int" style="color:#9AA6B2;">Como sua empresa está hoje</p>
+              <h3 class="c3-pb-t">Mensagens chegam de todo lado, e algumas ficam sem resposta.</h3>
+              <div class="c3-pb-cena" aria-hidden="true">
+                <span class="c3-pb-msg"><b>WhatsApp</b><span>Orçamento para sexta?</span><i>sem resposta</i></span>
+                <span class="c3-pb-msg"><b>Instagram</b><span>Atendem no sábado?</span><i>sem resposta</i></span>
+                <span class="c3-pb-msg"><b>E-mail</b><span>Pedido em anexo.</span><i>esquecida</i></span>
+                <span class="c3-pb-msg"><b>Telefone</b><span>Ligação perdida.</span><i>sem retorno</i></span>
               </div>
+              <p class="c3-pb-txt">WhatsApp, Instagram, e-mail e telefone misturados. Pedidos se perdem e o cliente procura outra empresa.</p>
             </div>
-            <div data-a style="flex:1.15 1 320px;min-width:0;border-left:1px solid rgba(255,255,255,0.08);padding:clamp(16px,2vw,26px);display:flex;align-items:center;">
-              <div style="width:100%;display:flex;flex-direction:column;">
-            <div aria-hidden="true" data-a style="border-radius:16px;border:1px solid rgba(255,255,255,0.14);background:rgba(0,0,0,0.6);padding:18px;display:flex;flex-direction:column;gap:10px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><span style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#D1D1D1;">Central de atendimento</span><span style="font-size:12px;color:#D1D1D1;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:3px 9px;">Ilustrativo</span></div>
-              <sc-for list="{{ leadRows }}" as="r" hint-placeholder-count="3">
-                <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-                  <span style="width:30px;height:30px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="{{ r.icon }}" alt="" style="height:auto;width:15px;filter:invert(1);"></span>
-                  <span style="flex:1;min-width:0;"><span style="display:block;font-size:13px;font-weight:600;">{{ r.t }}</span><span style="display:block;font-size:12px;color:#D1D1D1;">{{ r.s }}</span></span>
-                  <span style="flex:none;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }};border:1px solid rgba(34,211,238,0.55);">{{ r.tag }}</span>
-                </div>
-              </sc-for>
-              <ol style="list-style:none;margin:0;padding:10px 0 0;border-top:1px solid rgba(255,255,255,0.08);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;">
-                <sc-for list="{{ autoSeq }}" as="q" hint-placeholder-count="4">
-                  <li style="display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;"><span style="width:26px;height:26px;border-radius:50%;border:1px solid rgba(34,211,238,0.6);background:{{ q.bg }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="{{ q.icon }}" alt="" style="height:auto;width:13px;filter:{{ q.filter }};"></span><span style="font-size:11.5px;font-weight:600;line-height:1.25;">{{ q.t }}</span></li>
-                </sc-for>
-              </ol>
-              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#D1D1D1;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:14px;">Cada solicitação e etapa fica registrada, sem papel.</div>
-            </div>
+            <span class="c3-pb-seta" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
+            <div class="c3-pb-sol" data-a>
+              <div class="c3-pb-solcol">
+                <p class="c3-pb-rot c3-pb-int" style="color:#22D3EE;">Como resolvemos</p>
+                <h3 class="c3-pb-t">Atendimento organizado, sem mensagem esquecida.</h3>
+                <p class="c3-pb-txt" style="color:#D3DAE1;">Reunimos os contatos num só fluxo, com histórico e responsáveis, para sua equipe responder rápido e acompanhar cada solicitação.</p>
+                <ul class="c3-pb-lista">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Histórico de conversas e solicitações.</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Cadastros e etapas organizados em fluxos digitais.</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Menos retrabalho e contatos esquecidos.</span></li>
+                </ul>
               </div>
+              <div class="c3-pb-vis" aria-hidden="true">
+                <span style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);"><span style="display:flex;justify-content:space-between;font-size:11.5px;color:#9AA6B2;"><span style="font-weight:700;color:#FFFFFF;">Cliente A</span>WhatsApp</span><span style="align-self:flex-start;max-width:90%;padding:7px 10px;border-radius:12px 12px 12px 3px;background:#1B232A;font-size:12.5px;line-height:1.4;">Quero um orçamento para sexta.</span><span style="align-self:flex-end;max-width:90%;padding:7px 10px;border-radius:12px 12px 3px 12px;background:#0E7490;color:#FFFFFF;font-size:12.5px;line-height:1.4;">Recebido! Envio o orçamento ainda hoje.</span></span>
+                <span class="c3-pb-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg>Mensagem registrada no histórico</span>
+                <span class="c3-pb-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg>Responsável avisado</span>
+                <span class="c3-pb-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg>Retorno agendado para sexta</span>
+                <span style="font-size:11.5px;color:#7F8B97;">Exemplo ilustrativo.</span>
+              </div>
+              <div class="c3-pb-cta"><button class="c3-fundo-branco" onClick="{{ ps2.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps2.cta }} <span aria-hidden="true">→</span></button></div>
             </div>
           </div>
         </div>
-        <div data-hs-slide style="flex:none;width:{{ probSlideW }};scroll-snap-align:center;display:flex;flex-wrap:{{ probWrap }};gap:clamp(12px,1.4vw,20px);align-items:stretch;">
-<div data-pcard style="zoom:{{ probZoom }};flex:{{ probCardFlex }};width:{{ probCardW }};min-width:0;text-align:left;display:flex;flex-direction:column;gap:13px;padding:18px 16px;border-radius:18px;border:1px solid {{ pD.bd }};background:{{ pD.bg }};color:#FFFFFF;box-shadow:{{ pD.shadow }};transition:background .4s ease,border-color .4s ease,box-shadow .4s ease;">
-        <span style="display:flex;gap:11px;align-items:flex-start;">
-          <span style="flex:none;width:34px;height:34px;border-radius:11px;border:1px solid {{ pD.line }};background:{{ pD.chip }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/trending-up.svg" alt="" style="height:auto;width:17px;"></span>
-          <span style="font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-0.01em;text-wrap:pretty;">Você sabe onde estão suas oportunidades e resultados?</span>
-        </span>
-        <span aria-hidden="true" style="flex:1;min-height:176px;border-radius:14px;border:1px solid {{ pD.line }};background:{{ pD.scene }};padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;box-shadow:{{ pD.inner }};">
-          <span style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span style="font-size:9.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:{{ pD.dim }};">Relatório do mês</span>
-            <span style="font-size:9.5px;color:{{ pD.dim }};">incompleto</span>
-          </span>
-          <span style="flex:1;display:flex;gap:8px;align-items:stretch;min-height:0;">
-            <span style="flex:1.5;min-width:0;display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:10px;background:{{ pD.chip }};border:1px solid {{ pD.chipBd }};">
-              <span style="display:flex;justify-content:space-between;gap:6px;font-size:7px;letter-spacing:0.04em;text-transform:uppercase;color:{{ pD.dim }};white-space:nowrap;"><span>Clientes</span><span>Status · valor</span></span>
-              <span style="display:grid;grid-template-columns:minmax(0,1fr) 18px 20px;gap:6px;align-items:center;font-size:9px;animation:{{ pD.a1 }};">
-                <span style="white-space:nowrap;">Cliente A</span>
-                <span style="height:2.5px;border-radius:2px;background:{{ pD.chipBd }};"></span>
-                <span style="height:2.5px;border-radius:2px;background:{{ pD.chipBd }};"></span>
-              </span>
-              <span style="display:grid;grid-template-columns:minmax(0,1fr) 18px 20px;gap:6px;align-items:center;font-size:9px;animation:{{ pD.a2 }};">
-                <span style="white-space:nowrap;">Cliente B</span>
-                <span style="height:2.5px;border-radius:2px;background:{{ pD.chipBd }};"></span>
-                <span style="height:2.5px;border-radius:2px;background:{{ pD.chipBd }};"></span>
-              </span>
-              <span style="display:grid;grid-template-columns:minmax(0,1fr) 18px 20px;gap:6px;align-items:center;font-size:9px;animation:{{ pD.a3 }};">
-                <span style="white-space:nowrap;">Cliente C</span>
-                <span style="height:2.5px;border-radius:2px;background:{{ pD.chipBd }};"></span>
-                <span style="height:2.5px;border-radius:2px;background:{{ pD.chipBd }};"></span>
-              </span>
-            </span>
-            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;background:{{ pD.chip }};border:1px solid {{ pD.chipBd }};">
-              <span style="font-size:9px;font-weight:600;">Vendas no mês</span>
-              <span style="flex:1;display:flex;align-items:flex-end;gap:3px;min-height:0;">
-                <span style="flex:1;height:14px;border-radius:2px 2px 0 0;background:{{ pD.barc }};transform-origin:bottom;animation:{{ pD.g1 }};"></span>
-                <span style="flex:1;height:22px;border-radius:2px 2px 0 0;background:{{ pD.barc }};transform-origin:bottom;animation:{{ pD.g2 }};"></span>
-                <span style="flex:1;height:18px;border-radius:2px 2px 0 0;background:{{ pD.barc }};transform-origin:bottom;animation:{{ pD.g3 }};"></span>
-                <span style="flex:1;height:30px;border-radius:2px 2px 0 0;background:{{ pD.barc }};transform-origin:bottom;animation:{{ pD.g4 }};"></span>
-                <span style="flex:1;height:26px;border-radius:2px 2px 0 0;background:{{ pD.barc }};transform-origin:bottom;animation:{{ pD.g1 }};"></span>
-                <span style="flex:1;height:38px;border-radius:2px 2px 0 0;background:{{ pD.barc }};transform-origin:bottom;animation:{{ pD.g2 }};"></span>
-              </span>
-              <span style="font-size:8.5px;color:{{ pD.dim }};">sem dados completos</span>
-            </span>
-          </span>
-        </span>
-      </div>
-          <div style="flex:1 1 420px;min-width:0;position:relative;border-radius:24px;background:radial-gradient(ellipse 55% 80% at 88% 0%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 60%),linear-gradient(160deg,#0D1218 0%,#080B10 55%,#06080B 100%);color:#FFFFFF;border:1px solid rgba(125,211,252,0.14);display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 24px 48px rgba(0,0,0,0.45);">
-            <div style="flex:1 1 280px;min-width:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;">
-              <p class="c3-rotulo-secao" data-a style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Como a CORE 3 resolve</p>
-              <p data-a style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;">{{ ps3.title }}</p>
-              <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;">
-                <sc-for list="{{ ps3.benefits }}" as="bn" hint-placeholder-count="3">
-                  <li data-a style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#D8DEE5;"><span style="width:21px;height:21px;flex:none;border-radius:50%;border:1px solid rgba(34,211,238,0.6);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:12px;"></span>{{ bn }}</li>
-                </sc-for>
-              </ul>
-              <div data-a style="margin-top:auto;padding-top:14px;">
-                <button class="c3-fundo-branco" onClick="{{ ps3.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps3.cta }} <span aria-hidden="true">→</span></button>
+        <div data-hs-slide style="flex:none;width:{{ probSlideW }};scroll-snap-align:center;display:flex;">
+          <div class="c3-pb">
+            <p class="c3-pb-rot c3-pb-ext" style="grid-column:1;color:#9AA6B2;">Como sua empresa está hoje</p>
+            <p class="c3-pb-rot c3-pb-ext" style="grid-column:3;color:#22D3EE;">Como resolvemos</p>
+            <div class="c3-pb-hoje" data-a>
+              <p class="c3-pb-rot c3-pb-int" style="color:#9AA6B2;">Como sua empresa está hoje</p>
+              <h3 class="c3-pb-t">Planilhas, cadernos e informações espalhadas.</h3>
+              <div class="c3-pb-cena" aria-hidden="true">
+                <span style="display:flex;flex-wrap:wrap;gap:10px;padding:6px 2px;">
+                  <span class="c3-pb-doc" style="transform:rotate(-2.5deg);">vendas_final_v3.xlsx</span>
+                  <span class="c3-pb-doc" style="transform:rotate(2deg);">Caderno de pedidos</span>
+                  <span class="c3-pb-doc" style="transform:rotate(1.5deg);">Estoque em outra planilha</span>
+                  <span class="c3-pb-doc" style="transform:rotate(-2deg);">Contas a pagar no papel</span>
+                  <span class="c3-pb-doc" style="transform:rotate(-1deg);">Clientes no celular de alguém</span>
+                </span>
               </div>
+              <p class="c3-pb-txt">Vendas num lugar, estoque em outro e o financeiro na cabeça de alguém. Decidir vira palpite.</p>
             </div>
-            <div data-a style="flex:1.15 1 320px;min-width:0;border-left:1px solid rgba(255,255,255,0.08);padding:clamp(16px,2vw,26px);display:flex;align-items:center;">
-              <div style="width:100%;display:flex;flex-direction:column;">
-            <div aria-hidden="true" data-a style="border-radius:16px;border:1px solid rgba(255,255,255,0.14);background:rgba(0,0,0,0.6);padding:18px;display:flex;flex-direction:column;gap:10px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><span style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#D1D1D1;">Painel da empresa</span><span style="font-size:12px;color:#D1D1D1;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:3px 9px;">Ilustrativo</span></div>
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08);font-size:13px;font-weight:600;"><span style="display:flex;align-items:center;gap:8px;"><img width="24" height="24" src="assets/icons/layout-dashboard.svg" alt="" style="height:auto;width:15px;filter:invert(1);">Minha Empresa</span><img width="344" height="176" loading="lazy" decoding="async" src="assets/c3-symbol.png" alt="" style="width:auto;height:11px;"></div>
-              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
-                <sc-for list="{{ hubMods }}" as="h" hint-placeholder-count="6">
-                  <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:10px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.03);font-size:12px;font-weight:600;"><span style="position:absolute;right:7px;top:7px;width:5px;height:5px;border-radius:50%;background:#FFFFFF;"></span><img width="24" height="24" src="{{ h.icon }}" alt="" style="height:auto;width:18px;filter:invert(1);">{{ h.label }}</div>
-                </sc-for>
+            <span class="c3-pb-seta" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
+            <div class="c3-pb-sol" data-a>
+              <div class="c3-pb-solcol">
+                <p class="c3-pb-rot c3-pb-int" style="color:#22D3EE;">Como resolvemos</p>
+                <h3 class="c3-pb-t">Sua empresa organizada em um só sistema.</h3>
+                <p class="c3-pb-txt" style="color:#D3DAE1;">Clientes, vendas, compras, estoque e financeiro no mesmo lugar, para acompanhar o que acontece no seu negócio.</p>
+                <ul class="c3-pb-lista">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Informações centralizadas.</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Indicadores mais acessíveis.</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg><span>Mais clareza para tomar decisões.</span></li>
+                </ul>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#D1D1D1;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:14px;">Informações centralizadas em um só lugar.</div>
-            </div>
+              <div class="c3-pb-vis" aria-hidden="true">
+                <span style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#9AA6B2;"><span style="font-weight:700;color:#FFFFFF;letter-spacing:0.04em;">Painel da empresa</span>tudo no mesmo lugar</span>
+                <span style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+                  <span class="c3-pb-mod"><b>Clientes</b><span style="width:72%;"></span></span>
+                  <span class="c3-pb-mod"><b>Vendas</b><span style="width:58%;"></span></span>
+                  <span class="c3-pb-mod"><b>Estoque</b><span style="width:84%;"></span></span>
+                  <span class="c3-pb-mod"><b>Financeiro</b><span style="width:46%;"></span></span>
+                </span>
+                <span class="c3-pb-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12l5 5L20 7"></path></svg>Mesmas informações para toda a equipe</span>
+                <span style="font-size:11.5px;color:#7F8B97;">Exemplo ilustrativo.</span>
               </div>
+              <div class="c3-pb-cta"><button class="c3-fundo-branco" onClick="{{ ps3.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ ps3.cta }} <span aria-hidden="true">→</span></button></div>
             </div>
           </div>
         </div>
       </div>
       </div>
     </div>
+    <div class="c3-pb-cel" aria-hidden="true" style="justify-content:space-between;align-items:center;gap:12px;margin:16px 20px 0;padding:8px 12px;border-radius:999px;background:rgba(3,7,12,0.72);font-size:13px;color:#C7D0DA;"><span>Deslize para o próximo →</span><span style="display:flex;gap:6px;"><sc-for list="{{ probSteps }}" as="t" hint-placeholder-count="4"><span style="height:8px;width:{{ t.dotW }};border-radius:4px;background:{{ t.dotBg }};transition:width .3s ease,background-color .3s ease;"></span></sc-for></span></div>
     <sc-if value="{{ hsArrows }}" hint-placeholder-val="{{ false }}">
       <button data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ probPrev }}" style="position:absolute;left:clamp(8px,1.6vw,28px);top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ probPrevV }};background:rgba(3,7,12,0.72);border:1px solid rgba(34,211,238,0.35);box-shadow:0 8px 20px rgba(0,0,0,0.35);cursor:pointer;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="assets/icons/chevron-left.svg" alt="" style="width:20px;height:20px;filter:invert(1);"></button>
-      <button data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ probNext }}" style="position:absolute;right:clamp(8px,1.6vw,28px);top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ probNextV }};background:rgba(3,7,12,0.72);border:1px solid rgba(34,211,238,0.35);box-shadow:0 8px 20px rgba(0,0,0,0.35);cursor:pointer;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="assets/icons/chevron-right.svg" alt="" style="width:20px;height:20px;filter:invert(1);"></button>
+      <button data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ probNext }}" style="position:absolute;right:{{ hsArrR }};top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ probNextV }};background:rgba(3,7,12,0.72);border:1px solid rgba(34,211,238,0.35);box-shadow:0 8px 20px rgba(0,0,0,0.35);cursor:pointer;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="assets/icons/chevron-right.svg" alt="" style="width:20px;height:20px;filter:invert(1);"></button>
     </sc-if>
     </div>
   </div>
@@ -681,7 +578,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
     <div style="position:relative;z-index:1;width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
       <p class="c3-rotulo-secao" style="margin:0 0 {{ solRotMb }};font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#0E7490;">Nossas soluções</p>
       <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:{{ solH2 }};line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Tudo o que seu negócio precisa para evoluir.</h2>
-      <div role="group" aria-label="Escolher solução" data-sol-abas style="margin-top:{{ solAbasMt }};display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;">
+      <div role="group" aria-label="Escolher solução" data-hs-abas style="margin-top:{{ solAbasMt }};display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;">
         <sc-for list="{{ solSteps }}" as="t" hint-placeholder-count="4">
           <button class="c3-controle" onClick="{{ t.onClick }}" aria-pressed="{{ t.pressed }}" style="display:flex;align-items:baseline;gap:8px;min-height:{{ solAbaH }};padding:{{ solAbaPad }};background:transparent;border:0;border-top:2px solid {{ t.line }};border-radius:0;color:{{ t.fg }};font-size:14px;font-weight:{{ t.fw }};cursor:pointer;white-space:nowrap;text-align:left;"><span style="font-family:Orbitron,sans-serif;font-size:12px;font-weight:700;color:#0E7490;font-variant-numeric:tabular-nums;">{{ t.n }}</span>{{ t.label }}</button>
         </sc-for>
@@ -850,7 +747,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
     <p class="c3-so-cel" aria-hidden="true" style="margin:4px clamp(20px,4vw,48px) 0;font-size:13px;color:#5B636B;">Deslize para o lado para trocar de serviço →</p>
     <sc-if value="{{ hsArrows }}" hint-placeholder-val="{{ false }}">
       <button class="c3-fundo-branco c3-controle" data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ solPrev }}" style="position:absolute;left:clamp(8px,1.6vw,28px);top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ solPrevV }};background:#FFFFFF;border:1px solid rgba(14,116,144,0.45);box-shadow:0 8px 20px rgba(3,7,12,0.12);cursor:pointer;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="assets/icons/chevron-left.svg" alt="" style="width:20px;height:20px;"></button>
-      <button class="c3-fundo-branco c3-controle" data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ solNext }}" style="position:absolute;right:clamp(48px,4vw,64px);top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ solNextV }};background:#FFFFFF;border:1px solid rgba(14,116,144,0.45);box-shadow:0 8px 20px rgba(3,7,12,0.12);cursor:pointer;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="assets/icons/chevron-right.svg" alt="" style="width:20px;height:20px;"></button>
+      <button class="c3-fundo-branco c3-controle" data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ solNext }}" style="position:absolute;right:{{ hsArrR }};top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ solNextV }};background:#FFFFFF;border:1px solid rgba(14,116,144,0.45);box-shadow:0 8px 20px rgba(3,7,12,0.12);cursor:pointer;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="assets/icons/chevron-right.svg" alt="" style="width:20px;height:20px;"></button>
     </sc-if>
     </div>
   </div>

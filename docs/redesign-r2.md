@@ -3,6 +3,75 @@
 Registro curto para retomar o trabalho se a sessão for interrompida. Branch `redesign-r2` (criada de `lancamento-v1`).
 Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/2026; ver `LEIA-ME.md` da pasta). Quando prancha e prompt divergem, vale o prompt.
 
+## ESTADO NA PARADA (09/12/2026, trabalho interrompido para continuar em outro computador)
+**Concluído e enviado (branch `redesign-r2`, PR #6):**
+- **Fase 0, L1:** commits na `lancamento-v1`.
+- **Fase 1:** prévia na Netlify.
+- **Fase 2 e fechamento da R1:** `048766c` e `01690f7`.
+- **Fase 3:** `a93b2f6`, sites-demo e capturas.
+- **Fase 4:** `dc9144e`, Soluções B.
+
+Prévia: https://deploy-preview-6--core3-site-oficial.netlify.app
+
+**Em andamento: Fase 5, Problemas.** Está no commit WIP; o site funciona e mede sem erros. Já feito:
+- Template novo, CSS `.c3-pb*` e limpeza do app.js.
+- 7 ícones e 7 keyframes sem uso removidos.
+- Revisão do impeccable-finish-reviewer aplicada nos itens 1, 2, 3, 4, 6, 7, 9, 10, 11 e 12.
+- Medição final (prob-d):
+  - Cartões alinhados ao título em todas as larguras com pin.
+  - Zoom 1440 1,0; 1366 0,94; 1180 0,84.
+  - Sem cortes e sem erros.
+  - Celular: 971 px a 390 e 996 a 360.
+
+Falta na Fase 5:
+1. Itens do revisor que não foram aplicados (decisão do Gustavo, porque mexem no pin que Problemas divide com Soluções):
+   - **5:** subir o zoom mínimo para 0,9, ou tirar o pin quando o zoom ficaria abaixo disso.
+   - **8:** tirar as setas de cima do trilho entre 820 e 1179 px. Aplicado só o mínimo: a seta direita volta para perto da borda abaixo de 1180, onde não há trilha de pontos.
+2. Olhar os prints finais (`%TEMP%/core3-medicoes/prob-d`; no outro PC, rodar de novo, ver "Como medir" abaixo).
+3. Rodar de novo `CHECK=scripts/checks/salto-problemas.mjs node scripts/medir.mjs salto` e `CHECK=scripts/checks/fase3.mjs node scripts/medir.mjs f3` depois das últimas mudanças. A última execução (11 de 11 corretos; teclado sem problemas) foi antes dos itens do revisor.
+4. Fechar a entrada "Fase 5" abaixo com os números finais. Fazer o commit "Fase 5" e o push.
+
+**Rascunhos da Fase 6 (não aplicados ao site):** em `design/rascunhos-r2/`.
+- `gen_f6.py` gera o template de Operação B (ficha da Marina, quadro Carlos/Ana/Paulo/Lúcia, 79/31/17 com a fonte) e de Segmentos B (tablist com setas, 3 telas por segmento, "Seu segmento não está aqui? Fale com a CLARA"). Substitui do comentário `<!-- 06 OPERAÇÃO CONECTADA -->` até antes de `<!-- 11 DIAGNÓSTICO -->`.
+- `css_f6.css` é o CSS correspondente, para colar no `<style>` do `site/index.html`, depois do bloco de Problemas.
+- Ainda não existe a parte do app.js da Fase 6:
+  - `opStep`/`opPreso`/`opSteps`/`opRec`/`opCols` no `handleScroll`/`renderVals`, no lugar de `flowStep`.
+  - `segments` com `id`/`sel`/`ti`/`n`; `segD0..3`, `segDia`, `segTabId`, `segOri`, `segKey`.
+  - Tirar `FLOW`, `flowNodes`, `flowLinks`, `adsChips`, `cubeSize`, `mBus*`, `benefits` e os `segList*`.
+  - Acrescentar `onkeydown: 'keydown'` ao `HANDLERS` do `site/dc-lite.js`, que hoje não tem.
+
+**Outros arquivos em `design/rascunhos-r2/`:**
+- `checks/prob.mjs`: Problemas, por cartão: tamanho, alinhamento, aba visível, cortes.
+- `checks/prob-cel.mjs`: cartão inteiro no celular.
+- `checks/cls-prob.mjs`: CLS ao trocar de aba.
+- `checks/cls-scroll.mjs`: fonte de cada deslocamento na rolagem rápida.
+- `checks/sol.mjs`, `titulos.mjs`, `larg.mjs`.
+- Runners: `prob-run.mjs`, `cel-run.mjs`, `cls-run.mjs`, `cls-run390.mjs`, `sol-run.mjs`.
+- `gen_prob.py`: gerador de Problemas, **já aplicado. NÃO rodar de novo**, porque apagaria as correções feitas depois.
+
+**Como medir:** na raiz do repositório, `CHECK=design/rascunhos-r2/checks/prob.mjs node design/rascunhos-r2/prob-run.mjs <rotulo>`. Resultados em `%TEMP%/core3-medicoes/<rotulo>/`.
+
+**Problemas abertos:**
+- **CLS a 390 px (~0,11 na rolagem rápida do medir.mjs).** Medido com `cls-scroll.mjs`, o deslocamento NÃO vem de Problemas:
+  - Vem da lista antiga de Operação no celular. O item ativo abre e fecha a legenda ao rolar (botões "Anúncios", "Atendimento", "Vendas" e "Gestão" crescem de ~50 para ~120 px).
+  - Vem também do bloco `#mercado` ("Por que conectar importa").
+  - Trocar de aba em Problemas não gera deslocamento (1440, 390 e 390 com movimento reduzido). A Fase 6 substitui essa lista; medir de novo depois dela.
+- **`scripts/checks/verificacao.mjs`** falha no fluxo da CLARA depois do reload, porque não encontra a caixa de consentimento. Já falhava antes da R2; ver na Fase 8.
+- **Título do FAQ** em 4 linhas a 1440/1280 px. Decisão do Gustavo; ver Pendências.
+- **Perguntas para o Gustavo:**
+  - Os números do painel de Gestão.
+  - A variante de fundo de Soluções (`?fundo=claro` ou `?fundo=grafite`).
+  - Os itens 5 e 8 do revisor da Fase 5.
+
+**Próximo passo exato:** terminar a Fase 5 (itens 2 a 4 acima). Depois, Fase 6:
+1. Rodar `python design/rascunhos-r2/gen_f6.py`.
+2. Colar `css_f6.css`.
+3. Escrever a parte do app.js e o `onkeydown` do dc-lite.
+4. Medir (incluindo o CLS a 390) e passar um revisor.
+5. Fazer o commit "Fase 6" e o push.
+
+Em seguida, Fases 7 e 8, como no prompt original.
+
 ## Fase 0: L1 (09/12/2026)
 - Commits na `lancamento-v1`: `7fe1e10` política provisória, `2b562a4` leads e contatos (inclui A = link alternativo segue o canal), `7e4406c` domínio e SEO (inclui og:image:width/height/alt e JSON-LD sem CNPJ e sem endereço), `9214950` resumo da CLARA a 390 px.
 - Todos os trechos do stage couberam no commit certo; nada precisou ser juntado.
@@ -49,6 +118,16 @@ Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/202
 - Discordância registrada (revisor x prancha 04): o revisor pediu esmaecer os cartões vizinhos do trilho. A prancha mostra os vizinhos opacos, então ficou como a prancha (o esmaecimento continua só em Problemas).
 - Gestão: os números do painel ("+12%", "92%", "R$ 280", "128") já existiam antes da R2 e estão marcados como exemplo. Não mexidos; pergunta no relatório final.
 
+## Fase 5: Problemas (pranchas 02 e 03)
+- Um cartão por problema (Presença, Clientes, Atendimento, Gestão), com os títulos externos "Como sua empresa está hoje" e "Como resolvemos" e uma seta ciano entre os dois lados. O lado "hoje" tem uma cena (busca, mensagens soltas, planilhas); o lado "como resolvemos" tem título, texto, três benefícios, um visual "Exemplo ilustrativo." e o CTA, que abre a CLARA como antes.
+- Clientes: título e resposta do prompt; a busca alterna "dentista / imobiliária / conserto de ar-condicionado / restaurante perto de mim" (CSS, só opacidade e transform, 10 s); com movimento reduzido fica só a primeira. Resultados "Concorrente A/B/C" e "Sua empresa · não aparece"; do lado da solução, anúncio "Sua empresa · Patrocinado" e a conversa "Vi seu anúncio. Vocês atendem na minha região?" / "Atendemos! Posso te enviar um orçamento?".
+- Presença usa a captura da Vértice (Fase 3) no notebook; Atendimento e Gestão, conversa e painel desenhados, sem números.
+- Cabeçalho como a prancha: título à esquerda, abas à direita com uma linha de 2 px de progresso embaixo (saiu a barra larga com "01 / 04"). As abas mantêm o peso da fonte ao trocar (antes a troca de peso mexia a largura e empurrava as vizinhas: CLS 0,13 → 0,07 a 390, igual à Fase 4).
+- Abaixo de 1180 px (sem pin) cada problema vira um cartão só, "hoje" em cima e "como resolvemos" embaixo; de 820 a 1179 px o texto de "hoje" fica ao lado da cena. Abaixo de 820 px: sem lista de benefícios nem linhas de check, cena de Clientes lado a lado (anúncio → conversa), CTA em largura total, "Deslize para o próximo →" com pontos. O próximo cartão espia na borda.
+- Medido: sem erros; nada transborda dos cartões; zoom do trilho 1440×900 1,0, 1366×657 0,90, 1180×600 0,81 (sem corte); 1024 cartões de 596 px; 820 688 px; 390 940 px; 360 964 px. Salto: 11 de 11 cenários corretos. Teclado: os 4 CTAs recebem foco sempre no cartão ativo e visível. Trocar de aba não gera deslocamento (1440, 390, 390 com movimento reduzido).
+- Saiu o código dos cartões antigos (pcard, probHover, ADS_DEST/adsDest, problemSol, probV*, leadRows, autoSeq, hubMods, continueProblem, probCount, probZoom etc.), os keyframes que só eles usavam (c3cyc, c3blink, c3dash, c3inOnce, c3popOnce, c3barOnce, c3wob) e 7 ícones que ficaram sem uso.
+- `scripts/checks/salto-problemas.mjs` lia a barra de progresso de Soluções, que saiu na Fase 4: agora lê a aba marcada quando não há barra.
+
 ## Decisões e suposições
 - "Fundos decorativos dos títulos" = o fundo e a borda das pílulas. Os brilhos radiais das seções não foram mexidos na Fase 2 (a transição B, na Fase 7, trata dos fundos).
 - O tamanho maior dos títulos (prancha 09) foi aplicado já na Fase 2 a todos os h2 de seção. Custo medido no trilho com pin: zoom de Soluções a 1440×900 foi de 0,93 para 0,92; a 1180×600 já estava no mínimo (0,68) antes.
@@ -56,4 +135,7 @@ Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/202
 
 ## Pendências
 - FAQ em 4 linhas a 1440/1280 px com o teto de 44 px (ver Fechamento da R1). Decidir: aceitar, ou dar 360 px à coluna do título (ex.: bases 360/400/220), o que faz as três colunas quebrarem abaixo de ~1281 px em vez de ~1208 px.
+- Arquivos já sem uso antes da R2 (não mexidos): `assets/icons/box.svg`, `check.svg`, `compass.svg`, `social-tiktok.svg`, `assets/hero/hero-mobile.webp`, `hero-ribbons.webp` e os keyframes c3in, c3pop, c3bar, c3drift, c3sweep, c3tw. Rever na Fase 7 (hero) e apagar o que continuar sem uso.
+- A 820 px o cabeçalho do site quebra "CORE 3" e "Fale com a Clara" em duas linhas (já era assim). Ver na Fase 8.
+- CLS a 390 px (0,07–0,11 na rolagem rápida): vem da lista antiga de Operação no celular e do bloco `#mercado` (ver "Estado na parada"); a Fase 6 refaz os dois.
 - `scripts/checks/verificacao.mjs` falha no fluxo da CLARA depois do reload (caixa de consentimento não encontrada). Já falhava em `c5b2dc5`, antes da L1; o `clara.mjs` sozinho passa. Investigar na Fase 8.

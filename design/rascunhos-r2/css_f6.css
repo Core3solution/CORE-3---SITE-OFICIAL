@@ -1,0 +1,88 @@
+/* Operação B (prancha 06): um contato, cinco momentos. Com data-preso="sim" (desktop, tela alta) o bloco fica preso por CSS sticky e a ficha avança uma etapa a cada trecho de rolagem; sem isso, tudo à mostra */
+.c3-op-trilho{position:relative}
+.c3-op-fixo{padding:clamp(52px,6vw,84px) 0 0}
+.c3-op-trilho[data-preso="sim"]{height:calc(100vh - 64px + 200vh)}
+.c3-op-trilho[data-preso="sim"] .c3-op-fixo{position:sticky;top:64px;height:calc(100vh - 64px);padding:0;display:flex;flex-direction:column;justify-content:center}
+.c3-op-grade{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(32px,4.4vw,64px);align-items:start}
+.c3-op-esq{display:flex;flex-direction:column;gap:28px;min-width:0}
+.c3-op-passos{list-style:none;margin:0;padding:0;border-left:1px solid rgba(255,255,255,0.14)}
+.c3-op-passo{margin-left:-1px;padding:10px 0 10px 20px;border-left:2px solid transparent;font-size:16px;line-height:1.4;color:#7B828A;transition:color .3s ease,border-color .3s ease}
+.c3-op-passo[data-on="true"]{color:#FFFFFF;border-left-color:#22D3EE}
+.c3-op-dica{margin:0;font-size:13px;color:#7B828A}
+.c3-op-trilho:not([data-preso="sim"]) .c3-op-dica{display:none}
+.c3-op-painel{min-width:0;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:clamp(20px,2vw,28px);border-radius:24px;background:#0B0F12;border:1px solid rgba(255,255,255,0.10)}
+.c3-op-ficha{display:flex;flex-direction:column;gap:14px;min-width:0}
+.c3-op-linha{list-style:none;margin:0 0 0 6px;padding:0 0 0 14px;border-left:1px solid rgba(34,211,238,0.5);display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.35}
+.c3-op-linha li{display:flex;flex-direction:column;gap:1px;transition:opacity .4s ease}
+.c3-op-linha li>span:first-child{font-size:11px;color:#8B929A}
+.c3-op-linha li[data-st="fut"]{opacity:0.32}
+.c3-op-linha li[data-st="cur"]>span:first-child{color:#22D3EE}
+.c3-op-linha li[data-st="cur"]>span:last-child{color:#FFFFFF;font-weight:600}
+.c3-op-quadro{display:flex;flex-direction:column;gap:12px;min-width:0}
+.c3-op-cols{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;line-height:1.35}
+.c3-op-col{min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#10161A}
+.c3-op-col>span{color:#A3AAB1}.c3-op-col>span[data-on="true"]{color:#22D3EE}
+.c3-op-card{padding:10px;border-radius:10px;background:#1A2126;border:1px solid transparent}
+.c3-op-card[data-m="true"]{background:#0E2A33;border-color:#22D3EE;color:#FFFFFF;animation:c3rise .45s cubic-bezier(.23,1,.32,1) both}
+.c3-op-mercado{display:grid;grid-template-columns:minmax(0,300px) repeat(3,minmax(0,1fr));gap:32px;align-items:start;margin-top:clamp(40px,5vw,56px);padding-top:32px;border-top:1px solid rgba(255,255,255,0.10)}
+@media (max-width:1023px){
+  .c3-op-grade{grid-template-columns:1fr}
+  .c3-op-mercado{grid-template-columns:repeat(3,minmax(0,1fr))}.c3-op-mercado>p{grid-column:1/-1}
+}
+@media (max-width:819px){
+  .c3-op-painel{grid-template-columns:1fr;padding:20px}
+  .c3-op-cols{gap:6px;font-size:11.5px}.c3-op-col{padding:8px}.c3-op-card{padding:8px}
+  .c3-op-mercado{grid-template-columns:1fr;gap:22px}
+}
+/* Segmentos B (prancha 07): lista tipográfica (tablist) e "um dia na/no ..." com três telas */
+.c3-sg{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(32px,4.4vw,64px);align-items:start}
+.c3-sg-esq{display:flex;flex-direction:column;gap:36px;min-width:0}
+.c3-sg-lista{display:flex;flex-direction:column}
+.c3-sg-tab{width:100%;display:flex;gap:16px;align-items:baseline;padding:16px 0;background:transparent;border:0;border-top:1px solid #DDE1E4;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(20px,1.9vw,26px);line-height:1.15;color:#6B7178;text-align:left;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.c3-sg-tab:last-child{border-bottom:1px solid #DDE1E4}
+.c3-sg-tab>span{flex:none;font-size:14px}
+.c3-sg-tab[aria-selected="true"]{color:#0A0A0A;border-top-color:#0A0A0A}
+.c3-sg-tab[aria-selected="true"]>span{color:#0E7490}
+@media (hover:hover) and (pointer:fine){.c3-sg-tab:hover{color:#0A0A0A}}
+.c3-sg-outro{align-self:flex-start;padding:10px 0;background:none;border:0;font-size:15px;font-weight:600;color:#0E7490;text-align:left;cursor:pointer}
+.c3-sg-painel{min-width:0;display:flex;flex-direction:column;gap:22px;padding:clamp(22px,2.6vw,36px);border-radius:28px;background:#06090B;color:#FFFFFF}
+.c3-sg-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px 24px}
+.c3-sg-cta{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.c3-sg-dia{flex-direction:column;gap:14px;min-width:0}
+.c3-sg-telas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.c3-sg-tela{margin:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.c3-sg-tela figcaption{font-size:14px;font-weight:700;line-height:1.3}
+.c3-sg-mock{height:290px;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;font-size:12px;line-height:1.35;overflow:hidden}
+.c3-sg-claro{background:#F4F5F6;color:#111111}
+.c3-sg-chat{background:#0F1A16}
+.c3-sg-escuro{background:#11171B}
+.c3-sg-marca{font-size:9px;letter-spacing:0.12em;text-transform:uppercase}
+.c3-sg-h{font-size:16px;line-height:1.15}
+.c3-sg-g3,.c3-sg-g2{display:grid;gap:6px;font-size:11px}.c3-sg-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.c3-sg-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3-sg-g3>span,.c3-sg-g2>span{padding:6px;border:1px solid #CCD2D7;border-radius:8px;text-align:center}
+.c3-sg-g3>[data-on]{background:#111111;border-color:#111111;color:#FFFFFF}.c3-sg-g2>[data-on]{background:#22D3EE;border-color:#22D3EE;color:#02131A}
+.c3-sg-btn{margin-top:auto;padding:8px;border-radius:999px;background:#111111;color:#FFFFFF;text-align:center}
+.c3-sg-bl,.c3-sg-br{max-width:88%;padding:8px;border-radius:10px}.c3-sg-bl{align-self:flex-start;background:#1F2C27}.c3-sg-br{align-self:flex-end;background:#0E7490}
+.c3-sg-selo{margin-top:auto;padding:7px;border:1px solid rgba(34,211,238,0.5);border-radius:8px;color:#22D3EE;text-align:center}
+.c3-sg-av{width:34px;height:34px;flex:none;border-radius:50%;background:#1A2126;display:flex;align-items:center;justify-content:center;font-weight:700}
+.c3-sg-row{padding:8px;border-radius:8px;background:#1A2126}
+.c3-sg-st{display:flex;justify-content:space-between;align-items:center;gap:8px}.c3-sg-st i{font-style:normal;font-size:11px;color:#A3AAB1;white-space:nowrap}.c3-sg-st i[data-on]{color:#22D3EE}
+.c3-sg-ok::before{content:"\2713\00a0";color:#22D3EE}
+.c3-sg-im{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.3}.c3-sg-im i{flex:none;width:48px;height:36px;border-radius:6px;background:#C9D4DC}
+.c3-sg-prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:11px}.c3-sg-prod>span{display:flex;flex-direction:column;gap:4px}.c3-sg-prod i{height:42px;border-radius:6px;background:#E2D9CC}
+.c3-sg-campo{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1px solid #CCD2D7;border-radius:8px;background:#FFFFFF}.c3-sg-campo i{font-style:normal;font-size:10px;color:#5B636B}
+.c3-sg-nota{margin:0;font-size:12px;color:#8B929A}
+@media (max-width:1023px){
+  .c3-sg{grid-template-columns:1fr}
+  .c3-sg-esq{gap:22px}
+  .c3-sg-lista{flex-direction:row;gap:22px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .c3-sg-tab{width:auto;flex:none;white-space:nowrap;padding:10px 0;border-top:0;border-bottom:2px solid transparent;font-size:18px}
+  .c3-sg-tab:last-child{border-bottom:2px solid transparent}
+  .c3-sg-tab[aria-selected="true"]{border-bottom-color:#0A0A0A}
+}
+@media (max-width:819px){
+  .c3-sg-telas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -22px;padding:0 22px;scroll-padding:0 22px}
+  .c3-sg-tela{flex:0 0 78%;scroll-snap-align:start}
+  .c3-sg-mock{height:270px}
+  .c3-sg-cta{width:100%;justify-content:center}
+}

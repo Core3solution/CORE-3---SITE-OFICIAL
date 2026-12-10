@@ -9,7 +9,10 @@ export default async (p, { width, sleep }) => {
   if (!pinned) return { width, pinned: false, nota: 'sem pin nesta largura: trilho com deslize lateral nativo, nada a medir' };
   await ev(`
     window.__st = id => (window.ScrollTrigger.getAll().find(t => t.trigger && t.trigger.id === id && t.vars && t.vars.snap) || null);
-    window.__idx = id => { const b = document.querySelector('#' + id + ' [data-hs-bar]'); const m = /scaleX\\(([\\d.]+)\\)/.exec(b.style.transform); const n = document.querySelectorAll('#' + id + ' [data-hs-slide]').length; return Math.round(parseFloat(m[1]) * n) - 1; };
+    window.__idx = id => { const b = document.querySelector('#' + id + ' [data-hs-bar]');
+      /* Soluções (R2) não tem mais barra: o cartão exibido é a aba marcada */
+      if (!b) return [...document.querySelectorAll('#' + id + ' [role=group] button')].findIndex(x => x.getAttribute('aria-pressed') === 'true');
+      const m =/scaleX\\(([\\d.]+)\\)/.exec(b.style.transform); const n = document.querySelectorAll('#' + id + ' [data-hs-slide]').length; return Math.round(parseFloat(m[1]) * n) - 1; };
     window.__rec = []; window.__on = false;
     (function loop() { if (window.__on) { const id = window.__id, t = __st(id); window.__rec.push([Math.round(performance.now()), Math.round(scrollY), t ? +t.progress.toFixed(4) : null, __idx(id)]); } requestAnimationFrame(loop); })();
   `);

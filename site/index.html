@@ -399,6 +399,10 @@ html{scrollbar-color:#1E3A4A #03070C}
 @media (hover:none) and (pointer:coarse){footer ul{gap:0 !important}footer ul a{display:block;padding:14px 0}}
 /* sem o flash azul padrão no toque (o :active acima já dá retorno) e sem atraso de toque duplo */
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Mobile M0 (só abaixo de 820 px): o fio das divisas fica 40 px antes da margem no desktop; no celular a margem é de 20 px e ele
+   colava no texto e passava por cima dos trilhos. Sai o fio, fica o degradê da divisa. O WhatsApp do hero (32 px) ganha área de
+   toque de 44 px sem mudar o visual (há 20 px livres acima e abaixo dele). */
+@media (max-width:819.98px){.c3-fio{display:none}.c3-h-wa{position:relative}.c3-h-wa::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}}
 /* toque longo num controle não seleciona o rótulo (texto de conteúdo continua selecionável) */
 button{-webkit-user-select:none;user-select:none}
 /* foco visível: escuro sobre fundo branco (ciano dá ~1,8:1) e espessura constante dentro do zoom de Soluções */

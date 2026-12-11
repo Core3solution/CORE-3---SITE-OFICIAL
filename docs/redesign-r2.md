@@ -25,6 +25,25 @@ Prévia: https://deploy-preview-6--core3-site-oficial.netlify.app (atualiza sozi
 - No servidor local o envio da CLARA dá 501 (o servidor não aceita POST); o envio real é pelo Netlify Forms. Não é erro do site.
 - `design/rascunhos-r2/gen_prob.py`, `gen_f6.py` e `gen_hero.py` já foram aplicados: **não rodar de novo**, apagariam as correções posteriores.
 
+## MOBILE: redesenho abaixo de 820 px (a partir de 10/12/2026)
+Regras: toda mudança fica em `@media (max-width: 819.98px)` ou no ramo `isMobile` do app.js; o desktop (>= 820 px) não muda. Prints em `design/referencias-mobile/prints/`.
+
+### Mobile M0: bugs objetivos (sem redesenho)
+- **Bug 6, retângulo preto com o planeta (causa encontrada).** O `setupWorld` pegava a primeira imagem `hero-horizon` do `#inicio`. No desktop é o `#c3horizon` (a faixa); no celular, desde a Fase 7, passou a ser a arte do mini-site da CORE 3 dentro do notebook (104×59 px, fundo preto, sem `screen`). O código clonava essa arte e a prendia como camada fixa da página: era o retângulo. Ao mesmo tempo, o "mundo" do celular deixou de funcionar e a arte sumia do mini-site.
+  - Correção: o planeta é escolhido pelo nome (`#c3horizon` no desktop, `img[data-mundo]` no celular).
+  - Medido (emulação de iPhone 13: 390×844, DPR 3, UA do Safari iOS): a camada fixa passou de 104 px sem blend para a faixa de 390 px com `screen`; a arte do mini-site volta a aparecer.
+  - O Chromium pinta a camada atrás dos cartões. O Safari a mostrou por cima dos títulos, e isso não se reproduz no Chromium: **confirmar no iPhone**.
+  - Prints: `m0-planeta-antes-depois.webp` (camada destacada em vermelho só para o diagnóstico) e `m0-mundo-problemas-antes-depois.webp`.
+- **Bug 7, fio e traços na borda.**
+  - O fio fica 40 px antes da margem no desktop; no celular a margem é de 20 px. Ele ficava a 8 px da borda, com o ponto e o halo até 19,5 px (colado no texto), e passava por cima dos trilhos e do logo do rodapé. Abaixo de 820 px o fio sai e fica o degradê da divisa. Print: `m0-fio-antes-depois.webp`.
+  - Os traços verticais medidos na borda direita são as bordas dos cartões seguintes dos carrosséis (Problemas, Soluções), cortados com texto truncado, e a fileira de abas cortada a seco. Isso é o item 4 do diagnóstico (carrossel) e se resolve na M2, com o cartão na largura inteira. Não mexido no M0.
+- **Bug 9, alvos de toque.**
+  - A regra da Fase 3 (`::after` invisível de 44 px, `index.html:396-397`) já dava 44 px às opções da CLARA, "← Voltar", abas, Instagram, WhatsApp e "Política". Os links empilhados do rodapé ganham 44 px no toque desde a regra `(hover:none) and (pointer:coarse)`.
+  - Medido por teste de toque ponto a ponto (`elementFromPoint`): 25 de 27 controles com 44 px efetivos. O único abaixo de verdade era o WhatsApp do hero (32 px), que ganhou o mesmo `::after` (há 20 px livres acima e abaixo). Depois: 26 de 27; o restante ("Clientes" de Gestão) estava fora da tela no trilho e tem o mesmo CSS dos irmãos, que passam.
+- **Desktop sem mudança:** comparado com o `156ff5f`. Mesmos 1036 (1440) e 1006 (1024) elementos, com a mesma posição e estilo; as únicas diferenças de 1 px estão dentro de animações em andamento do hero. O "mundo" do desktop tem o mesmo estilo nas duas versões. Os prints ao pixel com movimento reduzido variam tanto entre duas rodadas do próprio `156ff5f` quanto entre `156ff5f` e M0.
+- `verificacao.mjs` a 390, 360 e 1440: menu, Tab, CLARA de ponta a ponta, sem estouro, sem exceções; o único erro é o 501 do POST no servidor local.
+- **Decisão sem o usuário:** tirar o fio no celular (reversível). Descartado: manter e mover (não há margem livre de 40 px a 390). A prancha da M1 pode propor um fio próprio do celular.
+
 ## Fase 0: L1 (09/12/2026)
 - Commits na `lancamento-v1`: `7fe1e10` política provisória, `2b562a4` leads e contatos (inclui A = link alternativo segue o canal), `7e4406c` domínio e SEO (inclui og:image:width/height/alt e JSON-LD sem CNPJ e sem endereço), `9214950` resumo da CLARA a 390 px.
 - Todos os trechos do stage couberam no commit certo; nada precisou ser juntado.

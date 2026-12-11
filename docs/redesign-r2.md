@@ -3,74 +3,27 @@
 Registro curto para retomar o trabalho se a sessão for interrompida. Branch `redesign-r2` (criada de `lancamento-v1`).
 Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/2026; ver `LEIA-ME.md` da pasta). Quando prancha e prompt divergem, vale o prompt.
 
-## ESTADO NA PARADA (09/12/2026, trabalho interrompido para continuar em outro computador)
-**Concluído e enviado (branch `redesign-r2`, PR #6):**
-- **Fase 0, L1:** commits na `lancamento-v1`.
-- **Fase 1:** prévia na Netlify.
-- **Fase 2 e fechamento da R1:** `048766c` e `01690f7`.
-- **Fase 3:** `a93b2f6`, sites-demo e capturas.
-- **Fase 4:** `dc9144e`, Soluções B.
+## ESTADO NA PARADA (10/12/2026, fim da retomada autônoma: Fases 5 a 8 concluídas)
+**Tudo na branch `redesign-r2` (PR #6), com push. Nada foi mesclado; `main` e `lancamento-v1` intocadas.**
+- Fase 5 `cf82bc6`: Problemas fechada (pin só com altura >= 700 px; setas só a partir de 1180 px).
+- Fase 6 `85fe28c`: Operação B e Segmentos B.
+- Fase 7 `265a96c`: Hero A (ecossistema da própria CORE 3) e Transição B (fio ciano nas divisas).
+- Fase 8 (commit "Fase 8: …"): revisão final, `verificacao.mjs` corrigido, CLS da CLARA, cabeçalho a 820 px e proposta do DESIGN.md em `docs/proposta-design-md-r2.md` (não aplicada).
 
-Prévia: https://deploy-preview-6--core3-site-oficial.netlify.app
+Prévia: https://deploy-preview-6--core3-site-oficial.netlify.app (atualiza sozinha com o push).
 
-**Em andamento: Fase 5, Problemas.** Está no commit WIP; o site funciona e mede sem erros. Já feito:
-- Template novo, CSS `.c3-pb*` e limpeza do app.js.
-- 7 ícones e 7 keyframes sem uso removidos.
-- Revisão do impeccable-finish-reviewer aplicada nos itens 1, 2, 3, 4, 6, 7, 9, 10, 11 e 12.
-- Medição final (prob-d):
-  - Cartões alinhados ao título em todas as larguras com pin.
-  - Zoom 1440 1,0; 1366 0,94; 1180 0,84.
-  - Sem cortes e sem erros.
-  - Celular: 971 px a 390 e 996 a 360.
+**Próximo passo, do Gustavo:**
+1. Abrir a prévia no celular de verdade e no desktop.
+2. Responder as Pendências (fim deste arquivo) e as "Decisões tomadas sem o usuário".
+3. Aprovar ou não a proposta do DESIGN.md.
+4. Só então decidir o merge (nenhum merge foi feito).
 
-Falta na Fase 5:
-1. Itens do revisor que não foram aplicados (decisão do Gustavo, porque mexem no pin que Problemas divide com Soluções):
-   - **5:** subir o zoom mínimo para 0,9, ou tirar o pin quando o zoom ficaria abaixo disso.
-   - **8:** tirar as setas de cima do trilho entre 820 e 1179 px. Aplicado só o mínimo: a seta direita volta para perto da borda abaixo de 1180, onde não há trilha de pontos.
-2. Olhar os prints finais (`%TEMP%/core3-medicoes/prob-d`; no outro PC, rodar de novo, ver "Como medir" abaixo).
-3. Rodar de novo `CHECK=scripts/checks/salto-problemas.mjs node scripts/medir.mjs salto` e `CHECK=scripts/checks/fase3.mjs node scripts/medir.mjs f3` depois das últimas mudanças. A última execução (11 de 11 corretos; teclado sem problemas) foi antes dos itens do revisor.
-4. Fechar a entrada "Fase 5" abaixo com os números finais. Fazer o commit "Fase 5" e o push.
-
-**Rascunhos da Fase 6 (não aplicados ao site):** em `design/rascunhos-r2/`.
-- `gen_f6.py` gera o template de Operação B (ficha da Marina, quadro Carlos/Ana/Paulo/Lúcia, 79/31/17 com a fonte) e de Segmentos B (tablist com setas, 3 telas por segmento, "Seu segmento não está aqui? Fale com a CLARA"). Substitui do comentário `<!-- 06 OPERAÇÃO CONECTADA -->` até antes de `<!-- 11 DIAGNÓSTICO -->`.
-- `css_f6.css` é o CSS correspondente, para colar no `<style>` do `site/index.html`, depois do bloco de Problemas.
-- Ainda não existe a parte do app.js da Fase 6:
-  - `opStep`/`opPreso`/`opSteps`/`opRec`/`opCols` no `handleScroll`/`renderVals`, no lugar de `flowStep`.
-  - `segments` com `id`/`sel`/`ti`/`n`; `segD0..3`, `segDia`, `segTabId`, `segOri`, `segKey`.
-  - Tirar `FLOW`, `flowNodes`, `flowLinks`, `adsChips`, `cubeSize`, `mBus*`, `benefits` e os `segList*`.
-  - Acrescentar `onkeydown: 'keydown'` ao `HANDLERS` do `site/dc-lite.js`, que hoje não tem.
-
-**Outros arquivos em `design/rascunhos-r2/`:**
-- `checks/prob.mjs`: Problemas, por cartão: tamanho, alinhamento, aba visível, cortes.
-- `checks/prob-cel.mjs`: cartão inteiro no celular.
-- `checks/cls-prob.mjs`: CLS ao trocar de aba.
-- `checks/cls-scroll.mjs`: fonte de cada deslocamento na rolagem rápida.
-- `checks/sol.mjs`, `titulos.mjs`, `larg.mjs`.
-- Runners: `prob-run.mjs`, `cel-run.mjs`, `cls-run.mjs`, `cls-run390.mjs`, `sol-run.mjs`.
-- `gen_prob.py`: gerador de Problemas, **já aplicado. NÃO rodar de novo**, porque apagaria as correções feitas depois.
-
-**Como medir:** na raiz do repositório, `CHECK=design/rascunhos-r2/checks/prob.mjs node design/rascunhos-r2/prob-run.mjs <rotulo>`. Resultados em `%TEMP%/core3-medicoes/<rotulo>/`.
-
-**Problemas abertos:**
-- **CLS a 390 px (~0,11 na rolagem rápida do medir.mjs).** Medido com `cls-scroll.mjs`, o deslocamento NÃO vem de Problemas:
-  - Vem da lista antiga de Operação no celular. O item ativo abre e fecha a legenda ao rolar (botões "Anúncios", "Atendimento", "Vendas" e "Gestão" crescem de ~50 para ~120 px).
-  - Vem também do bloco `#mercado` ("Por que conectar importa").
-  - Trocar de aba em Problemas não gera deslocamento (1440, 390 e 390 com movimento reduzido). A Fase 6 substitui essa lista; medir de novo depois dela.
-- **`scripts/checks/verificacao.mjs`** falha no fluxo da CLARA depois do reload, porque não encontra a caixa de consentimento. Já falhava antes da R2; ver na Fase 8.
-- **Título do FAQ** em 4 linhas a 1440/1280 px. Decisão do Gustavo; ver Pendências.
-- **Perguntas para o Gustavo:**
-  - Os números do painel de Gestão.
-  - A variante de fundo de Soluções (`?fundo=claro` ou `?fundo=grafite`).
-  - Os itens 5 e 8 do revisor da Fase 5.
-
-**Próximo passo exato:** terminar a Fase 5 (itens 2 a 4 acima). Depois, Fase 6:
-1. Rodar `python design/rascunhos-r2/gen_f6.py`.
-2. Colar `css_f6.css`.
-3. Escrever a parte do app.js e o `onkeydown` do dc-lite.
-4. Medir (incluindo o CLS a 390) e passar um revisor.
-5. Fazer o commit "Fase 6" e o push.
-
-Em seguida, Fases 7 e 8, como no prompt original.
+**Como medir** (na raiz do repositório; nada a instalar):
+- `CHECK=<check.mjs> node design/rascunhos-r2/par.mjs <rotulo> [larguras]` roda um Chrome e um servidor por largura em paralelo (1440, 1366, 1180, 1024, 820, 390 e 360, ou `LxA`; `OFF=20` para rodar dois de uma vez; `REDUCE=1` para movimento reduzido). Saída em `%TEMP%/core3-medicoes/<rotulo>/`.
+- Verificação completa (menu, Tab, CLARA depois do reload): `CHECK=scripts/checks/verificacao.mjs`.
+- Checks das fases em `design/rascunhos-r2/checks/` (`f6.mjs`, `f7.mjs`, `f7-quadros.mjs`, `f8-cab.mjs`, `prob.mjs` etc.).
+- No servidor local o envio da CLARA dá 501 (o servidor não aceita POST); o envio real é pelo Netlify Forms. Não é erro do site.
+- `design/rascunhos-r2/gen_prob.py`, `gen_f6.py` e `gen_hero.py` já foram aplicados: **não rodar de novo**, apagariam as correções posteriores.
 
 ## Fase 0: L1 (09/12/2026)
 - Commits na `lancamento-v1`: `7fe1e10` política provisória, `2b562a4` leads e contatos (inclui A = link alternativo segue o canal), `7e4406c` domínio e SEO (inclui og:image:width/height/alt e JSON-LD sem CNPJ e sem endereço), `9214950` resumo da CLARA a 390 px.
@@ -216,6 +169,33 @@ Em seguida, Fases 7 e 8, como no prompt original.
   - CLS 1440 0,003, 1366 0,021, 1180 0,003, 1024 0,022, 820 0,017, 390 0,018, 360 0,039 (o maior é o painel da CLARA, ver Fase 8);
   - 6 divisas e fio correto em todas.
 
+## Fase 8: revisão final (10/12/2026)
+- **`verificacao.mjs` (falhava a 390 depois do reload):** a causa estava no `scripts/checks/clara.mjs`, não no site. Ele clicava na primeira opção 1,8 s depois do `scrollIntoView`, mas as opções só aparecem depois da rolagem suave e da "digitação" da CLARA. Agora espera a opção ficar visível (até 6 s). Passa nas 7 larguras.
+- **CLS do painel da CLARA:** as opções da etapa ficam montadas e invisíveis (`visibility:hidden`) enquanto a CLARA digita. Antes saíam da página (`display:none`), e o painel crescia de 81 para 368 px 1,3 s depois, sem toque do usuário (0,13–0,17 no celular quando acontecia). Agora o painel já tem a altura final.
+  - As opções têm a opacidade zerada antes de aparecer (`chatOptsPrep`), sem clarão de um quadro (achado da revisão de movimento; medido quadro a quadro a 1440 e 390).
+  - A primeira digitação também rola a conversa até a pergunta (achado da revisão de acabamento: a 390 a pergunta ficava abaixo da área visível).
+- **Cabeçalho de 820 a 899 px:** a marca e o botão não quebram mais (`nowrap`). Os espaços ficam menores só nessa faixa, para tudo caber dentro da margem (a 820 o botão termina em 787 = 820 − 33 de margem). Acima de 899, nada muda.
+- **Revisão de acabamento (Opus), aplicada:**
+  - "Role para explorar" escondido abaixo de 1180 px (caía sobre o quadro do CRM a 820); foco com cantos arredondados;
+  - anel de foco inteiro nas abas de Soluções e nas opções da CLARA (antes cortado pela rolagem do contêiner);
+  - lista ao lado da foto da CLARA com `text-wrap:balance` (sem palavra sozinha na linha);
+  - selo "CLARA · CORE 3" numa linha só no celular;
+  - topo do FAQ igual ao do Diagnóstico (`clamp(52px,6vw,88px)`; era cerca de 12% menor);
+  - link "Seu segmento não está aqui?" sublinhado, como na prancha 07.
+- **Revisão de acabamento, não aplicada (pendência, decisão do Gustavo):**
+  - tirar os rótulos de seção em caixa alta, que a prancha 09 não tem;
+  - máscara no fim do trilho, embaixo dos pontos de navegação fixos (a 1440 eles ficam sobre a borda do cartão seguinte);
+  - opções da CLARA e "← Voltar" com 44 px no celular (hoje 40) e links do rodapé com mais área (hoje 16 px de altura e 25 de passo). Passam no mínimo de 24 px do WCAG 2.5.8;
+  - coluna do título do FAQ (já estava pendente).
+  - Também, item da Soluções desktop: na prancha 04 o CTA fica no canto superior direito do cartão; no site fica embaixo da lista. Não confirmado se foi adaptação; fica para revisão.
+- **Revisão de movimento (Opus):** sem quadros da página inteira não deu veredito geral (Hero e fio já foram revisados com quadros na Fase 7). Aplicado o único achado concreto (clarão da CLARA). Pendente: a animação da busca de Problemas (`c3q4`, 10 s infinita, só opacidade e transform) continua rodando fora da tela; pausar por IntersectionObserver como no hero.
+- **Proposta do DESIGN.md:** `docs/proposta-design-md-r2.md`, **não aplicada**. Diff seção por seção contra o DESIGN.md atual: linhas 24, 29, 35, 37 e 39 desatualizadas, pontos de quebra, pin, Operação, fio e Segmentos. Lista o que não entra por estar pendente.
+- **Medido (`verificacao.mjs`, 7 larguras, depois de todas as correções):**
+  - sem exceções nem falhas de rede; o único erro de console é o 501 do POST no servidor local;
+  - sem estouro horizontal; 0 elementos invisíveis depois de rolar;
+  - menu do celular, Tab e o fluxo inteiro da CLARA depois do reload passam;
+  - CLS: 1440 0,003; 1366 0,007; 1180 0,004; 1024 0,006; 820 0,002; 390 0,019; 360 0,014 (antes da Fase 8, 390 chegava a 0,13–0,17 quando o painel da CLARA crescia na tela).
+
 ## DECISÕES TOMADAS SEM O USUÁRIO
 (Modo autônomo, 10/12/2026. Em cada uma, a opção conservadora, a descartada e o motivo.)
 - **Fase 5, zoom de Soluções em telas de 1280–1366 px com altura de 768–800 px:** a varredura mostra zoom 0,78 a 1366×768 e 0,83 a 1280×800 (o modo compacto só vale abaixo de 760 px). **Mantido como está.** Descartado: estender o modo compacto até 800 px de altura. Motivo: a decisão aprovada só fala da altura abaixo de 700 px, e mudar o modo compacto mexe no visual de Soluções. Fica como pendência.
@@ -229,6 +209,9 @@ Em seguida, Fases 7 e 8, como no prompt original.
 - **Fase 7, faixa do planeta no celular:** mantida no fim do hero. Descartado: o rascunho sem ela, que desligava o "mundo" no celular (funcionalidade existente).
 - **Fase 7, eyebrow do hero:** sai do hero, como na prancha 01, e o texto vira o título do anúncio. Descartado: manter o eyebrow em cima do h1.
 - **Fase 7, cabeçalho quebrando a 820 px** ("CORE / 3", "Fale com a / Clara"): já era assim; fica para a Fase 8.
+- **Fase 8, CLARA:** as opções ficam reservadas (invisíveis) durante o 1,15 s da digitação. Visualmente, nesse intervalo a conversa fica com a altura final em vez de ocupar o espaço das opções. Descartado: (a) manter como estava (CLS 0,13–0,17 no celular, acima do limite de 0,1); (b) reservar uma altura fixa, que não serve porque cada etapa tem uma altura diferente.
+- **Fase 8, "Role para explorar":** escondido abaixo de 1180 px. Descartado: mudar a posição da dica, porque abaixo de 1180 o palco fica embaixo do texto e a própria página já convida a rolar.
+- **Fase 8, cabeçalho de 820 a 899 px:** espaços menores só nessa faixa. Descartado: tirar a seta do botão ou mudar o ponto de quebra do menu do celular (muda o visual ou o comportamento em mais larguras).
 - **Fase 5, CTA a 360 px:** quebra em duas linhas com `text-wrap: balance`. Descartado: diminuir a fonte, que já está em 14 px. Motivo: é a menor mudança que conserta o transbordo sem perder legibilidade.
 
 ## Decisões e suposições
@@ -238,8 +221,12 @@ Em seguida, Fases 7 e 8, como no prompt original.
 
 ## Pendências
 - Zoom de Soluções com pin a 1366×768 (0,78) e 1280×800 (0,83). Ver "Decisões tomadas sem o usuário".
-- FAQ em 4 linhas a 1440/1280 px com o teto de 44 px (ver Fechamento da R1). Decidir: aceitar, ou dar 360 px à coluna do título (ex.: bases 360/400/220), o que faz as três colunas quebrarem abaixo de ~1281 px em vez de ~1208 px.
-- Arquivos já sem uso antes da R2 (não mexidos): `assets/icons/box.svg`, `check.svg`, `compass.svg`, `social-tiktok.svg`, `assets/hero/hero-mobile.webp`, `hero-ribbons.webp` e os keyframes c3in, c3pop, c3bar, c3drift, c3sweep, c3tw. Rever na Fase 7 (hero) e apagar o que continuar sem uso.
-- A 820 px o cabeçalho do site quebra "CORE 3" e "Fale com a Clara" em duas linhas (já era assim). Ver na Fase 8.
-- CLS a 390 px: resolvido na Fase 6 para Operação e `#mercado`. Sobra, de forma intermitente, o crescimento do painel da CLARA (0,04–0,13 quando acontece com o chat na tela). Investigar na Fase 8.
-- `scripts/checks/verificacao.mjs` falha no fluxo da CLARA depois do reload (caixa de consentimento não encontrada). Já falhava em `c5b2dc5`, antes da L1; o `clara.mjs` sozinho passa. Investigar na Fase 8.
+- FAQ: título em 4 linhas a 1440/1280 px com o teto de 44 px (ver Fechamento da R1). Decidir: aceitar, ou dar mais largura à coluna do título (ex.: `minmax(380px,1.1fr)` a partir de 1180 px).
+- Rótulos de seção em caixa alta: a prancha 09 não os tem. Decidir: tirar ou manter.
+- Pontos de navegação fixos sobre a borda do cartão seguinte nos trilhos a 1440. Proposta: máscara de 64 px no fim do trilho a partir de 1180 px.
+- Alvos de toque no celular: opções da CLARA e "← Voltar" com 40 px de altura; links do rodapé com 16 px. Passam no WCAG 2.5.8 (24 px), mas ficam abaixo de 44 px.
+- Soluções desktop: CTA do cartão embaixo da lista; na prancha 04 ele fica no canto superior direito.
+- `c3q4` (busca de Problemas) roda fora da tela; pausar por IntersectionObserver.
+- Números do painel de Gestão; variante de fundo de Soluções (`?fundo=claro` ou `?fundo=grafite`).
+- Aprovar ou não a proposta do DESIGN.md (`docs/proposta-design-md-r2.md`).
+- Prévia no Netlify e teste no celular de verdade antes de qualquer merge.

@@ -126,7 +126,7 @@ class Component extends DCLogic {
     /* a CLARA "digita" a saudação quando a conversa aparece na tela */
     const form = document.getElementById('diagnostico-form');
     if (this.reduce || !form || !('IntersectionObserver' in window)) this.setState({ chatTyping: false });
-    else { this.chatIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; this.chatIO.disconnect(); this.typeT = setTimeout(() => { this.setState({ chatTyping: false }); this.chatOptsIn(); }, 1300); }), { threshold: 0.3 }); this.chatIO.observe(form); }
+    else { this.chatIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; this.chatIO.disconnect(); this.typeT = setTimeout(() => { this.chatOptsPrep(); this.setState({ chatTyping: false }); this.chatScroll(); this.chatOptsIn(); }, 1300); }), { threshold: 0.3 }); this.chatIO.observe(form); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); this.setupFio(); }, 60); });
     window.addEventListener('load', () => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); this.setupFio(); }, 60); });
     this.obsT = setTimeout(() => this.ensureObservers(), 400);
@@ -501,9 +501,11 @@ class Component extends DCLogic {
     clearTimeout(this.typeT);
     this.setState({ ...next, dErr: '', chatTyping: !this.reduce });
     this.chatScroll();
-    if (!this.reduce) this.typeT = setTimeout(() => { this.setState({ chatTyping: false }); this.chatScroll(); this.chatOptsIn(); }, 1150);
+    if (!this.reduce) this.typeT = setTimeout(() => { this.chatOptsPrep(); this.setState({ chatTyping: false }); this.chatScroll(); this.chatOptsIn(); }, 1150);
   }
   chatScroll() { setTimeout(() => { const el = document.querySelector('[data-chat-log]'); if (el) el.scrollTo({ top: el.scrollHeight, behavior: this.reduce ? 'auto' : 'smooth' }); }, 30); }
+  /* As opções já estão montadas (invisíveis) durante a digitação: zera a opacidade antes de mostrá-las, senão elas pintam inteiras por um quadro antes da entrada. */
+  chatOptsPrep() { const g = window.gsap, els = document.querySelectorAll('[data-copt]'); if (g && !this.reduce && els.length) g.set(els, { opacity: 0, y: 8 }); }
   chatOptsIn() {
     setTimeout(() => {
       const g = window.gsap, els = document.querySelectorAll('[data-copt]'), box = document.querySelector('[data-chat-panel] > div');
@@ -769,8 +771,9 @@ class Component extends DCLogic {
       agents, agent,
       diagFacts: [{ icon: 'assets/icons/cy/zap.svg', t: 'Leva menos de 2 minutos.' }, { icon: 'assets/icons/cy/message-circle.svg', t: 'Uma conversa rápida, no seu ritmo.' }, { icon: 'assets/icons/cy/shield-check.svg', t: this.LEADS.netlify ? 'Contato só com a sua autorização.' : 'Por enquanto, nenhum dado é enviado.' }],
       chatMsgs, chatTyping: S.chatTyping, chatStatus: S.chatTyping ? 'digitando…' : S.dSending ? 'enviando…' : this.LEADS.netlify ? 'Direcionamento por regras simples' : 'Regras simples · nenhum dado é enviado',
-      cS0: live && S.dStep === 0, cS1: live && S.dStep === 1, cS2: live && S.dStep === 2, cS4: live && S.dStep === 4,
-      ctlDisp: live && S.dStep !== 3 ? 'flex' : 'none', panelMax: S.dStep === 4 && !S.dDone ? (isMobile ? '64%' : '60%') : (isMobile ? '58%' : '52%'),
+      // As opções da etapa ficam montadas (e invisíveis) enquanto a CLARA digita: o painel já tem a altura final e não empurra a conversa quando elas aparecem.
+      cS0: !S.dDone && S.dStep === 0, cS1: !S.dDone && S.dStep === 1, cS2: !S.dDone && S.dStep === 2, cS4: !S.dDone && S.dStep === 4,
+      ctlDisp: !S.dDone && S.dStep !== 3 ? 'flex' : 'none', ctlVis: live ? 'visible' : 'hidden', panelMax: S.dStep === 4 && !S.dDone ? (isMobile ? '64%' : '60%') : (isMobile ? '58%' : '52%'),
       nextOp: S.chatTyping || S.dSending ? 0.4 : 1, nextBusy: S.chatTyping || S.dSending, pillH: isMobile ? '40px' : '44px', pillPad: isMobile ? '8px 14px' : '11px 18px', pillFs: isMobile ? '14px' : '15px', chatH: S.vw >= 1040 ? '640px' : isMobile ? 'min(640px, calc(100svh - 90px))' : '620px',
       backC: S.dStep === 0 ? '#4B5560' : '#B4BCC6', backHover: S.dStep === 0 ? '#4B5560' : '#FFFFFF', backCur: S.dStep === 0 ? 'default' : 'pointer', claraW: isMobile ? '132px' : 'min(58%,250px)',
       formMinH: S.vw >= 1040 ? '600px' : 'auto', diagWide: S.vw >= 1040, diagNarrow: S.vw < 1040, dStepName: stepNames[S.dStep],

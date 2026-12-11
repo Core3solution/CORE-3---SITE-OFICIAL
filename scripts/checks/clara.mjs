@@ -9,6 +9,8 @@ export default async (p, { width, shot, sleep }) => {
   `;
   await ev(helpers);
   await ev(`document.getElementById('diagnostico-form').scrollIntoView()`); await sleep(1800);
+  // As opções só ficam visíveis depois da rolagem suave e da "digitação" da CLARA: espera por elas (até 6 s) em vez de um tempo fixo.
+  for (let t = 0; t < 30 && !(await ev(`(b => !!b && b.checkVisibility({ visibilityProperty: true }))(__q('Perco oportunidades de venda'))`)); t++) await sleep(200);
   const steps = [];
   const wait = () => sleep(1600); // digitação da CLARA (1150 ms) + folga
   steps.push(await ev(`__click('Perco oportunidades de venda')`)); await sleep(200);

@@ -342,7 +342,7 @@ html{scrollbar-color:#1E3A4A #03070C}
 .c3-sg-tab[aria-selected="true"]{color:#0A0A0A;border-top-color:#0A0A0A}
 .c3-sg-tab[aria-selected="true"]>span{color:#0E7490}
 @media (hover:hover) and (pointer:fine){.c3-sg-tab:hover{color:#0A0A0A}}
-.c3-sg-outro{align-self:flex-start;padding:10px 0;background:none;border:0;font-size:15px;font-weight:600;color:#0E7490;text-align:left;cursor:pointer}
+.c3-sg-outro{align-self:flex-start;padding:10px 0;background:none;border:0;font-size:15px;font-weight:600;color:#0E7490;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .c3-sg-painel{min-width:0;display:flex;flex-direction:column;gap:22px;padding:clamp(22px,2.6vw,36px);border-radius:28px;background:#06090B;color:#FFFFFF}
 .c3-sg-topo{display:flex;flex-direction:column;align-items:flex-start;gap:16px} /* CTA sempre embaixo do texto: ao lado, a quebra dependia do rótulo e o painel mudava de altura a cada aba */
 .c3-sg-cta{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
@@ -414,6 +414,13 @@ button{-webkit-user-select:none;user-select:none}
 #diagnostico-form input:focus{border-color:#22D3EE !important;box-shadow:0 0 0 3px rgba(34,211,238,0.18);outline:none}
 /* iOS dá zoom em campos com fonte < 16px: no celular/tablet de toque os campos da CLARA usam 16px (desktop segue com 15px) */
 @media (max-width: 819px), (hover: none) and (pointer: coarse){#diagnostico-form input:not([type=checkbox]){font-size:16px !important}}
+/* Fase 8: abaixo de 1180 px o palco do hero fica embaixo do texto e a dica "Role para explorar" caía sobre ele; anel de foco das abas de Soluções dentro da fileira (que rola e cortava o contorno); selo da CLARA menor no celular */
+@media (max-width:1179px){.c3-h-cue{display:none!important}}
+.c3-h-cue:focus-visible{outline-offset:6px;border-radius:8px}
+#solucoes [role="tab"]:focus-visible{outline-offset:-4px}
+@media (max-width:819px){.c3-clara-selo{font-size:10.5px!important;padding:4px 8px!important}}
+/* Cabeçalho de 820 a 899 px: espaços menores para marca, links e botão caberem numa linha dentro da margem */
+@media (min-width:820px) and (max-width:899px){.c3-cab{gap:16px!important}.c3-cab-nav{gap:15px!important}}
 [data-chat-log]::-webkit-scrollbar{width:6px}[data-chat-log]::-webkit-scrollbar-thumb{background:rgba(34,211,238,0.25);border-radius:6px}
 [data-c3d="1"]{transition-delay:.08s}[data-c3d="2"]{transition-delay:.16s}[data-c3d="3"]{transition-delay:.24s}[data-c3d="4"]{transition-delay:.32s}
 @keyframes c3cue{0%{transform:translateY(-6px);opacity:0}40%{opacity:1}100%{transform:translateY(10px);opacity:0}}
@@ -443,18 +450,18 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 
 
 <header style="position:sticky;top:0;z-index:50;background:rgba(3,7,12,0.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.08);">
-  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
-    <a href="#inicio" aria-label="CORE 3 — início" style="display:flex;align-items:center;gap:10px;">
+  <div class="c3-cab" style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+    <a href="#inicio" aria-label="CORE 3 — início" style="display:flex;flex:none;align-items:center;gap:10px;">
       <img width="344" height="176" src="assets/c3-symbol.png" alt="" style="height:22px;width:auto;display:block;">
-      <span style="font-family:Orbitron,sans-serif;font-weight:800;font-size:18px;letter-spacing:0.04em;color:#FFFFFF;">CORE 3</span>
+      <span style="font-family:Orbitron,sans-serif;font-weight:800;font-size:18px;letter-spacing:0.04em;color:#FFFFFF;white-space:nowrap;">CORE 3</span>
     </a>
     <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
-      <nav aria-label="Principal" style="display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);">
+      <nav class="c3-cab-nav" aria-label="Principal" style="display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);">
         <sc-for list="{{ navLinks }}" as="n" hint-placeholder-count="5">
           <a href="{{ n.href }}" onClick="{{ n.onClick }}" style="font-size:14px;font-weight:500;color:{{ n.color }};padding:8px 0;border-bottom:1px solid {{ n.line }};transition:color .2s, border-color .2s;">{{ n.label }}</a>
         </sc-for>
       </nav>
-      <button class="c3-fundo-branco-hover c3-contorno-branco" onClick="{{ openDiagTop }}" style="display:inline-flex;align-items:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid #FFFFFF;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s;" style-hover="background:#FFFFFF;color:#000000;">Fale com a Clara <span aria-hidden="true">→</span></button>
+      <button class="c3-fundo-branco-hover c3-contorno-branco" onClick="{{ openDiagTop }}" style="display:inline-flex;flex:none;align-items:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid #FFFFFF;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s;" style-hover="background:#FFFFFF;color:#000000;">Fale com a Clara <span aria-hidden="true">→</span></button>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <button class="c3-contorno-sutil" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:12px;cursor:pointer;">
@@ -1215,11 +1222,11 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <div style="margin-top:clamp(20px,2.4vw,30px);display:flex;align-items:flex-end;gap:16px;">
         <div style="position:relative;flex:none;width:{{ claraW }};border-radius:24px;overflow:hidden;background:#060707;border:1px solid rgba(34,211,238,0.28);box-shadow:0 24px 50px rgba(0,0,0,0.5);">
           <img width="184" height="224" loading="lazy" decoding="async" src="assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet" style="display:block;width:100%;height:auto;">
-          <span style="position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(3,7,12,0.82);border:1px solid rgba(34,211,238,0.4);font-size:11.5px;font-weight:600;color:#FFFFFF;"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#22D3EE;"></span>CLARA · CORE 3</span>
+          <span class="c3-clara-selo" style="position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(3,7,12,0.82);border:1px solid rgba(34,211,238,0.4);font-size:11.5px;font-weight:600;color:#FFFFFF;white-space:nowrap;"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#22D3EE;"></span>CLARA · CORE 3</span>
         </div>
         <ul style="list-style:none;margin:0;padding:0 0 6px;display:flex;flex-direction:column;gap:10px;min-width:0;">
           <sc-for list="{{ diagFacts }}" as="df" hint-placeholder-count="2">
-            <li style="display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.4;color:#D8DEE5;"><img width="24" height="24" src="{{ df.icon }}" alt="" style="height:auto;width:16px;flex:none;margin-top:2px;">{{ df.t }}</li>
+            <li style="display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.4;color:#D8DEE5;text-wrap:balance;"><img width="24" height="24" src="{{ df.icon }}" alt="" style="height:auto;width:16px;flex:none;margin-top:2px;">{{ df.t }}</li>
           </sc-for>
         </ul>
       </div>
@@ -1278,7 +1285,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         </div>
       </div>
       <div data-chat-panel style="flex:none;display:flex;flex-direction:column;gap:14px;max-height:{{ panelMax }};border-top:1px solid rgba(255,255,255,0.08);padding:16px clamp(14px,2.6vw,28px);">
-        <div style="min-height:0;overflow-y:auto;display:{{ ctlDisp }};flex-direction:column;padding:2px;">
+        <div style="min-height:0;overflow-y:auto;display:{{ ctlDisp }};visibility:{{ ctlVis }};flex-direction:column;padding:6px;margin:-4px;">
           <sc-if value="{{ cS0 }}" hint-placeholder-val="{{ true }}">
             <div role="radiogroup" aria-label="Desafio principal" style="display:flex;flex-wrap:wrap;gap:10px;">
               <sc-for list="{{ dChallengeOpts }}" as="o" hint-placeholder-count="5">
@@ -1360,7 +1367,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 </section>
 
 <!-- 12 FAQ -->
-<section id="faq" data-screen-label="12 FAQ" style="background:radial-gradient(ellipse 45% 40% at 100% 0%,rgba(14,116,144,0.06) 0%,rgba(14,116,144,0) 70%),#FFFFFF;color:#000000;padding:clamp(48px,5.5vw,76px) 0;scroll-margin-top:64px;">
+<section id="faq" data-screen-label="12 FAQ" style="background:radial-gradient(ellipse 45% 40% at 100% 0%,rgba(14,116,144,0.06) 0%,rgba(14,116,144,0) 70%),#FFFFFF;color:#000000;padding:clamp(52px,6vw,88px) 0;scroll-margin-top:64px;">
   <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);align-items:flex-start;">
     <div style="flex:1 1 260px;max-width:340px;">
       <p class="c3-rotulo-secao" style="margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#0E7490;">Dúvidas frequentes</p>

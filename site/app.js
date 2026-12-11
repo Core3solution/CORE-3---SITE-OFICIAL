@@ -432,7 +432,8 @@ class Component extends DCLogic {
   }
   setupWorld() {
     this.worldOff();
-    const img = document.querySelector('#inicio img[src*="hero-horizon"]');
+    /* a imagem do planeta pelo nome, não pela ordem: no celular a 1ª hero-horizon do hero é a arte do mini-site (Fase 7), não a faixa */
+    const img = document.getElementById('c3horizon') || document.querySelector('#inicio img[data-mundo]');
     if (this.reduce || !img) return;
     const mobile = !img.id, H = window.innerHeight, r = img.getBoundingClientRect(), docTop = r.top + window.scrollY;
     /* no celular a imagem vive dentro do bloco de conteúdo (z-index:2): fica intocada e um clone (mesmo arquivo, sem novo download) assume */

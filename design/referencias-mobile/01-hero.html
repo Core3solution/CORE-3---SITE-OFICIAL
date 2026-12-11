@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mobile 01 — Hero (#inicio) no celular, 390 px: A (CLARA na dobra) e B (quatro passos em deslize)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#15181B;font-family:Inter,sans-serif;color:#FFFFFF}
+::selection{background:#22D3EE;color:#02131A}
+:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+.prancha{display:flex;gap:48px;align-items:flex-start;padding:48px}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.titulo-q{margin:0;font-size:14px;color:#C7CDD3}
+.rel{position:relative}
+[data-quadro]{width:390px;box-sizing:border-box;background:#000000;color:#FFFFFF;overflow:hidden}
+/* marcas de dobra: fora do quadro (irmãs do data-quadro), só anotação */
+.dobra{position:absolute;left:-12px;right:-12px;height:0;border-top:1.5px dashed #22D3EE;pointer-events:none;z-index:9}
+.dobra.cinza{border-top-color:#8B929A}
+.dobra span{position:absolute;left:calc(100% + 2px);top:-6px;writing-mode:vertical-rl;font-size:12px;font-weight:600;color:#22D3EE;white-space:nowrap}
+.dobra.cinza span{color:#C7CDD3}
+.dobra:not(.cinza) span{top:auto;bottom:-6px}
+/* cabeçalho do site (64 px) */
+.cab{height:64px;box-sizing:border-box;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(3,7,12,0.92);border-bottom:1px solid rgba(255,255,255,0.08)}
+.marca{display:flex;align-items:center;gap:10px;min-height:44px;color:#FFFFFF;text-decoration:none;font-family:Orbitron,sans-serif;font-weight:800;font-size:18px;letter-spacing:0.04em}
+.marca img{height:22px;width:auto}
+.menu{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:12px}
+.menu img{width:20px;height:auto;filter:invert(1)}
+/* hero: fundo da seção é a superfície */
+.hero{position:relative;background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(37,99,235,0.16) 0%,rgba(0,0,0,0) 70%),#000000}
+.copia{padding:24px 20px 0;text-align:center}
+h1{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:35px;line-height:1.06;letter-spacing:-0.02em;text-wrap:balance}
+.lead{margin:18px auto 0;max-width:340px;font-size:16px;line-height:1.55;color:#D1D1D1;text-wrap:pretty}
+.btns{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.btn{height:52px;width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn-p{border:0;color:#000000;background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E8 48%,#C9C9CE 52%,#F2F2F4 100%);box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -1px 0 rgba(0,0,0,0.25),0 6px 24px rgba(255,255,255,0.12)}
+.btn-p span{color:#0E7490}
+.btn-s{color:#FFFFFF;background:rgba(255,255,255,0.04);border:1px solid rgba(34,211,238,0.5)}
+.wa{margin:8px auto 0;width:fit-content;max-width:100%;min-height:44px;display:flex;align-items:center;gap:8px;color:#D1D1D1;font-size:14px;line-height:1.4;text-decoration:none;text-align:left}
+.wa img{width:20px;height:20px;flex:none;filter:invert(1)}
+.wa span{text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* número de passo e aviso de exemplo */
+.cap{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#FFFFFF}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:#22D3EE;color:#02131A;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ex{margin-left:auto;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8B929A}
+/* conversa da CLARA em tamanho real, direto no fundo (sem moldura de celular) */
+.conversa{display:flex;flex-direction:column;gap:10px}
+.quem{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:15px;font-weight:600}
+.av{width:32px;height:32px;flex:none;border-radius:50%;background:linear-gradient(180deg,#A5F3FC 0%,#22D3EE 52%,#0EA5E9 100%);display:grid;place-items:center}
+.av img{width:17px;height:auto}
+.b{max-width:86%;box-sizing:border-box;padding:12px 16px;border-radius:18px;font-size:16px;line-height:1.45}
+.bl{align-self:flex-start;background:#161B20;color:#F2F5F8;border-bottom-left-radius:6px}
+.br{align-self:flex-end;background:#FFFFFF;color:#05080C;font-weight:500;border-bottom-right-radius:6px}
+.selo{margin:4px 0 0;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#22D3EE}
+.selo i{width:8px;height:8px;border-radius:50%;background:#22D3EE;box-shadow:0 0 0 4px rgba(34,211,238,0.18)}
+/* A: passos em acordeão (um aberto por vez, details name="passos") */
+.passos-t{margin:0 0 12px;font-size:18px;font-weight:600;line-height:1.3}
+.passos{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(255,255,255,0.10)}
+.passos>li{border-top:1px solid rgba(255,255,255,0.10)}
+.linha{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 0;box-sizing:border-box;list-style:none;cursor:pointer}
+.linha::-webkit-details-marker{display:none}
+.linha .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.linha b{font-size:17px;font-weight:600;line-height:1.3}
+.linha small{font-size:14px;line-height:1.4;color:#B4BAC1}
+.linha .chev{width:20px;height:20px;flex:none;filter:invert(0.75);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+details[open]>.linha .chev{transform:rotate(90deg)}
+.linha.fixa{cursor:default}
+.corpo{padding:2px 0 24px 42px}
+/* anúncio: um cartão */
+.ad{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;background:#0B0F12;border:1px solid rgba(255,255,255,0.10)}
+.ad .pat{font-size:14px;color:#B4BAC1}
+.ad strong{font-size:20px;font-weight:600;line-height:1.3;text-wrap:balance}
+.ad p{margin:0;font-size:16px;line-height:1.5;color:#B4BAC1}
+/* site: recorte ampliado da barra + planeta (sem repetir h1, texto e botão) */
+.site{border-radius:20px;overflow:clip;background:#05080C;border:1px solid rgba(255,255,255,0.12)}
+.site .bar{display:flex;flex-direction:column;gap:6px;padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.site .nav{display:flex;gap:16px;font-size:15px;color:#8FA3B5}
+.arte{position:relative;height:150px;overflow:clip;background:radial-gradient(ellipse 85% 60% at 60% 20%,rgba(103,232,249,0.28) 0%,rgba(37,99,235,0.10) 45%,rgba(0,0,0,0) 72%),linear-gradient(155deg,#1E3A5F 0%,#0B1424 55%,#05080F 100%)}
+.arte img{position:absolute;left:50%;top:-178px;width:200%;height:auto;transform:translateX(-50%);mix-blend-mode:screen;filter:sepia(1) hue-rotate(160deg) saturate(2.6) brightness(0.95)}
+/* gestão: quadro plano, sem célula com fundo */
+.crm-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.crm-h b{font-size:16px;font-weight:600}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,60px);column-gap:8px;align-items:center}
+.mx .ch{font-size:14px;line-height:1.25;color:#8B929A;padding-bottom:8px}
+.mx .sg{font-size:15px;line-height:1.3;color:#E6E9EC;padding:12px 0;border-top:1px solid rgba(255,255,255,0.08)}
+.mx .ce{height:100%;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,0.08)}
+.mx .ce i{display:block;width:40px;height:8px;border-radius:4px;background:rgba(255,255,255,0.10)}
+.mx .ce[data-k="b"] i{background:rgba(255,255,255,0.34)}
+.mx .ce[data-k="hi"] i{background:#22D3EE;box-shadow:0 0 0 4px rgba(34,211,238,0.18)}
+/* B: abas (a legenda 1-4) + trilho de largura inteira com scroll-snap */
+.abas{display:flex;justify-content:space-between;margin:0 20px;border-bottom:1px solid rgba(255,255,255,0.12)}
+.aba{min-height:48px;padding:0 4px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;font:600 15px/1 Inter,sans-serif;color:#9AA2AA;cursor:pointer;white-space:nowrap}
+.aba b{color:#22D3EE;margin-right:5px}
+.aba[aria-selected="true"]{color:#FFFFFF;border-bottom-color:#22D3EE}
+.trilho{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:16px 20px 0;scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho::-webkit-scrollbar{display:none}
+.slide{flex:0 0 350px;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px}
+.ind{display:flex;align-items:center;gap:8px;margin:14px 20px 0;min-height:20px}
+.ind i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.28)}
+.ind i.on{width:22px;background:#22D3EE}
+.ind span{margin-left:8px;font-size:14px;font-variant-numeric:tabular-nums;color:#B4BAC1}
+.ind em{margin-left:auto;font-style:normal;font-size:15px;color:#8B929A}
+.estado{padding:28px 0 32px;border-top:1px dashed rgba(255,255,255,0.16)}
+.estado:first-child{border-top:0}
+/* faixa do planeta: fecha o hero e alimenta o "mundo" (img[data-mundo]) */
+.planeta{position:relative;height:150px;overflow:clip}
+.planeta img{position:absolute;left:50%;top:-300px;width:240%;height:auto;transform:translateX(-50%);mix-blend-mode:screen;filter:sepia(1) hue-rotate(160deg) saturate(2.6) brightness(0.95)}
+.planeta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(180deg,rgba(3,7,12,0) 0%,#03070C 100%)}
+/* notas */
+aside{width:360px;flex:none;font-size:14px;line-height:1.55;color:#C7CDD3}
+aside h2{margin:0 0 8px;font-size:16px;font-weight:700;color:#FFFFFF}
+aside h3{margin:22px 0 6px;font-size:14px;font-weight:700;color:#FFFFFF;letter-spacing:0.02em}
+aside p,aside ul{margin:0 0 8px}
+aside ul{padding-left:18px}
+aside li{margin-bottom:5px}
+aside code{font-size:13px;color:#A5F3FC}
+.topo{padding:48px 48px 0;max-width:1200px}
+.topo h1{font-family:Inter,sans-serif;font-size:22px;font-weight:700;letter-spacing:0;line-height:1.3;text-wrap:initial}
+.topo p{margin:8px 0 0;font-size:14px;line-height:1.55;color:#C7CDD3}
+</style>
+</head>
+<body>
+
+<div class="topo">
+  <h1>Mobile 01 · Hero (#inicio) no celular, 390 px</h1>
+  <p>Duas alternativas para o mesmo conteúdo. Em ambas: título, subtítulo e os dois botões na dobra, mais o começo de UM visual legível; as quatro camadas continuam todas no hero (nada sai), uma de cada vez. Linha ciano = dobra de 664 px (Safari com barras, já contando o cabeçalho de 64 px); linha cinza = 844 px (tela inteira do iPhone 13). Desktop (&ge; 820 px) não muda.</p>
+</div>
+
+<div class="prancha">
+
+<!-- ============ A ============ -->
+<div class="col">
+  <p class="titulo-q">A — CLARA na dobra, passos em acordeão</p>
+  <div class="rel">
+    <div data-quadro="A">
+      <header class="cab">
+        <a class="marca" href="#inicio" aria-label="CORE 3 — início"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="">CORE 3</a>
+        <button class="menu" aria-label="Abrir menu"><img width="24" height="24" src="../../site/assets/icons/menu.svg" alt=""></button>
+      </header>
+      <section class="hero" aria-label="Início">
+        <div class="copia">
+          <h1>Seu negócio no próximo nível.</h1>
+          <p class="lead">Sites, automações, inteligência artificial e um sistema completo para organizar, atender, vender e crescer.</p>
+          <div class="btns">
+            <button class="btn btn-p">Solicitar diagnóstico <span aria-hidden="true">→</span></button>
+            <a class="btn btn-s" href="#solucoes">Conhecer soluções</a>
+          </div>
+          <a class="wa" href="#whatsapp"><img width="20" height="20" src="../../site/assets/icons/message-circle.svg" alt=""><span>Converse com a nossa especialista no WhatsApp</span></a>
+        </div>
+
+        <p class="sr">Exemplo ilustrativo de como a CORE 3 conecta o seu negócio em quatro camadas: um anúncio atrai o cliente, o site apresenta a empresa, a CLARA atende na conversa e o sistema de gestão organiza as oportunidades por segmento: Clínicas e Saúde, Imobiliárias, Comércios e Prestadores de Serviços.</p>
+
+        <!-- o único visual da dobra: a conversa (camada 3), em tamanho real -->
+        <div class="conversa" aria-hidden="true" style="padding:28px 20px 0">
+          <div class="cap"><span class="n">3</span>A CLARA atende<span class="ex">Exemplo ilustrativo</span></div>
+          <div class="quem"><span class="av"><img width="24" height="24" src="../../site/assets/icons/message-square.svg" alt=""></span>CLARA</div>
+          <div class="b bl">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</div>
+          <div class="b bl">Qual é o principal desafio do seu negócio hoje?</div>
+          <div class="b br">Perco oportunidades de venda</div>
+          <p class="selo"><i></i>Recebemos sua solicitação.</p>
+        </div>
+
+        <!-- a legenda 1-4 vira a lista dos passos; 1, 2 e 4 abrem o seu exemplo -->
+        <div style="padding:44px 20px 0">
+          <p class="passos-t" id="a-passos">Como a CORE 3 conecta o seu negócio</p>
+          <ol class="passos" aria-labelledby="a-passos">
+            <li><details name="passos-a"><summary class="linha"><span class="n">1</span><span class="tx"><b>Atrai</b><small>Um anúncio atrai o cliente</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details></li>
+            <li><details name="passos-a"><summary class="linha"><span class="n">2</span><span class="tx"><b>Apresenta</b><small>O site apresenta a empresa</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details></li>
+            <li><div class="linha fixa"><span class="n">3</span><span class="tx"><b>Atende</b><small>A CLARA atende na conversa, acima</small></span></div></li>
+            <li><details name="passos-a"><summary class="linha"><span class="n">4</span><span class="tx"><b>Organiza</b><small>A gestão organiza as oportunidades</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details></li>
+          </ol>
+        </div>
+
+        <div class="planeta" aria-hidden="true" style="margin-top:16px"><img data-mundo width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy"></div>
+      </section>
+    </div>
+    <div class="dobra" style="top:664px"><span>dobra 664 px (Safari com barras)</span></div>
+    <div class="dobra cinza" style="top:844px"><span>844 px (tela inteira)</span></div>
+  </div>
+</div>
+
+<!-- ============ A-2 ============ -->
+<div class="col">
+  <p class="titulo-q">A-2 — os passos abertos (no site, um de cada vez)</p>
+  <div data-quadro="A-2">
+    <div style="padding:32px 20px 40px">
+      <p class="passos-t">Como a CORE 3 conecta o seu negócio</p>
+      <ol class="passos">
+        <li><details name="passos-a2" open><summary class="linha"><span class="n">1</span><span class="tx"><b>Atrai</b><small>Um anúncio atrai o cliente</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+          <div class="corpo" aria-hidden="true">
+            <div class="ad">
+              <span class="pat">Patrocinado · core3solution.com.br</span>
+              <strong>Tecnologia que impulsiona seu negócio</strong>
+              <p>Sites, automações e tecnologia para sua empresa vender mais e atender melhor.</p>
+            </div>
+            <div class="ex" style="margin:10px 0 0">Exemplo ilustrativo</div>
+          </div>
+        </details></li>
+        <li><details open><summary class="linha"><span class="n">2</span><span class="tx"><b>Apresenta</b><small>O site apresenta a empresa</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+          <div class="corpo" aria-hidden="true">
+            <div class="site">
+              <div class="bar">
+                <span class="marca" style="min-height:0;font-size:16px"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="" style="height:20px">CORE 3</span>
+                <span class="nav"><span>Problemas</span><span>Soluções</span><span>Segmentos</span></span>
+              </div>
+              <div class="arte"><img width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy"></div>
+            </div>
+          </div>
+        </details></li>
+        <li><div class="linha fixa"><span class="n">3</span><span class="tx"><b>Atende</b><small>A CLARA atende na conversa, acima</small></span></div></li>
+        <li><details open><summary class="linha"><span class="n">4</span><span class="tx"><b>Organiza</b><small>A gestão organiza as oportunidades</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+          <div class="corpo" aria-hidden="true" style="padding-left:0">
+            <div class="crm-h"><b>Oportunidades</b><span class="ex">Exemplo ilustrativo</span></div>
+            <div class="mx">
+              <span></span><span class="ch">Novo contato</span><span class="ch">Proposta</span><span class="ch">Fechado</span>
+              <span class="sg">Clínicas e Saúde</span><span class="ce" data-k="b"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span>
+              <span class="sg">Imobiliárias</span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span><span class="ce" data-k="b"><i></i></span>
+              <span class="sg">Comércios</span><span class="ce" data-k="hi"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span>
+              <span class="sg">Prestadores de Serviços</span><span class="ce"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce" data-k="b"><i></i></span>
+            </div>
+          </div>
+        </details></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="col">
+  <p class="titulo-q">B — quatro passos em deslize (a legenda vira as abas)</p>
+  <div class="rel">
+    <div data-quadro="B">
+      <header class="cab">
+        <a class="marca" href="#inicio" aria-label="CORE 3 — início"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="">CORE 3</a>
+        <button class="menu" aria-label="Abrir menu"><img width="24" height="24" src="../../site/assets/icons/menu.svg" alt=""></button>
+      </header>
+      <section class="hero" aria-label="Início">
+        <div class="copia">
+          <h1>Seu negócio no próximo nível.</h1>
+          <p class="lead">Sites, automações, inteligência artificial e um sistema completo para organizar, atender, vender e crescer.</p>
+          <div class="btns">
+            <button class="btn btn-p">Solicitar diagnóstico <span aria-hidden="true">→</span></button>
+            <a class="btn btn-s" href="#solucoes">Conhecer soluções</a>
+          </div>
+          <a class="wa" href="#whatsapp"><img width="20" height="20" src="../../site/assets/icons/message-circle.svg" alt=""><span>Converse com a nossa especialista no WhatsApp</span></a>
+        </div>
+
+        <p class="sr">Exemplo ilustrativo de como a CORE 3 conecta o seu negócio em quatro camadas: um anúncio atrai o cliente, o site apresenta a empresa, a CLARA atende na conversa e o sistema de gestão organiza as oportunidades por segmento: Clínicas e Saúde, Imobiliárias, Comércios e Prestadores de Serviços.</p>
+
+        <div style="padding-top:20px">
+          <div class="abas" role="tablist" aria-label="Como a CORE 3 conecta o seu negócio">
+            <button class="aba" role="tab" aria-selected="true"><b>1</b>Atrai</button>
+            <button class="aba" role="tab" aria-selected="false"><b>2</b>Apresenta</button>
+            <button class="aba" role="tab" aria-selected="false"><b>3</b>Atende</button>
+            <button class="aba" role="tab" aria-selected="false"><b>4</b>Organiza</button>
+          </div>
+          <div class="ind" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><span>1 / 4</span><em>deslize</em></div>
+          <div class="trilho" aria-hidden="true">
+            <div class="slide">
+              <div class="cap" style="font-weight:500;color:#D1D1D1">Um anúncio atrai o cliente</div>
+              <div class="ad">
+                <span class="pat">Patrocinado · core3solution.com.br</span>
+                <strong style="font-size:22px">Tecnologia que impulsiona seu negócio</strong>
+                <p>Sites, automações e tecnologia para sua empresa vender mais e atender melhor.</p>
+              </div>
+              <div class="ex" style="margin:0">Exemplo ilustrativo</div>
+            </div>
+        <div class="slide">
+          <div class="cap" style="font-weight:500;color:#D1D1D1">O site apresenta a empresa</div>
+          <div class="site">
+            <div class="bar">
+              <span class="marca" style="min-height:0;font-size:16px"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="" style="height:20px">CORE 3</span>
+              <span class="nav"><span>Problemas</span><span>Soluções</span><span>Segmentos</span></span>
+            </div>
+            <div class="arte" style="height:170px"><img width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy" style="top:-196px"></div>
+          </div>
+        </div>
+        <div class="slide conversa" style="gap:10px">
+          <div class="cap" style="font-weight:500;color:#D1D1D1">A CLARA atende na conversa</div>
+          <div class="b bl">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</div>
+          <div class="b bl">Qual é o principal desafio do seu negócio hoje?</div>
+          <div class="b br">Perco oportunidades de venda</div>
+          <p class="selo"><i></i>Recebemos sua solicitação.</p>
+          <div class="ex" style="margin:4px 0 0">Exemplo ilustrativo</div>
+        </div>
+        <div class="slide" style="gap:0">
+          <div class="crm-h"><span class="cap" style="font-weight:500;color:#D1D1D1">A gestão organiza</span><span class="ex">Exemplo ilustrativo</span></div>
+          <div class="crm-h" style="margin-top:6px"><b>Oportunidades</b></div>
+          <div class="mx" style="grid-template-columns:minmax(0,1fr) repeat(3,64px)">
+            <span></span><span class="ch">Novo contato</span><span class="ch">Proposta</span><span class="ch">Fechado</span>
+            <span class="sg">Clínicas e Saúde</span><span class="ce" data-k="b"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span>
+            <span class="sg">Imobiliárias</span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span><span class="ce" data-k="b"><i></i></span>
+            <span class="sg">Comércios</span><span class="ce" data-k="hi"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span>
+            <span class="sg">Prestadores de Serviços</span><span class="ce"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce" data-k="b"><i></i></span>
+          </div>
+        </div>
+          </div>
+        </div>
+
+        <div class="planeta" aria-hidden="true" style="margin-top:8px"><img data-mundo width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy"></div>
+      </section>
+    </div>
+    <div class="dobra" style="top:664px"><span>dobra 664 px (Safari com barras)</span></div>
+    <div class="dobra cinza" style="top:844px"><span>844 px (tela inteira)</span></div>
+  </div>
+</div>
+
+<!-- ============ B-2 ============ -->
+<div class="col">
+  <p class="titulo-q">B-2 — passos 2, 3 e 4 (depois de deslizar ou tocar na aba)</p>
+  <div data-quadro="B-2">
+    <div class="estado">
+      <div class="abas" role="tablist" aria-label="Passo 2 ativo">
+        <button class="aba" role="tab" aria-selected="false"><b>1</b>Atrai</button>
+        <button class="aba" role="tab" aria-selected="true"><b>2</b>Apresenta</button>
+        <button class="aba" role="tab" aria-selected="false"><b>3</b>Atende</button>
+        <button class="aba" role="tab" aria-selected="false"><b>4</b>Organiza</button>
+      </div>
+      <div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><span>2 / 4</span><em>deslize</em></div>
+      <div style="padding:16px 20px 0" aria-hidden="true">
+        <div class="slide" style="width:350px">
+          <div class="cap" style="font-weight:500;color:#D1D1D1">O site apresenta a empresa</div>
+          <div class="site">
+            <div class="bar">
+              <span class="marca" style="min-height:0;font-size:16px"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="" style="height:20px">CORE 3</span>
+              <span class="nav"><span>Problemas</span><span>Soluções</span><span>Segmentos</span></span>
+            </div>
+            <div class="arte" style="height:170px"><img width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy" style="top:-196px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="estado">
+      <div class="abas" role="tablist" aria-label="Passo 3 ativo">
+        <button class="aba" role="tab" aria-selected="false"><b>1</b>Atrai</button>
+        <button class="aba" role="tab" aria-selected="false"><b>2</b>Apresenta</button>
+        <button class="aba" role="tab" aria-selected="true"><b>3</b>Atende</button>
+        <button class="aba" role="tab" aria-selected="false"><b>4</b>Organiza</button>
+      </div>
+      <div class="ind" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><span>3 / 4</span><em>deslize</em></div>
+      <div style="padding:16px 20px 0" aria-hidden="true">
+        <div class="slide conversa" style="width:350px;gap:10px">
+          <div class="cap" style="font-weight:500;color:#D1D1D1">A CLARA atende na conversa</div>
+          <div class="b bl">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</div>
+          <div class="b bl">Qual é o principal desafio do seu negócio hoje?</div>
+          <div class="b br">Perco oportunidades de venda</div>
+          <p class="selo"><i></i>Recebemos sua solicitação.</p>
+          <div class="ex" style="margin:4px 0 0">Exemplo ilustrativo</div>
+        </div>
+      </div>
+    </div>
+    <div class="estado">
+      <div class="abas" role="tablist" aria-label="Passo 4 ativo">
+        <button class="aba" role="tab" aria-selected="false"><b>1</b>Atrai</button>
+        <button class="aba" role="tab" aria-selected="false"><b>2</b>Apresenta</button>
+        <button class="aba" role="tab" aria-selected="false"><b>3</b>Atende</button>
+        <button class="aba" role="tab" aria-selected="true"><b>4</b>Organiza</button>
+      </div>
+      <div class="ind" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><span>4 / 4</span><em>deslize</em></div>
+      <div style="padding:16px 20px 0" aria-hidden="true">
+        <div class="slide" style="width:350px;gap:0">
+          <div class="crm-h"><span class="cap" style="font-weight:500;color:#D1D1D1">A gestão organiza</span><span class="ex">Exemplo ilustrativo</span></div>
+          <div class="crm-h" style="margin-top:6px"><b>Oportunidades</b></div>
+          <div class="mx" style="grid-template-columns:minmax(0,1fr) repeat(3,64px)">
+            <span></span><span class="ch">Novo contato</span><span class="ch">Proposta</span><span class="ch">Fechado</span>
+            <span class="sg">Clínicas e Saúde</span><span class="ce" data-k="b"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span>
+            <span class="sg">Imobiliárias</span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span><span class="ce" data-k="b"><i></i></span>
+            <span class="sg">Comércios</span><span class="ce" data-k="hi"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce"><i></i></span>
+            <span class="sg">Prestadores de Serviços</span><span class="ce"><i></i></span><span class="ce" data-k="b"><i></i></span><span class="ce" data-k="b"><i></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ notas ============ -->
+<aside>
+  <h2>Notas</h2>
+  <p><b>Fato</b> (celular de hoje, auditoria a 390 px): hero com 1692 px (2,0 telas); 36 de 43 textos abaixo de 14 px, mínimo 6,2 px no mini-site; quatro mockups encaixotados (3 a 4 níveis); visual só começa em 513 px; faixa do planeta vira ~300 px de preto.</p>
+  <p><b>Decisão das duas</b>: o texto e os botões ficam como estão (já cabem na dobra); o palco de quatro mockups empilhados vira UM visual legível + os outros três passos um de cada vez. Sem moldura de notebook nem de celular: o fundo do hero é a superfície; o único cartão é o do anúncio e o recorte do site.</p>
+
+  <h3>A — CLARA na dobra (recomendada)</h3>
+  <ul>
+    <li>Visual da dobra: a conversa da camada 3 em tamanho real (balões 16 px, sem aparelho). É o único mockup que o celular mostra legível e leva direto ao produto (o diagnóstico com a CLARA). Começa em ~470 px, dentro da dobra de 664.</li>
+    <li>A legenda "1 Atrai · 2 Apresenta · 3 Atende · 4 Organiza" desce para baixo da conversa e vira a lista dos passos (acordeão, <code>&lt;details name&gt;</code>: um aberto por vez). 1, 2 e 4 abrem o seu exemplo (quadro A-2); o 3 não abre: aponta para a conversa acima.</li>
+    <li>Prós: nada escondido atrás de gesto lateral; leitura vertical; a mensagem principal (diagnóstico) fica repetida pelo visual. Contra: a ordem 1-4 não é a ordem em que a pessoa vê (o 3 vem primeiro).</li>
+  </ul>
+
+  <h3>B — quatro passos em deslize</h3>
+  <ul>
+    <li>A legenda vira as abas (48 px de altura) de um trilho de largura inteira com <code>scroll-snap-type:x mandatory</code>, um passo por vez, sem pedaço do próximo (vão de 40 px depois da margem de 20 px). Indicador: pontos (ativo = barra 22×8 ciano) + "1 / 4" logo abaixo das abas.</li>
+    <li>Na dobra entra o passo 1 (anúncio). Prós: mantém a ordem da jornada; hero mais curto (1,24 tela). Contras: 3 de 4 passos dependem de deslizar ou tocar; a altura do trilho é a do slide mais alto (a CLARA), então o anúncio deixa ~110 px vazios embaixo (no site dá para animar a altura com o JS, opcional).</li>
+  </ul>
+
+  <h3>Para onde foi cada item (nada some)</h3>
+  <ul>
+    <li>h1, subtítulo, "Solicitar diagnóstico →", "Conhecer soluções": no topo, iguais. Botões 52 px, largura total.</li>
+    <li>WhatsApp: logo depois dos botões, 14 px, quebra permitida (antes nowrap a 13,65 px), alvo de 44 px. Continua condicional (<code>hasWhats</code>).</li>
+    <li>Camada 1 (anúncio): A = passo 1 aberto; B = slide 1. Texto 14/20-22/16 px. Ganha "Exemplo ilustrativo" visível.</li>
+    <li>Camada 2 (mini-site): vira recorte ampliado da barra (logo, Problemas, Soluções, Segmentos em 15 px) + o planeta. Saem a repetição do h1, do subtítulo e o falso botão (já estão no topo da página). A = passo 2; B = slide 2.</li>
+    <li>Camada 3 (CLARA): A = visual da dobra; B = slide 3. Textos reais (CQ[0], CHALLENGES[0], "Recebemos sua solicitação."). Ganha "Exemplo ilustrativo".</li>
+    <li>Camada 4 (Oportunidades): quadro plano (sem célula com fundo), 4 segmentos × Novo contato / Proposta / Fechado, Comércios em ciano, "Exemplo ilustrativo". A = passo 4; B = slide 4.</li>
+    <li>Parágrafo <code>.c3-sr</code> para leitor de tela: mantido nas duas. Os exemplos seguem <code>aria-hidden</code>; abas e acordeão são controles reais.</li>
+    <li>Fio tracejado entre camadas e "Role para explorar": já não existiam no celular; seguem fora.</li>
+  </ul>
+
+  <h3>Planeta e "mundo"</h3>
+  <p>As duas mantêm a faixa no fim do hero com <code>img[data-mundo]</code> (o <code>setupWorld</code> continua achando a imagem), mas com 150 px em vez de 218-280 px e encostada no conteúdo. <b>Suposição a confirmar na implementação</b>: o vazio preto de hoje vem do clone fixo (<code>z-index:-1</code>) ficar atrás do fundo opaco do hero enquanto a original fica <code>visibility:hidden</code>; com a faixa curta o vazio cai, mas o clone só deve assumir quando a faixa sair da tela. A <code>hero-horizon.webp</code> do mini-site sai do celular em A (menos 74 KB); em B ela volta só dentro do slide 2, com <code>loading=lazy</code>.</p>
+
+  <h3>Comportamento e movimento</h3>
+  <ul>
+    <li>Sem pin, sem scrub, sem GSAP no hero do celular. Saem as flutuações infinitas (<code>c3hfl</code>) e o brilho em loop do planeta (<code>c3glow</code>).</li>
+    <li>Fica uma entrada curta: balões da CLARA em sequência (0,4 s cada, atrasos 0 / 0,15 / 0,3 / 0,45 s), só quando a conversa entra na tela. Em B, o slide trocado não anima (o próprio deslize é o movimento); aba tocada rola o trilho com <code>scrollTo({behavior:'smooth'})</code>.</li>
+    <li>Acordeão: o chevron gira 90° (0,2 s). Hover só em <code>@media (hover:hover)</code>.</li>
+    <li><code>prefers-reduced-motion</code>: tudo estático e visível; o trilho rola sem suavização.</li>
+  </ul>
+
+  <h3>Medidas (medir-prancha.mjs, 10/12/2026)</h3>
+  <ul>
+    <li>A: 1333 px = 1,58 tela; texto &lt; 14 px: 0; alvos &lt; 44: nenhum; caixa: 1 nível; sem rolagem aninhada; sem carrossel cortado.</li>
+    <li>A-2 (passos abertos): 1165 px = 1,38; tudo zero; caixa 1.</li>
+    <li>B: 1045 px = 1,24 tela; tudo zero; caixa 1; trilho com 4 slides e nenhum cortado.</li>
+    <li>B-2 (passos 2, 3, 4): 1381 px; tudo zero; caixa 1.</li>
+    <li>Dobra de 664 px: em A, h1, subtítulo, os dois botões, o WhatsApp e o início da conversa (2 balões); em B, abas, indicador e metade do anúncio.</li>
+  </ul>
+
+  <h3>Capturas novas</h3>
+  <p>Nenhuma. O recorte do site é CSS com o <code>hero-horizon.webp</code> que já existe; nada das demos de <code>assets/demos/</code> é usado no hero.</p>
+
+  <h3>Pendências</h3>
+  <ul>
+    <li>Confirmar que <code>core3solution.com.br</code> é o domínio oficial (texto do anúncio de exemplo).</li>
+    <li>"Outro segmento" (SEGS[4]) segue fora do quadro, como hoje.</li>
+    <li>Confirmar no iPhone a camada fixa do planeta (o Safari já a mostrou por cima dos títulos no M0).</li>
+  </ul>
+</aside>
+
+</div>
+</body>
+</html>

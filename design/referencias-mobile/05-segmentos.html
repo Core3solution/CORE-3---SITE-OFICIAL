@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segmentos — celular (390 px): lista dos quatro segmentos e o dia em três momentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#15181B;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.prancha{display:flex;gap:48px;align-items:flex-start;padding:40px 32px 80px;width:max-content}
+.col{display:flex;flex-direction:column;gap:12px}
+.titulo-q{margin:0;font-size:14px;line-height:1.4;color:#C7CDD3}
+.titulo-q b{color:#FFFFFF}
+::selection{background:#22D3EE;color:#02131A}
+/* quadro = seção Segmentos no celular */
+.q{width:390px;box-sizing:border-box;background:#FFFFFF;color:#0A0A0A;font-family:Inter,sans-serif}
+.sec{padding:64px 20px}
+.rot{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#0E7490}
+.h2{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance}
+.lista{margin-top:28px;display:flex;flex-direction:column;border-bottom:1px solid #DDE1E4}
+.tab{width:100%;min-height:56px;box-sizing:border-box;display:flex;align-items:baseline;gap:12px;padding:16px 0;background:none;border:0;border-top:1px solid #DDE1E4;font-family:Orbitron,sans-serif;font-weight:800;font-size:20px;line-height:1.15;color:#6B7178;text-align:left;cursor:pointer}
+.tab>span{flex:none;width:24px;font-family:Inter,sans-serif;font-size:14px;font-weight:600}
+/* igual ao site (.c3-sg-tab[aria-selected]): só a cor do fio de 1 px muda */
+.tab[aria-selected="true"]{color:#0A0A0A;border-top-color:#0A0A0A}
+.tab[aria-selected="true"]>span{color:#0E7490}
+.tab:focus-visible,.outro:focus-visible,.cta:focus-visible,.seta:focus-visible,.trilho:focus-visible{outline:2px solid #0E7490;outline-offset:3px}
+.outro{display:block;width:100%;min-height:48px;box-sizing:border-box;padding:12px 0;background:none;border:0;font:600 15px/1.4 Inter,sans-serif;color:#0E7490;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.painel{margin-top:40px}
+.dia{margin:0;font-size:20px;font-weight:700;line-height:1.25}
+.intro{margin:8px 0 0;font-size:16px;line-height:1.5;color:#4B5563;text-wrap:pretty}
+.nota{margin:14px 0 0;font-size:14px;line-height:1.45;color:#4B5563}
+/* o dia em três momentos: trilho fino à esquerda */
+.seq{margin:28px 0 0;padding:0;list-style:none}
+.mom{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px}
+.no{position:relative}
+.no::before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;box-sizing:border-box;border:2px solid #0E7490;border-radius:50%;background:#FFFFFF}
+.no::after{content:"";position:absolute;left:5.5px;top:23px;bottom:6px;width:1px;background:#DDE1E4}
+.mom:last-child .no::after{display:none}
+.mom-t{margin:0;font-size:17px;font-weight:700;line-height:1.3}
+.det{margin-top:14px;padding-bottom:36px}
+.mom:last-child .det{padding-bottom:0}
+/* superfície única do exemplo: só nos momentos com peças de formulário (escolha, filtro, catálogo, orçamento).
+   Sem borda; dentro dela nada tem borda nem forma de controle. */
+.sup{padding:20px;border-radius:20px;background:#F4F5F6}
+.marca{display:block;margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4B5563}
+.mk-h{display:block;margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.25}
+/* opções do exemplo: texto em linha; a escolhida só por preenchimento (32 px, sem borda) */
+.opc{display:flex;flex-wrap:wrap;gap:6px 4px;margin-top:12px;margin-left:-10px}
+.opc+.opc{margin-top:4px}
+.opc>span{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:8px;font-size:15px;color:#4B5563}
+.opc>span.on{background:#0A0A0A;color:#FFFFFF;font-weight:600}
+.opc>span.cy{background:#0E7490;color:#FFFFFF;font-weight:600}
+/* botão desenhado do exemplo: texto de rodapé da tela, sem pílula e sem seta */
+.acao{display:block;margin-top:16px;padding-top:12px;border-top:1px solid #DDE1E4;font-size:15px;font-weight:600;line-height:1.4;color:#0A0A0A}
+.bolhas{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.b-dir,.b-esq{max-width:84%;box-sizing:border-box;padding:10px 14px;font-size:16px;line-height:1.4}
+.b-dir{align-self:flex-end;border-radius:16px 16px 4px 16px;background:#0E7490;color:#FFFFFF}
+.b-esq{align-self:flex-start;border-radius:16px 16px 16px 4px;background:#F1F3F4;color:#0A0A0A}
+/* selo do exemplo: texto com check, sem borda (igual em A e B) */
+.selo{display:flex;align-items:center;gap:8px;margin-top:12px;color:#0E7490;font-size:15px;font-weight:600;line-height:1.4}
+.selo svg,.ok svg{flex:none}
+.ficha{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;flex:none;border-radius:50%;background:#E7EAEC;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.ficha b{display:block;font-size:17px}
+.ficha small{display:block;font-size:15px;color:#4B5563}
+.linhas{margin:12px 0 0}
+.linha{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid #E1E4E7;font-size:15px;line-height:1.4}
+.linha:last-child{border-bottom:1px solid #E1E4E7}
+.sup .linha{border-color:#DDE1E4}
+.linha dt{color:#4B5563}
+.linha dd{margin:0;font-weight:600;text-align:right}
+.linha .cyt{color:#0E7490}
+.ok{display:flex;align-items:center;gap:10px}
+/* imóveis e produtos do exemplo: miniatura lisa (a mesma cor do site), sem cartão */
+.im{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #DDE1E4;font-size:15px;line-height:1.35;color:#4B5563}
+.im:first-of-type{margin-top:14px}
+.im i{flex:none;width:56px;height:42px;border-radius:6px;background:#C9D4DC}
+.im b{display:block;font-size:16px;color:#0A0A0A}
+.prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:14px}
+.prod>span{display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.3;font-weight:500}
+.prod i{width:56px;height:42px;border-radius:6px;background:#E2D9CC}
+.cta{display:flex;width:100%;height:52px;align-items:center;justify-content:center;gap:8px;margin-top:32px;border:0;border-radius:999px;background:#0A0A0A;color:#FFFFFF;font:600 16px Inter,sans-serif;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.tab:hover{color:#0A0A0A}.cta:hover{background:#0E7490}.outro:hover{color:#155E75}}
+/* alternativa B: as três telas em cartão de largura inteira */
+.ind{display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+.pontos{display:flex;gap:6px;align-items:center}
+.pontos i{display:block;width:8px;height:8px;border-radius:4px;background:#CCD2D7}
+.pontos i.at{width:22px;background:#0E7490}
+.cont{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:#0A0A0A;margin-left:12px}
+.setas{display:flex;gap:8px}
+.seta{width:44px;height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border:1px solid #CCD2D7;border-radius:50%;background:#FFFFFF;color:#0A0A0A;cursor:pointer;padding:0}
+.seta[disabled]{color:#B4BAC1;border-color:#E1E4E7;cursor:default}
+/* sem altura fixa: os slides esticam até o mais alto (align-items:stretch) */
+.trilho{display:flex;align-items:stretch;gap:16px;margin-top:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;margin:0;scroll-snap-align:start;display:flex;flex-direction:column}
+.mock{flex:1;min-height:260px;box-sizing:border-box;display:flex;flex-direction:column;padding:20px;border-radius:20px}
+.mock.claro{background:#F4F5F6;color:#111111}
+.mock.chat{background:#0F1A16;color:#FFFFFF}
+.mock.chat .marca{color:#B4BAC1}
+.mock.chat .b-esq{background:#1F2C27;color:#FFFFFF}
+.mock.chat .selo{margin-top:auto;padding-top:12px;color:#22D3EE}
+.mock.escuro{background:#11171B;color:#FFFFFF}
+.mock.escuro .linha{border-color:rgba(255,255,255,.10)}
+.mock.escuro .linha dt,.mock.escuro small{color:#B4BAC1}
+.mock.escuro .av{background:#1A2126}
+.mock .acao{margin-top:auto}
+.mock .opc+.acao{margin-top:auto}
+.slide figcaption{margin-top:12px;font-size:16px;font-weight:700;line-height:1.3}
+/* notas */
+aside{width:360px;flex:none;font-size:14px;line-height:1.55;color:#C7CDD3}
+aside h2{margin:0 0 8px;font-size:16px;color:#FFFFFF}
+aside h3{margin:22px 0 6px;font-size:14px;color:#FFFFFF}
+aside p{margin:0 0 8px}
+aside ul{margin:0 0 8px;padding-left:18px}
+aside li{margin:0 0 4px}
+aside code{font-size:13px;color:#22D3EE}
+aside table{border-collapse:collapse;width:100%;font-size:13px}
+aside td,aside th{border-top:1px solid #2A3035;padding:5px 4px;vertical-align:top;text-align:left}
+aside th{color:#FFFFFF;font-weight:600}
+</style>
+</head>
+<body>
+<div class="prancha">
+
+<!-- ===================== A — lista + dia em três momentos (Clínicas aberta) ===================== -->
+<div class="col">
+<p class="titulo-q"><b>A — lista dos 4 segmentos + o dia em 3 momentos</b> · aba 01 aberta (recomendada)</p>
+<div class="q" data-quadro="A">
+<section class="sec" aria-labelledby="a-h2">
+  <p class="rot">Segmentos</p>
+  <h2 class="h2" id="a-h2">Soluções sob medida para o seu negócio.</h2>
+
+  <div class="lista" role="tablist" aria-label="Segmentos" aria-orientation="vertical">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="a-painel" id="a-t0"><span>01</span>Clínicas e Saúde</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a-painel"><span>02</span>Imobiliárias</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a-painel"><span>03</span>Comércios</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a-painel"><span>04</span>Prestadores de Serviços</button>
+  </div>
+  <button class="outro" type="button">Seu segmento não está aqui? Fale com a <span style="white-space:nowrap">CLARA&nbsp;<span aria-hidden="true">→</span></span></button>
+
+  <div class="painel" id="a-painel" role="tabpanel" aria-labelledby="a-t0">
+    <h3 class="dia">Um dia na clínica</h3>
+    <p class="intro">Agenda, atendimento e informações dos pacientes organizados, com menos tempo gasto ao telefone.</p>
+    <p class="nota">Exemplo ilustrativo com clínica fictícia (Clínica Viva).</p>
+
+    <ol class="seq">
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Agendamento online com lembretes</h4>
+          <div class="det" aria-hidden="true">
+            <div class="sup">
+              <span class="marca">Clínica Viva</span>
+              <span class="mk-h">Agende sua consulta online.</span>
+              <span class="opc"><span>Qua</span><span class="on">Qui</span><span>Sex</span></span>
+              <span class="opc"><span>10h</span><span class="cy">14h</span></span>
+              <span class="acao">Confirmar horário</span>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Confirmação por mensagem</h4>
+          <div class="det" aria-hidden="true">
+            <span class="marca">WhatsApp</span>
+            <div class="bolhas">
+              <span class="b-dir">Lembrete: sua consulta é amanhã às 14h. Confirma?</span>
+              <span class="b-esq">Confirmo!</span>
+            </div>
+            <span class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Consulta confirmada</span>
+          </div>
+        </div>
+      </li>
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Cadastro e histórico de pacientes</h4>
+          <div class="det" aria-hidden="true">
+            <div class="ficha"><span class="av">J</span><span><b>João</b><small>Paciente fictício</small></span></div>
+            <dl class="linhas">
+              <div class="linha"><dt>Última consulta</dt><dd>avaliação</dd></div>
+              <div class="linha"><dt>Próxima</dt><dd>quinta, 14h</dd></div>
+              <div class="linha"><dt>Observações</dt><dd>registradas</dd></div>
+            </dl>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <button class="cta" type="button">Diagnóstico para clínicas <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ===================== A-2 — aba 04 Prestadores ===================== -->
+<div class="col">
+<p class="titulo-q"><b>A-2 — aba 04 aberta</b> · Prestadores de Serviços (rótulo mais longo)</p>
+<div class="q" data-quadro="A-2">
+<section class="sec" aria-labelledby="a2-h2">
+  <p class="rot">Segmentos</p>
+  <h2 class="h2" id="a2-h2">Soluções sob medida para o seu negócio.</h2>
+
+  <div class="lista" role="tablist" aria-label="Segmentos" aria-orientation="vertical">
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a2-painel"><span>01</span>Clínicas e Saúde</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a2-painel"><span>02</span>Imobiliárias</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a2-painel"><span>03</span>Comércios</button>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="a2-painel" id="a2-t3"><span>04</span>Prestadores de Serviços</button>
+  </div>
+  <button class="outro" type="button">Seu segmento não está aqui? Fale com a <span style="white-space:nowrap">CLARA&nbsp;<span aria-hidden="true">→</span></span></button>
+
+  <div class="painel" id="a2-painel" role="tabpanel" aria-labelledby="a2-t3">
+    <h3 class="dia">Um dia no prestador de serviços</h3>
+    <p class="intro">Orçamentos, agenda e cobranças padronizados para atender mais clientes com menos retrabalho.</p>
+    <p class="nota">Exemplo ilustrativo com empresa fictícia (Norte Climatização).</p>
+
+    <ol class="seq">
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Orçamento online</h4>
+          <div class="det" aria-hidden="true">
+            <div class="sup">
+              <span class="marca">Norte Climatização</span>
+              <span class="mk-h">Peça seu orçamento.</span>
+              <dl class="linhas">
+                <div class="linha"><dt>Serviço</dt><dd>Instalação de split</dd></div>
+                <div class="linha"><dt>Bairro</dt><dd>Centro</dd></div>
+              </dl>
+              <span class="acao" style="border-top:0;padding-top:0">Enviar pedido</span>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Agenda da equipe</h4>
+          <div class="det" aria-hidden="true">
+            <span class="marca">Quinta</span>
+            <dl class="linhas" style="margin-top:8px">
+              <div class="linha"><dt style="color:#0A0A0A">09h · Equipe 1</dt><dd style="font-weight:400;color:#4B5563">Instalação</dd></div>
+              <div class="linha"><dt style="color:#0A0A0A">14h · Equipe 2</dt><dd style="font-weight:400;color:#4B5563">Manutenção</dd></div>
+              <div class="linha"><dt style="color:#0A0A0A">16h · Equipe 1</dt><dd class="cyt">Orçamento</dd></div>
+            </dl>
+          </div>
+        </div>
+      </li>
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Ordem de serviço</h4>
+          <div class="det" aria-hidden="true">
+            <span class="mk-h" style="margin:0;font-size:16px;font-weight:600">Instalação de split · Marina</span>
+            <dl class="linhas">
+              <div class="linha"><dt class="ok" style="color:#0A0A0A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Materiais separados</dt><dd></dd></div>
+              <div class="linha"><dt class="ok" style="color:#0A0A0A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Serviço concluído</dt><dd></dd></div>
+              <div class="linha"><dt>Assinatura do cliente</dt><dd></dd></div>
+            </dl>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <button class="cta" type="button">Diagnóstico para prestadores <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ===================== A-3 — aba 02 Imobiliárias (a aba mais alta) ===================== -->
+<div class="col">
+<p class="titulo-q"><b>A-3 — aba 02 aberta</b> · Imobiliárias (3 balões e 2 imóveis: a aba mais alta)</p>
+<div class="q" data-quadro="A-3">
+<section class="sec" aria-labelledby="a3-h2">
+  <p class="rot">Segmentos</p>
+  <h2 class="h2" id="a3-h2">Soluções sob medida para o seu negócio.</h2>
+
+  <div class="lista" role="tablist" aria-label="Segmentos" aria-orientation="vertical">
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a3-painel"><span>01</span>Clínicas e Saúde</button>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="a3-painel" id="a3-t1"><span>02</span>Imobiliárias</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a3-painel"><span>03</span>Comércios</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a3-painel"><span>04</span>Prestadores de Serviços</button>
+  </div>
+  <button class="outro" type="button">Seu segmento não está aqui? Fale com a <span style="white-space:nowrap">CLARA&nbsp;<span aria-hidden="true">→</span></span></button>
+
+  <div class="painel" id="a3-painel" role="tabpanel" aria-labelledby="a3-t1">
+    <h3 class="dia">Um dia na imobiliária</h3>
+    <p class="intro">Imóveis, interessados e visitas em um só lugar, com resposta rápida para cada contato.</p>
+    <p class="nota">Exemplo ilustrativo com imobiliária fictícia (Prisma Imóveis).</p>
+
+    <ol class="seq">
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Vitrine de imóveis com filtros</h4>
+          <div class="det" aria-hidden="true">
+            <div class="sup">
+              <span class="marca">Prisma Imóveis</span>
+              <span class="mk-h">Encontre seu imóvel.</span>
+              <span class="opc"><span class="on">Apto</span><span>Casa</span><span>2 quartos</span></span>
+              <span class="im"><i></i><span><b>Apartamento no centro</b>2 quartos · varanda</span></span>
+              <span class="im" style="padding-bottom:0"><i></i><span><b>Casa com quintal</b>3 quartos · garagem</span></span>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Agendamento de visita</h4>
+          <div class="det" aria-hidden="true">
+            <span class="marca">WhatsApp</span>
+            <div class="bolhas">
+              <span class="b-esq">Quero visitar o apartamento do centro.</span>
+              <span class="b-dir">Sábado às 10h está livre. Posso confirmar?</span>
+              <span class="b-esq">Pode sim!</span>
+            </div>
+            <span class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Visita agendada</span>
+          </div>
+        </div>
+      </li>
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Ficha do interessado</h4>
+          <div class="det" aria-hidden="true">
+            <div class="ficha"><span class="av">R</span><span><b>Rafael</b><small>Interessado fictício</small></span></div>
+            <dl class="linhas">
+              <div class="linha"><dt>Procura</dt><dd>apartamento, 2 quartos</dd></div>
+              <div class="linha"><dt>Origem</dt><dd>site</dd></div>
+              <div class="linha"><dt>Visita</dt><dd>sábado, 10h</dd></div>
+            </dl>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <button class="cta" type="button">Diagnóstico para imobiliárias <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ===================== A-4 — aba 03 Comércios ===================== -->
+<div class="col">
+<p class="titulo-q"><b>A-4 — aba 03 aberta</b> · Comércios (catálogo em grade 2x2)</p>
+<div class="q" data-quadro="A-4">
+<section class="sec" aria-labelledby="a4-h2">
+  <p class="rot">Segmentos</p>
+  <h2 class="h2" id="a4-h2">Soluções sob medida para o seu negócio.</h2>
+
+  <div class="lista" role="tablist" aria-label="Segmentos" aria-orientation="vertical">
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a4-painel"><span>01</span>Clínicas e Saúde</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a4-painel"><span>02</span>Imobiliárias</button>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="a4-painel" id="a4-t2"><span>03</span>Comércios</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="a4-painel"><span>04</span>Prestadores de Serviços</button>
+  </div>
+  <button class="outro" type="button">Seu segmento não está aqui? Fale com a <span style="white-space:nowrap">CLARA&nbsp;<span aria-hidden="true">→</span></span></button>
+
+  <div class="painel" id="a4-painel" role="tabpanel" aria-labelledby="a4-t2">
+    <h3 class="dia">Um dia no comércio</h3>
+    <p class="intro">Vendas, estoque e caixa conectados para você saber o que vende, o que falta e quanto sobra.</p>
+    <p class="nota">Exemplo ilustrativo com loja fictícia (Trama Moda).</p>
+
+    <ol class="seq">
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Catálogo com pedido</h4>
+          <div class="det" aria-hidden="true">
+            <div class="sup">
+              <span class="marca">Trama Moda</span>
+              <span class="mk-h">Escolha e peça pelo WhatsApp.</span>
+              <span class="prod"><span><i></i>Camisa de linho</span><span><i></i>Vestido midi</span><span><i></i>Calça reta</span><span><i></i>Bolsa de palha</span></span>
+              <span class="acao">Fazer pedido</span>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Pedido pelo WhatsApp</h4>
+          <div class="det" aria-hidden="true">
+            <span class="marca">WhatsApp</span>
+            <div class="bolhas">
+              <span class="b-esq">Pedido: 1 camisa de linho (M) e 1 bolsa de palha.</span>
+              <span class="b-dir">Recebido! Separamos hoje e enviamos o link de pagamento.</span>
+            </div>
+            <span class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pedido registrado</span>
+          </div>
+        </div>
+      </li>
+      <li class="mom">
+        <span class="no" aria-hidden="true"></span>
+        <div>
+          <h4 class="mom-t">Painel de pedidos</h4>
+          <div class="det" aria-hidden="true">
+            <span class="marca">Pedidos de hoje</span>
+            <dl class="linhas" style="margin-top:8px">
+              <div class="linha"><dt style="color:#0A0A0A">Pedido 1042</dt><dd class="cyt">Novo</dd></div>
+              <div class="linha"><dt style="color:#0A0A0A">Pedido 1041</dt><dd style="font-weight:400;color:#4B5563">Em separação</dd></div>
+              <div class="linha"><dt style="color:#0A0A0A">Pedido 1040</dt><dd style="font-weight:400;color:#4B5563">Enviado</dd></div>
+            </dl>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <button class="cta" type="button">Diagnóstico para comércios <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ===================== B — mesma lista, as três telas em cartão de largura inteira ===================== -->
+<div class="col">
+<p class="titulo-q"><b>B — lista dos 4 segmentos + 3 telas em deslize</b> · cartão inteiro, 1 / 3</p>
+<div class="q" data-quadro="B">
+<section class="sec" aria-labelledby="b-h2">
+  <p class="rot">Segmentos</p>
+  <h2 class="h2" id="b-h2">Soluções sob medida para o seu negócio.</h2>
+
+  <div class="lista" role="tablist" aria-label="Segmentos" aria-orientation="vertical">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="b-painel" id="b-t0"><span>01</span>Clínicas e Saúde</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="b-painel"><span>02</span>Imobiliárias</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="b-painel"><span>03</span>Comércios</button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="b-painel"><span>04</span>Prestadores de Serviços</button>
+  </div>
+  <button class="outro" type="button">Seu segmento não está aqui? Fale com a <span style="white-space:nowrap">CLARA&nbsp;<span aria-hidden="true">→</span></span></button>
+
+  <div class="painel" id="b-painel" role="tabpanel" aria-labelledby="b-t0">
+    <h3 class="dia">Um dia na clínica</h3>
+    <p class="intro">Agenda, atendimento e informações dos pacientes organizados, com menos tempo gasto ao telefone.</p>
+    <p class="nota">Exemplo ilustrativo com clínica fictícia (Clínica Viva).</p>
+
+    <div class="ind">
+      <div style="display:flex;align-items:center">
+        <span class="pontos" aria-hidden="true"><i class="at"></i><i></i><i></i></span>
+        <span class="cont" aria-live="polite">1 / 3</span>
+      </div>
+      <div class="setas">
+        <button class="seta" type="button" aria-label="Tela anterior" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="seta" type="button" aria-label="Próxima tela"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="trilho" role="region" aria-label="Três telas de um dia na clínica" tabindex="0">
+      <figure class="slide">
+        <div class="mock claro" aria-hidden="true">
+          <span class="marca">Clínica Viva</span>
+          <span class="mk-h" style="font-size:20px">Agende sua consulta online.</span>
+          <span class="opc" style="margin-top:16px"><span>Qua</span><span class="on">Qui</span><span>Sex</span></span>
+          <span class="opc"><span>10h</span><span class="cy">14h</span></span>
+          <span class="acao">Confirmar horário</span>
+        </div>
+        <figcaption>Agendamento online com lembretes</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="mock chat" aria-hidden="true">
+          <span class="marca">WhatsApp</span>
+          <div class="bolhas" style="margin-top:14px">
+            <span class="b-dir">Lembrete: sua consulta é amanhã às 14h. Confirma?</span>
+            <span class="b-esq">Confirmo!</span>
+          </div>
+          <span class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Consulta confirmada</span>
+        </div>
+        <figcaption>Confirmação por mensagem</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="mock escuro" aria-hidden="true">
+          <div class="ficha"><span class="av">J</span><span><b>João</b><small>Paciente fictício</small></span></div>
+          <dl class="linhas" style="margin-top:16px">
+            <div class="linha"><dt>Última consulta</dt><dd>avaliação</dd></div>
+            <div class="linha"><dt>Próxima</dt><dd>quinta, 14h</dd></div>
+            <div class="linha"><dt>Observações</dt><dd>registradas</dd></div>
+          </dl>
+        </div>
+        <figcaption>Cadastro e histórico de pacientes</figcaption>
+      </figure>
+    </div>
+
+    <button class="cta" type="button">Diagnóstico para clínicas <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ===================== notas ===================== -->
+<aside>
+  <h2>Segmentos no celular: notas da prancha</h2>
+  <p>Fundo branco, como no site. O que a pessoa precisa aqui: achar o próprio segmento, ver como fica o dia dela e pedir o diagnóstico daquele segmento. Quem não se acha tem uma saída para a CLARA logo abaixo da lista.</p>
+
+  <h3>O que mudou em relação ao celular de hoje, e por quê</h3>
+  <ul>
+    <li><b>Abas:</b> a faixa horizontal que escondia de 2 a 3 segmentos vira a lista tipográfica do desktop (prancha 07), empilhada. Os 4 ficam à vista ao mesmo tempo. São linhas de no mínimo 56 px com fio de 1 px no topo, em Orbitron 20 px. A aba ativa faz como no site (<code>.c3-sg-tab[aria-selected]</code>): só o fio de 1 px fica preto e o número fica em #0E7490. Continua sendo <code>role=tablist</code>, agora com <code>aria-orientation=vertical</code> também abaixo de 820 px (<code>segOri</code>). O <code>segKey</code> já aceita setas nos dois eixos.</li>
+    <li><b>"Seu segmento não está aqui?":</b> sai de baixo do painel e vai para logo abaixo da lista, como no desktop. Área de toque de 48 px.</li>
+    <li><b>Caixa dentro de caixa:</b> o painel preto sai no celular e o branco da seção vira a superfície. Só os momentos com peças de formulário (escolha de dia e horário, filtros, catálogo, orçamento) ganham <b>uma</b> superfície de exemplo: #F4F5F6, raio 20, sem borda. É o único nível de caixa. Os balões ficam no branco, porque são balões e não controles, e uma superfície em volta deles criaria o 2º nível. Ficha, agenda, ordem de serviço e pedidos são pares rótulo/valor com fio, sem caixa.</li>
+    <li><b>Nada desenhado parece controle de verdade:</b> dentro da superfície não há borda nem forma de controle. As opções (Qua/Qui/Sex, 10h/14h, Apto/Casa/2 quartos) são texto em linha, e a escolhida aparece só pelo preenchimento: 32 px, sem borda, Qui/Apto em #0A0A0A e 14h em #0E7490 com texto branco. Serviço/Bairro viram pares rótulo/valor iguais às linhas da ficha. "Confirmar horário", "Enviar pedido" e "Fazer pedido" viram o texto de rodapé da tela (600, sem pílula e sem seta). Os selos "Consulta confirmada", "Visita agendada" e "Pedido registrado" viram texto #0E7490 com check, sem borda, iguais em A e B. O único botão preto da seção é o CTA real de 52 px.</li>
+    <li><b>#22D3EE sobre branco:</b> sai. O 14h escolhido usa #0E7490 com texto branco, em A e em B. O #22D3EE fica só sobre o fundo escuro do cartão de conversa de B.</li>
+    <li><b>Telas miniaturizadas (9 a 12 px):</b> em A, as 3 telas viram 3 momentos do dia, em texto real: títulos de 17 px, conteúdo de 15 a 18 px e rótulos de 12 px só em caixa alta curta. A legenda (<code>figcaption</code>) vira o título do momento.</li>
+    <li><b>Carrossel com a vizinha cortada:</b> sai. A não tem carrossel. B tem cartão com 100% da largura, contador "1 / 3", pontos e setas de 44 px.</li>
+    <li><b>Ordem:</b> título do dia, intro, nota "Exemplo ilustrativo", os 3 momentos e o CTA "Diagnóstico para ..." no fim (hoje ele vem antes das telas).</li>
+    <li><b>Nota "Exemplo ilustrativo":</b> passa de 12 px em cinza sobre preto, embaixo do carrossel, para 14 px em #4B5563 sobre branco, antes da primeira aparição da marca fictícia.</li>
+    <li><b>Dica "Deslize para ver as três telas →":</b> sai em A, porque não há o que deslizar. Em B, o contador e as setas fazem esse papel.</li>
+  </ul>
+
+  <h3>Para onde foi cada item (nada some)</h3>
+  <table>
+    <tr><th>Segmento</th><th>Momentos (as 3 telas de hoje, na mesma ordem)</th></tr>
+    <tr><td>01 Clínicas</td><td>Quadro A. Agendamento (superfície: Clínica Viva, Qua/Qui/Sex, 10h/14h, "Confirmar horário"); Confirmação (os 2 balões e o selo); Cadastro (João, paciente fictício, 3 linhas)</td></tr>
+    <tr><td>02 Imobiliárias</td><td>Quadro A-3. Vitrine (superfície: Prisma Imóveis, filtros Apto/Casa/2 quartos, os 2 imóveis com miniatura de 56x42); Agendamento de visita (os 3 balões e "Visita agendada"); Ficha do interessado (Rafael, 3 linhas)</td></tr>
+    <tr><td>03 Comércios</td><td>Quadro A-4. Catálogo (superfície: Trama Moda, 4 produtos em grade 2x2 com miniatura de 56x42 e nome de 15 px, "Fazer pedido"); Pedido pelo WhatsApp (os 2 balões e "Pedido registrado"); Painel de pedidos (1042 Novo, 1041 Em separação, 1040 Enviado)</td></tr>
+    <tr><td>04 Prestadores</td><td>Quadro A-2. Orçamento (superfície: Norte Climatização, Serviço/Bairro, "Enviar pedido"); Agenda da equipe (quinta, 3 linhas); Ordem de serviço (Marina, 3 linhas)</td></tr>
+  </table>
+  <p style="margin-top:8px">Os 4 segmentos continuam nas abas (um painel por vez, como hoje). O desktop não muda: as mesmas 12 telas e legendas seguem na grade de 3 colunas. As miniaturas de imóvel e de produto são os mesmos blocos lisos de cor do site (#C9D4DC e #E2D9CC), não fotos.</p>
+
+  <h3>Medidas da ferramenta (medir-prancha.mjs)</h3>
+  <p id="medidas">Última execução, em quadros de 390 px:</p>
+  <table>
+    <tr><th>Quadro</th><th>Altura</th><th>Texto &lt;14</th><th>Alvos &lt;44</th><th>Caixa</th><th>Rolagem / corte</th></tr>
+    <tr><td>A</td><td data-m="A">—</td><td>0</td><td>0</td><td>1</td><td>0 / 0</td></tr>
+    <tr><td>A-2</td><td data-m="A-2">—</td><td>0</td><td>0</td><td>1</td><td>0 / 0</td></tr>
+    <tr><td>A-3</td><td data-m="A-3">—</td><td>0</td><td>0</td><td>1</td><td>0 / 0</td></tr>
+    <tr><td>A-4</td><td data-m="A-4">—</td><td>0</td><td>0</td><td>1</td><td>0 / 0</td></tr>
+    <tr><td>B</td><td data-m="B">—</td><td>0</td><td>0</td><td>2*</td><td>0 / 0</td></tr>
+  </table>
+  <p style="margin-top:8px">Hoje (auditoria a 390 px): 986 px, 15 textos abaixo de 14 px (mínimo efetivo de 9 px), vizinha cortada nas 3 larguras e abas de cerca de 40 px. A ficou mais alta, mas todas as abas ficam abaixo do teto de 2,5 telas (2110 px), e cada pixel a mais é texto legível no lugar de vazio.</p>
+  <p id="m360">A 360 px (320 px úteis): —</p>
+  <p>* Em B, o 2º nível são as peças dentro do próprio cartão de mockup (a opção escolhida e os balões). É o caso aceito pela regra, e é justamente o que A elimina.</p>
+
+  <h3>A ou B</h3>
+  <p><b>Recomendo A.</b> Lê como uma história (os 3 momentos na ordem do dia), tudo fica à vista sem gesto e há um só nível de caixa. B guarda o visual de "tela" do desktop e é mais curto, mas exige um gesto para ver 2 das 3 telas e mantém o cartão com peças dentro. Em B, os cartões não têm altura fixa: esticam até o mais alto do trilho (<code>align-items:stretch</code>, mínimo de 260 px), então a conversa de Imobiliárias (3 balões) define a altura e não estoura.</p>
+
+  <h3>Capturas novas</h3>
+  <p>Nenhuma. Tudo é texto e CSS, a partir do conteúdo que já está no template (as telas de hoje são HTML, não imagem).</p>
+
+  <h3>Comportamento</h3>
+  <ul>
+    <li><b>Toque na aba:</b> troca o painel abaixo. A lista fica onde está, e só o que vem depois muda de altura (nada pula acima do dedo). No celular, cada painel deve ter a altura natural: hoje os 4 dias ficam empilhados na mesma célula, e a aba mais curta herdaria o vazio da mais alta.</li>
+    <li><b>Entrada:</b> os 3 momentos entram com opacidade e 8 px de deslocamento, 0,3 s, 0,05 s entre um e outro (o <code>animSeg</code> atual, encurtado). Sem pin e sem scrub. Com <code>prefers-reduced-motion</code>, a troca é seca, sem animação.</li>
+    <li><b>B:</b> deslize nativo (<code>scroll-snap-type:x mandatory</code>, sem GSAP). As setas rolam um cartão por vez e ficam desativadas nas pontas. O contador "n / 3" atualiza pelo scroll e é anunciado em <code>aria-live</code>. O trilho é focável (<code>role=region</code> com rótulo) e anda com as setas do teclado. Com movimento reduzido, a rolagem das setas fica instantânea.</li>
+    <li><b>Hover:</b> só em <code>@media (hover:hover) and (pointer:fine)</code>.</li>
+    <li><b>Acessibilidade:</b> os detalhes são <code>aria-hidden</code>, como hoje. O título de cada momento (a antiga legenda) é texto real e fica legível por leitor de tela. Nada dentro dos detalhes tem forma de botão, foco ou cursor. O botão de verdade da seção é o CTA preto de 52 px na largura inteira.</li>
+  </ul>
+</aside>
+
+</div>
+</body>
+</html>

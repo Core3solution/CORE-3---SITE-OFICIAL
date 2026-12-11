@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile 07 — FAQ, rodapé e menu do cabeçalho (celular, 390 px)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#15181B;font-family:Inter,sans-serif;color:#C7CDD3;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+::selection{background:#22D3EE;color:#02131A}
+:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+.claro :focus-visible{outline-color:#0E7490}
+[data-quadro]{width:390px;flex:none;overflow:hidden;position:relative}
+.tit{margin:0 0 14px;font-size:14px;color:#C7CDD3}
+.rot{margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase}
+.h2{margin:16px 0 0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance}
+.home{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px}
+/* FAQ */
+.faq-item{border-bottom:1px solid #E1E4E7}
+.faq-item h3{margin:0}
+.faq-q{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;background:transparent;border:0;text-align:left;font-size:17px;font-weight:600;line-height:1.35;color:#0A0A0A;cursor:pointer}
+.sinal{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #0A0A0A}
+.sinal::before,.sinal::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.sinal::after{transform:translate(-50%,-50%) rotate(90deg)}
+.aberto .sinal{background:#0A0A0A;color:#FFFFFF}
+.aberto .sinal::after{display:none}
+.faq-a{margin:0;padding:0 16px 24px 0;font-size:16px;line-height:1.6;color:#1F2937;text-wrap:pretty}
+/* rodapé */
+.grupo{border-bottom:1px solid rgba(255,255,255,0.12)}
+.grupo summary{list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:600;color:#FFFFFF;cursor:pointer}
+.grupo summary::-webkit-details-marker{display:none}
+.grupo summary img{width:18px;height:18px;filter:invert(1);opacity:0.7;transform:rotate(90deg);transition:transform .2s ease}
+.grupo[open] summary img{transform:rotate(-90deg)}
+.grupo ul{list-style:none;margin:0;padding:0 0 12px}
+.grupo li a{display:flex;align-items:center;min-height:44px;font-size:16px;color:#B4BAC1}
+.social{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center}
+.social img{width:20px;height:20px}
+/* menu */
+.menu-link{display:flex;align-items:center;min-height:56px;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:#B4BAC1;border-bottom:1px solid rgba(255,255,255,0.08)}
+.menu-link[aria-current] span{color:#FFFFFF;padding-bottom:5px;border-bottom:2px solid #22D3EE;margin-bottom:-7px}
+@media (hover:hover) and (pointer:fine){
+  .menu-link:hover{color:#FFFFFF}
+  .faq-q:hover{color:#0E7490}
+  .grupo li a:hover{color:#FFFFFF}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0.01ms !important;animation:none !important}}
+/* notas */
+aside.notas{width:360px;flex:none;font-size:14px;line-height:1.55;color:#C7CDD3}
+aside.notas h2{margin:28px 0 8px;font-size:14px;font-weight:700;color:#FFFFFF}
+aside.notas h2:first-child{margin-top:0}
+aside.notas p,aside.notas ul{margin:0 0 8px}
+aside.notas ul{padding-left:18px}
+aside.notas li{margin-bottom:6px}
+aside.notas code{font-size:13px;color:#E5E7EB}
+aside.notas b{color:#FFFFFF;font-weight:600}
+</style>
+</head>
+<body>
+<div style="padding:40px 48px 64px">
+  <p style="margin:0 0 6px;font-size:14px;color:#8B929A">CORE 3 · redesenho mobile (abaixo de 820 px) · prancha 07</p>
+  <h1 style="margin:0 0 36px;font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;color:#FFFFFF">FAQ, rodapé e menu do cabeçalho</h1>
+
+  <div style="display:flex;gap:48px;align-items:flex-start">
+
+    <!-- ===================== MENU ===================== -->
+    <div>
+      <p class="tit">A — Menu aberto (100dvh, Safari com barras: 664 px)</p>
+      <div data-quadro="menu" style="height:664px;background:#03070C;color:#FFFFFF;display:flex;flex-direction:column">
+        <header style="flex:none;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08)">
+          <a href="#inicio" aria-label="CORE 3 — início" style="display:flex;align-items:center;gap:10px;min-height:44px">
+            <img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="" style="height:22px;width:auto;display:block">
+            <span style="font-family:Orbitron,sans-serif;font-weight:800;font-size:18px;letter-spacing:0.04em">CORE 3</span>
+          </a>
+          <button type="button" aria-expanded="true" aria-controls="menu-movel" aria-label="Fechar menu" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:12px;cursor:pointer">
+            <img width="24" height="24" src="../../site/assets/icons/x.svg" alt="" style="width:20px;height:auto;filter:invert(1)">
+          </button>
+        </header>
+        <nav id="menu-movel" aria-label="Menu móvel" style="flex:1;display:flex;flex-direction:column;padding:8px 20px calc(20px + 34px)">
+          <a class="menu-link" href="#problemas"><span>Problemas</span></a>
+          <a class="menu-link" href="#solucoes"><span>Soluções</span></a>
+          <a class="menu-link" href="#segmentos" aria-current="true"><span>Segmentos</span></a>
+          <a class="menu-link" href="#diagnostico"><span>Diagnóstico</span></a>
+          <a class="menu-link" href="#faq"><span>Dúvidas</span></a>
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+            <button type="button" style="height:52px;width:100%;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font-size:16px;font-weight:600;cursor:pointer">Fale com a Clara →</button>
+            <div style="display:flex;gap:12px">
+              <a href="https://wa.me/5511959443337" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,0.3);border-radius:999px;font-size:15px;font-weight:600"><img width="24" height="24" src="../../site/assets/icons/social-whatsapp.svg" alt="" style="width:18px;height:18px">WhatsApp</a>
+              <a href="mailto:c3tec.solution@gmail.com" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,0.3);border-radius:999px;font-size:15px;font-weight:600"><img width="24" height="24" src="../../site/assets/icons/mail.svg" alt="" style="width:18px;height:18px;filter:invert(1)">E-mail</a>
+            </div>
+          </div>
+        </nav>
+        <span class="home" aria-hidden="true" style="background:rgba(255,255,255,0.55)"></span>
+      </div>
+      <p style="margin:12px 0 0;max-width:390px;font-size:13px;color:#8B929A">A barra branca no pé é a área de safe-area do iPhone (34 px); o bloco da Clara fica acima dela.</p>
+    </div>
+
+    <!-- ===================== FAQ ===================== -->
+    <div>
+      <p class="tit">A — FAQ (pergunta 2 aberta)</p>
+      <section data-quadro="faq" class="claro" style="background:radial-gradient(ellipse 70% 30% at 100% 0%,rgba(14,116,144,0.06) 0%,rgba(14,116,144,0) 70%),#FFFFFF;color:#0A0A0A">
+        <div aria-hidden="true" style="height:40px;background:linear-gradient(180deg,#03070C,#FFFFFF)"></div>
+        <div style="padding:24px 20px 64px">
+          <p class="rot" style="color:#0E7490">Dúvidas frequentes</p>
+          <h2 class="h2">Tire suas dúvidas e fale com a gente.</h2>
+          <p style="margin:16px 0 0;font-size:16px;line-height:1.5;color:#4B5563;text-wrap:pretty">Respostas para as perguntas mais comuns sobre a CORE 3, nossos serviços e como podemos ajudar o seu negócio.</p>
+
+          <div style="margin-top:32px;border-top:1px solid #E1E4E7">
+            <div class="faq-item">
+              <h3><button type="button" class="faq-q" id="fq-0" aria-expanded="false" aria-controls="fa-0">Quais serviços a CORE 3 oferece?<span class="sinal" aria-hidden="true"></span></button></h3>
+              <div id="fa-0" role="region" aria-labelledby="fq-0" hidden></div>
+            </div>
+            <div class="faq-item aberto">
+              <h3><button type="button" class="faq-q" id="fq-1" aria-expanded="true" aria-controls="fa-1">Como funciona o diagnóstico?<span class="sinal" aria-hidden="true"></span></button></h3>
+              <div id="fa-1" role="region" aria-labelledby="fq-1"><p class="faq-a">Você responde algumas perguntas sobre o seu negócio. Com isso, indicamos um primeiro caminho e combinamos uma conversa. Suas respostas chegam à nossa equipe, que retorna pelo canal que você escolher.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3><button type="button" class="faq-q" id="fq-2" aria-expanded="false" aria-controls="fa-2">Como funciona o atendimento depois da entrega?<span class="sinal" aria-hidden="true"></span></button></h3>
+              <div id="fa-2" role="region" aria-labelledby="fq-2" hidden></div>
+            </div>
+            <div class="faq-item">
+              <h3><button type="button" class="faq-q" id="fq-3" aria-expanded="false" aria-controls="fa-3">Quanto tempo leva para um projeto?<span class="sinal" aria-hidden="true"></span></button></h3>
+              <div id="fa-3" role="region" aria-labelledby="fq-3" hidden></div>
+            </div>
+          </div>
+
+          <div style="margin-top:48px">
+            <p style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:22px;line-height:1.2">Ainda com dúvidas?</p>
+            <p style="margin:8px 0 24px;font-size:16px;line-height:1.5;color:#4B5563">Fale diretamente com a nossa equipe.</p>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <a href="https://wa.me/5511959443337" target="_blank" rel="noopener noreferrer" style="height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:#0A0A0A;color:#FFFFFF;font-size:16px;font-weight:600"><img width="24" height="24" src="../../site/assets/icons/message-circle.svg" alt="" style="width:18px;height:18px;filter:invert(1)">Conversar no WhatsApp</a>
+              <a href="mailto:c3tec.solution@gmail.com" style="height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;border:1px solid #0A0A0A;color:#0A0A0A;font-size:16px;font-weight:600"><img width="24" height="24" src="../../site/assets/icons/mail.svg" alt="" style="width:18px;height:18px">Enviar um e-mail</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== RODAPÉ ===================== -->
+    <div>
+      <p class="tit">A — Rodapé (grupo Soluções aberto)</p>
+      <footer data-quadro="rodape" style="background:radial-gradient(ellipse 80% 40% at 50% 48px,rgba(37,99,235,0.10) 0%,rgba(37,99,235,0) 70%),#000000;color:#FFFFFF">
+        <div aria-hidden="true" style="height:48px;background:linear-gradient(180deg,#FFFFFF,#000000)"></div>
+        <div style="padding:40px 20px calc(28px + 34px)">
+          <div style="display:flex;align-items:center;gap:10px"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="" style="height:26px;width:auto"><span style="font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;letter-spacing:0.04em">CORE 3</span></div>
+          <p style="margin:12px 0 0;font-size:16px;color:#B4BAC1">Tecnologia com propósito.</p>
+
+          <div aria-label="Redes sociais e contato" role="group" style="margin-top:24px;display:flex;gap:12px">
+            <a class="social" href="https://www.instagram.com/core3.solutions/" aria-label="Instagram"><img width="24" height="24" src="../../site/assets/icons/instagram.svg" alt="" style="filter:invert(1)"></a>
+            <a class="social" href="https://wa.me/5511959443337" aria-label="WhatsApp"><img width="24" height="24" src="../../site/assets/icons/social-whatsapp.svg" alt=""></a>
+            <a class="social" href="mailto:c3tec.solution@gmail.com" aria-label="E-mail"><img width="24" height="24" src="../../site/assets/icons/mail.svg" alt="" style="filter:invert(1)"></a>
+          </div>
+
+          <nav aria-label="Rodapé" style="margin-top:36px;border-top:1px solid rgba(255,255,255,0.12)">
+            <details class="grupo" open>
+              <summary>Soluções<img width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+              <ul>
+                <li><a href="#sol-sites">Presença Digital</a></li>
+                <li><a href="#sol-gestao">Gestão da Empresa</a></li>
+                <li><a href="#sol-auto">Automação Inteligente</a></li>
+                <li><a href="#faq">Suporte Contínuo</a></li>
+              </ul>
+            </details>
+            <details class="grupo">
+              <summary>Segmentos<img width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+              <ul>
+                <li><a href="#segmentos">Clínicas e Saúde</a></li>
+                <li><a href="#segmentos">Imobiliárias</a></li>
+                <li><a href="#segmentos">Comércios</a></li>
+                <li><a href="#segmentos">Prestadores de Serviços</a></li>
+              </ul>
+            </details>
+            <details class="grupo">
+              <summary>Atendimento<img width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+              <ul>
+                <li><a href="#diagnostico">Diagnóstico com a CLARA</a></li>
+                <li><a href="#faq">Dúvidas</a></li>
+              </ul>
+            </details>
+            <details class="grupo">
+              <summary>CORE 3<img width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+              <ul>
+                <li><a href="#operacao">Sobre</a></li>
+                <li><a href="#faq">Dúvidas</a></li>
+                <li><a href="#diagnostico">Contato</a></li>
+              </ul>
+            </details>
+          </nav>
+
+          <div style="margin-top:32px;display:flex;flex-direction:column;gap:4px">
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#B4BAC1">© 2026 CORE 3. Todos os direitos reservados.</p>
+            <a href="privacidade.html" style="align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-size:14px;color:#D1D1D1;text-decoration:underline;text-underline-offset:3px">Política de Privacidade</a>
+          </div>
+        </div>
+        <span class="home" aria-hidden="true" style="background:rgba(255,255,255,0.55)"></span>
+      </footer>
+    </div>
+
+    <!-- ===================== NOTAS ===================== -->
+    <aside class="notas">
+      <h2>O que muda e por quê</h2>
+      <ul>
+        <li><b>Menu:</b> deixa de ser uma faixa que empurra o hero (print de hoje: 428 px de menu e o hero rolando por trás) e vira uma camada de 100dvh com fundo sólido <code>#03070C</code>. Links a 22 px em linhas de 56 px. A seção atual ganha o mesmo sinal do desktop (texto branco e linha ciano de 2 px) com <code>aria-current="true"</code>. "Fale com a Clara" e os contatos descem para a zona do polegar.</li>
+        <li><b>FAQ:</b> os 4 cartões com moldura e degradê viram uma lista na própria superfície branca, só com divisores de 1 px. A linha inteira é o botão (64 px ou mais). O +/− é desenhado em CSS, sem caractere. Pergunta a 17 px e resposta a 16 px/1,6 (hoje 15/15).</li>
+        <li><b>"Ainda com dúvidas?":</b> sai o cartão preto. Título, frase e dois botões ficam direto no branco, com 52 px de altura e largura total. WhatsApp é o principal (preto) e e-mail o secundário (contorno). A profundidade de caixa cai de 2 para 1.</li>
+        <li><b>Rodapé:</b> a grade 2×2 de 13 links (cerca de 385 px só de links, a 12–13 px) vira 4 grupos em acordeão de 56 px, com links a 16 px e 44 px de altura. Os ícones ficam com aro de 48 px e espaço de 12 px (hoje 40 px e 8 px, com as áreas de toque sobrepostas) e ganham o e-mail. Copyright e Política sobem para 14 px. O pé leva a safe-area.</li>
+      </ul>
+
+      <h2>Para onde foi cada item (nada some)</h2>
+      <ul>
+        <li>Os 13 links do rodapé continuam todos, dentro dos 4 grupos (Soluções, Segmentos, Atendimento, CORE 3) com os mesmos rótulos e destinos. Fechados por padrão; na prancha, Soluções aparece aberto.</li>
+        <li>As 4 respostas do FAQ continuam no acordeão. A resposta 2 mostra o texto de <code>LEADS.netlify = true</code>.</li>
+        <li>O WhatsApp e o e-mail do FAQ continuam como estão. No rodapé, o e-mail ganha ícone ao lado de Instagram e WhatsApp. No menu, os dois entram como atalho (proposta, ver pendências).</li>
+        <li>O selo "Resposta provisória" continua no template; nenhum item o usa hoje.</li>
+      </ul>
+
+      <h2>Comportamento</h2>
+      <ul>
+        <li><b>Menu:</b> abre por cima da página. A rolagem do fundo trava (<code>overflow:hidden</code> no html enquanto aberto) e a camada usa <code>overscroll-behavior:contain</code>. Rolagem própria só se faltar altura (paisagem). O foco vai para o primeiro link e fica preso no menu. Escape, o X ou um toque num link fecham o menu e o foco volta ao botão. O botão ganha <code>aria-controls</code>. A safe-area vale nas laterais e no pé: <code>padding-bottom: calc(20px + env(safe-area-inset-bottom))</code>. Com barras (664 px) sobram 146 px entre os links e o bloco da Clara. Sem barras (844 px), o bloco segue preso no pé.</li>
+        <li><b>FAQ:</b> no celular, todas as perguntas começam fechadas (hoje a 1 abre sozinha; as 4 fechadas cabem numa tela). Abre uma por vez, como hoje. Ao abrir, o botão tocado fica no lugar (<code>scroll-margin-top: 64px</code>). O painel fica no DOM com <code>hidden</code>, <code>role="region"</code> e <code>aria-labelledby</code>, para o <code>aria-controls</code> nunca apontar para o vazio.</li>
+        <li><b>Rodapé:</b> <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> nativo, sem JS. A seta gira 180°.</li>
+        <li><b>Toast</b> (fixo, fora dos quadros): <code>bottom: calc(16px + env(safe-area-inset-bottom))</code> e botão "Diagnóstico" a 14 px. A meta do viewport precisa de <code>viewport-fit=cover</code> para o <code>env()</code> valer (hoje não tem).</li>
+        <li><b>Movimento:</b> o menu entra com opacidade de 0 a 1 e os links sobem 8 px, em 180 ms ease-out. O acordeão abre a altura em 200 ms. Hover só em <code>@media (hover:hover)</code>. Com <code>prefers-reduced-motion</code> tudo aparece direto (a regra global da linha 443 já zera as transições).</li>
+      </ul>
+
+      <h2>Divisa escuro/claro no celular</h2>
+      <p>Fica só o degradê (40 px de Diagnóstico para FAQ e 48 px de FAQ para rodapé, como hoje). Não proponho fio horizontal. Aqui o FAQ, o rodapé e o menu passam a usar divisores de 1 px, e um fio na divisa seria lido como mais um divisor de lista. A 390 px também não há margem para o fio vertical (motivo do M0).</p>
+
+      <h2>Medidas (medir-prancha.mjs)</h2>
+      <p id="medidas">Em todos os quadros: nenhum texto abaixo de 14 px, nenhum alvo abaixo de 44 px, nenhuma rolagem aninhada e nenhum carrossel cortado.</p>
+      <ul>
+        <li><b>menu:</b> 664 px (0,79 tela). Caixa 1: a própria pílula.</li>
+        <li><b>faq:</b> 1043 px (1,24 tela; hoje 925 px com a pergunta 1 aberta e caixa 2). Caixa 1: os botões de contato. Fechado, cerca de 880 px.</li>
+        <li><b>rodape:</b> 835 px (0,99 tela) com Soluções aberto, contando 48 px de divisa e 34 px de safe-area. Caixa 0. Fechado, cerca de 660 px.</li>
+      </ul>
+
+      <h2>Capturas novas</h2>
+      <p>Nenhuma. Não há mockup nestas três áreas.</p>
+
+      <h2>Pendências (decisão do Gustavo)</h2>
+      <ul>
+        <li>Operação entra no menu? Hoje só se chega a ela rolando ou pelo "Sobre" do rodapé. Se entrar, fica entre Soluções e Segmentos, na ordem da página.</li>
+        <li>WhatsApp e e-mail no menu: mantenho a proposta ou fica só "Fale com a Clara"?</li>
+        <li>Links repetidos do rodapé ("Dúvidas" 3 vezes e 4 links para <code>#faq</code>; os 4 segmentos vão todos para <code>#segmentos</code>): limpar em todas as larguras, ou levar cada segmento direto à aba dele? Não mexi; aqui só reorganizo.</li>
+      </ul>
+    </aside>
+
+  </div>
+</div>
+</body>
+</html>

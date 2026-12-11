@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile 06 — Diagnóstico / CLARA no celular (390 px): A folha em tela cheia, B cresce com a página</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#15181B;font-family:Inter,sans-serif;color:#C7CDD3;-webkit-font-smoothing:antialiased;width:max-content}
+button,input{font:inherit}
+::selection{background:#22D3EE;color:#02131A}
+:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+[data-quadro]{width:390px;flex:none;overflow:hidden;position:relative;background-color:#03070C;color:#FFFFFF}
+.fila{display:flex;gap:48px;align-items:flex-start}
+.tit{margin:0 0 14px;font-size:14px;color:#C7CDD3;max-width:390px;line-height:1.4}
+.tit b{color:#FFFFFF;font-weight:600}
+.rot{margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE}
+.h2{margin:14px 0 0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance}
+.h3{margin:0;font-size:22px;font-weight:700;line-height:1.3;text-wrap:balance;color:#FFFFFF}
+.sec{margin:0;font-size:16px;line-height:1.5;color:#B4BAC1;text-wrap:pretty}
+.fala{margin:0;font-size:16px;line-height:1.5;color:#E8EEF3;text-wrap:pretty}
+.cap{margin:0 0 12px;font-size:16px;font-weight:600;line-height:1.4;color:#FFFFFF}
+.cap span{font-weight:400;color:#B4BAC1}
+/* opções: longas viram linha inteira; curtas continuam pílula */
+.ops{display:flex;flex-direction:column;gap:8px}
+.op{display:flex;align-items:center;width:100%;min-height:48px;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#FFFFFF;font-size:16px;font-weight:500;line-height:1.35;text-align:left;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#FFFFFF;font-size:16px;font-weight:500;line-height:1.3;cursor:pointer}
+.op[aria-checked="true"],.chip[aria-checked="true"]{background:#22D3EE;border-color:#22D3EE;color:#02131A;font-weight:600}
+.chip svg{flex:none}
+/* folha (A) */
+.status{height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 36px;font-size:16px;font-weight:600;color:#FFFFFF}
+.status i{display:block;width:26px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,0.7)}
+.folha{height:664px;display:flex;flex-direction:column;background:#05080A}
+.fh{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 20px}
+.fh img.av{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#000;border:1px solid rgba(34,211,238,0.4)}
+.fh .nm{display:flex;flex-direction:column;flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.3}
+.fh .nm span{font-size:14px;font-weight:400;color:#B4BAC1}
+.x{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.x img{width:22px;height:22px;filter:invert(1)}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.prog span{height:4px;border-radius:2px;background:rgba(255,255,255,0.14)}
+.prog span.on{background:#22D3EE}
+.corpo{flex:1;min-height:0;padding:20px 20px 16px;display:flex;flex-direction:column}
+.ff{display:flex;align-items:center;gap:12px;padding:12px 20px 12px;border-top:1px solid rgba(255,255,255,0.08)}
+.volta{min-height:52px;min-width:88px;padding:0 8px;border:0;background:transparent;color:#B4BAC1;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
+.volta[disabled]{color:#6B7480;cursor:default}
+.segue{flex:1;height:52px;border:0;border-radius:999px;background:#22D3EE;color:#02131A;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(34,211,238,0.22)}
+.contorno{width:100%;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer}
+.safari{height:133px;position:relative;padding:10px 20px 0;background:repeating-linear-gradient(135deg,#1B1E22 0 10px,#202328 10px 20px)}
+.safari .url{height:48px;border-radius:14px;background:#2C3036;display:flex;align-items:center;justify-content:center;font-size:14px;color:#AEB5BD}
+.anot{font-size:14px;font-style:italic;color:#AEB5BD}
+.home{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#FFFFFF}
+/* campos */
+.campo{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#FFFFFF}
+.campo input{height:52px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.25);background:#0A0F14;color:#FFFFFF;font-size:16px;font-weight:400}
+.campo input::placeholder{color:#8B949E}
+.campo input[aria-invalid="true"]{border:2px solid #F87171;outline:2px solid #22D3EE;outline-offset:2px}
+.erro{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;font-weight:500;color:#FCA5A5}
+.campos{display:flex;flex-direction:column;gap:18px}
+/* teclado */
+.teclado{height:300px;position:relative;background:#2A2D31;display:flex;flex-direction:column}
+.teclado .acc{height:44px;display:flex;align-items:center;gap:18px;padding:0 16px;background:#33373C;border-bottom:1px solid #1E2124}
+.teclado .acc b{margin-left:auto;font-size:16px;font-weight:600;color:#7DD3FC}
+.teclado .linha{display:flex;gap:6px;justify-content:center;margin-top:10px;padding:0 4px}
+.teclado .k{width:32px;height:42px;border-radius:5px;background:#5A5E64}
+.teclado .k.e{background:#3E4247}
+.teclado .rot-tec{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%);padding:6px 12px;background:rgba(3,7,12,0.85);font-size:14px;font-style:italic;color:#E2E6EA;white-space:nowrap}
+/* página (B) */
+.retrato{position:relative;width:150px}
+.retrato img{display:block;width:150px;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 68%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 68%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.selo{position:absolute;left:8px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(3,7,12,0.85);border:1px solid rgba(34,211,238,0.4);font-size:12px;font-weight:600;letter-spacing:0.04em;color:#FFFFFF;white-space:nowrap}
+.selo i{width:7px;height:7px;border-radius:50%;background:#22D3EE}
+.fatos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fatos li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4;color:#D8DEE5}
+.fatos img{width:18px;height:18px;flex:none;margin-top:2px}
+.passo{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;font-weight:600;color:#FFFFFF;margin-bottom:10px}
+.passo span{font-weight:400;color:#B4BAC1}
+.barra{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.barra span{height:4px;border-radius:2px;background:rgba(255,255,255,0.14)}
+.barra span.on{background:#22D3EE}
+.hist{list-style:none;margin:0;padding:0}
+.hist li+li{border-top:1px solid rgba(255,255,255,0.08)}
+.hist button{width:100%;min-height:64px;display:flex;align-items:center;gap:12px;padding:10px 0;border:0;background:transparent;color:#FFFFFF;text-align:left;cursor:pointer}
+.hist .k{display:block;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8FA3B5}
+.hist .v{display:block;margin-top:4px;font-size:16px;line-height:1.4;color:#FFFFFF}
+.hist img{width:18px;height:18px;flex:none;margin-left:auto;filter:invert(1);opacity:0.55}
+.recs{list-style:none;margin:0;padding:0}
+.recs li{padding:16px 0;border-top:1px solid rgba(255,255,255,0.10)}
+.recs .tag{font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#B4BAC1}
+.recs .t{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.35}
+.recs .w{margin:4px 0 0;font-size:16px;line-height:1.5;color:#B4BAC1}
+.resumo{margin:0}
+.resumo div{padding:12px 0;border-top:1px solid rgba(255,255,255,0.08)}
+.resumo dt{font-size:14px;color:#8FA3B5;line-height:1.4}
+.resumo dd{margin:4px 0 0;font-size:16px;line-height:1.45;color:#E8EEF3;overflow-wrap:anywhere}
+.siteh{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 20px;background:rgba(3,7,12,0.92);border-bottom:1px solid rgba(255,255,255,0.08)}
+.siteh span{display:flex;align-items:center;gap:10px;font-family:Orbitron,sans-serif;font-weight:800;font-size:16px}
+.menu{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:transparent;display:grid;place-items:center}
+.menu img{width:22px;height:22px;filter:invert(1)}
+details.res summary{list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:600;color:#FFFFFF;cursor:pointer;border-top:1px solid rgba(255,255,255,0.10);border-bottom:1px solid rgba(255,255,255,0.10)}
+details.res summary::-webkit-details-marker{display:none}
+details.res summary img{width:20px;height:20px;filter:invert(1);opacity:0.7;transform:rotate(90deg)}
+/* notas */
+aside{width:360px;flex:none;font-size:14px;line-height:1.55;color:#C7CDD3}
+aside h2{margin:28px 0 8px;font-size:15px;font-weight:700;color:#FFFFFF}
+aside h2:first-child{margin-top:0}
+aside p{margin:0 0 10px}
+aside ul{margin:0 0 10px;padding-left:18px}
+aside li{margin:0 0 6px}
+aside code{font-size:13px;color:#A5F3FC}
+aside b{color:#FFFFFF}
+.cab{margin:0 0 8px;font-family:Orbitron,sans-serif;font-weight:800;font-size:26px;color:#FFFFFF}
+.alt{margin:0 0 18px;font-size:18px;font-weight:700;color:#FFFFFF}
+.alt span{font-weight:400;color:#AEB5BD;font-size:15px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="padding:48px;display:flex;gap:56px;align-items:flex-start">
+
+<!-- ============ NOTAS ============ -->
+<aside>
+  <p class="cab">06 · CLARA</p>
+  <p style="margin:0 0 24px;color:#AEB5BD">Seção Diagnóstico (#diagnostico), celular abaixo de 820 px. Desktop não muda. Prancha estática de composição: textos reais do <code>app.js</code> (CQ, CHALLENGES, SEGS, SIZES, COND, rótulos). Nome, telefone e respostas dos quadros são <b>exemplo ilustrativo</b>.</p>
+
+  <h2>Recomendação</h2>
+  <p><b>A, folha em tela cheia.</b> É a única das duas que resolve o teclado do iOS, a barra do Safari e o "Continuar" sempre no mesmo lugar, sem depender de onde a pessoa parou de rolar. B fica como plano mais barato se o Gustavo não quiser tirar a pessoa da página.</p>
+
+  <h2>Por que não existe mais "rolagem dentro da rolagem"</h2>
+  <p>Hoje a página rola e, dentro dela, a caixa da conversa rola e o painel de opções rola de novo. O dedo nunca sabe qual das três vai mexer, e a pergunta fica cortada.</p>
+  <p><b>Em A</b>, quando a folha abre, a página de trás fica parada (travada). Só a folha existe na tela: se uma etapa for maior que a tela, quem rola é a folha, e mais nada. Quando a folha fecha, só a página rola. Nunca as duas ao mesmo tempo.</p>
+  <p><b>Em B</b> não existe mais caixa com altura fixa: a conversa é parte da página. Pergunta, opções e "Continuar" ficam um embaixo do outro, e o dedo sempre move a página inteira.</p>
+
+  <h2>O que mudou em relação ao celular de hoje</h2>
+  <ul>
+    <li><b>Sem caixa.</b> Sai o cartão de 640 px com borda, sombra e bolhas. A CLARA fala em texto sobre o fundo; a única borda é a das opções e dos campos, porque são tocáveis (profundidade 1).</li>
+    <li><b>Uma pergunta por vez</b>, em 22 px, com as opções logo abaixo. As respostas anteriores viram linhas curtas (B) ou ficam guardadas na folha (A).</li>
+    <li><b>Opções longas viram linha inteira</b> (passo 1); curtas continuam pílula (segmento, equipe, perguntas, preferência). Todas com 48 px de altura visual e 16 px de texto (hoje 40 px e 14 px).</li>
+    <li><b>Passos com nome:</b> "Passo 2 de 5 · Empresa" em 14 px + barra de 5 partes (hoje só "1 2 3 4 5" em 12 px).</li>
+    <li><b>CLARA uma vez só por tela:</b> retrato grande no topo da seção, avatar de 36 px no cabeçalho da folha. Sai o avatar de 30 px em cada mensagem.</li>
+    <li><b>Direcionamento sem caixa em caixa:</b> os cartões de recomendação viram lista com fio separador; a prioridade fica marcada pela etiqueta, não por um cartão ciano.</li>
+    <li><b>Erro junto do campo</b>, com ícone (não só cor), borda vermelha e foco no campo; hoje é um aviso solto no fim do painel.</li>
+  </ul>
+
+  <h2>Para onde foi cada item (nada sumiu)</h2>
+  <ul>
+    <li>Rótulo, título, parágrafo, foto com selo "CLARA · CORE 3" (12 px, caixa alta) e os 3 fatos: topo da seção em A e B.</li>
+    <li>Nomes dos 5 passos: lista "Etapas do diagnóstico" no convite (A) e no "Passo N de 5" do cabeçalho (A e B).</li>
+    <li>Status do cabeçalho do chat: "digitando…" e "enviando…" no lugar do subtítulo da folha; "Direcionamento por regras simples" no subtítulo da folha no fim (A) e na linha de passo do fim (B); nos outros passos o subtítulo diz "Passo N de 5 · Nome". A nota completa "Direcionamento gerado por regras simples…" fica no passo 4, agora em 14 px e #B4BAC1 (hoje 13 px, #8FA3B5).</li>
+    <li>Saudação "Oi! Eu sou a CLARA…": primeira fala do passo 1 (A-2 e B).</li>
+    <li>Histórico de respostas: em B, linhas "1. Desafio / 2. Empresa…" tocáveis; em A, as respostas ficam guardadas e "← Voltar" volta etapa por etapa; no fim, aparecem todas no resumo.</li>
+    <li>Tabela-resumo (7 linhas): em A, recolhida em "Este é o resumo do seu diagnóstico" (abre ao toque); em B, aberta.</li>
+    <li>Link "Política de Privacidade": sai de dentro da frase do consentimento e vira linha própria de 44 px logo abaixo (o texto da autorização continua igual). Assim o toque no link não marca a caixa por engano.</li>
+    <li>"Recomeçar diagnóstico": rodapé do fim (A) e fim da conversa (B).</li>
+    <li>Aviso de falha + "Enviar por e-mail / pelo WhatsApp": mesmo lugar do erro de campo, acima do botão, com o link de 44 px (não desenhado; mesma composição do erro de A-4).</li>
+  </ul>
+
+  <h2>Teclado, Safari e áreas seguras</h2>
+  <ul>
+    <li>A folha usa <code>position:fixed; inset:0; height:100dvh</code>, <code>overscroll-behavior:contain</code> e trava a página por trás. Com as barras do Safari à mostra, 100dvh = 664 px (desenhado). Rodapé com <code>padding-bottom:max(12px, env(safe-area-inset-bottom))</code>: com as barras recolhidas ele sobe acima da barra de início.</li>
+    <li>Com o teclado (~300 px), o rodapé fixo fica atrás dele, de propósito: sobra espaço para a pergunta e 3 campos. Os campos andam com o "Próximo" do teclado (<code>enterkeyhint="next"</code>, "Enviar" no último); ao fechar o teclado, o rodapé volta. O campo focado é levado para a área visível com <code>visualViewport</code>.</li>
+    <li>Campos com 16 px (sem zoom no iOS), <code>name</code>, <code>type="tel"</code> no telefone, e-mail com <code>autocapitalize="off"</code> e <code>spellcheck="false"</code>.</li>
+    <li>Em B, o teclado cobre a página normalmente; o cabeçalho do site (64 px) come parte do espaço: sobram 433 px contra 497 px em A.</li>
+  </ul>
+
+  <h2>Erro, envio e estados (harden)</h2>
+  <ul>
+    <li>Erro: a validação continua a mesma (<code>validate</code>). A mensagem aparece embaixo do campo certo, com <code>aria-invalid</code>, <code>aria-describedby</code> e foco no primeiro campo inválido. Erros sem campo (consentimento, "telefone ou e-mail") ficam embaixo do grupo correspondente.</li>
+    <li>Enviando: botão "Enviando…" desabilitado (sem duplo envio) e subtítulo "enviando…".</li>
+    <li>Falhou: texto atual "Não conseguimos enviar…" acima do botão + link alternativo de 44 px; as respostas ficam preenchidas.</li>
+    <li>LEADS.netlify = false: o fim troca "Recebemos sua solicitação…" pela frase atual "Por enquanto, este site ainda não envia…", no mesmo lugar.</li>
+    <li>"Recebemos sua solicitação." sobe para logo depois de "Obrigado, …": é a confirmação, precisa estar na primeira vista.</li>
+  </ul>
+
+  <h2>Comportamento e movimento</h2>
+  <ul>
+    <li><b>A:</b> "Solicitar diagnóstico" e qualquer <code>openDiag</code> (cabeçalho, hero, Problemas, Soluções, Segmentos, aviso) abrem a folha já na etapa e com as respostas pré-preenchidas, sem rolar a página. A folha é <code>role="dialog" aria-modal="true"</code>, foco no título da etapa, foco preso, Esc e "X" fecham, gesto/botão Voltar do aparelho fecha (<code>history.pushState</code>). Fechar não apaga as respostas; reabrir volta à mesma etapa. Foco volta ao botão de origem.</li>
+    <li><b>B:</b> ao avançar, a página rola até "Passo N de 5" (<code>scroll-margin-top</code> de 76 px) e o foco vai para a pergunta nova. A linha "Passo N de 5" pode ficar <code>position:sticky</code> sob o cabeçalho do site enquanto a conversa está na tela.</li>
+    <li>Entrada da folha: sobe em 280 ms (ease-out). "digitando…" cai de 1,15 s para ~400 ms no celular, só no subtítulo (sem bolha de 3 pontos ocupando espaço). Opções entram com opacidade curta, sem cascata.</li>
+    <li><b>prefers-reduced-motion:</b> a folha aparece sem deslizar, sem "digitando…", sem entrada das opções; rolagem de B instantânea.</li>
+    <li>Leitor de tela: só a pergunta nova é anunciada (região viva pequena), não o histórico inteiro.</li>
+    <li>Hover (borda ciano) só em <code>@media (hover:hover) and (pointer:fine)</code>.</li>
+  </ul>
+
+  <h2>Medidas (medir-prancha.mjs)</h2>
+  <p>Rodada final (Chrome, quadros de 390 px). Em todos: texto abaixo de 14 px = 0, alvos abaixo de 44 px = nenhum, rolagem vertical aninhada = nenhuma, carrossel cortado = nenhum, profundidade de caixa = 1 (a única caixa é a opção, o campo ou o botão).</p>
+  <ul>
+    <li>A convite: 692 px (0,82 tela).</li>
+    <li>A-2, A-3, A-4, A-5: 844 px cada (tela inteira do iPhone; a folha tem 664 px e cabe sem rolar nos passos 1, 2 e no fim).</li>
+    <li>B (passo 1): 1173 px (1,39). B-2: 1273 (1,51). B-3: 1398 (1,66). B-5: 1421 (1,68).</li>
+    <li>B-4 (teclado): 844; B-4b (resto do passo 5): 534 (0,63).</li>
+    <li>Hoje: seção com 1134 px (1,34), 8 textos abaixo de 14 px (mín. 10,5), caixa em 2 a 4 níveis e 2 rolagens dentro da página.</li>
+  </ul>
+  <p>A primeira pergunta de B começa a ~600 px do topo da seção; em A, a primeira pergunta aparece a 150 px do topo da folha, sempre inteira.</p>
+
+  <h2>Capturas novas</h2>
+  <p>Nenhuma. Só <code>clara.png</code>, <code>c3-symbol.png</code> e ícones Lucide de <code>assets/icons/</code>.</p>
+
+  <h2>Perguntas para o Gustavo</h2>
+  <ul>
+    <li>A (folha) ou B (página)?</li>
+    <li>Pode reduzir o "digitando…" para ~400 ms no celular?</li>
+    <li>Em B, as respostas anteriores podem ser tocáveis para voltar direto àquela etapa? (Hoje só existe "← Voltar" de uma em uma; precisa de um ajuste pequeno no <code>dBack</code>.)</li>
+    <li>O botão do convite fica "Solicitar diagnóstico" (texto que já existe no hero) ou ganha um texto próprio, como "Começar o diagnóstico"?</li>
+  </ul>
+</aside>
+
+<main style="display:flex;flex-direction:column;gap:72px">
+
+<!-- ================= ALTERNATIVA A ================= -->
+<section>
+  <p class="alt">A — folha em tela cheia <span>(recomendada) · a seção vira convite; a conversa abre por cima de tudo, em 100dvh</span></p>
+  <div class="fila">
+
+  <!-- A: convite -->
+  <div>
+    <p class="tit"><b>A — Convite na página.</b> Seção curta: CLARA, o que esperar e um botão que abre a folha.</p>
+    <div data-quadro="A" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 40% at 90% 18%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(37,99,235,0.10) 0%,rgba(37,99,235,0) 70%)">
+      <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
+        <div>
+          <p class="rot">Diagnóstico gratuito</p>
+          <h2 class="h2">Prazer, eu sou a CLARA.</h2>
+        </div>
+        <div class="retrato" style="margin-right:-12px">
+          <img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet">
+          <span class="selo"><i></i>CLARA · CORE 3</span>
+        </div>
+      </div>
+      <p class="sec" style="margin-top:16px">Sou a atendente da CORE 3. Responda algumas perguntas rápidas e eu indico por onde começar.</p>
+      <ul class="fatos" style="margin-top:22px">
+        <li><img src="../../site/assets/icons/cy/zap.svg" alt="">Leva menos de 2 minutos.</li>
+        <li><img src="../../site/assets/icons/cy/message-circle.svg" alt="">Uma conversa rápida, no seu ritmo.</li>
+        <li><img src="../../site/assets/icons/cy/shield-check.svg" alt="">Contato só com a sua autorização.</li>
+      </ul>
+      <button type="button" style="margin-top:28px;width:100%;height:52px;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font-size:16px;font-weight:700;cursor:pointer">Solicitar diagnóstico <span aria-hidden="true">→</span></button>
+      <p class="rot" style="margin-top:28px;color:#8FA3B5">Etapas do diagnóstico</p>
+      <ol style="list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;line-height:1.5;color:#B4BAC1">
+        <li><b style="color:#22D3EE">1</b> Desafio</li><li><b style="color:#22D3EE">2</b> Empresa</li><li><b style="color:#22D3EE">3</b> Perguntas</li><li><b style="color:#22D3EE">4</b> Direcionamento</li><li><b style="color:#22D3EE">5</b> Contato</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- A-2: folha, passo 1 -->
+  <div>
+    <p class="tit"><b>A-2 — Folha aberta, passo 1.</b> Tela do iPhone inteira: barra de status, folha de 664 px (100dvh) e barra do Safari.</p>
+    <div data-quadro="A-2" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a2q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm">CLARA<span>Passo 1 de 5 · Desafio</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+        <div class="corpo">
+          <p class="sec">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</p>
+          <h3 class="h3" id="a2q" tabindex="-1" style="margin-top:10px">Qual é o principal desafio do seu negócio hoje?</h3>
+          <div class="ops" role="radiogroup" aria-labelledby="a2q" style="margin-top:16px">
+            <button class="op" role="radio" aria-checked="true">Perco oportunidades de venda</button>
+            <button class="op" role="radio" aria-checked="false">Não consigo visualizar bem meus gastos</button>
+            <button class="op" role="radio" aria-checked="false">Minha equipe perde tempo com tarefas repetitivas</button>
+            <button class="op" role="radio" aria-checked="false">Minha empresa precisa de mais organização e controle</button>
+            <button class="op" role="radio" aria-checked="false">Ainda não sei, quero orientação</button>
+          </div>
+        </div>
+        <div class="ff"><button class="volta" type="button" disabled>← Voltar</button><button class="segue" type="button">Continuar</button></div>
+      </div>
+      <div class="safari"><div class="url">barra do Safari (o rodapé da folha fica acima)</div><span class="home"></span></div>
+    </div>
+  </div>
+
+  <!-- A-3: folha, passo 2 -->
+  <div>
+    <p class="tit"><b>A-3 — Passo 2, o mais cheio (9 opções em 2 grupos).</b> Cabe nos 664 px sem rolar nada.</p>
+    <div data-quadro="A-3" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a3q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm">CLARA<span>Passo 2 de 5 · Empresa</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+        <div class="corpo">
+          <h3 class="h3" id="a3q" tabindex="-1">Conte sobre a sua empresa.</h3>
+          <p class="cap" style="margin-top:20px">Segmento</p>
+          <div class="chips" role="radiogroup" aria-label="Segmento">
+            <button class="chip" role="radio" aria-checked="false">Clínicas e Saúde</button>
+            <button class="chip" role="radio" aria-checked="false">Imobiliárias</button>
+            <button class="chip" role="radio" aria-checked="true">Comércios</button>
+            <button class="chip" role="radio" aria-checked="false">Prestadores de Serviços</button>
+            <button class="chip" role="radio" aria-checked="false">Outro segmento</button>
+          </div>
+          <p class="cap" style="margin-top:24px">Quantas pessoas trabalham na empresa?</p>
+          <div class="chips" role="radiogroup" aria-label="Porte">
+            <button class="chip" role="radio" aria-checked="false">Só eu</button>
+            <button class="chip" role="radio" aria-checked="true">2 a 9 pessoas</button>
+            <button class="chip" role="radio" aria-checked="false">10 a 49 pessoas</button>
+            <button class="chip" role="radio" aria-checked="false">50 ou mais</button>
+          </div>
+        </div>
+        <div class="ff"><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Continuar</button></div>
+      </div>
+      <div class="safari"><div class="url">barra do Safari</div><span class="home"></span></div>
+    </div>
+  </div>
+
+  <!-- A-4: contato, teclado, erro -->
+  <div>
+    <p class="tit"><b>A-4 — Contato com teclado aberto e erro.</b> Tocou em "Enviar solicitação" sem nome: o campo fica marcado, a mensagem aparece embaixo dele e o foco volta ao campo (o teclado abre).</p>
+    <div data-quadro="A-4" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div style="height:497px;overflow:hidden;display:flex;flex-direction:column">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm">CLARA<span>Passo 5 de 5 · Contato</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <div class="corpo" style="padding-top:18px">
+          <h3 class="h3">Para onde enviamos o retorno?</h3>
+          <div class="campos" style="margin-top:16px">
+            <label class="campo">Seu nome *
+              <input name="nome" autocomplete="name" enterkeyhint="next" placeholder="Como podemos te chamar?" aria-invalid="true" aria-describedby="a4e">
+            </label>
+            <p class="erro" id="a4e" role="alert" style="margin-top:-10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Informe seu nome.</p>
+            <label class="campo">Empresa
+              <input name="empresa" autocomplete="organization" enterkeyhint="next" placeholder="Nome da empresa (opcional)">
+            </label>
+            <label class="campo">WhatsApp ou telefone
+              <input name="telefone" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="(00) 00000-0000">
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="teclado" aria-hidden="true">
+        <div class="acc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg><b>OK</b></div>
+        <div class="linha"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
+        <div class="linha"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
+        <div class="linha"><i class="k e" style="width:44px"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k e" style="width:44px"></i></div>
+        <div class="linha"><i class="k e" style="width:88px"></i><i class="k" style="width:180px"></i><i class="k e" style="width:88px"></i></div>
+        <span class="rot-tec">teclado do iOS (~300 px) · rodapé da folha atrás dele</span>
+      </div>
+    </div>
+    <p class="tit" style="margin-top:14px">Abaixo da área visível, na mesma folha: E-mail, "Como prefere ser contatado?" (WhatsApp, Ligação, E-mail), autorização e o link da Política (igual a B-4). Ao fechar o teclado, volta o rodapé com "← Voltar" e "Enviar solicitação".</p>
+  </div>
+
+  <!-- A-5: fim -->
+  <div>
+    <p class="tit"><b>A-5 — Fim.</b> Confirmação primeiro; o resumo de 7 linhas (as mesmas de B-5) fica recolhido e abre ao toque. Nome e respostas: exemplo ilustrativo.</p>
+    <div data-quadro="A-5" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a5q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm">CLARA<span>Direcionamento por regras simples</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <div class="corpo" style="padding-top:36px">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg>
+          <h3 class="h3" id="a5q" tabindex="-1" style="margin-top:16px;font-size:26px">Obrigado, Marina.</h3>
+          <p class="fala" style="margin-top:12px">Recebemos sua solicitação. Nossa equipe vai entrar em contato pelo canal que você escolheu (WhatsApp).</p>
+          <details class="res" style="margin-top:28px">
+            <summary>Este é o resumo do seu diagnóstico <img src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+          </details>
+        </div>
+        <div class="ff"><button class="contorno" type="button">Recomeçar diagnóstico</button></div>
+      </div>
+      <div class="safari"><div class="url">barra do Safari</div><span class="home"></span></div>
+    </div>
+  </div>
+
+  </div>
+</section>
+
+<!-- ================= ALTERNATIVA B ================= -->
+<section>
+  <p class="alt">B — cresce com a página <span>· sem altura fixa, sem rolagem interna; a conversa empilha e a página rola</span></p>
+  <div class="fila">
+
+  <!-- B: seção com passo 1 -->
+  <div>
+    <p class="tit"><b>B — Seção com o passo 1.</b> O topo é o mesmo de A; em vez do botão, a primeira pergunta já está na página.</p>
+    <div data-quadro="B" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 30% at 90% 10%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%)">
+      <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
+        <div><p class="rot">Diagnóstico gratuito</p><h2 class="h2">Prazer, eu sou a CLARA.</h2></div>
+        <div class="retrato" style="margin-right:-12px"><img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="selo"><i></i>CLARA · CORE 3</span></div>
+      </div>
+      <p class="sec" style="margin-top:16px">Sou a atendente da CORE 3. Responda algumas perguntas rápidas e eu indico por onde começar.</p>
+      <ul class="fatos" style="margin-top:22px">
+        <li><img src="../../site/assets/icons/cy/zap.svg" alt="">Leva menos de 2 minutos.</li>
+        <li><img src="../../site/assets/icons/cy/message-circle.svg" alt="">Uma conversa rápida, no seu ritmo.</li>
+        <li><img src="../../site/assets/icons/cy/shield-check.svg" alt="">Contato só com a sua autorização.</li>
+      </ul>
+      <div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)">
+        <div class="passo">Passo 1 de 5 · Desafio</div>
+        <div class="barra" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <p class="fala" style="margin-top:24px">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</p>
+      <h3 class="h3" id="bq" style="margin-top:12px">Qual é o principal desafio do seu negócio hoje?</h3>
+      <div class="ops" role="radiogroup" aria-labelledby="bq" style="margin-top:18px">
+        <button class="op" role="radio" aria-checked="false">Perco oportunidades de venda</button>
+        <button class="op" role="radio" aria-checked="false">Não consigo visualizar bem meus gastos</button>
+        <button class="op" role="radio" aria-checked="false">Minha equipe perde tempo com tarefas repetitivas</button>
+        <button class="op" role="radio" aria-checked="false">Minha empresa precisa de mais organização e controle</button>
+        <button class="op" role="radio" aria-checked="false">Ainda não sei, quero orientação</button>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;align-items:center"><button class="volta" type="button" disabled>← Voltar</button><button class="segue" type="button">Continuar</button></div>
+    </div>
+  </div>
+
+  <!-- B-2: passo 3 com histórico -->
+  <div>
+    <p class="tit"><b>B-2 — Passo 3, com as respostas anteriores em linhas.</b> Cada linha leva de volta à sua etapa. Respostas: exemplo ilustrativo.</p>
+    <div data-quadro="B-2" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 30% at 90% 10%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%)">
+      <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
+        <div><p class="rot">Diagnóstico gratuito</p><h2 class="h2">Prazer, eu sou a CLARA.</h2></div>
+        <div class="retrato" style="margin-right:-12px"><img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="selo"><i></i>CLARA · CORE 3</span></div>
+      </div>
+      <p class="sec" style="margin-top:16px">Sou a atendente da CORE 3. Responda algumas perguntas rápidas e eu indico por onde começar.</p>
+      <ul class="fatos" style="margin-top:22px">
+        <li><img src="../../site/assets/icons/cy/zap.svg" alt="">Leva menos de 2 minutos.</li>
+        <li><img src="../../site/assets/icons/cy/message-circle.svg" alt="">Uma conversa rápida, no seu ritmo.</li>
+        <li><img src="../../site/assets/icons/cy/shield-check.svg" alt="">Contato só com a sua autorização.</li>
+      </ul>
+      <div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)">
+        <div class="passo">Passo 3 de 5 · Perguntas</div>
+        <div class="barra" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      </div>
+      <ol class="hist" aria-label="Suas respostas" style="margin-top:12px">
+        <li><button type="button" aria-label="Voltar ao passo 1, Desafio: Perco oportunidades de venda"><span><span class="k">1. Desafio</span><span class="v">Perco oportunidades de venda</span></span><img src="../../site/assets/icons/chevron-right.svg" alt=""></button></li>
+        <li><button type="button" aria-label="Voltar ao passo 2, Empresa: Comércios, 2 a 9 pessoas"><span><span class="k">2. Empresa</span><span class="v">Comércios · 2 a 9 pessoas</span></span><img src="../../site/assets/icons/chevron-right.svg" alt=""></button></li>
+      </ol>
+      <h3 class="h3" style="margin-top:24px">Algumas perguntas rápidas.</h3>
+      <p class="cap" style="margin-top:18px">Por onde chegam seus clientes hoje? <span>(marque quantas quiser)</span></p>
+      <div class="chips" role="group" aria-label="Por onde chegam seus clientes hoje?">
+        <button class="chip" role="checkbox" aria-checked="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#02131A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp</button>
+        <button class="chip" role="checkbox" aria-checked="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#02131A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Instagram</button>
+        <button class="chip" role="checkbox" aria-checked="false">Indicação</button>
+        <button class="chip" role="checkbox" aria-checked="false">Site</button>
+        <button class="chip" role="checkbox" aria-checked="false">Telefone</button>
+      </div>
+      <p class="cap" style="margin-top:24px">Sua empresa tem site?</p>
+      <div class="chips" role="radiogroup" aria-label="Sua empresa tem site?">
+        <button class="chip" role="radio" aria-checked="true">Não tenho</button>
+        <button class="chip" role="radio" aria-checked="false">Tenho, mas está desatualizado</button>
+        <button class="chip" role="radio" aria-checked="false">Sim, atualizado</button>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;align-items:center"><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Continuar</button></div>
+    </div>
+  </div>
+
+  <!-- B-3: passo 4 direcionamento -->
+  <div>
+    <p class="tit"><b>B-3 — Passo 4, direcionamento.</b> Lista com fio em vez de cartões dentro de bolha. (Em A é igual, dentro da folha.)</p>
+    <div data-quadro="B-3" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 30% at 90% 10%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%)">
+      <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
+        <div><p class="rot">Diagnóstico gratuito</p><h2 class="h2">Prazer, eu sou a CLARA.</h2></div>
+        <div class="retrato" style="margin-right:-12px"><img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="selo"><i></i>CLARA · CORE 3</span></div>
+      </div>
+      <p class="sec" style="margin-top:16px">Sou a atendente da CORE 3. Responda algumas perguntas rápidas e eu indico por onde começar.</p>
+      <ul class="fatos" style="margin-top:22px">
+        <li><img src="../../site/assets/icons/cy/zap.svg" alt="">Leva menos de 2 minutos.</li>
+        <li><img src="../../site/assets/icons/cy/message-circle.svg" alt="">Uma conversa rápida, no seu ritmo.</li>
+        <li><img src="../../site/assets/icons/cy/shield-check.svg" alt="">Contato só com a sua autorização.</li>
+      </ul>
+      <div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)">
+        <div class="passo">Passo 4 de 5 · Direcionamento</div>
+        <div class="barra" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      </div>
+      <ol class="hist" aria-label="Suas respostas" style="margin-top:12px">
+        <li><button type="button" aria-label="Voltar ao passo 1, Desafio"><span><span class="k">1. Desafio</span><span class="v">Perco oportunidades de venda</span></span><img src="../../site/assets/icons/chevron-right.svg" alt=""></button></li>
+        <li><button type="button" aria-label="Voltar ao passo 2, Empresa"><span><span class="k">2. Empresa</span><span class="v">Comércios · 2 a 9 pessoas</span></span><img src="../../site/assets/icons/chevron-right.svg" alt=""></button></li>
+        <li><button type="button" aria-label="Voltar ao passo 3, Perguntas"><span><span class="k">3. Perguntas</span><span class="v">WhatsApp, Instagram · Não tenho</span></span><img src="../../site/assets/icons/chevron-right.svg" alt=""></button></li>
+      </ol>
+      <h3 class="h3" style="margin-top:24px">Seu direcionamento inicial</h3>
+      <ol class="recs" style="margin-top:14px">
+        <li><span class="tag" style="color:#22D3EE">Prioridade</span><p class="t">Sites profissionais</p><p class="w">Um site que apresenta sua marca e facilita pedidos de orçamento.</p></li>
+        <li><span class="tag">Complemento</span><p class="t">Atendimento e tarefas no automático</p><p class="w">Respostas, agendamentos e cadastros sem trabalho manual.</p></li>
+      </ol>
+      <div style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.10);display:flex;flex-direction:column;gap:12px">
+        <p class="fala"><b>Primeira aplicação sugerida:</b> Loja ou catálogo online (Comércios).</p>
+        <p class="fala"><b>Próximo passo:</b> Uma conversa para entender sua operação e definir escopo e prazo.</p>
+        <p class="sec" style="font-size:14px;display:flex;gap:8px;align-items:flex-start"><img src="../../site/assets/icons/info.svg" alt="" style="width:18px;height:18px;flex:none;margin-top:1px;filter:invert(1);opacity:0.7">Direcionamento gerado por regras simples. Não é uma análise de inteligência artificial.</p>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;align-items:center"><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Quero receber o contato</button></div>
+    </div>
+  </div>
+
+  <!-- B-4: contato com teclado e erro -->
+  <div>
+    <p class="tit"><b>B-4 — Contato com teclado aberto e erro.</b> Mesma regra de erro de A-4; aqui a página rola até o campo, e o cabeçalho do site ocupa 64 px.</p>
+    <div data-quadro="B-4" style="height:844px">
+      <div class="status" style="background:#03070C">9:41<i></i></div>
+      <div class="siteh"><span><img src="../../site/assets/c3-symbol.png" width="344" height="176" alt="" style="height:20px;width:auto">CORE 3</span><button class="menu" type="button" aria-label="Abrir menu"><img src="../../site/assets/icons/menu.svg" alt=""></button></div>
+      <div style="height:433px;overflow:hidden;padding:16px 20px 0">
+        <div class="passo">Passo 5 de 5 · Contato</div>
+        <div class="barra" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <h3 class="h3" style="margin-top:20px">Para onde enviamos o retorno?</h3>
+        <div class="campos" style="margin-top:16px">
+          <label class="campo">Seu nome *
+            <input name="nome" autocomplete="name" enterkeyhint="next" placeholder="Como podemos te chamar?" aria-invalid="true" aria-describedby="b4e">
+          </label>
+          <p class="erro" id="b4e" role="alert" style="margin-top:-10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Informe seu nome.</p>
+          <label class="campo">Empresa
+            <input name="empresa" autocomplete="organization" enterkeyhint="next" placeholder="Nome da empresa (opcional)">
+          </label>
+        </div>
+      </div>
+      <div class="teclado" aria-hidden="true">
+        <div class="acc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg><b>OK</b></div>
+        <div class="linha"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
+        <div class="linha"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
+        <div class="linha"><i class="k e" style="width:44px"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k e" style="width:44px"></i></div>
+        <div class="linha"><i class="k e" style="width:88px"></i><i class="k" style="width:180px"></i><i class="k e" style="width:88px"></i></div>
+        <span class="rot-tec">teclado do iOS (~300 px)</span>
+      </div>
+    </div>
+    <p class="tit" style="margin-top:22px"><b>B-4, continuação (teclado fechado).</b> O resto do passo 5, na página, como a pessoa vê depois de rolar:</p>
+    <div data-quadro="B-4b" style="padding:24px 20px 48px">
+      <div class="campos">
+        <label class="campo">WhatsApp ou telefone
+          <input name="telefone" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="(00) 00000-0000">
+        </label>
+        <label class="campo">E-mail
+          <input name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="voce@empresa.com.br">
+        </label>
+      </div>
+      <p class="cap" style="margin-top:24px">Como prefere ser contatado?</p>
+      <div class="chips" role="radiogroup" aria-label="Preferência de contato">
+        <button class="chip" role="radio" aria-checked="true">WhatsApp</button>
+        <button class="chip" role="radio" aria-checked="false">Ligação</button>
+        <button class="chip" role="radio" aria-checked="false">E-mail</button>
+      </div>
+      <label style="margin-top:20px;display:flex;gap:6px;align-items:flex-start;font-size:16px;line-height:1.5;color:#D8DEE5;cursor:pointer">
+        <input type="checkbox" name="consentimento" style="appearance:none;-webkit-appearance:none;flex:none;width:44px;height:44px;margin:-10px 0 0 -10px;border:0;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='none' stroke='%23B4BAC1' stroke-width='2'/%3E%3C/svg%3E&quot;) center/24px no-repeat;cursor:pointer">
+        <span>Autorizo a CORE 3 a entrar em contato sobre este diagnóstico.</span>
+      </label>
+      <a href="#" style="margin-left:34px;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;color:#22D3EE;text-decoration:underline;text-underline-offset:3px">Política de Privacidade<span aria-hidden="true">↗</span></a>
+      <div style="margin-top:20px;display:flex;gap:12px;align-items:center"><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Enviar solicitação</button></div>
+    </div>
+  </div>
+
+  <!-- B-5: fim -->
+  <div>
+    <p class="tit"><b>B-5 — Fim.</b> As linhas de resposta viram o resumo completo, aberto. Nome e respostas: exemplo ilustrativo.</p>
+    <div data-quadro="B-5" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 30% at 90% 10%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%)">
+      <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
+        <div><p class="rot">Diagnóstico gratuito</p><h2 class="h2">Prazer, eu sou a CLARA.</h2></div>
+        <div class="retrato" style="margin-right:-12px"><img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="selo"><i></i>CLARA · CORE 3</span></div>
+      </div>
+      <p class="sec" style="margin-top:16px">Sou a atendente da CORE 3. Responda algumas perguntas rápidas e eu indico por onde começar.</p>
+      <ul class="fatos" style="margin-top:22px">
+        <li><img src="../../site/assets/icons/cy/zap.svg" alt="">Leva menos de 2 minutos.</li>
+        <li><img src="../../site/assets/icons/cy/message-circle.svg" alt="">Uma conversa rápida, no seu ritmo.</li>
+        <li><img src="../../site/assets/icons/cy/shield-check.svg" alt="">Contato só com a sua autorização.</li>
+      </ul>
+      <div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)">
+        <div class="passo">Direcionamento por regras simples</div>
+        <div class="barra" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+      </div>
+      <div style="margin-top:28px;display:flex;gap:14px;align-items:flex-start">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg>
+        <div>
+          <h3 class="h3">Obrigado, Marina.</h3>
+          <p class="fala" style="margin-top:8px">Recebemos sua solicitação. Nossa equipe vai entrar em contato pelo canal que você escolheu (WhatsApp).</p>
+        </div>
+      </div>
+      <p class="fala" style="margin-top:28px;font-weight:600">Este é o resumo do seu diagnóstico:</p>
+      <dl class="resumo" style="margin-top:8px">
+        <div><dt>Desafio</dt><dd>Perco oportunidades de venda</dd></div>
+        <div><dt>Segmento</dt><dd>Comércios</dd></div>
+        <div><dt>Equipe</dt><dd>2 a 9 pessoas</dd></div>
+        <div><dt>Por onde chegam seus clientes hoje?</dt><dd>WhatsApp, Instagram</dd></div>
+        <div><dt>Sua empresa tem site?</dt><dd>Não tenho</dd></div>
+        <div><dt>Direcionamento</dt><dd>Sites profissionais + Atendimento e tarefas no automático</dd></div>
+        <div><dt>Contato</dt><dd>Marina · (00) 00000-0000 (prefere WhatsApp)</dd></div>
+      </dl>
+      <button class="contorno" type="button" style="margin-top:24px">Recomeçar diagnóstico</button>
+    </div>
+  </div>
+
+  </div>
+</section>
+</main>
+</div>
+</body>
+</html>

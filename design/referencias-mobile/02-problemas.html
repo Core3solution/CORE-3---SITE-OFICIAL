@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prancha mobile 02: Problemas (#problemas), celular abaixo de 820 px</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#15181B;color:#C7CDD3;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#22D3EE;color:#02131A}
+.pr-topo{padding:40px 48px 0;max-width:1400px}
+.pr-topo h1{margin:0 0 8px;font:700 22px/1.3 Inter,sans-serif;color:#F1F3F5}
+.pr-topo p{margin:0;font-size:14px;line-height:1.5;color:#C7CDD3;max-width:900px}
+.prancha{display:flex;gap:48px;align-items:flex-start;padding:32px 48px 80px;width:max-content}
+.col-q>.tit{margin:0 0 12px;font-size:14px;line-height:1.4;color:#C7CDD3;max-width:390px}
+.col-q>.tit b{color:#F1F3F5}
+/* quadro de celular */
+.q{position:relative;isolation:isolate;width:390px;overflow:hidden;background:linear-gradient(180deg,#03070C 0%,#04080E 55%,#05080C 100%);color:#FFFFFF;font-family:Inter,sans-serif}
+.q .brilho{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 18% at 50% 6%,rgba(37,99,235,0.10),rgba(37,99,235,0) 70%),radial-gradient(ellipse 60% 22% at -10% 40%,rgba(34,211,238,0.07),rgba(34,211,238,0) 70%),radial-gradient(ellipse 60% 22% at 110% 78%,rgba(37,99,235,0.09),rgba(37,99,235,0) 70%)}
+.sec{padding:64px 20px 64px}
+.rot{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE}
+h2{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance}
+.lista-rot{margin:28px 0 4px;font-size:14px;font-weight:600;color:#B4BAC1}
+/* A: lista, sem cartão; fio fino entre os itens */
+.item{border-top:1px solid rgba(255,255,255,0.10)}
+.item:last-child{border-bottom:1px solid rgba(255,255,255,0.10)}
+.item>summary{list-style:none;display:block;padding:18px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:4px;border-radius:12px}
+.it-h3{margin:0;font-size:20px;line-height:1.3;font-weight:600;color:#F1F3F5;letter-spacing:-0.005em;text-wrap:balance}
+.it-h3-b{font-size:22px;font-weight:700;line-height:1.25}
+.it-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:14px;font-weight:600}
+.cat{color:#8F99A3;font-size:15px}
+.ver{display:inline-flex;align-items:center;gap:6px;color:#22D3EE;font-size:15px}
+.item[open] .chev{transform:rotate(180deg)}
+.corpo{padding:0 0 32px}
+.txt{margin:0;font-size:16px;line-height:1.5;color:#B4BAC1;text-wrap:pretty}
+.txt-claro{color:#D3DAE1}
+/* detalhe ampliado da cena: o único cartão */
+.det{margin-top:20px;padding:20px;border-radius:20px;background:#0B0F12;border:1px solid rgba(255,255,255,0.10)}
+.busca{display:flex;align-items:center;gap:10px;padding:0 0 14px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.10);font-size:16px;line-height:1.4;color:#C8CDD2}
+.busca-2l{min-height:calc(2.8em + 14px)}
+.res{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 0}
+.res b{font-size:16px;font-weight:600;color:#E9ECEF}
+.res-sua{margin-top:12px;border-top:1px dashed rgba(255,255,255,0.20)}
+.res-sua b{color:#9AA6B2}
+.tag{flex:none;font-size:15px;color:#9AA3AD;white-space:nowrap}
+.tag-c{color:#22D3EE}
+.tag-borda{border:1px solid rgba(255,255,255,0.22);border-radius:999px;padding:2px 10px}
+.sub{margin:4px 0 0;font-size:14px;line-height:1.45;color:#B4BAC1}
+.det-msg{padding:6px 20px}
+.msg{padding:14px 0}
+.msg+.msg{border-top:1px solid rgba(255,255,255,0.08)}
+.msg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#9AA6B2}
+.msg-top .tag{font-weight:400}
+.msg p{margin:6px 0 0;font-size:16px;line-height:1.4;color:#E3E6E9}
+.docs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px;padding:4px 2px}
+.doc{padding:10px 14px;border-radius:10px;background:#141B20;border:1px solid rgba(255,255,255,0.10);font-size:15px;line-height:1.35;color:#C8CDD2}
+/* a virada: de "hoje" para "como resolvemos" */
+.virada{display:flex;align-items:center;gap:12px;margin:32px 0 16px}
+.no{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(34,211,238,0.55);background:rgba(34,211,238,0.08)}
+.virada-rot{flex:none;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#22D3EE}
+.virada-fio{flex:1;height:1px;background:linear-gradient(90deg,rgba(34,211,238,0.6),rgba(34,211,238,0))}
+.sol-h3{margin:0 0 12px;font-size:22px;line-height:1.25;font-weight:700;color:#FFFFFF;letter-spacing:-0.01em;text-wrap:balance}
+.ben{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ben li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;color:#D6DADE}
+.vis{margin-top:24px}
+.recorte{height:336px;overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,0.14);background:#F3F1EC}
+.recorte img{display:block;width:100%;height:auto}
+.ok{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:15px;line-height:1.45;color:#D6DADE}
+.oks{margin-top:20px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.08)}
+.oks .ok{margin-top:12px}
+.est{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:1px solid rgba(34,211,238,0.6);background:radial-gradient(circle,#22D3EE 0 4px,transparent 4.5px)}
+.leg{margin:12px 0 0;font-size:14px;line-height:1.4;color:#9AA3AD}
+.det-anuncio{margin-top:0;border-color:rgba(34,211,238,0.45);background:#0B1216}
+.anuncio-txt{margin:10px 0 16px;font-size:16px;line-height:1.45;color:#E9ECEF}
+.falso-btn{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#22D3EE;color:#02131A;font-size:14px;font-weight:600}
+.liga{display:flex;justify-content:center;padding:14px 0}
+.conversa{display:flex;flex-direction:column;gap:10px}
+.bal{margin:0;max-width:86%;padding:12px 14px;font-size:16px;line-height:1.4}
+.bal-e{align-self:flex-start;background:#1B232A;color:#E9ECEF;border-radius:18px 18px 18px 6px}
+.bal-d{align-self:flex-end;background:#0E7490;color:#FFFFFF;border-radius:18px 18px 6px 18px}
+.painel-h{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.painel-h b{font-size:16px;color:#FFFFFF}
+.painel-h span{font-size:14px;color:#9AA3AD}
+.mod{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,0.08)}
+.mod b{font-size:16px;font-weight:600;color:#E9ECEF}
+.barra{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,0.08);overflow:hidden}
+.barra>span{display:block;height:100%;background:#22D3EE;opacity:0.8}
+.cta{margin-top:24px;width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font:600 16px/1.3 Inter,sans-serif;text-align:center;cursor:pointer}
+.cta-t{text-wrap:balance}
+@media (hover:hover){.cta:hover{background:#22D3EE;color:#02131A}}
+/* B: um problema por tela */
+.abas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}
+.aba{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#C7D0DA;font:600 15px/1 Inter,sans-serif;cursor:pointer}
+.aba-n{opacity:0.75;font-variant-numeric:tabular-nums}
+.aba-on{background:#22D3EE;border-color:#22D3EE;color:#02131A}
+.ind{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:14px;color:#B4BAC1}
+.pts{display:flex;gap:6px}.pt{width:8px;height:8px;border-radius:4px;background:#3A4248}.pt-on{width:22px;background:#22D3EE}
+.trilho{display:flex;align-items:flex-start;margin:28px -20px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.slide{flex:0 0 100%;padding:0 20px;scroll-snap-align:start;scroll-snap-stop:always}
+.nav-b{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)}
+.nav-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#E9ECEF;font:600 15px/1 Inter,sans-serif;cursor:pointer}
+.nav-btn:disabled{opacity:0.4;cursor:default}
+.nav-cont{font-size:14px;color:#B4BAC1;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* notas */
+.notas{width:360px;flex:none;font-size:14px;line-height:1.55;color:#C7CDD3}
+.notas h2{font:700 16px/1.3 Inter,sans-serif;color:#F1F3F5;margin:28px 0 8px;letter-spacing:0}
+.notas h2:first-child{margin-top:0}
+.notas p,.notas ul{margin:0 0 10px}
+.notas ul{padding-left:18px}
+.notas li{margin-bottom:6px}
+.notas b{color:#F1F3F5}
+.notas code{font-size:13px;color:#A5F3FC}
+.notas table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:10px}
+.notas td,.notas th{border-bottom:1px solid #2A2F34;padding:5px 4px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<header class="pr-topo">
+<h1>Prancha mobile 02: Problemas (#problemas), celular abaixo de 820 px</h1>
+<p>Quadros de 390 px na altura natural da seção. A (recomendada): o problema fica à vista e "Como resolvemos" abre no lugar. A-2 a A-4: o mesmo quadro com outro item aberto, para mostrar o detalhe de cada problema. B: um problema por tela, cartão de largura inteira. Referência de composição; não é código do site.</p>
+</header>
+<main class="prancha">
+<div class="col-q"><p class="tit"><b>A</b> — Lista: problema à vista, solução abre (Presença aberto, estado inicial)</p><section class="q" data-quadro="A" aria-label="Problemas, celular">
+<div class="brilho" aria-hidden="true"></div>
+<div class="sec">
+<p class="rot">Problemas que resolvemos</p>
+<h2>Seu negócio merece mais do que improviso.</h2>
+<p class="lista-rot">Como sua empresa está hoje</p>
+<div class="lista">
+<details class="item" open>
+  <summary><h3 class="it-h3">Sua empresa existe, mas na internet quase ninguém a vê.</h3><span class="it-meta"><span class="cat">Presença</span><span class="ver">Fechar<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Quem pesquisa encontra só um nome e um telefone, e escolhe a empresa que passa mais confiança.</p>
+    <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>sua empresa</span></div>
+  <div class="res"><b>Sua empresa</b><span class="tag">sem site</span></div>
+  <p class="sub">Só nome e telefone, sem fotos nem serviços.</p>
+  <div class="res"><b>Concorrente da região</b><span class="tag tag-c">site profissional</span></div>
+  <p class="sub">Serviços, fotos e WhatsApp num clique.</p>
+</div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Um site profissional que apresenta o seu trabalho.</h3>
+<p class="txt txt-claro">Criamos sites que mostram sua empresa com clareza, transmitem confiança e facilitam o contato de quem procura seus produtos ou serviços.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais visibilidade para apresentar sua empresa.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais confiança na primeira impressão.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais facilidade para receber contatos e orçamentos.</span></li></ul>
+<div class="vis">
+  <div class="recorte" data-nome="recorte-vertice" aria-hidden="true"><img src="../../site/assets/demos/demo-institucional-390-v1.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Pedido de orçamento recebido pelo site</span></p>
+  <p class="leg">Vértice Contabilidade. Exemplo ilustrativo.</p>
+</div>
+<button type="button" class="cta"><span class="cta-t">Quero colocar minha empresa no digital</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Seu negócio é bom. Mas os clientes não chegam até você.</h3><span class="it-meta"><span class="cat">Clientes</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Quem procura o que você oferece encontra outras empresas primeiro, e o movimento depende de indicação.</p>
+    <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca busca-2l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>dentista perto de mim</span></div>
+  <div class="res"><b>Concorrente A</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente B</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente C</b><span class="tag">Avaliações</span></div>
+  <div class="res res-sua"><b>Sua empresa</b><span class="tag tag-borda">não aparece</span></div>
+</div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Campanhas que levam clientes interessados até você.</h3>
+<p class="txt txt-claro">Criamos e gerenciamos anúncios no Google e no Instagram para quem já procura o que você oferece, e levamos essas pessoas direto para o seu WhatsApp, site ou loja.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Anúncios para quem procura o seu serviço na sua região.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cada pessoa vai direto para o canal certo.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Você acompanha quantos contatos cada campanha trouxe.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det det-anuncio" data-nome="anuncio">
+    <div class="res" style="padding:0"><b>Sua empresa</b><span class="tag">Patrocinado</span></div>
+    <p class="anuncio-txt">Atendimento na sua região. Peça um orçamento.</p>
+    <span class="falso-btn">Enviar mensagem</span>
+  </div>
+  <div class="liga"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div>
+  <div class="conversa">
+    <p class="bal bal-e">Vi seu anúncio. Vocês atendem na minha região?</p>
+    <p class="bal bal-d">Atendemos! Posso te enviar um orçamento?</p>
+  </div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero atrair mais clientes</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Mensagens chegam de todo lado, e algumas ficam sem resposta.</h3><span class="it-meta"><span class="cat">Atendimento</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">WhatsApp, Instagram, e-mail e telefone misturados. Pedidos se perdem e o cliente procura outra empresa.</p>
+    <div class="det det-msg" data-nome="cena-mensagens" aria-hidden="true"><div class="msg"><div class="msg-top"><span>WhatsApp</span><span class="tag tag-borda">sem resposta</span></div><p>Orçamento para sexta?</p></div><div class="msg"><div class="msg-top"><span>Instagram</span><span class="tag tag-borda">sem resposta</span></div><p>Atendem no sábado?</p></div><div class="msg"><div class="msg-top"><span>E-mail</span><span class="tag tag-borda">esquecida</span></div><p>Pedido em anexo.</p></div><div class="msg"><div class="msg-top"><span>Telefone</span><span class="tag tag-borda">sem retorno</span></div><p>Ligação perdida.</p></div></div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Atendimento organizado, sem mensagem esquecida.</h3>
+<p class="txt txt-claro">Reunimos os contatos num só fluxo, com histórico e responsáveis, para sua equipe responder rápido e acompanhar cada solicitação.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Histórico de conversas e solicitações.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cadastros e etapas organizados em fluxos digitais.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Menos retrabalho e contatos esquecidos.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="conversa">
+    <div class="res" style="padding:0 0 4px"><b>Cliente A</b><span class="tag">WhatsApp</span></div>
+    <p class="bal bal-e">Quero um orçamento para sexta.</p>
+    <p class="bal bal-d">Recebido! Envio o orçamento ainda hoje.</p>
+  </div>
+  <div class="oks"><p class="ok"><span class="est" aria-hidden="true"></span><span>Mensagem registrada no histórico</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Responsável avisado</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Retorno agendado para sexta</span></p></div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar meu atendimento</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Planilhas, cadernos e informações espalhadas.</h3><span class="it-meta"><span class="cat">Gestão</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Vendas num lugar, estoque em outro e o financeiro na cabeça de alguém. Decidir vira palpite.</p>
+    <div class="docs" aria-hidden="true"><span class="doc" style="transform:rotate(-2.5deg);margin-left:8px">vendas_final_v3.xlsx</span><span class="doc" style="transform:rotate(2deg);margin-left:92px">Caderno de pedidos</span><span class="doc" style="transform:rotate(1.5deg);margin-left:28px">Estoque em outra planilha</span><span class="doc" style="transform:rotate(-2deg);margin-left:104px">Contas a pagar no papel</span><span class="doc" style="transform:rotate(-1deg);margin-left:0px">Clientes no celular de alguém</span></div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Sua empresa organizada em um só sistema.</h3>
+<p class="txt txt-claro">Clientes, vendas, compras, estoque e financeiro no mesmo lugar, para acompanhar o que acontece no seu negócio.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Informações centralizadas.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Indicadores mais acessíveis.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais clareza para tomar decisões.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det" data-nome="painel">
+    <div class="painel-h"><b>Painel da empresa</b><span>tudo no mesmo lugar</span></div>
+    <div class="mod"><b>Clientes</b><span class="barra"><span style="width:72%"></span></span></div><div class="mod"><b>Vendas</b><span class="barra"><span style="width:58%"></span></span></div><div class="mod"><b>Estoque</b><span class="barra"><span style="width:84%"></span></span></div><div class="mod"><b>Financeiro</b><span class="barra"><span style="width:46%"></span></span></div>
+  </div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Mesmas informações para toda a equipe</span></p>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar minha empresa</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+</div>
+</div>
+</section></div>
+<div class="col-q"><p class="tit"><b>A-2</b> — Clientes aberto (busca na frase mais longa)</p><section class="q" data-quadro="A-2" aria-label="Problemas, celular">
+<div class="brilho" aria-hidden="true"></div>
+<div class="sec">
+<p class="rot">Problemas que resolvemos</p>
+<h2>Seu negócio merece mais do que improviso.</h2>
+<p class="lista-rot">Como sua empresa está hoje</p>
+<div class="lista">
+<details class="item">
+  <summary><h3 class="it-h3">Sua empresa existe, mas na internet quase ninguém a vê.</h3><span class="it-meta"><span class="cat">Presença</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Quem pesquisa encontra só um nome e um telefone, e escolhe a empresa que passa mais confiança.</p>
+    <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>sua empresa</span></div>
+  <div class="res"><b>Sua empresa</b><span class="tag">sem site</span></div>
+  <p class="sub">Só nome e telefone, sem fotos nem serviços.</p>
+  <div class="res"><b>Concorrente da região</b><span class="tag tag-c">site profissional</span></div>
+  <p class="sub">Serviços, fotos e WhatsApp num clique.</p>
+</div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Um site profissional que apresenta o seu trabalho.</h3>
+<p class="txt txt-claro">Criamos sites que mostram sua empresa com clareza, transmitem confiança e facilitam o contato de quem procura seus produtos ou serviços.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais visibilidade para apresentar sua empresa.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais confiança na primeira impressão.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais facilidade para receber contatos e orçamentos.</span></li></ul>
+<div class="vis">
+  <div class="recorte" data-nome="recorte-vertice" aria-hidden="true"><img src="../../site/assets/demos/demo-institucional-390-v1.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Pedido de orçamento recebido pelo site</span></p>
+  <p class="leg">Vértice Contabilidade. Exemplo ilustrativo.</p>
+</div>
+<button type="button" class="cta"><span class="cta-t">Quero colocar minha empresa no digital</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item" open>
+  <summary><h3 class="it-h3">Seu negócio é bom. Mas os clientes não chegam até você.</h3><span class="it-meta"><span class="cat">Clientes</span><span class="ver">Fechar<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Quem procura o que você oferece encontra outras empresas primeiro, e o movimento depende de indicação.</p>
+    <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca busca-2l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>conserto de ar-condicionado perto de mim</span></div>
+  <div class="res"><b>Concorrente A</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente B</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente C</b><span class="tag">Avaliações</span></div>
+  <div class="res res-sua"><b>Sua empresa</b><span class="tag tag-borda">não aparece</span></div>
+</div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Campanhas que levam clientes interessados até você.</h3>
+<p class="txt txt-claro">Criamos e gerenciamos anúncios no Google e no Instagram para quem já procura o que você oferece, e levamos essas pessoas direto para o seu WhatsApp, site ou loja.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Anúncios para quem procura o seu serviço na sua região.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cada pessoa vai direto para o canal certo.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Você acompanha quantos contatos cada campanha trouxe.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det det-anuncio" data-nome="anuncio">
+    <div class="res" style="padding:0"><b>Sua empresa</b><span class="tag">Patrocinado</span></div>
+    <p class="anuncio-txt">Atendimento na sua região. Peça um orçamento.</p>
+    <span class="falso-btn">Enviar mensagem</span>
+  </div>
+  <div class="liga"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div>
+  <div class="conversa">
+    <p class="bal bal-e">Vi seu anúncio. Vocês atendem na minha região?</p>
+    <p class="bal bal-d">Atendemos! Posso te enviar um orçamento?</p>
+  </div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero atrair mais clientes</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Mensagens chegam de todo lado, e algumas ficam sem resposta.</h3><span class="it-meta"><span class="cat">Atendimento</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">WhatsApp, Instagram, e-mail e telefone misturados. Pedidos se perdem e o cliente procura outra empresa.</p>
+    <div class="det det-msg" data-nome="cena-mensagens" aria-hidden="true"><div class="msg"><div class="msg-top"><span>WhatsApp</span><span class="tag tag-borda">sem resposta</span></div><p>Orçamento para sexta?</p></div><div class="msg"><div class="msg-top"><span>Instagram</span><span class="tag tag-borda">sem resposta</span></div><p>Atendem no sábado?</p></div><div class="msg"><div class="msg-top"><span>E-mail</span><span class="tag tag-borda">esquecida</span></div><p>Pedido em anexo.</p></div><div class="msg"><div class="msg-top"><span>Telefone</span><span class="tag tag-borda">sem retorno</span></div><p>Ligação perdida.</p></div></div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Atendimento organizado, sem mensagem esquecida.</h3>
+<p class="txt txt-claro">Reunimos os contatos num só fluxo, com histórico e responsáveis, para sua equipe responder rápido e acompanhar cada solicitação.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Histórico de conversas e solicitações.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cadastros e etapas organizados em fluxos digitais.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Menos retrabalho e contatos esquecidos.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="conversa">
+    <div class="res" style="padding:0 0 4px"><b>Cliente A</b><span class="tag">WhatsApp</span></div>
+    <p class="bal bal-e">Quero um orçamento para sexta.</p>
+    <p class="bal bal-d">Recebido! Envio o orçamento ainda hoje.</p>
+  </div>
+  <div class="oks"><p class="ok"><span class="est" aria-hidden="true"></span><span>Mensagem registrada no histórico</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Responsável avisado</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Retorno agendado para sexta</span></p></div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar meu atendimento</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Planilhas, cadernos e informações espalhadas.</h3><span class="it-meta"><span class="cat">Gestão</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Vendas num lugar, estoque em outro e o financeiro na cabeça de alguém. Decidir vira palpite.</p>
+    <div class="docs" aria-hidden="true"><span class="doc" style="transform:rotate(-2.5deg);margin-left:8px">vendas_final_v3.xlsx</span><span class="doc" style="transform:rotate(2deg);margin-left:92px">Caderno de pedidos</span><span class="doc" style="transform:rotate(1.5deg);margin-left:28px">Estoque em outra planilha</span><span class="doc" style="transform:rotate(-2deg);margin-left:104px">Contas a pagar no papel</span><span class="doc" style="transform:rotate(-1deg);margin-left:0px">Clientes no celular de alguém</span></div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Sua empresa organizada em um só sistema.</h3>
+<p class="txt txt-claro">Clientes, vendas, compras, estoque e financeiro no mesmo lugar, para acompanhar o que acontece no seu negócio.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Informações centralizadas.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Indicadores mais acessíveis.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais clareza para tomar decisões.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det" data-nome="painel">
+    <div class="painel-h"><b>Painel da empresa</b><span>tudo no mesmo lugar</span></div>
+    <div class="mod"><b>Clientes</b><span class="barra"><span style="width:72%"></span></span></div><div class="mod"><b>Vendas</b><span class="barra"><span style="width:58%"></span></span></div><div class="mod"><b>Estoque</b><span class="barra"><span style="width:84%"></span></span></div><div class="mod"><b>Financeiro</b><span class="barra"><span style="width:46%"></span></span></div>
+  </div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Mesmas informações para toda a equipe</span></p>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar minha empresa</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+</div>
+</div>
+</section></div>
+<div class="col-q"><p class="tit"><b>A-3</b> — Atendimento aberto</p><section class="q" data-quadro="A-3" aria-label="Problemas, celular">
+<div class="brilho" aria-hidden="true"></div>
+<div class="sec">
+<p class="rot">Problemas que resolvemos</p>
+<h2>Seu negócio merece mais do que improviso.</h2>
+<p class="lista-rot">Como sua empresa está hoje</p>
+<div class="lista">
+<details class="item">
+  <summary><h3 class="it-h3">Sua empresa existe, mas na internet quase ninguém a vê.</h3><span class="it-meta"><span class="cat">Presença</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Quem pesquisa encontra só um nome e um telefone, e escolhe a empresa que passa mais confiança.</p>
+    <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>sua empresa</span></div>
+  <div class="res"><b>Sua empresa</b><span class="tag">sem site</span></div>
+  <p class="sub">Só nome e telefone, sem fotos nem serviços.</p>
+  <div class="res"><b>Concorrente da região</b><span class="tag tag-c">site profissional</span></div>
+  <p class="sub">Serviços, fotos e WhatsApp num clique.</p>
+</div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Um site profissional que apresenta o seu trabalho.</h3>
+<p class="txt txt-claro">Criamos sites que mostram sua empresa com clareza, transmitem confiança e facilitam o contato de quem procura seus produtos ou serviços.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais visibilidade para apresentar sua empresa.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais confiança na primeira impressão.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais facilidade para receber contatos e orçamentos.</span></li></ul>
+<div class="vis">
+  <div class="recorte" data-nome="recorte-vertice" aria-hidden="true"><img src="../../site/assets/demos/demo-institucional-390-v1.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Pedido de orçamento recebido pelo site</span></p>
+  <p class="leg">Vértice Contabilidade. Exemplo ilustrativo.</p>
+</div>
+<button type="button" class="cta"><span class="cta-t">Quero colocar minha empresa no digital</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Seu negócio é bom. Mas os clientes não chegam até você.</h3><span class="it-meta"><span class="cat">Clientes</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Quem procura o que você oferece encontra outras empresas primeiro, e o movimento depende de indicação.</p>
+    <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca busca-2l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>dentista perto de mim</span></div>
+  <div class="res"><b>Concorrente A</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente B</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente C</b><span class="tag">Avaliações</span></div>
+  <div class="res res-sua"><b>Sua empresa</b><span class="tag tag-borda">não aparece</span></div>
+</div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Campanhas que levam clientes interessados até você.</h3>
+<p class="txt txt-claro">Criamos e gerenciamos anúncios no Google e no Instagram para quem já procura o que você oferece, e levamos essas pessoas direto para o seu WhatsApp, site ou loja.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Anúncios para quem procura o seu serviço na sua região.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cada pessoa vai direto para o canal certo.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Você acompanha quantos contatos cada campanha trouxe.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det det-anuncio" data-nome="anuncio">
+    <div class="res" style="padding:0"><b>Sua empresa</b><span class="tag">Patrocinado</span></div>
+    <p class="anuncio-txt">Atendimento na sua região. Peça um orçamento.</p>
+    <span class="falso-btn">Enviar mensagem</span>
+  </div>
+  <div class="liga"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div>
+  <div class="conversa">
+    <p class="bal bal-e">Vi seu anúncio. Vocês atendem na minha região?</p>
+    <p class="bal bal-d">Atendemos! Posso te enviar um orçamento?</p>
+  </div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero atrair mais clientes</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item" open>
+  <summary><h3 class="it-h3">Mensagens chegam de todo lado, e algumas ficam sem resposta.</h3><span class="it-meta"><span class="cat">Atendimento</span><span class="ver">Fechar<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">WhatsApp, Instagram, e-mail e telefone misturados. Pedidos se perdem e o cliente procura outra empresa.</p>
+    <div class="det det-msg" data-nome="cena-mensagens" aria-hidden="true"><div class="msg"><div class="msg-top"><span>WhatsApp</span><span class="tag tag-borda">sem resposta</span></div><p>Orçamento para sexta?</p></div><div class="msg"><div class="msg-top"><span>Instagram</span><span class="tag tag-borda">sem resposta</span></div><p>Atendem no sábado?</p></div><div class="msg"><div class="msg-top"><span>E-mail</span><span class="tag tag-borda">esquecida</span></div><p>Pedido em anexo.</p></div><div class="msg"><div class="msg-top"><span>Telefone</span><span class="tag tag-borda">sem retorno</span></div><p>Ligação perdida.</p></div></div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Atendimento organizado, sem mensagem esquecida.</h3>
+<p class="txt txt-claro">Reunimos os contatos num só fluxo, com histórico e responsáveis, para sua equipe responder rápido e acompanhar cada solicitação.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Histórico de conversas e solicitações.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cadastros e etapas organizados em fluxos digitais.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Menos retrabalho e contatos esquecidos.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="conversa">
+    <div class="res" style="padding:0 0 4px"><b>Cliente A</b><span class="tag">WhatsApp</span></div>
+    <p class="bal bal-e">Quero um orçamento para sexta.</p>
+    <p class="bal bal-d">Recebido! Envio o orçamento ainda hoje.</p>
+  </div>
+  <div class="oks"><p class="ok"><span class="est" aria-hidden="true"></span><span>Mensagem registrada no histórico</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Responsável avisado</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Retorno agendado para sexta</span></p></div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar meu atendimento</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Planilhas, cadernos e informações espalhadas.</h3><span class="it-meta"><span class="cat">Gestão</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Vendas num lugar, estoque em outro e o financeiro na cabeça de alguém. Decidir vira palpite.</p>
+    <div class="docs" aria-hidden="true"><span class="doc" style="transform:rotate(-2.5deg);margin-left:8px">vendas_final_v3.xlsx</span><span class="doc" style="transform:rotate(2deg);margin-left:92px">Caderno de pedidos</span><span class="doc" style="transform:rotate(1.5deg);margin-left:28px">Estoque em outra planilha</span><span class="doc" style="transform:rotate(-2deg);margin-left:104px">Contas a pagar no papel</span><span class="doc" style="transform:rotate(-1deg);margin-left:0px">Clientes no celular de alguém</span></div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Sua empresa organizada em um só sistema.</h3>
+<p class="txt txt-claro">Clientes, vendas, compras, estoque e financeiro no mesmo lugar, para acompanhar o que acontece no seu negócio.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Informações centralizadas.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Indicadores mais acessíveis.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais clareza para tomar decisões.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det" data-nome="painel">
+    <div class="painel-h"><b>Painel da empresa</b><span>tudo no mesmo lugar</span></div>
+    <div class="mod"><b>Clientes</b><span class="barra"><span style="width:72%"></span></span></div><div class="mod"><b>Vendas</b><span class="barra"><span style="width:58%"></span></span></div><div class="mod"><b>Estoque</b><span class="barra"><span style="width:84%"></span></span></div><div class="mod"><b>Financeiro</b><span class="barra"><span style="width:46%"></span></span></div>
+  </div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Mesmas informações para toda a equipe</span></p>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar minha empresa</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+</div>
+</div>
+</section></div>
+<div class="col-q"><p class="tit"><b>A-4</b> — Gestão aberto</p><section class="q" data-quadro="A-4" aria-label="Problemas, celular">
+<div class="brilho" aria-hidden="true"></div>
+<div class="sec">
+<p class="rot">Problemas que resolvemos</p>
+<h2>Seu negócio merece mais do que improviso.</h2>
+<p class="lista-rot">Como sua empresa está hoje</p>
+<div class="lista">
+<details class="item">
+  <summary><h3 class="it-h3">Sua empresa existe, mas na internet quase ninguém a vê.</h3><span class="it-meta"><span class="cat">Presença</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Quem pesquisa encontra só um nome e um telefone, e escolhe a empresa que passa mais confiança.</p>
+    <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>sua empresa</span></div>
+  <div class="res"><b>Sua empresa</b><span class="tag">sem site</span></div>
+  <p class="sub">Só nome e telefone, sem fotos nem serviços.</p>
+  <div class="res"><b>Concorrente da região</b><span class="tag tag-c">site profissional</span></div>
+  <p class="sub">Serviços, fotos e WhatsApp num clique.</p>
+</div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Um site profissional que apresenta o seu trabalho.</h3>
+<p class="txt txt-claro">Criamos sites que mostram sua empresa com clareza, transmitem confiança e facilitam o contato de quem procura seus produtos ou serviços.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais visibilidade para apresentar sua empresa.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais confiança na primeira impressão.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais facilidade para receber contatos e orçamentos.</span></li></ul>
+<div class="vis">
+  <div class="recorte" data-nome="recorte-vertice" aria-hidden="true"><img src="../../site/assets/demos/demo-institucional-390-v1.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Pedido de orçamento recebido pelo site</span></p>
+  <p class="leg">Vértice Contabilidade. Exemplo ilustrativo.</p>
+</div>
+<button type="button" class="cta"><span class="cta-t">Quero colocar minha empresa no digital</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Seu negócio é bom. Mas os clientes não chegam até você.</h3><span class="it-meta"><span class="cat">Clientes</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Quem procura o que você oferece encontra outras empresas primeiro, e o movimento depende de indicação.</p>
+    <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca busca-2l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>dentista perto de mim</span></div>
+  <div class="res"><b>Concorrente A</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente B</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente C</b><span class="tag">Avaliações</span></div>
+  <div class="res res-sua"><b>Sua empresa</b><span class="tag tag-borda">não aparece</span></div>
+</div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Campanhas que levam clientes interessados até você.</h3>
+<p class="txt txt-claro">Criamos e gerenciamos anúncios no Google e no Instagram para quem já procura o que você oferece, e levamos essas pessoas direto para o seu WhatsApp, site ou loja.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Anúncios para quem procura o seu serviço na sua região.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cada pessoa vai direto para o canal certo.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Você acompanha quantos contatos cada campanha trouxe.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det det-anuncio" data-nome="anuncio">
+    <div class="res" style="padding:0"><b>Sua empresa</b><span class="tag">Patrocinado</span></div>
+    <p class="anuncio-txt">Atendimento na sua região. Peça um orçamento.</p>
+    <span class="falso-btn">Enviar mensagem</span>
+  </div>
+  <div class="liga"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div>
+  <div class="conversa">
+    <p class="bal bal-e">Vi seu anúncio. Vocês atendem na minha região?</p>
+    <p class="bal bal-d">Atendemos! Posso te enviar um orçamento?</p>
+  </div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero atrair mais clientes</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item">
+  <summary><h3 class="it-h3">Mensagens chegam de todo lado, e algumas ficam sem resposta.</h3><span class="it-meta"><span class="cat">Atendimento</span><span class="ver">Ver como resolvemos<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">WhatsApp, Instagram, e-mail e telefone misturados. Pedidos se perdem e o cliente procura outra empresa.</p>
+    <div class="det det-msg" data-nome="cena-mensagens" aria-hidden="true"><div class="msg"><div class="msg-top"><span>WhatsApp</span><span class="tag tag-borda">sem resposta</span></div><p>Orçamento para sexta?</p></div><div class="msg"><div class="msg-top"><span>Instagram</span><span class="tag tag-borda">sem resposta</span></div><p>Atendem no sábado?</p></div><div class="msg"><div class="msg-top"><span>E-mail</span><span class="tag tag-borda">esquecida</span></div><p>Pedido em anexo.</p></div><div class="msg"><div class="msg-top"><span>Telefone</span><span class="tag tag-borda">sem retorno</span></div><p>Ligação perdida.</p></div></div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Atendimento organizado, sem mensagem esquecida.</h3>
+<p class="txt txt-claro">Reunimos os contatos num só fluxo, com histórico e responsáveis, para sua equipe responder rápido e acompanhar cada solicitação.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Histórico de conversas e solicitações.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cadastros e etapas organizados em fluxos digitais.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Menos retrabalho e contatos esquecidos.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="conversa">
+    <div class="res" style="padding:0 0 4px"><b>Cliente A</b><span class="tag">WhatsApp</span></div>
+    <p class="bal bal-e">Quero um orçamento para sexta.</p>
+    <p class="bal bal-d">Recebido! Envio o orçamento ainda hoje.</p>
+  </div>
+  <div class="oks"><p class="ok"><span class="est" aria-hidden="true"></span><span>Mensagem registrada no histórico</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Responsável avisado</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Retorno agendado para sexta</span></p></div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar meu atendimento</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+<details class="item" open>
+  <summary><h3 class="it-h3">Planilhas, cadernos e informações espalhadas.</h3><span class="it-meta"><span class="cat">Gestão</span><span class="ver">Fechar<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
+  <div class="corpo">
+    <p class="txt">Vendas num lugar, estoque em outro e o financeiro na cabeça de alguém. Decidir vira palpite.</p>
+    <div class="docs" aria-hidden="true"><span class="doc" style="transform:rotate(-2.5deg);margin-left:8px">vendas_final_v3.xlsx</span><span class="doc" style="transform:rotate(2deg);margin-left:92px">Caderno de pedidos</span><span class="doc" style="transform:rotate(1.5deg);margin-left:28px">Estoque em outra planilha</span><span class="doc" style="transform:rotate(-2deg);margin-left:104px">Contas a pagar no papel</span><span class="doc" style="transform:rotate(-1deg);margin-left:0px">Clientes no celular de alguém</span></div>
+    <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Sua empresa organizada em um só sistema.</h3>
+<p class="txt txt-claro">Clientes, vendas, compras, estoque e financeiro no mesmo lugar, para acompanhar o que acontece no seu negócio.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Informações centralizadas.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Indicadores mais acessíveis.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais clareza para tomar decisões.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det" data-nome="painel">
+    <div class="painel-h"><b>Painel da empresa</b><span>tudo no mesmo lugar</span></div>
+    <div class="mod"><b>Clientes</b><span class="barra"><span style="width:72%"></span></span></div><div class="mod"><b>Vendas</b><span class="barra"><span style="width:58%"></span></span></div><div class="mod"><b>Estoque</b><span class="barra"><span style="width:84%"></span></span></div><div class="mod"><b>Financeiro</b><span class="barra"><span style="width:46%"></span></span></div>
+  </div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Mesmas informações para toda a equipe</span></p>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar minha empresa</span><span aria-hidden="true">→</span></button>
+  </div>
+</details>
+</div>
+</div>
+</section></div>
+<div class="col-q"><p class="tit"><b>B</b> — Um problema por tela (cartão de largura inteira, aba 1)</p><section class="q" data-quadro="B" aria-label="Problemas, celular, alternativa B">
+<div class="brilho" aria-hidden="true"></div>
+<div class="sec">
+<p class="rot">Problemas que resolvemos</p>
+<h2>Seu negócio merece mais do que improviso.</h2>
+<div class="abas" role="tablist" aria-label="Escolher problema"><button type="button" role="tab" aria-selected="true" aria-controls="b-slide-0" class="aba aba-on"><span class="aba-n">01</span>Presença</button><button type="button" role="tab" aria-selected="false" aria-controls="b-slide-1" class="aba"><span class="aba-n">02</span>Clientes</button><button type="button" role="tab" aria-selected="false" aria-controls="b-slide-2" class="aba"><span class="aba-n">03</span>Atendimento</button><button type="button" role="tab" aria-selected="false" aria-controls="b-slide-3" class="aba"><span class="aba-n">04</span>Gestão</button></div>
+<div class="ind" aria-live="polite"><span>Problema 1 de 4</span><span class="pts" aria-hidden="true"><span class="pt pt-on"></span><span class="pt"></span><span class="pt"></span><span class="pt"></span></span></div>
+<div class="trilho" role="region" aria-roledescription="carrossel" aria-label="Problemas que resolvemos">
+<div class="slide" id="b-slide-0" role="tabpanel" aria-roledescription="slide" aria-label="1 de 4: Presença">
+  <p class="lista-rot" style="margin:0 0 12px">Como sua empresa está hoje</p>
+  <h3 class="it-h3 it-h3-b">Sua empresa existe, mas na internet quase ninguém a vê.</h3>
+  <p class="txt" style="margin-top:12px">Quem pesquisa encontra só um nome e um telefone, e escolhe a empresa que passa mais confiança.</p>
+  <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>sua empresa</span></div>
+  <div class="res"><b>Sua empresa</b><span class="tag">sem site</span></div>
+  <p class="sub">Só nome e telefone, sem fotos nem serviços.</p>
+  <div class="res"><b>Concorrente da região</b><span class="tag tag-c">site profissional</span></div>
+  <p class="sub">Serviços, fotos e WhatsApp num clique.</p>
+</div>
+  <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Um site profissional que apresenta o seu trabalho.</h3>
+<p class="txt txt-claro">Criamos sites que mostram sua empresa com clareza, transmitem confiança e facilitam o contato de quem procura seus produtos ou serviços.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais visibilidade para apresentar sua empresa.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais confiança na primeira impressão.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais facilidade para receber contatos e orçamentos.</span></li></ul>
+<div class="vis">
+  <div class="recorte" data-nome="recorte-vertice" aria-hidden="true"><img src="../../site/assets/demos/demo-institucional-390-v1.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Pedido de orçamento recebido pelo site</span></p>
+  <p class="leg">Vértice Contabilidade. Exemplo ilustrativo.</p>
+</div>
+<button type="button" class="cta"><span class="cta-t">Quero colocar minha empresa no digital</span><span aria-hidden="true">→</span></button>
+</div>
+<div class="slide" id="b-slide-1" role="tabpanel" aria-roledescription="slide" aria-label="2 de 4: Clientes">
+  <p class="lista-rot" style="margin:0 0 12px">Como sua empresa está hoje</p>
+  <h3 class="it-h3 it-h3-b">Seu negócio é bom. Mas os clientes não chegam até você.</h3>
+  <p class="txt" style="margin-top:12px">Quem procura o que você oferece encontra outras empresas primeiro, e o movimento depende de indicação.</p>
+  <div class="det" data-nome="cena-busca" aria-hidden="true">
+  <div class="busca busca-2l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>dentista perto de mim</span></div>
+  <div class="res"><b>Concorrente A</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente B</b><span class="tag">Patrocinado</span></div>
+  <div class="res"><b>Concorrente C</b><span class="tag">Avaliações</span></div>
+  <div class="res res-sua"><b>Sua empresa</b><span class="tag tag-borda">não aparece</span></div>
+</div>
+  <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Campanhas que levam clientes interessados até você.</h3>
+<p class="txt txt-claro">Criamos e gerenciamos anúncios no Google e no Instagram para quem já procura o que você oferece, e levamos essas pessoas direto para o seu WhatsApp, site ou loja.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Anúncios para quem procura o seu serviço na sua região.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cada pessoa vai direto para o canal certo.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Você acompanha quantos contatos cada campanha trouxe.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det det-anuncio" data-nome="anuncio">
+    <div class="res" style="padding:0"><b>Sua empresa</b><span class="tag">Patrocinado</span></div>
+    <p class="anuncio-txt">Atendimento na sua região. Peça um orçamento.</p>
+    <span class="falso-btn">Enviar mensagem</span>
+  </div>
+  <div class="liga"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div>
+  <div class="conversa">
+    <p class="bal bal-e">Vi seu anúncio. Vocês atendem na minha região?</p>
+    <p class="bal bal-d">Atendemos! Posso te enviar um orçamento?</p>
+  </div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero atrair mais clientes</span><span aria-hidden="true">→</span></button>
+</div><div class="slide" id="b-slide-2" role="tabpanel" aria-roledescription="slide" aria-label="3 de 4: Atendimento">
+  <p class="lista-rot" style="margin:0 0 12px">Como sua empresa está hoje</p>
+  <h3 class="it-h3 it-h3-b">Mensagens chegam de todo lado, e algumas ficam sem resposta.</h3>
+  <p class="txt" style="margin-top:12px">WhatsApp, Instagram, e-mail e telefone misturados. Pedidos se perdem e o cliente procura outra empresa.</p>
+  <div class="det det-msg" data-nome="cena-mensagens" aria-hidden="true"><div class="msg"><div class="msg-top"><span>WhatsApp</span><span class="tag tag-borda">sem resposta</span></div><p>Orçamento para sexta?</p></div><div class="msg"><div class="msg-top"><span>Instagram</span><span class="tag tag-borda">sem resposta</span></div><p>Atendem no sábado?</p></div><div class="msg"><div class="msg-top"><span>E-mail</span><span class="tag tag-borda">esquecida</span></div><p>Pedido em anexo.</p></div><div class="msg"><div class="msg-top"><span>Telefone</span><span class="tag tag-borda">sem retorno</span></div><p>Ligação perdida.</p></div></div>
+  <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Atendimento organizado, sem mensagem esquecida.</h3>
+<p class="txt txt-claro">Reunimos os contatos num só fluxo, com histórico e responsáveis, para sua equipe responder rápido e acompanhar cada solicitação.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Histórico de conversas e solicitações.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Cadastros e etapas organizados em fluxos digitais.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Menos retrabalho e contatos esquecidos.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="conversa">
+    <div class="res" style="padding:0 0 4px"><b>Cliente A</b><span class="tag">WhatsApp</span></div>
+    <p class="bal bal-e">Quero um orçamento para sexta.</p>
+    <p class="bal bal-d">Recebido! Envio o orçamento ainda hoje.</p>
+  </div>
+  <div class="oks"><p class="ok"><span class="est" aria-hidden="true"></span><span>Mensagem registrada no histórico</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Responsável avisado</span></p><p class="ok"><span class="est" aria-hidden="true"></span><span>Retorno agendado para sexta</span></p></div>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar meu atendimento</span><span aria-hidden="true">→</span></button>
+</div><div class="slide" id="b-slide-3" role="tabpanel" aria-roledescription="slide" aria-label="4 de 4: Gestão">
+  <p class="lista-rot" style="margin:0 0 12px">Como sua empresa está hoje</p>
+  <h3 class="it-h3 it-h3-b">Planilhas, cadernos e informações espalhadas.</h3>
+  <p class="txt" style="margin-top:12px">Vendas num lugar, estoque em outro e o financeiro na cabeça de alguém. Decidir vira palpite.</p>
+  <div class="docs" aria-hidden="true"><span class="doc" style="transform:rotate(-2.5deg);margin-left:8px">vendas_final_v3.xlsx</span><span class="doc" style="transform:rotate(2deg);margin-left:92px">Caderno de pedidos</span><span class="doc" style="transform:rotate(1.5deg);margin-left:28px">Estoque em outra planilha</span><span class="doc" style="transform:rotate(-2deg);margin-left:104px">Contas a pagar no papel</span><span class="doc" style="transform:rotate(-1deg);margin-left:0px">Clientes no celular de alguém</span></div>
+  <div class="virada"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="virada-rot">Como resolvemos</span><span class="virada-fio"></span></div>
+<h3 class="sol-h3">Sua empresa organizada em um só sistema.</h3>
+<p class="txt txt-claro">Clientes, vendas, compras, estoque e financeiro no mesmo lugar, para acompanhar o que acontece no seu negócio.</p>
+<ul class="ben"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Informações centralizadas.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Indicadores mais acessíveis.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5L20 7"/></svg><span>Mais clareza para tomar decisões.</span></li></ul>
+<div class="vis" aria-hidden="true">
+  <div class="det" data-nome="painel">
+    <div class="painel-h"><b>Painel da empresa</b><span>tudo no mesmo lugar</span></div>
+    <div class="mod"><b>Clientes</b><span class="barra"><span style="width:72%"></span></span></div><div class="mod"><b>Vendas</b><span class="barra"><span style="width:58%"></span></span></div><div class="mod"><b>Estoque</b><span class="barra"><span style="width:84%"></span></span></div><div class="mod"><b>Financeiro</b><span class="barra"><span style="width:46%"></span></span></div>
+  </div>
+  <p class="ok"><span class="est" aria-hidden="true"></span><span>Mesmas informações para toda a equipe</span></p>
+</div>
+<p class="leg">Exemplo ilustrativo.</p>
+<button type="button" class="cta"><span class="cta-t">Quero organizar minha empresa</span><span aria-hidden="true">→</span></button>
+</div>
+</div>
+<div class="nav-b">
+  <button type="button" class="nav-btn" disabled aria-label="Problema anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Anterior</button>
+  <span class="nav-cont">1 / 4</span>
+  <button type="button" class="nav-btn">Próximo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+</section></div>
+<aside class="notas">
+<h2>Recomendação</h2>
+<p><b>A.</b> No celular, a pessoa lê os quatro problemas de uma vez, reconhece o dela e toca para ver como resolvemos. Ninguém precisa deslizar quatro cartões altos para descobrir qual problema é o seu. A B fica para comparar: é o formato "um problema por tela", mas três quartos do conteúdo continuam escondidos de lado, e o trilho fica com a altura do cartão mais alto.</p>
+
+<h2>O que mudou em relação ao celular de hoje</h2>
+<ul>
+<li><b>Sem carrossel (A).</b> As quatro situações viram uma lista vertical sobre o fundo da seção, separadas por um fio de 1 px. Nada fica cortado na borda e a 4ª aba não some mais.</li>
+<li><b>Sem caixa dentro de caixa.</b> O cartão <code>.c3-pb</code>, a cena com fundo e a borda ciana de "resolvemos" saem. Sobra um nível só: o detalhe ampliado de cada cena (busca, mensagens, anúncio, painel) ou o recorte do site.</li>
+<li><b>Mockups com versão própria.</b> Todo o texto dos detalhes tem 15–16 px; as etiquetas ("sem site", "Patrocinado", "não aparece", "sem resposta") têm 15 px, em minúsculas como no template. Nenhum mockup é miniatura.</li>
+<li><b>Captura da Vértice.</b> Saem o notebook e o arquivo de 1440 px (texto efetivo de 3,1 px). Entra o recorte do topo de <code>demo-institucional-390-v1.webp</code> a 0,9:1 (cabeçalho, "Contas em dia para você cuidar do seu negócio." e o parágrafo, com texto de ~14 px), e a legenda em texto: "Vértice Contabilidade. Exemplo ilustrativo."</li>
+<li><b>A virada.</b> Um nó ciano com a seta para baixo, o rótulo "Como resolvemos" e um fio que se apaga marcam a passagem de "hoje" para a solução. É o único gesto de destaque da seção.</li>
+<li><b>CTA</b> com a largura inteira e no mínimo 52 px de altura, texto em 16 px equilibrado em até 2 linhas (o de Presença quebra em duas).</li>
+</ul>
+
+<h2>Para onde foi cada item</h2>
+<table>
+<tr><th>Item</th><th>No celular (A)</th></tr>
+<tr><td>Abas 01–04</td><td>Viram a própria lista: o nome (Presença, Clientes, Atendimento, Gestão) fica na linha de cada item. No desktop elas continuam.</td></tr>
+<tr><td>"Como sua empresa está hoje"</td><td>Linha acima da lista (14 px), como o cabeçalho de coluna do desktop.</td></tr>
+<tr><td>h3 "hoje"</td><td>Sempre visível; é o título do item.</td></tr>
+<tr><td>Parágrafo "hoje" (escondido hoje)</td><td>Primeira coisa ao abrir o item.</td></tr>
+<tr><td>Cena "hoje" (aria-hidden hoje)</td><td>Detalhe ampliado ao abrir. O sentido também está no parágrafo, que é texto real.</td></tr>
+<tr><td>"Como resolvemos", h3, parágrafo</td><td>Dentro do item aberto, depois da virada.</td></tr>
+<tr><td>3 benefícios × 4 (escondidos hoje)</td><td>Voltam, em lista com o ✓ ciano, 16 px.</td></tr>
+<tr><td>5 selos "ok" (escondidos hoje)</td><td>Voltam como linhas de estado (ponto ciano, 15 px) junto do detalhe, para não se confundirem com os benefícios.</td></tr>
+<tr><td>"Exemplo ilustrativo."</td><td>14 px, abaixo de cada detalhe; no slide 1, com o nome da Vértice.</td></tr>
+<tr><td>CTA → CLARA</td><td>Igual: mesmo texto, challenge/intent de cada item.</td></tr>
+<tr><td>"Deslize", pontos, setas, barra</td><td>Saem no celular (não há trilho). Setas e barra eram só do desktop.</td></tr>
+</table>
+
+<h2>Comportamento</h2>
+<ul>
+<li><b>Abrir e fechar:</b> <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, com a área de toque inteira (título + linha), ≥ 44 px. "Ver como resolvemos" vira "Fechar" e a seta gira. Sem JS para funcionar; com JS só para guardar o problema escolhido (<code>S.problem</code>) para a CLARA.</li>
+<li><b>Estado inicial:</b> o item 1 (Presença) aberto, para mostrar que a lista abre. Os outros fechados.</li>
+<li><b>Vários abertos ao mesmo tempo</b> (sem <code>name</code> exclusivo). Motivo: se abrir o 3 fechasse o 1, que está acima, o conteúdo subiria uns 1000 px e o Safari não tem <code>overflow-anchor</code>; o item tocado sairia da tela. Se quiserem um só aberto, precisa de JS que role o item tocado até o topo (menos 64 px do cabeçalho).</li>
+<li><b>Busca de Clientes:</b> continua alternando as 4 frases, só com o item aberto e na tela. A caixa reserva 2 linhas, então "conserto de ar-condicionado perto de mim" quebra em vez de virar reticências (A-2). Só opacidade, sem deslocamento.</li>
+<li><b>Movimento:</b> no celular nada de pin, scrub ou GSAP. Ao abrir, só uma entrada curta de opacidade no conteúdo (até 200 ms). Com <code>prefers-reduced-motion</code> tudo fica estático: a busca mostra "dentista perto de mim" e o item abre sem transição.</li>
+<li>Hover do CTA só em <code>@media (hover:hover)</code>.</li>
+<li><b>Leitor de tela:</b> o summary lê o h3 e "Ver como resolvemos"; os detalhes continuam aria-hidden, mas o sentido deles está no parágrafo, que é texto visível.</li>
+</ul>
+
+<h2>Alternativa B (comparação)</h2>
+<ul>
+<li>Abas 2×2 (44 px, cabem as quatro), indicador "Problema 1 de 4" com <code>aria-live</code> e pontos, trilho de largura inteira com <code>scroll-snap</code> (<code>mandatory</code> + <code>scroll-snap-stop:always</code>), sem pedaço do próximo cartão. "Anterior / 1 de 4 / Próximo" no fim do cartão, onde o polegar está depois de ler.</li>
+<li>Contras: o trilho tem a altura do slide mais alto (o vazio abaixo do CTA volta sem JS de altura); o conteúdo dos slides 2–4 só aparece com gesto lateral. Na prancha, os slides 2–4 existem fora da tela com o mesmo molde do A.</li>
+</ul>
+
+<h2>Medidas (medir-prancha.mjs, 390 px)</h2>
+<table>
+<tr><th>Quadro</th><th>Altura</th><th>Telas</th><th>&lt;14 px</th><th>Alvos &lt;44</th><th>Caixa</th></tr>
+<tr><td>A</td><td>1986</td><td>2,35</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>A-2</td><td>2029</td><td>2,40</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>A-3</td><td>2004</td><td>2,37</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>A-4</td><td>1879</td><td>2,23</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>B</td><td>1859</td><td>2,20</td><td>0</td><td>0</td><td>1</td></tr>
+</table>
+<p>Rolagem vertical aninhada: nenhuma. Carrossel com item cortado: nenhum (inclusive no B). Hoje: 1276 px, 21 textos &lt; 14 px, mínimo 11 px, caixa em 2–3 níveis, cartão espiando.</p>
+<p>Numa cópia temporária a 360 px (fora do repositório): A 2107 (2,50), A-2 2160 (2,56), A-3 2124 (2,52), A-4 1977, B 1989. A-2 e A-3 passam um pouco do limite de 2,5 telas, mas só quando a pessoa abre o item. Fechados, os quatro itens com o cabeçalho ocupam cerca de 1 tela.</p>
+
+<h2>Capturas</h2>
+<p><b>Nenhuma captura nova é obrigatória.</b> O recorte usa <code>demo-institucional-390-v1.webp</code> (390×844, já no repositório) com <code>height:336px; overflow:hidden</code>. Se preferirem um arquivo só com o recorte, o nome seria <code>demo-institucional-topo-390-v1.webp</code> (com width/height e loading="lazy"; fica fora da primeira dobra). Em qualquer caso, o celular deixa de baixar o de 1440 px: <code>&lt;picture&gt;</code> com <code>media="(max-width:819.98px)"</code>.</p>
+
+<h2>Suposições e pendências</h2>
+<ul>
+<li>Nenhum texto novo, exceto os rótulos de interface "Ver como resolvemos", "Fechar", "Problema 1 de 4", "Anterior" e "Próximo".</li>
+<li>Barras do painel de Gestão: são ilustração sem número, como no desktop.</li>
+<li>Confirmar no iPhone: a área de toque do summary, a quebra do CTA a 360 px e a busca que alterna.</li>
+</ul>
+
+</aside>
+</main>
+</body>
+</html>

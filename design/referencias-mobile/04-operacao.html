@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mobile 04 — Operação conectada e Dados do mercado (celular, 390 px)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#15181B;font-family:Inter,sans-serif;color:#FFFFFF}
+.prancha{display:flex;gap:48px;align-items:flex-start;padding:48px}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.titulo-q{margin:0;font-size:14px;color:#C7CDD3}
+[data-quadro]{width:390px;box-sizing:border-box;background:#05080A;padding:64px 20px 64px}
+.rotulo{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE}
+h2{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance}
+.cli{display:flex;align-items:center;gap:12px;margin-top:32px}
+.av{width:44px;height:44px;flex:none;border-radius:50%;background:#1A2126;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.nota{margin:0;font-size:14px;line-height:1.45;color:#8B939B}
+/* linha de operação: lista de 5 passos + ficha da Marina fundidas */
+.tl{list-style:none;margin:28px 0 0;padding:0}
+.tl>li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:16px;position:relative;padding-bottom:20px}
+.tl>li::before{content:"";position:absolute;left:13.5px;top:30px;bottom:2px;width:1px;background:rgba(34,211,238,0.35)}
+.tl>li:last-child{padding-bottom:0}.tl>li:last-child::before{display:none}
+.no{width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(34,211,238,0.6);color:#22D3EE;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.no.fim{background:#22D3EE;border-color:#22D3EE;color:#03070C}
+.et{font-size:14px;font-weight:600;line-height:28px;color:#9AA2AA}
+.et.fim{color:#22D3EE}
+.fr{margin:0 0 8px;font-size:18px;font-weight:600;line-height:1.35;color:#FFFFFF;text-wrap:pretty}
+.reg{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4;color:#B4BAC1}
+.mini{width:22px;height:22px;flex:none;border-radius:50%;background:#1A2126;color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.est{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;line-height:1.4;color:#D7DCE0}
+.est svg{width:22px;height:16px;flex:none;color:#8B939B}
+.est.fim{color:#22D3EE}.est.fim svg{color:#22D3EE}
+/* quadro de oportunidades: um só nível de cartão, aberto pelo "ver" */
+details.qd{margin-top:28px;border:1px solid rgba(255,255,255,0.10);border-radius:20px;background:#0B0F12}
+details.qd>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;font-size:16px;font-weight:600;cursor:pointer;border-radius:20px}
+details.qd>summary::-webkit-details-marker{display:none}
+details.qd>summary svg{width:20px;height:20px;flex:none;color:#B4BAC1;transition:transform .2s ease}
+details.qd[open]>summary svg{transform:rotate(180deg)}
+details.qd>summary:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.qd-corpo{padding:0 20px 20px}
+.qd-cab{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#8B939B;padding-bottom:12px}
+.grp{border-top:1px solid rgba(255,255,255,0.08);padding:14px 0}
+.grp:last-child{padding-bottom:0}
+.grp h3{margin:0 0 6px;font-size:14px;font-weight:600;color:#9AA2AA}
+.grp.fim h3{color:#22D3EE}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.4;color:#D7DCE0}
+.grp li.m{color:#FFFFFF;font-weight:600;display:flex;align-items:center;gap:10px}
+.grp li.m::before{content:"";width:8px;height:8px;border-radius:50%;background:#22D3EE;flex:none}
+/* mercado */
+.merc{margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.10)}
+.merc-t{margin:0;font-size:20px;font-weight:600;line-height:1.35;color:#FFFFFF;text-wrap:pretty}
+.ind{list-style:none;margin:20px 0 0;padding:0}
+.ind li{display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:12px;align-items:start;padding:14px 0;border-top:1px solid rgba(255,255,255,0.08)}
+.ind li:first-child{border-top:0;padding-top:4px}
+.num{font-family:Orbitron,sans-serif;font-weight:800;font-size:38px;line-height:1;color:#22D3EE;font-variant-numeric:tabular-nums}
+.ind span:last-child{padding-top:3px;font-size:16px;line-height:1.4;color:#C8CDD2;text-wrap:pretty}
+.fonte{margin:12px 0 0;font-size:14px;line-height:1.45;color:#8B939B}
+.btn2{display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin-top:28px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(255,255,255,0.28);background:transparent;color:#FFFFFF;font:600 16px Inter,sans-serif;text-decoration:none}
+/* B: etapa por etapa */
+.seg{display:flex;gap:6px;margin-top:28px}
+.seg button{flex:1;height:48px;padding:0;border:0;border-top:3px solid rgba(255,255,255,0.14);background:transparent;color:#7B828A;font:600 15px Inter,sans-serif}
+.seg button.p{border-top-color:rgba(34,211,238,0.5);color:#B4BAC1}
+.seg button.a{border-top-color:#22D3EE;color:#FFFFFF}
+.cont{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;font-size:15px;color:#9AA2AA}
+.cont b{color:#22D3EE;font-weight:600}
+.trilha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;position:relative}
+.trilha::before{content:"";position:absolute;left:16.6%;right:16.6%;top:5px;height:1px;background:rgba(255,255,255,0.18)}
+.trilha span{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;color:#9AA2AA;text-align:center}
+.trilha span::before{content:"";width:11px;height:11px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(255,255,255,0.35);background:#05080A}
+.trilha span.a{color:#22D3EE;font-weight:600}.trilha span.a::before{background:#22D3EE;border-color:#22D3EE}
+.nav{display:flex;gap:12px;margin-top:24px}
+.nav button{flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#FFFFFF;font:600 15px Inter,sans-serif}
+.nav svg{width:18px;height:18px}
+aside{width:360px;flex:none;font-size:14px;line-height:1.55;color:#C7CDD3}
+aside h2{font-family:Inter,sans-serif;font-size:16px;font-weight:700;color:#FFFFFF;margin:22px 0 6px;letter-spacing:0}
+aside h2:first-child{margin-top:0}
+aside p,aside ul{margin:0 0 8px}aside ul{padding-left:18px}aside li{margin-bottom:4px}
+aside code{font-size:13px;color:#E6E9EC}
+@media (prefers-reduced-motion:reduce){details.qd>summary svg{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-quadro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-esq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<div class="prancha">
+
+<!-- ===================== A: linha da Marina ===================== -->
+<div class="col">
+<p class="titulo-q">A — Linha da Marina (recomendada; estado padrão, quadro fechado)</p>
+<section data-quadro="A" aria-labelledby="a-h2">
+  <p class="rotulo">Operação conectada</p>
+  <h2 id="a-h2">Do primeiro contato ao resultado, tudo no mesmo lugar.</h2>
+
+  <div class="cli">
+    <span class="av" aria-hidden="true">M</span>
+    <span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:17px">Marina</b><span style="font-size:15px;color:#B4BAC1">Instalação de ar-condicionado</span></span>
+  </div>
+  <p class="nota" style="margin-top:10px">Exemplo ilustrativo: Marina e a Norte Climatização são fictícias.</p>
+
+  <ol class="tl">
+    <li><span class="no">1</span><div><div class="et">Anúncio</div><p class="fr">Anúncios atraem pessoas interessadas.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Clicou no anúncio do Google</div></div></li>
+    <li><span class="no">2</span><div><div class="et">Site</div><p class="fr">O site apresenta a empresa.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Viu a página de instalação</div></div></li>
+    <li><span class="no">3</span><div><div class="et">Atendimento</div><p class="fr">O atendimento recebe e organiza.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Pediu orçamento pelo WhatsApp</div><div class="est"><svg aria-hidden="true"><use href="#i-quadro"/></svg>Oportunidades: Novo contato</div></div></li>
+    <li><span class="no">4</span><div><div class="et">Vendas</div><p class="fr">A oportunidade avança para vendas.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Proposta enviada</div><div class="est"><svg aria-hidden="true"><use href="#i-quadro"/></svg>Oportunidades: Proposta</div></div></li>
+    <li aria-current="step"><span class="no fim">5</span><div><div class="et fim">Gestão</div><p class="fr">A gestão acompanha a operação.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Entra no resultado do mês</div><div class="est fim"><svg aria-hidden="true"><use href="#i-quadro"/></svg>Oportunidades: Fechado</div></div></li>
+  </ol>
+
+  <details class="qd">
+    <summary>Ver o quadro de oportunidades<svg aria-hidden="true"><use href="#i-baixo"/></svg></summary>
+    <div class="qd-corpo">
+      <div class="qd-cab"><span>Oportunidades</span><span>Dados ilustrativos</span></div>
+      <div class="grp"><h3>Novo contato</h3><ul><li>Carlos · limpeza</li><li>Ana · conserto</li></ul></div>
+      <div class="grp"><h3>Proposta</h3><ul><li>Paulo · instalação</li></ul></div>
+      <div class="grp fim"><h3>Fechado</h3><ul><li>Lúcia · revisão</li><li class="m">Marina · instalação</li></ul></div>
+    </div>
+  </details>
+  <p class="nota" style="margin-top:14px">Fluxo ilustrativo: as integrações são definidas em cada projeto.</p>
+
+  <div class="merc" id="a-mercado">
+    <p class="merc-t">As ferramentas já chegaram às empresas brasileiras. Conectá-las é o que ainda falta.</p>
+    <ul class="ind">
+      <li><span class="num">79%</span><span>já mantêm presença no WhatsApp ou Telegram</span></li>
+      <li><span class="num">31%</span><span>usam sistemas para organizar o relacionamento com clientes</span></li>
+      <li><span class="num">17%</span><span>utilizam tecnologias de inteligência artificial</span></li>
+    </ul>
+    <p class="fonte">Fonte: TIC Empresas 2025, Cetic.br/NIC.br. Empresas brasileiras com 10 ou mais pessoas ocupadas.</p>
+    <button class="btn2" type="button">Quero organizar minha empresa</button>
+  </div>
+</section>
+</div>
+
+<!-- ===================== A-2: quadro aberto ===================== -->
+<div class="col">
+<p class="titulo-q">A-2 — Linha da Marina com o quadro de oportunidades aberto</p>
+<section data-quadro="A-2" aria-labelledby="a2-h2">
+  <p class="rotulo">Operação conectada</p>
+  <h2 id="a2-h2">Do primeiro contato ao resultado, tudo no mesmo lugar.</h2>
+
+  <div class="cli">
+    <span class="av" aria-hidden="true">M</span>
+    <span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:17px">Marina</b><span style="font-size:15px;color:#B4BAC1">Instalação de ar-condicionado</span></span>
+  </div>
+  <p class="nota" style="margin-top:10px">Exemplo ilustrativo: Marina e a Norte Climatização são fictícias.</p>
+
+  <ol class="tl">
+    <li><span class="no">1</span><div><div class="et">Anúncio</div><p class="fr">Anúncios atraem pessoas interessadas.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Clicou no anúncio do Google</div></div></li>
+    <li><span class="no">2</span><div><div class="et">Site</div><p class="fr">O site apresenta a empresa.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Viu a página de instalação</div></div></li>
+    <li><span class="no">3</span><div><div class="et">Atendimento</div><p class="fr">O atendimento recebe e organiza.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Pediu orçamento pelo WhatsApp</div><div class="est"><svg aria-hidden="true"><use href="#i-quadro"/></svg>Oportunidades: Novo contato</div></div></li>
+    <li><span class="no">4</span><div><div class="et">Vendas</div><p class="fr">A oportunidade avança para vendas.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Proposta enviada</div><div class="est"><svg aria-hidden="true"><use href="#i-quadro"/></svg>Oportunidades: Proposta</div></div></li>
+    <li aria-current="step"><span class="no fim">5</span><div><div class="et fim">Gestão</div><p class="fr">A gestão acompanha a operação.</p><div class="reg"><span class="mini" aria-hidden="true">M</span>Entra no resultado do mês</div><div class="est fim"><svg aria-hidden="true"><use href="#i-quadro"/></svg>Oportunidades: Fechado</div></div></li>
+  </ol>
+
+  <details class="qd" open>
+    <summary>Ocultar o quadro de oportunidades<svg aria-hidden="true"><use href="#i-baixo"/></svg></summary>
+    <div class="qd-corpo">
+      <div class="qd-cab"><span>Oportunidades</span><span>Dados ilustrativos</span></div>
+      <div class="grp"><h3>Novo contato</h3><ul><li>Carlos · limpeza</li><li>Ana · conserto</li></ul></div>
+      <div class="grp"><h3>Proposta</h3><ul><li>Paulo · instalação</li></ul></div>
+      <div class="grp fim"><h3>Fechado</h3><ul><li>Lúcia · revisão</li><li class="m">Marina · instalação</li></ul></div>
+    </div>
+  </details>
+  <p class="nota" style="margin-top:14px">Fluxo ilustrativo: as integrações são definidas em cada projeto.</p>
+
+  <div class="merc">
+    <p class="merc-t">As ferramentas já chegaram às empresas brasileiras. Conectá-las é o que ainda falta.</p>
+    <ul class="ind">
+      <li><span class="num">79%</span><span>já mantêm presença no WhatsApp ou Telegram</span></li>
+      <li><span class="num">31%</span><span>usam sistemas para organizar o relacionamento com clientes</span></li>
+      <li><span class="num">17%</span><span>utilizam tecnologias de inteligência artificial</span></li>
+    </ul>
+    <p class="fonte">Fonte: TIC Empresas 2025, Cetic.br/NIC.br. Empresas brasileiras com 10 ou mais pessoas ocupadas.</p>
+    <button class="btn2" type="button">Quero organizar minha empresa</button>
+  </div>
+</section>
+</div>
+
+<!-- ===================== B: etapa por etapa ===================== -->
+<div class="col">
+<p class="titulo-q">B — Etapa por etapa (alternativa; mostrando a etapa 4 de 5)</p>
+<section data-quadro="B" aria-labelledby="b-h2">
+  <p class="rotulo">Operação conectada</p>
+  <h2 id="b-h2">Do primeiro contato ao resultado, tudo no mesmo lugar.</h2>
+
+  <div class="cli">
+    <span class="av" aria-hidden="true">M</span>
+    <span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:17px">Marina</b><span style="font-size:15px;color:#B4BAC1">Instalação de ar-condicionado</span></span>
+  </div>
+  <p class="nota" style="margin-top:10px">Exemplo ilustrativo: Marina e a Norte Climatização são fictícias.</p>
+
+  <div class="seg" role="tablist" aria-label="Etapas da Marina">
+    <button class="p" role="tab" aria-selected="false" aria-label="Etapa 1, Anúncio">1</button>
+    <button class="p" role="tab" aria-selected="false" aria-label="Etapa 2, Site">2</button>
+    <button class="p" role="tab" aria-selected="false" aria-label="Etapa 3, Atendimento">3</button>
+    <button class="a" role="tab" aria-selected="true" aria-label="Etapa 4, Vendas">4</button>
+    <button role="tab" aria-selected="false" aria-label="Etapa 5, Gestão">5</button>
+  </div>
+  <div class="cont"><b>Vendas</b><span>4 / 5</span></div>
+  <p class="fr" style="font-size:22px;margin:8px 0 12px">A oportunidade avança para vendas.</p>
+  <div class="reg"><span class="mini" aria-hidden="true">M</span>Proposta enviada</div>
+
+  <p class="nota" style="margin-top:28px;color:#9AA2AA;font-weight:600">Oportunidades</p>
+  <div class="trilha" aria-label="Oportunidades: Marina está em Proposta">
+    <span>Novo contato</span><span class="a">Proposta</span><span>Fechado</span>
+  </div>
+  <p style="margin:10px 0 0;text-align:center;font-size:15px;font-weight:600;color:#FFFFFF">Marina · instalação</p>
+
+  <div class="nav">
+    <button type="button"><svg aria-hidden="true"><use href="#i-esq"/></svg>Etapa anterior</button>
+    <button type="button">Próxima etapa<svg aria-hidden="true"><use href="#i-dir"/></svg></button>
+  </div>
+
+  <details class="qd">
+    <summary>Ver o quadro de oportunidades<svg aria-hidden="true"><use href="#i-baixo"/></svg></summary>
+    <div class="qd-corpo">
+      <div class="qd-cab"><span>Oportunidades</span><span>Dados ilustrativos</span></div>
+      <div class="grp"><h3>Novo contato</h3><ul><li>Carlos · limpeza</li><li>Ana · conserto</li></ul></div>
+      <div class="grp fim"><h3>Proposta</h3><ul><li>Paulo · instalação</li><li class="m">Marina · instalação</li></ul></div>
+      <div class="grp"><h3>Fechado</h3><ul><li>Lúcia · revisão</li></ul></div>
+    </div>
+  </details>
+  <p class="nota" style="margin-top:14px">Fluxo ilustrativo: as integrações são definidas em cada projeto.</p>
+
+  <div class="merc">
+    <p class="merc-t">As ferramentas já chegaram às empresas brasileiras. Conectá-las é o que ainda falta.</p>
+    <ul class="ind">
+      <li><span class="num">79%</span><span>já mantêm presença no WhatsApp ou Telegram</span></li>
+      <li><span class="num">31%</span><span>usam sistemas para organizar o relacionamento com clientes</span></li>
+      <li><span class="num">17%</span><span>utilizam tecnologias de inteligência artificial</span></li>
+    </ul>
+    <p class="fonte">Fonte: TIC Empresas 2025, Cetic.br/NIC.br. Empresas brasileiras com 10 ou mais pessoas ocupadas.</p>
+    <button class="btn2" type="button">Quero organizar minha empresa</button>
+  </div>
+</section>
+</div>
+
+<aside>
+<h2>Notas — Operação conectada (celular &lt; 820 px)</h2>
+<h2>O que muda em relação ao celular de hoje</h2>
+<ul>
+<li><b>Lista de 5 passos e ficha da Marina viram uma só "linha da Marina".</b> Hoje (1.560 px a 390) cerca de 70% da seção repete os mesmos 5 momentos em dois formatos sem ligação visível. Agora cada nó traz o nome da etapa (Anúncio…Gestão, ex-rótulo de 11 px da ficha, agora 14 px), o passo da lista (18 px) e o registro da Marina (15 px, com o "M" ao lado). Todo o texto continua; nada de lista repetida.</li>
+<li><b>Sem caixa.</b> O painel #0B0F12 com colunas e cartões dentro (3 níveis visuais) sai. O fundo da seção é a superfície; o único cartão é o quadro de oportunidades, e só porque ele abre e fecha.</li>
+<li><b>Quadro de 3 colunas de ~85 px (11,5 px) sai da tela.</b> O essencial dele (Marina passa de Novo contato a Proposta e a Fechado) vira uma linha "Oportunidades: …" nos nós 3, 4 e 5, como no app.js (a Marina entra no quadro na etapa 3). O quadro inteiro fica em lista vertical de 3 grupos, 16 px, dentro de "Ver o quadro de oportunidades".</li>
+<li><b>Filete lateral todo ciano e 5 itens "acesos"</b> (sugeria seleção sem função) vira trilho de nós numerados; só o último (Gestão, onde a Marina fecha) é ciano cheio.</li>
+<li><b>Mercado:</b> números alinhados à esquerda (sem <code>min-width:1.3em; text-align:right</code>), em linhas "número + frase"; a frase de abertura sobe para 20 px e vira o título do bloco; mais espaço (48 px + fio) separa os dois assuntos.</li>
+<li><b>Fonte separada:</b> "Fonte: TIC Empresas 2025…" fica colada aos números (14 px). "Fluxo ilustrativo: as integrações são definidas em cada projeto." vai para junto da linha da Marina, onde faz sentido.</li>
+<li><b>CTA "Quero organizar minha empresa"</b> (texto que já existe em app.js, PROBLEMS[3].cta; abriria a CLARA). Botão secundário de contorno. <b>Proposta, depende de aprovação</b>: hoje a seção não tem nenhum controle.</li>
+</ul>
+<h2>Para onde foi cada item</h2>
+<ul>
+<li>Rótulo, h2: iguais.</li>
+<li>Lista 1–5 (OP_STEPS) e linha do tempo da ficha (OP_REC): fundidas na linha da Marina, sempre à mostra.</li>
+<li>Avatar "M", "Marina", "Instalação de ar-condicionado", "Exemplo ilustrativo: Marina e a Norte Climatização são fictícias." (agora 14 px): logo acima da linha.</li>
+<li>Quadro "Oportunidades", "Dados ilustrativos", Novo contato (Carlos · limpeza, Ana · conserto), Proposta (Paulo · instalação), Fechado (Lúcia · revisão, Marina · instalação): acordeão "Ver o quadro de oportunidades", fechado por padrão (A-2 mostra aberto). A coluna da Marina também aparece nos nós 3–5.</li>
+<li>Dica "Ao rolar, a ficha ao lado avança…": continua só no desktop.</li>
+<li>Texto .c3-sr: se a linha virar texto real (ol sem aria-hidden), o .c3-sr sai para não ler duas vezes; o quadro dentro do acordeão também passa a ser lido.</li>
+<li>Campo "r" do STATS: não aparece hoje e não entra aqui (pendência).</li>
+</ul>
+<h2>Medidas (medir-prancha.mjs)</h2>
+<p>A: 1.716 px (2,03 telas), 0 textos &lt; 14 px, 0 alvos &lt; 44, profundidade de caixa 1 (o acordeão), sem rolagem aninhada, sem carrossel.<br>A-2 (quadro aberto): 2.031 px (2,41 telas), demais iguais.<br>B: 1.486 px (1,76 telas), 0 textos &lt; 14 px, 0 alvos &lt; 44, profundidade 1 (botões e acordeão, lado a lado), sem rolagem aninhada.</p>
+<p>Hoje a 390: 1.560 px (1,85 telas), mínimo efetivo 11 px, 24 textos &lt; 14 px, 0 controles.</p>
+<h2>Capturas novas</h2>
+<p>Nenhuma. A seção não usa imagem; ícone do quadro e setas são Lucide em linha (layout-dashboard, chevron-*), já no repositório.</p>
+<h2>Comportamento</h2>
+<ul>
+<li><b>A:</b> sem pin, sem scrub. Cada nó começa visível em cinza (número e trilho a 40%) e acende quando cruza ~60% da altura da tela (IntersectionObserver por nó, uma vez, 240 ms, ease-out, só cor e opacidade). Conta a história "um contato, cinco momentos" sem prender a rolagem. Sem JS, ou com prefers-reduced-motion: tudo aceso, estado da prancha.</li>
+<li>Acordeão: &lt;details&gt;/&lt;summary&gt; nativo, 56 px de altura, seta gira 180° (sem transição com movimento reduzido). Texto troca para "Ocultar…" quando aberto.</li>
+<li>Contadores 79/31/17: no celular, entrar já com o valor final (ou contar só com 35% visível como hoje). Recomendo valor final no celular: o "0%" de passagem some.</li>
+<li><b>B (alternativa):</b> 5 abas numeradas de 48 px + "Etapa anterior/Próxima etapa"; mostra uma etapa por vez e move o ponto da Marina na trilha Novo contato → Proposta → Fechado (troca por opacidade, 200 ms). Custa JS e estado no ramo isMobile, esconde 4 de 5 etapas atrás de toque e a abertura já é dada em A pela entrada dos nós. Com movimento reduzido: troca sem transição.</li>
+</ul>
+<h2>Decisão pedida</h2>
+<p>A (recomendada) ou B. Aprovar o CTA no fim da seção. Confirmar se o quadro pode ficar fechado por padrão.</p>
+</aside>
+
+</div>
+</body>
+</html>

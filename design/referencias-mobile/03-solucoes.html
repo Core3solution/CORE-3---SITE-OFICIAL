@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mobile 03 — Soluções (celular, 390 px): um serviço por vez, sem trilho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#15181B;font-family:Inter,sans-serif;color:#03070C}
+.prancha{display:flex;gap:48px;align-items:flex-start;padding:48px}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.titulo-q{margin:0;font-size:14px;color:#C7CDD3}
+[data-quadro]{width:390px;box-sizing:border-box;background:#FFFFFF;padding:64px 20px 64px;color:#03070C}
+::selection{background:#A5F3FC;color:#03070C}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #0E7490;outline-offset:3px}
+.rotulo{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#0E7490}
+h2{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance}
+h3{margin:0;font-size:22px;font-weight:700;line-height:1.27;letter-spacing:-0.005em;text-wrap:balance}
+.txt{margin:0;font-size:16px;line-height:1.5;color:#4B5563;text-wrap:pretty}
+.cap{margin:0;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#4B5563}
+/* abas dos 4 serviços: linha superior como no desktop, em 2x2, sem caixa */
+.abas{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:10px}
+.aba{line-height:22px;display:flex;align-items:flex-start;gap:10px;min-height:52px;padding:13px 0 0;background:none;border:0;border-top:2px solid #E1E4E7;border-radius:0;color:#4B5563;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
+.aba b{font-family:Orbitron,sans-serif;font-size:13px;line-height:22px;font-weight:700;color:#0E7490;font-variant-numeric:tabular-nums}
+.aba[aria-selected="true"]{border-top-color:#03070C;color:#03070C;font-weight:700}
+.painel{margin-top:32px;display:flex;flex-direction:column}
+.checks{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5}
+.checks svg{flex:none;margin-top:3px}
+/* seletor de tipo de site / módulos: pílulas de 48 px */
+.chips{display:grid;gap:8px;margin-top:10px}
+.chip{min-height:48px;padding:0 10px;border-radius:999px;border:1px solid #D5DADF;background:#FFFFFF;color:#374151;font-size:15px;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:#03070C;border-color:#03070C;color:#FFFFFF}
+/* recorte ampliado da captura de 390 px (escala 350/390 = 0,90) */
+.tela{position:relative;overflow:hidden;border:1px solid #E1E4E7;border-bottom:0;border-radius:20px 20px 0 0;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent)}
+.tela img{display:block;width:350px;height:auto}
+.legenda{margin:12px 0 0;font-size:15px;line-height:1.5;color:#4B5563}
+.legenda strong{color:#03070C;font-weight:600}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:28px;border:0;border-radius:999px;background:#0A0A0A;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;background:none;border:0;color:#0E7490;font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rodape-p{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:4px;border-top:1px solid #E1E4E7}
+.cont{font-size:14px;color:#4B5563;font-variant-numeric:tabular-nums}
+.prox{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;background:none;border:0;color:#03070C;font-size:15px;font-weight:600;cursor:pointer}
+/* jornada de Anúncios: etapas com filete, conteúdo direto no fundo */
+.jor{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:28px}
+.et{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:16px;font-weight:700}
+.et::after{content:"";flex:1;height:1px;background:#E1E4E7}
+.no{width:28px;height:28px;box-sizing:border-box;flex:none;border-radius:50%;border:1px solid #0E7490;color:#0E7490;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.no.fim{background:#0E7490;color:#FFFFFF}
+.busca{display:flex;align-items:center;gap:8px;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:24px;border:1px solid #D5DADF;font-size:14px;white-space:nowrap;line-height:1.35;color:#374151}
+.bal{max-width:84%;padding:10px 14px;font-size:16px;line-height:1.4}
+.bal.cli{align-self:flex-start;border-radius:18px 18px 18px 4px;background:#EEF1F3}
+.bal.emp{align-self:flex-end;border-radius:18px 18px 4px 18px;background:#0E7490;color:#FFFFFF}
+.nota{margin:24px 0 0;font-size:14px;line-height:1.5;color:#4B5563}
+/* Atendimento */
+.conv{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.conv-cab{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #E1E4E7}
+.wa{width:32px;height:32px;flex:none;border-radius:50%;background:#1FA855;display:flex;align-items:center;justify-content:center}
+.agenda{align-self:center;display:flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;padding:0 14px;border-radius:999px;border:1px solid #0E7490;color:#0E7490;font-size:15px;font-weight:600}
+.passos{list-style:none;margin:0;padding:0}
+.passos li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #E1E4E7}
+.passos li:first-child{border-top:1px solid #E1E4E7}
+.ok{width:28px;height:28px;flex:none;border-radius:50%;background:#0E7490;display:flex;align-items:center;justify-content:center}
+.passos b{display:block;font-size:16px;font-weight:600;line-height:1.4}
+.passos div span{display:block;font-size:14px;line-height:1.4;color:#4B5563}
+.sim{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #03070C;background:#FFFFFF;color:#03070C;font-size:15px;font-weight:600;cursor:pointer}
+/* Gestão: o painel escuro é o único nível de cartão */
+.painel-g{margin-top:16px;border-radius:20px;border:1px solid #12202C;background:radial-gradient(ellipse 70% 50% at 100% 0%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 65%),#05090E;color:#FFFFFF;padding:18px 20px 8px}
+.pg-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;padding-bottom:12px;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,0.10)}
+.tag{white-space:nowrap;display:inline-flex;align-items:center;min-height:28px;box-sizing:border-box;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);font-size:14px;color:#D7DCE0}
+.kpi{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.kpi b{font-family:Orbitron,sans-serif;font-size:24px;font-weight:700;color:#67E8F9;font-variant-numeric:tabular-nums}
+.kpi span{font-size:15px;color:#D7DCE0}
+.lin{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.lin:last-child{border-bottom:0}
+.lin div{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:600}
+.lin div span{font-size:15px;font-weight:400;color:#B4BAC1}
+.lin p{margin:2px 0 0;font-size:15px;color:#B4BAC1}
+.barras{display:flex;align-items:flex-end;gap:12px;height:150px;padding:16px 0 4px}
+.barras div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.barras i{display:block;width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#FFFFFF,#6B6B6B)}
+.barras span{font-size:15px;color:#B4BAC1}
+/* B: blocos empilhados com "Ver exemplo" */
+.bloco{padding:28px 0;border-top:1px solid #E1E4E7}
+.bloco:last-of-type{border-bottom:1px solid #E1E4E7}
+.bnum{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bnum b{font-family:Orbitron,sans-serif;font-size:15px;color:#0E7490}
+details.ver>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:12px;font-size:16px;font-weight:600;cursor:pointer}
+details.ver>summary::-webkit-details-marker{display:none}
+/* notas */
+aside{width:360px;flex:none;font-size:14px;line-height:1.55;color:#C7CDD3}
+aside h2{font-family:Inter,sans-serif;font-size:18px;font-weight:700;color:#FFFFFF;margin:0 0 8px;line-height:1.3}
+aside h4{margin:22px 0 6px;font-size:14px;color:#FFFFFF}
+aside p{margin:0 0 8px}
+aside ul{margin:0 0 8px;padding-left:18px}
+aside li{margin:0 0 5px}
+aside code{font-size:13px;color:#A5F3FC}
+</style>
+</head>
+<body>
+<div class="prancha">
+
+<!-- ============================== NOTAS ============================== -->
+<aside>
+  <h2>Soluções no celular: um serviço por vez</h2>
+  <p>Fundo claro (<code>?fundo=claro</code>). Vale só abaixo de 820 px; o desktop não muda.</p>
+
+  <h4>O que muda em relação ao celular de hoje, e por quê</h4>
+  <ul>
+    <li><b>Some o trilho horizontal.</b> No lugar dele, as 4 abas em 2x2 (01 Sites, 02 Anúncios, 03 Atendimento, 04 Gestão), com a mesma linha superior das abas do desktop, e embaixo só o serviço escolhido. Ninguém mais vê pedaço do cartão seguinte, nenhuma aba sai cortada ("04 G") e a dica "Deslize" deixa de existir.</li>
+    <li><b>Não tem mais cartão.</b> O fundo branco da seção vira a superfície. Ficam com borda só o que é clicável (pílulas, CTA), o recorte da captura e o painel escuro de Gestão. Hoje são 3 níveis de caixa (ARTICLE.c3-sc &gt; DIV &gt; BUTTON).</li>
+    <li><b>No lugar das miniaturas, um detalhe ampliado.</b> Sai o notebook de 261 px (texto de 16 px virava 2,9 px). Entra o topo da captura de 390 px, mostrado a 350 px (escala 0,90), em que o texto de 16 px vira 14,4 px e o h1 da demo fica com ~32 px. Na etapa 2 de Anúncios, o mesmo recorte da Norte.</li>
+    <li><b>Sem tile dentro do cartão na jornada de Anúncios.</b> A busca vira uma barra, o anúncio fica em texto, a conversa em balões e só a oportunidade ganha moldura (é o resultado). O menor texto passa de 11 para 14 px.</li>
+    <li><b>Conversa de Atendimento sobre o fundo claro</b>, com balões de 16 px. Os 4 passos viram uma lista de uma coluna, com os subtextos que já existem em <code>AUTO</code> (app.js:49) e que hoje ninguém vê.</li>
+    <li><b>Gestão: 6 pílulas de 48 px fora do painel</b> e, dentro dele, um módulo por vez. Os KPIs ficam em linha de frase ("128 clientes cadastrados", número em Orbitron de 24 px) e a tabela vira uma lista de 1 coluna. As 3 colunas de 85 px com texto de 12 px deixam de existir.</li>
+    <li><b>Um CTA por vista, sempre no fim do serviço</b>, com a largura inteira (52 px). Abaixo dele vem o rodapé "2 / 4 · Próximo: Atendimento →", que troca de aba e volta ao topo das abas.</li>
+  </ul>
+
+  <h4>Para onde foi cada item (nada foi apagado)</h4>
+  <ul>
+    <li>Serviços 02 a 04: atrás das abas e do "Próximo". Os âncoras <code>#sol-sites</code>, <code>#sol-ads</code>, <code>#sol-auto</code> e <code>#sol-gestao</code> abrem a aba certa e rolam até as abas.</li>
+    <li>Rótulos "01 Sites profissionais" etc. dos cartões: o número e o nome ficam na aba. O nome longo ("Anúncios e tráfego pago") entra como <code>aria-label</code> do painel.</li>
+    <li>Captura do notebook (1440): botão "Ver como fica no computador", que abre a captura em tela cheia (overlay de 100dvh com safe-area, pinça para ampliar e "Fechar" de 44 px). A mensagem "responsivo" continua no primeiro item da lista.</li>
+    <li>Captura do celular (390): virou o visual principal, em tamanho de leitura.</li>
+    <li>Pílula desenhada "Falar no WhatsApp" da etapa 2: o recorte agora mostra o botão de verdade da página da Norte ("Pedir orçamento pelo WhatsApp").</li>
+    <li>Busca "instalação de ar-condicionado perto de mim" e "Origem: Google" (no desktop baixo ficam escondidas): voltam a aparecer.</li>
+    <li>Módulos de Gestão, KPIs e tabelas: um módulo por vez, nas pílulas (6 x 3 KPIs + 15 linhas + gráfico). O quadro A-4b mostra Resultados com as 6 barras.</li>
+    <li>Barra de progresso do trilho e "Deslize…": substituídas pela aba ativa e pelo contador "n / 4".</li>
+    <li>Setas e arrastar com o mouse: continuam só no desktop.</li>
+  </ul>
+
+  <h4>Comportamento</h4>
+  <ul>
+    <li>Abas: <code>role=tablist</code>, setas ← → movem o foco e Home/End vão às pontas, com <code>aria-controls</code>/<code>aria-labelledby</code>. Os painéis fora de vista ficam com <code>hidden</code>, então não entram no Tab, ao contrário dos 8 controles fora da tela de hoje. Trocar de aba não mexe na rolagem: as abas ficam acima do painel.</li>
+    <li>Tipo de site: as 4 pílulas trocam o recorte e a legenda (<code>aria-live=polite</code>). No toque, as 4 WebP de 390 são pré-carregadas quando a aba Sites aparece na tela (IntersectionObserver), e não no hover. A largura e a altura já estão fixas, então nada salta.</li>
+    <li>Atendimento: começa no <b>estado final</b> (as 3 mensagens e os 4 passos marcados), sem o 0,35 de opacidade. "Simular de novo" refaz a sequência: entrada de 200 ms por passo, com opacidade e um deslocamento de 6 px. Sem disparo automático.</li>
+    <li>Gestão: as pílulas são <code>role=tab</code>, com o painel em <code>aria-live=polite</code>. O módulo padrão continua Clientes, como hoje.</li>
+    <li>Sem pin, sem scrub, sem GSAP na seção. O único movimento é a troca de painel: opacidade de 0 a 1 em 160 ms.</li>
+    <li><b>prefers-reduced-motion</b>: a troca de aba e de módulo é imediata, a simulação fica parada no estado final e o botão "Simular de novo" some. O conteúdo continua todo visível.</li>
+    <li>Hover (fundo ciano nos CTAs) só em <code>@media (hover:hover)</code>.</li>
+  </ul>
+
+  <h4>Medidas (medir-prancha.mjs, ver o JSON no fim)</h4>
+  <p id="medidas">Altura da seção por aba: A-1 Sites 1460 px (1,73 telas), A-2 Anúncios 1893 px (2,24, a mais alta), A-3 Atendimento 1260 px (1,49), A-4 Gestão 1383 px (1,64). Nenhuma passa de 2,5 telas. A-4b (só o painel de Resultados) 687 px; B, fechada, 1262 px (1,50). <b>Em todos os quadros:</b> textoAbaixo14 = 0, alvosAbaixo44 = [], profundidadeCaixa = 1 (B = 0), rolagem aninhada = [], carrossel cortado = []. A ferramenta não lê texto dentro de imagem: pelo cálculo, as capturas a 350 px ficam com o texto de 16 px em 14,4 px. <b>Hoje</b> (audm-390): 1541 px (1,83 telas), 21 textos abaixo de 14 px (6 abaixo de 12), profundidade 3, 1 carrossel espiando e capturas com o texto de 16 px em 2,9 px.</p>
+  <p>Por que a profundidade 1 vale: o único nível de caixa é o que se toca (pílula, CTA), o recorte da captura, a barra de busca, o balão, a ficha da oportunidade ou o painel de Gestão. Nada disso fica dentro de outra caixa. Os KPIs e as linhas do painel são separados só por filete.</p>
+
+  <h4>Capturas novas</h4>
+  <p>Nenhuma é obrigatória: os recortes saem das <code>demo-*-390-v1.webp</code> com <code>object-fit</code>/<code>overflow</code>. Opcional, para economizar bytes: uma <code>demo-*-390x470-v1.webp</code> só com o topo (o recorte usa ~55% da imagem).</p>
+
+  <h4>Alternativa B (empilhada)</h4>
+  <p>Os 4 serviços em sequência, cada um com um "Ver exemplo" fechado. Fica com menos de 2 telas fechada, mas o visual (a parte que convence) só aparece com um toque, e com 1 exemplo aberto passa de 2,5 telas. Foi descartada.</p>
+</aside>
+
+<!-- ============================== A-1 SITES ============================== -->
+<div class="col">
+  <p class="titulo-q">A-1 — Abas 2x2, aba 01 Sites (estado inicial)</p>
+  <section data-quadro="A-1 Sites" aria-labelledby="h-a1">
+    <p class="rotulo">Nossas soluções</p>
+    <h2 id="h-a1">Tudo o que seu negócio precisa para evoluir.</h2>
+    <div class="abas" role="tablist" aria-label="Escolher solução">
+      <button class="aba" role="tab" aria-selected="true"><b>01</b>Sites</button>
+      <button class="aba" role="tab" aria-selected="false"><b>02</b>Anúncios</button>
+      <button class="aba" role="tab" aria-selected="false"><b>03</b>Atendimento</button>
+      <button class="aba" role="tab" aria-selected="false"><b>04</b>Gestão</button>
+    </div>
+    <div class="painel" id="sol-sites" role="tabpanel" aria-label="Sites profissionais">
+      <h3>Sua empresa merece um site à altura do seu negócio.</h3>
+      <ul class="checks">
+        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Design profissional e responsivo.</li>
+        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Contato fácil por WhatsApp e formulário.</li>
+        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Feito para gerar pedidos de orçamento.</li>
+      </ul>
+      <p class="cap" style="margin-top:28px;">Tipo de site</p>
+      <div class="chips" role="group" aria-label="Tipo de site" style="grid-template-columns:1fr 1fr;">
+        <button class="chip" aria-pressed="true">Institucional</button>
+        <button class="chip" aria-pressed="false">Serviços</button>
+        <button class="chip" aria-pressed="false">Catálogo</button>
+        <button class="chip" aria-pressed="false">Cardápio</button>
+      </div>
+      <div class="tela" style="margin-top:16px;height:430px;background:none;">
+        <img src="../../site/assets/demos/demo-institucional-390-v1.webp" width="390" height="844" loading="lazy" decoding="async" alt="Página inicial da Vértice Contabilidade (empresa fictícia) no celular">
+      </div>
+      <p class="legenda" aria-live="polite"><strong>Site institucional: apresenta a empresa, os serviços e as formas de contato.</strong> Exemplo ilustrativo com empresa fictícia.</p>
+      <div><button class="link" style="margin-top:4px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Ver como fica no computador</button></div>
+      <button class="cta" style="margin-top:20px;">Quero criar meu site <span aria-hidden="true">→</span></button>
+      <div class="rodape-p"><span class="cont">1 / 4</span><button class="prox">Próximo: Anúncios <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================== A-2 ANÚNCIOS ============================== -->
+<div class="col">
+  <p class="titulo-q">A-2 — Aba 02 Anúncios (a mais alta: limita a seção)</p>
+  <section data-quadro="A-2 Anuncios" aria-labelledby="h-a2">
+    <p class="rotulo">Nossas soluções</p>
+    <h2 id="h-a2">Tudo o que seu negócio precisa para evoluir.</h2>
+    <div class="abas" role="tablist" aria-label="Escolher solução">
+      <button class="aba" role="tab" aria-selected="false"><b>01</b>Sites</button>
+      <button class="aba" role="tab" aria-selected="true"><b>02</b>Anúncios</button>
+      <button class="aba" role="tab" aria-selected="false"><b>03</b>Atendimento</button>
+      <button class="aba" role="tab" aria-selected="false"><b>04</b>Gestão</button>
+    </div>
+    <div class="painel" id="sol-ads" role="tabpanel" aria-label="Anúncios e tráfego pago">
+      <h3>Pessoas interessadas encontram o seu negócio.</h3>
+      <p class="txt" style="margin-top:12px;">Campanhas no Google e no Instagram que levam quem procura o seu serviço até o canal de contato certo.</p>
+      <ol class="jor" aria-label="Exemplo de jornada, do anúncio à oportunidade">
+        <li>
+          <div class="et"><span class="no">1</span>Anúncio</div>
+          <div class="busca"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>instalação de ar-condicionado perto de mim</div>
+          <div style="margin-top:14px;padding:0 4px;display:flex;flex-direction:column;gap:4px;">
+            <span style="font-size:14px;font-weight:600;color:#4B5563;">Patrocinado · Google</span>
+            <span style="font-size:18px;font-weight:700;color:#0E7490;">Norte Climatização</span>
+            <span style="font-size:16px;line-height:1.45;color:#374151;">Instalação de split com hora marcada. Peça seu orçamento.</span>
+          </div>
+        </li>
+        <li>
+          <div class="et"><span class="no">2</span>Página de destino</div>
+          <div style="height:412px;overflow:hidden;border-radius:20px;">
+            <img src="../../site/assets/demos/demo-servicos-390-v1.webp" width="390" height="844" loading="lazy" decoding="async" alt="Página da Norte Climatização (empresa fictícia) no celular, com o botão de pedir orçamento pelo WhatsApp" style="display:block;width:350px;height:auto;">
+          </div>
+        </li>
+        <li>
+          <div class="et"><span class="no">3</span>Contato</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#4B5563;"><span class="wa" style="width:24px;height:24px;"><img src="../../site/assets/icons/social-whatsapp.svg" width="24" height="24" alt="" style="width:13px;height:auto;filter:brightness(0) invert(1);"></span>WhatsApp</span>
+            <span class="bal cli">Vi o anúncio. Vocês instalam split?</span>
+            <span class="bal emp">Instalamos! Posso agendar uma visita?</span>
+          </div>
+        </li>
+        <li>
+          <div class="et"><span class="no fim">4</span>Oportunidade</div>
+          <div style="border:1px solid #0E7490;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;">
+            <span class="cap" style="color:#0E7490;">Nova oportunidade</span>
+            <span style="font-size:20px;font-weight:700;line-height:1.3;">Instalação de split</span>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px;">
+              <span style="font-size:15px;color:#4B5563;">Origem: Google</span>
+              <span class="tag" style="border-color:#D5DADF;color:#374151;">Etapa: orçamento</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <p class="nota">Exemplo ilustrativo com empresa fictícia. Os resultados variam conforme mercado, oferta e investimento.</p>
+      <button class="cta" style="margin-top:24px;">Quero atrair mais clientes <span aria-hidden="true">→</span></button>
+      <div class="rodape-p"><span class="cont">2 / 4</span><button class="prox">Próximo: Atendimento <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================== A-3 ATENDIMENTO ============================== -->
+<div class="col">
+  <p class="titulo-q">A-3 — Aba 03 Atendimento (estado final, também o de movimento reduzido)</p>
+  <section data-quadro="A-3 Atendimento" aria-labelledby="h-a3">
+    <p class="rotulo">Nossas soluções</p>
+    <h2 id="h-a3">Tudo o que seu negócio precisa para evoluir.</h2>
+    <div class="abas" role="tablist" aria-label="Escolher solução">
+      <button class="aba" role="tab" aria-selected="false"><b>01</b>Sites</button>
+      <button class="aba" role="tab" aria-selected="false"><b>02</b>Anúncios</button>
+      <button class="aba" role="tab" aria-selected="true"><b>03</b>Atendimento</button>
+      <button class="aba" role="tab" aria-selected="false"><b>04</b>Gestão</button>
+    </div>
+    <div class="painel" id="sol-auto" role="tabpanel" aria-label="Atendimento e digitalização">
+      <h3>Cada pedido recebido, registrado e respondido.</h3>
+      <div class="conv" aria-hidden="true">
+        <div class="conv-cab">
+          <span class="wa"><img src="../../site/assets/icons/social-whatsapp.svg" width="24" height="24" alt="" style="width:16px;height:auto;filter:brightness(0) invert(1);"></span>
+          <span style="flex:1;font-size:16px;font-weight:600;">Cliente A <span style="font-weight:400;color:#4B5563;">· WhatsApp</span></span>
+          <span style="font-size:15px;color:#4B5563;">Exemplo</span>
+        </div>
+        <span class="bal cli" style="margin-top:4px;">Olá! Quero agendar uma avaliação para quinta à tarde.</span>
+        <span class="bal emp">Recebemos sua solicitação. Quinta às 14h está disponível.</span>
+        <span class="agenda"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Qui, 14h · agenda atualizada</span>
+      </div>
+      <div style="margin:24px 0 12px;"><button class="sim"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Simular de novo</button></div>
+      <ol class="passos" aria-label="Fluxo de atendimento ilustrativo">
+        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Mensagem recebida</b><span>WhatsApp · 09:12</span></div></li>
+        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Solicitação registrada</b><span>Ficha criada com histórico</span></div></li>
+        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Agenda atualizada</b><span>Qui, 14h · confirmado</span></div></li>
+        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Equipe avisada</b><span>Recepção recebeu o aviso</span></div></li>
+      </ol>
+      <button class="cta">Quero organizar meu atendimento <span aria-hidden="true">→</span></button>
+      <div class="rodape-p"><span class="cont">3 / 4</span><button class="prox">Próximo: Gestão <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================== A-4 GESTÃO ============================== -->
+<div class="col">
+  <p class="titulo-q">A-4 — Aba 04 Gestão (módulo padrão: Clientes)</p>
+  <section data-quadro="A-4 Gestao" aria-labelledby="h-a4">
+    <p class="rotulo">Nossas soluções</p>
+    <h2 id="h-a4">Tudo o que seu negócio precisa para evoluir.</h2>
+    <div class="abas" role="tablist" aria-label="Escolher solução">
+      <button class="aba" role="tab" aria-selected="false"><b>01</b>Sites</button>
+      <button class="aba" role="tab" aria-selected="false"><b>02</b>Anúncios</button>
+      <button class="aba" role="tab" aria-selected="false"><b>03</b>Atendimento</button>
+      <button class="aba" role="tab" aria-selected="true"><b>04</b>Gestão</button>
+    </div>
+    <div class="painel" id="sol-gestao" role="tabpanel" aria-label="Gestão empresarial">
+      <h3>Sua empresa organizada em um só sistema.</h3>
+      <p class="txt" style="margin-top:12px;">Clientes, vendas, compras, estoque, financeiro e resultados reunidos para facilitar o controle da operação.</p>
+      <p class="cap" style="margin-top:28px;">Módulos da empresa</p>
+      <div class="chips" role="tablist" aria-label="Módulos da empresa" style="grid-template-columns:repeat(3,1fr);">
+        <button class="chip" role="tab" aria-selected="true">Clientes</button>
+        <button class="chip" role="tab" aria-selected="false">Vendas</button>
+        <button class="chip" role="tab" aria-selected="false">Compras</button>
+        <button class="chip" role="tab" aria-selected="false">Estoque</button>
+        <button class="chip" role="tab" aria-selected="false">Financeiro</button>
+        <button class="chip" role="tab" aria-selected="false">Resultados</button>
+      </div>
+      <div class="painel-g" role="tabpanel" aria-live="polite">
+        <div class="pg-cab">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;"><img src="../../site/assets/icons/layout-dashboard.svg" width="24" height="24" alt="" style="width:18px;height:auto;filter:invert(1);">Minha Empresa</span>
+          <img src="../../site/assets/c3-symbol.png" width="344" height="176" alt="" style="width:auto;height:12px;">
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;"><p style="margin:0;font-size:18px;font-weight:700;">Clientes</p><span class="tag">Exemplo ilustrativo</span></div>
+        <p style="margin:2px 0 4px;font-size:15px;color:#B4BAC1;">Cadastro e histórico de cada cliente.</p>
+        <div class="kpi"><b>128</b><span>clientes cadastrados</span></div>
+        <div class="kpi"><b>14</b><span>novos no mês</span></div>
+        <div class="kpi" style="border-bottom-color:rgba(255,255,255,0.16);"><b>32</b><span>retornos agendados</span></div>
+        <div class="lin"><div>Cliente A<span>Hoje</span></div><p>Orçamento enviado</p></div>
+        <div class="lin"><div>Cliente B<span>Ontem</span></div><p>Atendimento concluído</p></div>
+        <div class="lin"><div>Cliente C<span>2 dias</span></div><p>Aguardando retorno</p></div>
+      </div>
+      <button class="cta">Quero organizar minha empresa <span aria-hidden="true">→</span></button>
+      <div class="rodape-p"><span class="cont">4 / 4</span><button class="prox"><span aria-hidden="true">←</span> Anterior: Atendimento</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================== A-4b GESTÃO / RESULTADOS ============================== -->
+<div class="col">
+  <p class="titulo-q">A-4b — Gestão, módulo Resultados (recorte do A-4: só pílulas e painel)</p>
+  <section data-quadro="A-4b Gestao Resultados" aria-label="Gestão, módulo Resultados" style="padding-top:32px;padding-bottom:32px;">
+    <p class="cap">Módulos da empresa</p>
+    <div class="chips" role="tablist" aria-label="Módulos da empresa" style="grid-template-columns:repeat(3,1fr);">
+      <button class="chip" role="tab" aria-selected="false">Clientes</button>
+      <button class="chip" role="tab" aria-selected="false">Vendas</button>
+      <button class="chip" role="tab" aria-selected="false">Compras</button>
+      <button class="chip" role="tab" aria-selected="false">Estoque</button>
+      <button class="chip" role="tab" aria-selected="false">Financeiro</button>
+      <button class="chip" role="tab" aria-selected="true">Resultados</button>
+    </div>
+    <div class="painel-g" role="tabpanel" aria-live="polite" style="padding-bottom:16px;">
+      <div class="pg-cab">
+        <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;"><img src="../../site/assets/icons/layout-dashboard.svg" width="24" height="24" alt="" style="width:18px;height:auto;filter:invert(1);">Minha Empresa</span>
+        <img src="../../site/assets/c3-symbol.png" width="344" height="176" alt="" style="width:auto;height:12px;">
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;"><p style="margin:0;font-size:18px;font-weight:700;">Resultados</p><span class="tag">Exemplo ilustrativo</span></div>
+      <p style="margin:2px 0 4px;font-size:15px;color:#B4BAC1;">Visão geral do desempenho da empresa.</p>
+      <div class="kpi"><b>+12%</b><span>vendas vs. mês anterior</span></div>
+      <div class="kpi"><b>3,1x</b><span>giro de estoque</span></div>
+      <div class="kpi" style="border-bottom:0;"><b>92%</b><span>contas em dia</span></div>
+      <div class="barras" role="img" aria-label="Gráfico ilustrativo de vendas de janeiro a junho, em alta">
+        <div><i style="height:38%"></i><span>Jan</span></div>
+        <div><i style="height:52%"></i><span>Fev</span></div>
+        <div><i style="height:47%"></i><span>Mar</span></div>
+        <div><i style="height:64%"></i><span>Abr</span></div>
+        <div><i style="height:72%"></i><span>Mai</span></div>
+        <div><i style="height:88%"></i><span>Jun</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================== B EMPILHADA ============================== -->
+<div class="col">
+  <p class="titulo-q">B — Empilhada, exemplos fechados (comparação; não recomendada)</p>
+  <section data-quadro="B Empilhada" aria-labelledby="h-b">
+    <p class="rotulo">Nossas soluções</p>
+    <h2 id="h-b">Tudo o que seu negócio precisa para evoluir.</h2>
+    <div style="margin-top:28px;">
+      <div class="bloco">
+        <div class="bnum"><b>01</b><span class="cap">Sites profissionais</span></div>
+        <h3>Sua empresa merece um site à altura do seu negócio.</h3>
+        <details class="ver"><summary>Ver exemplo: 4 tipos de site <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary></details>
+        <button class="link">Quero criar meu site <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="bloco">
+        <div class="bnum"><b>02</b><span class="cap">Anúncios e tráfego pago</span></div>
+        <h3>Pessoas interessadas encontram o seu negócio.</h3>
+        <details class="ver"><summary>Ver exemplo: do anúncio à oportunidade <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary></details>
+        <button class="link">Quero atrair mais clientes <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="bloco">
+        <div class="bnum"><b>03</b><span class="cap">Atendimento e digitalização</span></div>
+        <h3>Cada pedido recebido, registrado e respondido.</h3>
+        <details class="ver"><summary>Ver exemplo: simulação de atendimento <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary></details>
+        <button class="link">Quero organizar meu atendimento <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="bloco">
+        <div class="bnum"><b>04</b><span class="cap">Gestão empresarial</span></div>
+        <h3>Sua empresa organizada em um só sistema.</h3>
+        <details class="ver"><summary>Ver exemplo: painel com 6 módulos <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary></details>
+        <button class="link">Quero organizar minha empresa <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+</div>
+</body>
+</html>

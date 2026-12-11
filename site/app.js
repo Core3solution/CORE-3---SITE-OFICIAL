@@ -18,7 +18,6 @@ class Component extends DCLogic {
     chatTyping: true
   };
   pilotoRef = React.createRef();
-  heroParallax = React.createRef();
   progRef = React.createRef();
   SECS = [['inicio', 'Início'], ['problemas', 'Problemas'], ['solucoes', 'Soluções'], ['operacao', 'Operação'], ['segmentos', 'Segmentos'], ['diagnostico', 'Diagnóstico'], ['faq', 'Dúvidas']];
   opRef = React.createRef();
@@ -99,12 +98,18 @@ class Component extends DCLogic {
     if (hero && 'IntersectionObserver' in window) {
       this.heroIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? hero.removeAttribute('data-paused') : hero.setAttribute('data-paused', '')), { threshold: 0 });
       this.heroIO.observe(hero);
+      /* abaixo de 1180 px o palco do hero fica embaixo do texto: cada camada só começa a animar quando aparece */
+      if (!this.reduce && window.innerWidth < 1180) {
+        hero.setAttribute('data-espera', '');
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.setAttribute('data-on', ''); io.unobserve(e.target); } }), { threshold: 0.35 });
+        hero.querySelectorAll('.c3-h-pos').forEach(n => io.observe(n));
+      }
     }
     this.onResize = () => {
       const pin = !this.reduce && !!(window.gsap && window.ScrollTrigger) && window.innerWidth >= 1180 && window.innerHeight >= 700; /* abaixo de 700 px de altura o zoom do trilho ficava < 0,9: trilho comum (decisão 10/12) */
       this.setState({ isMobile: window.innerWidth < 820, vw: window.innerWidth, vh: window.innerHeight, hsPin: pin });
       setTimeout(() => this.ensureObservers(), 60);
-      clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); }, 140);
+      clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); this.setupFio(); }, 140);
     };
     window.addEventListener('resize', this.onResize);
     this.onResize();
@@ -122,8 +127,8 @@ class Component extends DCLogic {
     const form = document.getElementById('diagnostico-form');
     if (this.reduce || !form || !('IntersectionObserver' in window)) this.setState({ chatTyping: false });
     else { this.chatIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; this.chatIO.disconnect(); this.typeT = setTimeout(() => { this.setState({ chatTyping: false }); this.chatOptsIn(); }, 1300); }), { threshold: 0.3 }); this.chatIO.observe(form); }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); }, 60); });
-    window.addEventListener('load', () => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); }, 60); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); this.setupFio(); }, 60); });
+    window.addEventListener('load', () => { clearTimeout(this.hsT); this.hsT = setTimeout(() => { this.setupFlow(); this.setupHScroll(); this.setupWorld(); this.setupFio(); }, 60); });
     this.obsT = setTimeout(() => this.ensureObservers(), 400);
     if (this.reduce) this.setStatText(1);
   }
@@ -303,7 +308,7 @@ class Component extends DCLogic {
     const hc = document.querySelector('#inicio [data-hero-copy]'), hv = document.querySelector('#inicio [data-hero-vis]');
     const sc = { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: 0.6 };
     if (hc) g.to(hc, { y: -70, opacity: 0.15, ease: 'none', scrollTrigger: { ...sc } });
-    if (hv) g.to(hv, { y: -120, opacity: 0.35, ease: 'none', scrollTrigger: { ...sc } });
+    if (hv && window.innerWidth >= 1180) g.to(hv, { y: -120, opacity: 0.35, ease: 'none', scrollTrigger: { ...sc } }); /* abaixo disso o palco fica embaixo do texto: esmaecer atrapalharia a leitura */
   }
   setupReveal() {
     if (this.reduce || !('IntersectionObserver' in window)) return;
@@ -347,6 +352,7 @@ class Component extends DCLogic {
     clearTimeout(this.cuT); this.cuT = setTimeout(() => { this.statFinal = true; this.setStatText(1); }, D + 120);
   }
   componentWillUnmount() {
+    if (this.fioRO) this.fioRO.disconnect(); if (this.fioBox) this.fioBox.remove();
     this.worldOff();
     document.removeEventListener('keydown', this.onKey);
     if (this.heroIO) this.heroIO.disconnect();
@@ -359,7 +365,6 @@ class Component extends DCLogic {
   handleScroll() {
     this.ensureObservers();
     const y = window.scrollY;
-    if (this.heroParallax.current && !this.reduce && y < 1000) this.heroParallax.current.style.transform = `translateY(${(Math.min(y, 700) * 0.06).toFixed(1)}px)`;
     this.world();
     const el = this.pilotoRef.current;
     if (el && !this.state.isMobile) {
@@ -383,6 +388,7 @@ class Component extends DCLogic {
       const st = raw >= c + 1.08 || raw < c - 0.08 ? 1 + Math.floor(raw) : this.state.opStep;
       if (st !== this.state.opStep) this.setState({ opStep: st, opDir: st < this.state.opStep ? 'volta' : 'vai' });
     }
+    this.fioScroll();
     const pr = this.progRef.current; if (pr) { const h = document.documentElement.scrollHeight - window.innerHeight; pr.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h).toFixed(4) : 0})`; }
     let sec = 'inicio'; this.SECS.forEach(([id]) => { const e = document.getElementById(id); if (e && e.getBoundingClientRect().top < window.innerHeight * 0.45) sec = id; });
     if (sec !== this.state.secActive) this.setState({ secActive: sec });
@@ -395,6 +401,35 @@ class Component extends DCLogic {
      imagem aparece inteira) o horizonte vira camada fixa atrás do conteúdo, desce 0,15 × altura da tela ao longo da página e apaga
      seção a seção. Só transform e a variável --c3wo (opacidade, via c3glow). Com reduced motion fica parado no hero. */
   WORLD_OP = [['inicio', 1], ['problemas', 0.85], ['operacao', 0.7], ['diagnostico', 0.55]];
+  /* Transição B (prancha 08): acha as divisas escuro/claro entre as seções e põe, em cada uma, o degradê de 40 px (no lado claro)
+     e o fio ciano na margem esquerda. Posições em coordenadas do documento, recalculadas quando a página muda de altura. */
+  setupFio() {
+    const secs = [...document.querySelectorAll('main > section, body > footer, main ~ footer, #contato')].filter((e, i, a) => a.indexOf(e) === i && e.offsetHeight);
+    /* escuro = texto claro (a cor do texto é estável; o fundo das seções escuras muda com o "mundo" do hero) */
+    const dark = e => { const c = (/rgba?\(([^)]+)\)/.exec(getComputedStyle(e).color) || [0, '0,0,0'])[1].split(',').map(Number); return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) > 128; };
+    let box = this.fioBox; if (!box) { box = this.fioBox = document.createElement('div'); box.className = 'c3-fios'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box); }
+    const vw = document.documentElement.clientWidth, pad = Math.min(48, Math.max(20, vw * 0.04)), x = Math.round(Math.max(8, Math.max(0, (vw - 1320) / 2) + pad - 40));
+    /* o fio não invade os trilhos de Problemas e Soluções: o trecho do lado do trilho encurta até a borda dele */
+    const views = [...document.querySelectorAll('[data-hs-view]')].map(v => { const r = v.getBoundingClientRect(); return [r.top + window.scrollY, r.bottom + window.scrollY]; });
+    const html = [], ys = [], tops = [], cs = [];
+    for (let i = 1; i < secs.length; i++) {
+      const a = dark(secs[i - 1]), b = dark(secs[i]); if (a === b) continue;
+      const y = Math.round(secs[i].getBoundingClientRect().top + window.scrollY);
+      let up = 140, dn = 140; views.forEach(([t, bt]) => { if (bt <= y) up = Math.min(up, y - bt - 8); else if (t >= y) dn = Math.min(dn, t - y - 8); });
+      up = Math.max(32, Math.round(up)); dn = Math.max(32, Math.round(dn)); const c = up / (up + dn);
+      ys.push(y); tops.push(y - up); cs.push(c);
+      html.push(`<div class="c3-divisa" style="top:${a ? y : y - 40}px;background:linear-gradient(${a ? 180 : 0}deg,#05080A,rgba(5,8,10,0))"></div><div class="c3-fio" style="left:${x}px;top:${y - up}px;height:${up + dn}px;--c:${(c * 100).toFixed(1)}%"><i></i><b></b></div>`);
+    }
+    box.innerHTML = html.join(''); this.fioYs = ys; this.fioTops = tops; this.fioCs = cs; this.fioEls = [...box.querySelectorAll('.c3-fio')];
+    if (!this.fioRO && 'ResizeObserver' in window) { let t; this.fioRO = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => this.setupFio(), 120); }); this.fioRO.observe(document.body); }
+    this.fioScroll();
+  }
+  fioScroll() {
+    if (!this.fioEls) return; const vh = window.innerHeight, sy = window.scrollY;
+    this.fioEls.forEach((el, i) => { const rel = this.fioTops[i] - sy; const p = this.reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.9 - rel) / (vh * 0.55)));
+      /* acende quando o traço chega ao ponto da divisa */
+      el.style.setProperty('--p', p.toFixed(3)); const on = p >= this.fioCs[i]; if (el.hasAttribute('data-aceso') !== on) el.toggleAttribute('data-aceso', on); });
+  }
   setupWorld() {
     this.worldOff();
     const img = document.querySelector('#inicio img[src*="hero-horizon"]');
@@ -668,8 +703,10 @@ class Component extends DCLogic {
       dots: this.SECS.map(([id, label]) => { const on = S.secActive === id; return { href: '#' + id, label, cur: on ? 'true' : 'false', to: on ? 1 : 0, w: on ? '22px' : '6px', bg: on ? '#22D3EE' : 'rgba(150,165,180,0.55)', sh: on ? '0 0 10px rgba(34,211,238,0.6)' : '0 0 0 1px rgba(3,7,12,0.25)' }; }),
       navLinks, openDiagTop: () => S.dDone ? this.scrollToId('diagnostico') : this.openDiag({}, S.dStep),
       hasWhats: !!waHref, waHref, hasMail: !!C.email, mailHref: C.email ? `mailto:${C.email}` : '',
-      heroAlign: isMobile ? 'center' : 'left', heroJustify: isMobile ? 'center' : 'flex-start', heroMx: isMobile ? '0 auto' : '0', heroMl: isMobile ? 'auto' : '0', heroBleed: isMobile ? 0 : Math.round(Math.max(0, Math.min(240, (S.vw - 1380) / 2))), heroPadBot: isMobile ? '12px' : 'clamp(48px,7vh,96px)', motionOk: !(typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches), heroWaDir: 'row', heroWaAlign: 'center', heroH1Sz: isMobile ? 'clamp(30px,9vw,40px)' : 'clamp(34px,5.2vw,74px)', heroH1Max: isMobile ? 'none' : '12ch', heroWaFs: isMobile ? 'clamp(12px,3.5vw,14px)' : '14px', heroWaWs: isMobile ? 'nowrap' : 'normal', heroEyeSz: isMobile ? '12px' : '13.5px', heroEyeLs: isMobile ? '0.06em' : '0.07em', heroBtnDir: isMobile ? 'column' : 'row', heroBtnAlign: isMobile ? 'center' : 'stretch', heroBtnW: isMobile ? 'min(100%,300px)' : 'auto', heroBtnMt: isMobile ? '26px' : '32px', heroPadTop: isMobile ? '28px' : 'clamp(36px,5.5vw,68px)',
-      heroParallax: this.heroParallax,
+      /* Hero A (R2): falas reais da CLARA (as mesmas do diagnóstico) e os quatro segmentos, sem números (só desenho do quadro) */
+      heroClara: { oi: CQ[0][0].t, q: CQ[0][1].t, ans: this.CHALLENGES[0], ok: 'Recebemos sua solicitação.' },
+      heroCrm: this.SEGS.slice(0, 4).map((t, i) => ({ t, cells: [['b', 'b', ''], ['b', '', 'b'], ['hi', 'b', ''], ['', 'b', 'b']][i].map(k => ({ k })) })),
+
       services: [
         { icon: I('monitor'), title: 'Presença Digital', desc: 'Site que atrai clientes.', href: '#sol-sites' },
         { icon: I('layers'), title: 'Gestão da Empresa', desc: 'Vendas e finanças em ordem.', href: '#sol-gestao' },

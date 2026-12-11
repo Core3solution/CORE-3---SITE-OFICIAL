@@ -1,0 +1,141 @@
+/* Hero A (prancha 01): ecossistema em camadas com a própria CORE 3 (anúncio, site, CLARA, CRM). Tudo em CSS, sem imagem nova.
+   Palco: 1em = 10 px de projeto a 640 px de largura (font-size = 100cqw/64 no .c3-h-stage, container = .c3-h-vis). Só transform e opacity animam. */
+.c3-h-wrap{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:28px clamp(20px,4vw,48px) 28px;flex:1;display:flex;flex-direction:column}
+.c3-h-grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;row-gap:clamp(28px,4vw,44px)}
+.c3-h-copy{min-width:0;width:100%;max-width:560px;text-align:center;position:relative;z-index:2}
+.c3-h-h1{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(30px,9vw,40px);line-height:1.06;letter-spacing:-0.02em;color:#FFFFFF;text-wrap:balance}
+.c3-h-lead{margin:22px auto 0;max-width:520px;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#D1D1D1;text-wrap:pretty}
+.c3-h-btns{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:26px}
+.c3-h-btns>*{width:min(100%,300px)}
+.c3-h-wa{margin:20px auto 0;width:fit-content;max-width:100%;display:flex;align-items:center;gap:8px;color:#D1D1D1;font-size:clamp(12px,3.5vw,14px);line-height:1.45;padding:6px 0;white-space:nowrap}
+.c3-h-wa img{height:auto;width:18px;flex:none;filter:invert(1)}
+@media (hover:hover) and (pointer:fine){.c3-h-wa:hover{color:#FFFFFF}}
+.c3-h-legenda{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:13px;color:#8B929A}
+.c3-h-legenda b{margin-right:5px;font-weight:700;color:#22D3EE}
+
+.c3-h-vis{min-width:0;width:min(100%,640px);container-type:inline-size}
+.c3-h-stage{position:relative;font-size:calc(100cqw/64);aspect-ratio:640/700}
+.c3-h-nota{margin:8px 0 0;text-align:right;font-size:12px;line-height:1.4;color:#9AA7B3;text-shadow:0 1px 8px #000}
+.c3-h-lig{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c3-h-lig path{fill:none;stroke:#22D3EE;stroke-opacity:.55;stroke-width:1.2;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+.c3-h-lig circle{fill:#22D3EE;fill-opacity:.8}
+.c3-h-lig g{animation:c3hfade .7s both}
+.c3-h-pos{position:absolute}
+.c3-h-fl{animation:c3hfl 9s ease-in-out infinite alternate}
+.c3-h-fone.c3-h-fl{animation-duration:7s;animation-delay:-2s}
+.c3-h-crm.c3-h-fl{animation-duration:8s;animation-delay:-4s}
+
+/* seta "Role para explorar" (camada decorativa do hero atual): centrada até 1179 px; em tela larga vai para a coluna do texto, onde o palco não chega */
+.c3-h-cue{left:50%;transform:translateX(-50%)}
+
+/* rótulos numerados */
+.c3-h-lab{display:flex;align-items:center;gap:.8em;font-size:max(9.5px,1.1em);line-height:1.3;color:#A3AAB1;text-shadow:0 1px 8px #000}
+.c3-h-p2>.c3-h-lab,.c3-h-p3>.c3-h-lab{width:fit-content;padding:.35em .9em .35em .35em;border-radius:999px;background:rgba(3,7,12,0.6)}
+.c3-h-p3>.c3-h-lab{margin-top:1em}
+.c3-h-n{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:#22D3EE;color:#02131A;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* 1 anúncio */
+.c3-h-p1{left:0;top:0;width:33em;z-index:2;animation:c3rise .9s .1s both}
+.c3-h-ad{display:flex;flex-direction:column;gap:.6em;padding:1.6em 1.8em;background:#0E1317;border:1px solid rgba(255,255,255,0.10);border-radius:1.4em}
+.c3-h-ad b{font-size:max(12px,1.6em);font-weight:600;line-height:1.25;color:#FFFFFF}
+.c3-h-ad p{margin:0;font-size:max(10px,1.2em);line-height:1.45;color:#A3AAB1}
+
+/* 2 site da CORE 3 (notebook) */
+.c3-h-p2{left:16em;top:16em;width:48em;display:flex;flex-direction:column;align-items:center;animation:c3rise .9s .5s both}
+.c3-h-scr{width:42em;height:26.5em;padding:1em;background:#0B0F12;border:1px solid rgba(255,255,255,0.14);border-radius:1.4em 1.4em .4em .4em}
+.c3-h-pg{height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:.6em;color:#FFFFFF;background:radial-gradient(ellipse 60% 70% at 82% 30%,rgba(37,99,235,0.30),rgba(0,0,0,0) 70%),#05080C;font-size:1em}
+.c3-h-bar{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.9em 1.4em;border-bottom:1px solid rgba(255,255,255,0.08)}
+.c3-h-brand{display:flex;align-items:center;gap:.7em;font-family:Orbitron,sans-serif;font-weight:800;font-size:1.15em;letter-spacing:.04em}
+.c3-h-brand img{width:1.7em;height:1.7em}
+.c3-h-nav{display:flex;gap:1.2em;font-size:.85em;color:#8FA3B5;white-space:nowrap}
+.c3-h-pgb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.6em;align-items:center;padding:1.2em 1.6em 1.4em}
+.c3-h-pgb>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:.8em;min-width:0}
+.c3-h-eb{font-size:.75em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#22D3EE;line-height:1.35}
+.c3-h-pgb strong{font-family:Orbitron,sans-serif;font-weight:800;font-size:1.9em;line-height:1.08;letter-spacing:-0.02em}
+.c3-h-pgb p{margin:0;font-size:.95em;line-height:1.45;color:#ACACB2}
+.c3-h-mbtn{display:inline-block;padding:.65em 1.3em;border-radius:999px;background:#FFFFFF;color:#000000;font-size:.95em;font-weight:600}
+.c3-h-art{align-self:stretch;position:relative;overflow:hidden;border-radius:1em;border:1px solid rgba(255,255,255,0.12);background:radial-gradient(ellipse 85% 60% at 72% 22%,rgba(103,232,249,0.32) 0%,rgba(37,99,235,0.10) 45%,rgba(0,0,0,0) 72%),linear-gradient(155deg,#1E3A5F 0%,#0B1424 55%,#05080F 100%)}
+.c3-h-art i{position:absolute;left:-12%;right:-12%;bottom:-48%;height:84%;border-radius:50%;background:#070708;box-shadow:0 -.4em 1.8em rgba(103,232,249,0.55)}
+.c3-h-base{width:48em;height:1.2em;background:#1A2026;border-radius:0 0 1em 1em}
+.c3-h-p2 .c3-h-lab{margin-top:.8em}
+
+/* 3 CLARA no chat (celular) */
+.c3-h-p3{left:0;top:36em;width:19.5em;z-index:3;animation:c3rise .9s .9s both}
+.c3-h-fone{display:flex;min-height:31em;padding:.8em;background:#0B0F12;border:1px solid rgba(255,255,255,0.18);border-radius:2.6em;box-shadow:0 2em 4em rgba(0,0,0,0.7)}
+.c3-h-chat{flex:1;min-width:0;display:flex;flex-direction:column;gap:.7em;overflow:hidden;padding:1.5em 1.1em 1.1em;border-radius:1.9em;background:#080C10;font-size:1em}
+.c3-h-ch{display:flex;align-items:center;gap:.7em;margin-bottom:.3em;font-size:max(10px,1.15em);font-weight:600;color:#FFFFFF}
+.c3-h-av{flex:none;width:2.1em;height:2.1em;border-radius:50%;background:linear-gradient(180deg,#A5F3FC 0%,#22D3EE 52%,#0EA5E9 100%);display:grid;place-items:center}
+.c3-h-av img{height:auto;width:55%}
+.c3-h-b{max-width:15em;padding:.7em .9em;border-radius:1.1em;font-size:max(9px,1.05em);line-height:1.4;animation:c3msg .5s cubic-bezier(.23,1,.32,1) both}
+.c3-h-bl{align-self:flex-start;background:#1A1D21;color:#F2F5F8}
+.c3-h-br{align-self:flex-end;background:#FFFFFF;color:#05080C;font-weight:500}
+.c3-h-selo{margin-top:auto;padding:.6em;border:1px solid rgba(34,211,238,0.5);border-radius:.9em;text-align:center;font-size:max(9.5px,1.05em);line-height:1.3;color:#22D3EE;animation:c3msg .5s cubic-bezier(.23,1,.32,1) 3.6s both}
+
+/* 4 CRM da CORE 3 por segmento */
+.c3-h-p4{left:32em;top:48em;width:32em;z-index:2;animation:c3rise .9s 1.3s both}
+.c3-h-crm{display:flex;flex-direction:column;gap:1em;padding:1.4em;background:#0E1317;border:1px solid rgba(255,255,255,0.12);border-radius:1.4em}
+.c3-h-crmh{display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-size:max(10px,1.2em)}
+.c3-h-crmh span{font-size:.85em;color:#8B929A}
+.c3-h-mx{display:grid;grid-template-columns:8.4em repeat(3,minmax(0,1fr));gap:.5em;align-items:center;font-size:max(9px,.95em);line-height:1.25}
+.c3-h-mx>span{color:#8B929A;min-width:0}
+.c3-h-mx .c3-h-row{display:contents}
+.c3-h-mx .c3-h-row>span:first-child{color:#C8CDD2;font-size:1.05em}
+.c3-h-cel{position:relative;height:2.7em;display:flex;align-items:center;padding:0 .7em;border-radius:.6em;background:#141B20}
+.c3-h-cel[data-k="b"]::before,.c3-h-cel[data-k="hi"]::before{content:"";display:block;width:70%;height:.7em;border-radius:.4em;background:rgba(255,255,255,0.26)}
+.c3-h-cel[data-k="hi"]{background:#0E2A33;outline:1px solid rgba(34,211,238,0.55);animation:c3rise .6s 4s both}
+.c3-h-cel[data-k="hi"]::before{background:#22D3EE}
+.c3-h-cel[data-k="hi"]::after{content:"";position:absolute;inset:-1px;border-radius:.6em;border:1px solid #22D3EE;opacity:0;animation:c3hpulse 2.6s ease-in-out 4.8s infinite}
+
+@keyframes c3hfl{from{transform:translateY(0)}to{transform:translateY(-.4em)}}
+@keyframes c3hfade{from{opacity:0}to{opacity:1}}
+@keyframes c3hpulse{0%,100%{opacity:0}50%{opacity:.9}}
+
+/* telas altas e largas: o palco acompanha a altura da janela (mínimo 520 px) e entra na primeira tela */
+@media (min-width:1180px){
+  .c3-h-cue{left:max(clamp(20px,4vw,48px),calc((100% - 1320px)/2 + clamp(20px,4vw,48px)));transform:none}
+  .c3-h-wrap{padding:clamp(24px,3.5vh,48px) clamp(20px,4vw,48px) clamp(56px,7vh,84px)}
+  .c3-h-grid{grid-template-columns:minmax(0,560px) minmax(0,1fr);justify-items:stretch;align-items:center;column-gap:40px}
+  .c3-h-copy{text-align:left;max-width:none}
+  .c3-h-h1{font-size:clamp(44px,4.2vw,60px)}
+  .c3-h-lead{margin-left:0}
+  .c3-h-btns{flex-direction:row;justify-content:flex-start;margin-top:32px}
+  .c3-h-btns>*{width:auto}
+  .c3-h-wa{margin-left:0;font-size:14px;white-space:normal}
+  .c3-h-legenda{justify-content:flex-start;margin-top:28px}
+  .c3-h-vis{justify-self:end;width:clamp(520px,calc((100vh - 164px) * 0.914),640px);width:clamp(520px,calc((100svh - 164px) * 0.914),640px);max-width:100%}
+}
+@media (min-width:560px) and (max-width:1179px){
+  .c3-h-btns{flex-direction:row;justify-content:center}
+  .c3-h-btns>*{width:auto}
+  .c3-h-wa{font-size:14px;white-space:normal}
+}
+@media (min-width:820px) and (max-width:1179px){
+  .c3-h-wrap{padding-top:44px;padding-bottom:56px}
+  .c3-h-h1{font-size:clamp(40px,5.2vw,52px)}
+}
+
+/* celular: o texto vem primeiro; as quatro camadas viram uma coluna em zigue-zague (cada cartão se ajusta à largura do palco) */
+@media (max-width:819px){
+  .c3-h-wrap{padding-top:28px;padding-bottom:28px}
+  .c3-h-vis{width:100%;max-width:380px}
+  .c3-h-stage{aspect-ratio:auto;font-size:calc(100cqw/34);display:flex;flex-direction:column;gap:2.2em}
+  .c3-h-lig{display:none}
+  .c3-h-pos{position:relative;left:auto;top:auto}
+  .c3-h-p1{width:90%;align-self:flex-start;font-size:calc(100cqw*.9/33)}
+  .c3-h-p2{width:100%;font-size:calc(100cqw/48);align-self:center}
+  .c3-h-p3{width:min(100%,290px);align-self:flex-end;font-size:10.5px}
+  .c3-h-fone{min-height:0;border-radius:2.4em}
+  .c3-h-chat{border-radius:1.9em;padding:1.4em 1.1em 1.1em}
+  .c3-h-b{max-width:21em}
+  .c3-h-selo{margin-top:.4em}
+  .c3-h-p4{width:100%;font-size:calc(100cqw/32)}
+  .c3-h-pos+.c3-h-pos::before{content:"";position:absolute;left:12%;top:-2.2em;height:2.2em;border-left:1px dashed rgba(34,211,238,0.55)}
+  .c3-h-p3::before{left:72%}
+  .c3-h-p4::before{left:30%}
+}
+
+/* movimento reduzido: tudo parado e visível (o *{animation:none} global já faz isso; aqui fica explícito para as camadas do hero) */
+@media (prefers-reduced-motion: reduce){
+  .c3-h-pos,.c3-h-fl,.c3-h-b,.c3-h-selo,.c3-h-lig g,.c3-h-cel[data-k="hi"]{animation:none!important}
+  .c3-h-cel[data-k="hi"]::after{animation:none!important;opacity:.9}
+}

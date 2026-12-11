@@ -183,6 +183,39 @@ Em seguida, Fases 7 e 8, como no prompt original.
   - **Sugestões "de teto" do revisor de acabamento:** a Marina atravessando as colunas (FLIP), ícones nas miniaturas de Prisma e Trama, e o "17%" alinhado à esquerda (o alinhamento à direita é do contador da R1). Ficam como ideias.
 - Medição: `scripts/medir.mjs` aceita `DBG` (porta de depuração), `ONLY` (só as larguras pedidas) e `PRE` (script injetado antes da página). Ele também registra seção, classe e posição de cada deslocamento. `design/rascunhos-r2/par.mjs` roda um Chrome e um servidor (`srv.py`, fila de 256 conexões) por largura. Com o `http.server` padrão, a fila de 5 recusava pedidos com 7 Chromes ao mesmo tempo, e isso gerava falsos `ERR_CONNECTION_REFUSED`.
 
+## Fase 7: Hero A e Transição B (pranchas 01 e 08)
+- **Hero A:** rascunho em `design/rascunhos-r2/gen_hero.py`, `css_hero.css` e `app_hero.md` (feito em paralelo por um subagente, que travou antes das notas; medição e ajustes feitos aqui).
+  - As quatro camadas são da própria CORE 3:
+    1. anúncio "Patrocinado · core3solution.com.br" (domínio oficial do `netlify.toml`);
+    2. o site da CORE 3 num notebook, com a foto real do planeta;
+    3. a CLARA no celular, com as falas reais do diagnóstico (`CQ[0]`, `CHALLENGES[0]`, "Recebemos sua solicitação.");
+    4. o quadro "Oportunidades" por segmento (os 4 segmentos reais), sem números: só barras, marcado "Exemplo ilustrativo".
+  - O h1, o texto, os botões e o WhatsApp são os de antes. O eyebrow saiu do hero (a prancha não tem) e virou o título do anúncio. A legenda "1 Atrai · 2 Apresenta · 3 Atende · 4 Organiza" liga o texto às camadas.
+  - No celular, a faixa do planeta continua fechando o hero; o `setupWorld` precisa dela para o "mundo" que atravessa a página (o rascunho tinha tirado).
+  - Abaixo de 1180 px o palco fica embaixo do texto: cada camada só começa a animar quando aparece (IntersectionObserver, `data-espera`/`data-on`). O palco tem parallax só a partir de 1180 px.
+  - Sai do app.js o que só o hero antigo usava (`heroAlign`… `heroPadTop`, `motionOk`) e o `heroParallax`, que já estava morto.
+- **Transição B:** em cada uma das 6 divisas escuro/claro (Problemas→Soluções, Soluções→Operação, Operação→Segmentos, Segmentos→Diagnóstico, Diagnóstico→FAQ, FAQ→rodapé):
+  - o escuro se dissolve em 40 px no lado claro;
+  - um fio ciano de 1 px, a 40 px antes da margem do conteúdo, se desenha com a rolagem (`clip-path`, o degradê fica parado);
+  - o ponto acende quando o traço chega à divisa.
+  - As divisas são achadas pela cor do texto de cada seção: o fundo das seções escuras muda com o "mundo" do hero e enganava a primeira versão (a 1440 e 1180 só achava 1 divisa). Posições recalculadas quando a página muda de altura (ResizeObserver).
+  - Com movimento reduzido, o fio fica inteiro e aceso.
+- **Limpeza:** 7 ícones sem uso apagados (box, check, compass, globe, social-tiktok, cy/check, cy/globe) e 7 keyframes sem uso (c3in, c3pop, c3bar, c3float, c3drift, c3sweep, c3tw). `hero-mobile.webp` e `hero-ribbons.webp` ficam: estão "em espera" no `docs/setup.md`.
+- **Revisões (acabamento e movimento, Opus), aplicadas:**
+  - fio sem invadir os trilhos de Problemas e Soluções (o trecho do lado do trilho encurta; medido: 0 fios sobre trilho em 7 larguras);
+  - ponto que acende junto com o núcleo claro do traço (antes acendia com o traço ainda ~80 px acima);
+  - atrasos da entrada encurtados, sem sobreposição (camadas 0,1/0,4/0,7/1,0 s; falas 1,5/2,1/2,7 s; tudo assentado em ~4 s, antes ~4,6 s);
+  - o pulso da célula em destaque roda 3 vezes e para (antes era infinito);
+  - a mini-tela sem eyebrow e com a foto do planeta (antes, um planeta desenhado em CSS);
+  - legenda 1–4 legível sobre o planeta;
+  - "Exemplo ilustrativo" uma vez só;
+  - título do anúncio equilibrado.
+- **Medido (7 larguras):**
+  - sem erros nem falhas de rede;
+  - CTA principal na primeira tela em todas (390: até y=338; 360: 332);
+  - CLS 1440 0,003, 1366 0,021, 1180 0,003, 1024 0,022, 820 0,017, 390 0,018, 360 0,039 (o maior é o painel da CLARA, ver Fase 8);
+  - 6 divisas e fio correto em todas.
+
 ## DECISÕES TOMADAS SEM O USUÁRIO
 (Modo autônomo, 10/12/2026. Em cada uma, a opção conservadora, a descartada e o motivo.)
 - **Fase 5, zoom de Soluções em telas de 1280–1366 px com altura de 768–800 px:** a varredura mostra zoom 0,78 a 1366×768 e 0,83 a 1280×800 (o modo compacto só vale abaixo de 760 px). **Mantido como está.** Descartado: estender o modo compacto até 800 px de altura. Motivo: a decisão aprovada só fala da altura abaixo de 700 px, e mudar o modo compacto mexe no visual de Soluções. Fica como pendência.
@@ -192,6 +225,10 @@ Em seguida, Fases 7 e 8, como no prompt original.
 - **Fase 6, CTA de Segmentos embaixo do texto:** a prancha 07 põe o CTA à direita do texto de abertura. Descartado: CTA ao lado. Motivo: com rótulos de tamanhos diferentes, a quebra mudava de aba para aba e o painel pulava (medido: 26 px a 1440 e 93 px a 1180).
 - **Fase 6, revisão de movimento item 7 (teclado e etapas 2/4):** não aplicado (ver Fase 6).
 - **Fase 6, CLS do painel da CLARA:** não mexido nesta fase. Descartado: reservar a altura do painel desde o início. Motivo: muda o visual aprovado da conversa enquanto a CLARA "digita"; fica para a Fase 8, com a investigação do `verificacao.mjs`.
+- **Fase 7, fio por divisa (não uma linha pela página inteira):** o revisor pediu uma linha de base contínua de cima a baixo. Descartado: a linha contínua, porque cruzaria os trilhos de Problemas e Soluções (que sangram até a borda) em todas as larguras. Cada divisa tem o seu trecho, que encurta do lado do trilho.
+- **Fase 7, faixa do planeta no celular:** mantida no fim do hero. Descartado: o rascunho sem ela, que desligava o "mundo" no celular (funcionalidade existente).
+- **Fase 7, eyebrow do hero:** sai do hero, como na prancha 01, e o texto vira o título do anúncio. Descartado: manter o eyebrow em cima do h1.
+- **Fase 7, cabeçalho quebrando a 820 px** ("CORE / 3", "Fale com a / Clara"): já era assim; fica para a Fase 8.
 - **Fase 5, CTA a 360 px:** quebra em duas linhas com `text-wrap: balance`. Descartado: diminuir a fonte, que já está em 14 px. Motivo: é a menor mudança que conserta o transbordo sem perder legibilidade.
 
 ## Decisões e suposições

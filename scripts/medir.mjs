@@ -3,7 +3,7 @@
 // Sobe python -m http.server (saída visível), abre a página em 1440 e 390 px,
 // coleta console, exceções, requisições com falha, bytes transferidos e salva screenshots.
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -53,7 +53,8 @@ async function run(width, height, mobile, opts = {}) {
   // coleta violações de CSP (inclusive Report-Only) direto na página
   await p.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push((e.disposition||'')+' '+e.violatedDirective+' '+(e.blockedURI||'')))" });
   // CLS: soma dos layout-shift sem input recente, com o elemento que mais mexeu
-  await p.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__cls={load:0,total:0,top:[]};try{new PerformanceObserver(l=>{for(const e of l.getEntries()){if(e.hadRecentInput)continue;window.__cls.total+=e.value;if(performance.now()<window.__clsLoadEnd)window.__cls.load+=e.value;const n=(e.sources||[])[0]&&e.sources[0].node;window.__cls.top.push([+e.value.toFixed(4),Math.round(e.startTime),n?(n.id?'#'+n.id:n.nodeName)+(n.getAttribute&&n.getAttribute('data-screen-label')?'['+n.getAttribute('data-screen-label')+']':''):'?'])}}).observe({type:'layout-shift',buffered:true})}catch(e){};window.__clsLoadEnd=3500" });
+  await p.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__cls={load:0,total:0,top:[]};try{new PerformanceObserver(l=>{for(const e of l.getEntries()){if(e.hadRecentInput)continue;window.__cls.total+=e.value;if(performance.now()<window.__clsLoadEnd)window.__cls.load+=e.value;const n=(e.sources||[])[0]&&e.sources[0].node;const d=n&&(n.nodeType===1?n:n.parentElement),sc=d&&d.closest&&d.closest('section'),s0=(e.sources||[])[0];window.__cls.top.push([+e.value.toFixed(4),Math.round(e.startTime),n?(n.id?'#'+n.id:n.nodeName)+(n.getAttribute&&n.getAttribute('data-screen-label')?'['+n.getAttribute('data-screen-label')+']':''):'?',sc?sc.id:'',d&&typeof d.className==='string'?d.className.slice(0,40):'',s0?[Math.round(s0.previousRect.y),Math.round(s0.currentRect.y),Math.round(s0.previousRect.height),Math.round(s0.currentRect.height)]:null,Math.round(scrollY)])}}).observe({type:'layout-shift',buffered:true})}catch(e){};window.__clsLoadEnd=3500" });
+  if (process.env.PRE) await p.send('Page.addScriptToEvaluateOnNewDocument', { source: readFileSync(process.env.PRE, 'utf8') }); // PRE=arquivo.js: script extra injetado antes da página
   await p.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
   if (process.env.NOJS) await p.send('Emulation.setScriptExecutionDisabled', { value: true }); // NOJS=1 testa o <noscript>
   if (opts.reduce || process.env.REDUCE) await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });

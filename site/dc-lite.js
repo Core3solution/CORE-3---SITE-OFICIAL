@@ -13,7 +13,7 @@
   'use strict';
   var registry = {};
   var stDepth = 0, stWarned = false; /* profundidade dentro de data-dc-static durante o build; aviso único de style-hover */
-  var HANDLERS = { onclick: 'click', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onfocus: 'focus', onblur: 'blur', onchange: 'input' };
+  var HANDLERS = { onclick: 'click', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onfocus: 'focus', onblur: 'blur', onchange: 'input', onkeydown: 'keydown' };
   var PROPS = { value: 1, checked: 1 };
   var RE = /\{\{\s*([^}]*?)\s*\}\}/g, RE1 = /^\{\{\s*([^}]*?)\s*\}\}$/;
 

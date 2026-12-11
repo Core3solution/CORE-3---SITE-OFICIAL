@@ -139,9 +139,59 @@ Em seguida, Fases 7 e 8, como no prompt original.
   - Teclado (`fase3.mjs`): Problemas 4 focos e Soluções 15 focos, nenhum fora da tela, a 1440 e a 390.
   - Console e rede: sem erros.
 
+## Fase 6: Operação B e Segmentos B (pranchas 06 e 07)
+- Template de `design/rascunhos-r2/gen_f6.py` e CSS de `css_f6.css` aplicados. Saem do app.js: `FLOW*`, `flowNodes`, `flowLinks`, `adsChips`, `cubeSize`, `mBus*`, `mSpine`, `mFoot*`, `flowTicks`, `benefits` (lista e campo dos segmentos), `segList*` e o componente `GlassCube`, usado só pelo cubo antigo de Operação. O `dc-lite.js` ganhou `onkeydown`.
+- **Operação:** cinco etapas (Anúncio, Site, Atendimento, Vendas, Gestão) com a ficha da Marina, cliente fictícia da Norte Climatização. O quadro "Oportunidades" tem casos genéricos de climatização (Carlos · higienização, Ana · conserto, Paulo · instalação, Lúcia · manutenção). A Marina entra no quadro na etapa 3 (Novo contato), vai para Proposta na 4 e para Fechado na 5.
+  - Com tela >= 1024×700 e sem movimento reduzido, o bloco fica preso por CSS sticky (200vh de rolagem, uma etapa a cada 40vh). Sem isso fica tudo à mostra, no estado final.
+  - Cada coluna do quadro tem sempre três vagas (as vazias ficam invisíveis, com o mesmo texto da ficha), para a altura não mudar quando a ficha anda. Antes do ajuste, a 1024 px o quadro crescia 21 px na etapa 3.
+  - O bloco de mercado (79/31/17, com a fonte) fica embaixo, numa linha só.
+- **Segmentos:** abas em lista tipográfica (`role=tablist`, tabindex móvel; setas nos dois eixos, Home e End) e "Um dia na/no ..." com três telas por segmento: Clínica Viva, Prisma Imóveis, Trama Moda e Norte Climatização, todas fictícias e marcadas como exemplo ilustrativo.
+  - A lista fica ao lado das telas só a partir de 1180 px (o rascunho usava 1024, mas a 1024 as telas ficavam com 125 px e cortavam o conteúdo). Abaixo disso, as abas ficam em fileira horizontal e a fileira rola até a aba escolhida.
+  - Abaixo de 820 px, as três telas viram carrossel com deslize.
+  - A troca de aba mantém o fade das telas que já existia (`animSeg`, agora nas telas visíveis).
+- Medido (7 larguras em paralelo, `design/rascunhos-r2/checks/f6.mjs`):
+  - Console e rede: sem erros.
+  - Operação: presa a 1440×900, 1180×700 e 1024×768; etapas 1→5 em ordem; quadro de altura constante (315 px; 336 px a 1024). A grade cabe na tela presa em todas as larguras.
+  - Segmentos: nenhuma tela corta conteúdo; o teclado das abas está correto em todas as larguras.
+- **CLS na rolagem rápida do `medir.mjs`:**
+  - Antes (commit da Fase 5, 6 execuções a 390): 0,07 a 0,137. Vinha todo dos botões da lista antiga de Operação (até 0,063 cada) e do `#mercado`.
+  - Depois: 390 de 0,013 a 0,021 em 4 de 6 execuções, 360 0,015–0,023, 1440 0,003, 1366 0,026, 1180 0,014, 1024 0,012, 820 0,033.
+  - Em 2 de 6 execuções a 390 aparece 0,13 de uma fonte só: o painel de respostas da CLARA (`[data-chat-panel]` em `#diagnostico`) cresce de 81 para 368 px 1,3 s depois de o chat entrar na tela (comportamento existente; a Fase 6 só mudou o momento em que a rolagem automática passa ali). Ver Pendências / Fase 8.
+- **Revisões (impeccable-finish-reviewer e impeccable-motion-reviewer, Opus), aplicadas:**
+  - **Quadro transbordava de 1024 a 1279 px**, com colunas de ~60 px e o texto saindo dos cartões. Correção: nessa faixa, a ficha fica em cima (linha do tempo em duas colunas) e o quadro embaixo. O check passou a medir o transbordo do quadro: zero em todas as larguras. A 360, "higienização" e "manutenção" vazavam e foram trocadas por "limpeza" e "revisão".
+  - **Painel de Segmentos mudava de altura a cada aba** (até 58 px a 360). Correção:
+    - os quatro "dias" ficam na mesma célula de grade e só o escolhido aparece (os outros com `visibility:hidden`);
+    - o CTA fica sempre embaixo do texto de abertura, com rótulo curto ("Diagnóstico para clínicas / imobiliárias / comércios / prestadores");
+    - no celular, duas linhas reservadas para o CTA; até 380 px, também para o rótulo "Um dia no ..." e quatro para o texto.
+    - Depois: altura constante nas quatro abas em todas as larguras (1440 593 px, 1180 583, 1024 556, 820 565, 390 625, 360 681).
+  - **Operação:**
+    - etapas futuras da ficha com opacidade 0,5, como a prancha (antes 0,32, ~1,6:1);
+    - etapa ativa em 600 quando o bloco está preso;
+    - a dica "Ao rolar..." some com altura < 760 px (ficava sobre o planeta);
+    - cor do título da coluna e da linha do tempo com transição de 0,3 s;
+    - margem de 8% de etapa nas fronteiras, para um vaivém de poucos px não trocar a etapa;
+    - voltando pela rolagem, a ficha da Marina só reaparece (0,2 s, sem subir).
+  - **Avisos de "ilustrativo" que se repetiam:** o quadro diz "Dados ilustrativos" (como a prancha) e a nota da ficha diz "Exemplo ilustrativo: Marina e a Norte Climatização são fictícias.".
+  - **Segmentos abaixo de 1180 px:**
+    - a fileira de abas sangra até a borda, com degradê nas pontas (antes era cortada seco);
+    - o convite "Seu segmento não está aqui?" vai para depois do painel, e as abas ficam coladas ao painel que controlam;
+    - a seta "→" não fica mais sozinha na linha;
+    - a fileira rola até a aba certa (a conta usava `offsetLeft` com a referência errada);
+    - clicar na aba já escolhida não repete a animação.
+- **Revisões não aplicadas:**
+  - **Pelo teclado, as etapas 2 e 4 não aparecem paradas:** o PageDown anda ~87vh e cada etapa tem 40vh. A lista e o texto para leitor de tela mostram as cinco etapas; alongar o trecho preso mudaria o ritmo aprovado.
+  - **Sugestões "de teto" do revisor de acabamento:** a Marina atravessando as colunas (FLIP), ícones nas miniaturas de Prisma e Trama, e o "17%" alinhado à esquerda (o alinhamento à direita é do contador da R1). Ficam como ideias.
+- Medição: `scripts/medir.mjs` aceita `DBG` (porta de depuração), `ONLY` (só as larguras pedidas) e `PRE` (script injetado antes da página). Ele também registra seção, classe e posição de cada deslocamento. `design/rascunhos-r2/par.mjs` roda um Chrome e um servidor (`srv.py`, fila de 256 conexões) por largura. Com o `http.server` padrão, a fila de 5 recusava pedidos com 7 Chromes ao mesmo tempo, e isso gerava falsos `ERR_CONNECTION_REFUSED`.
+
 ## DECISÕES TOMADAS SEM O USUÁRIO
 (Modo autônomo, 10/12/2026. Em cada uma, a opção conservadora, a descartada e o motivo.)
 - **Fase 5, zoom de Soluções em telas de 1280–1366 px com altura de 768–800 px:** a varredura mostra zoom 0,78 a 1366×768 e 0,83 a 1280×800 (o modo compacto só vale abaixo de 760 px). **Mantido como está.** Descartado: estender o modo compacto até 800 px de altura. Motivo: a decisão aprovada só fala da altura abaixo de 700 px, e mudar o modo compacto mexe no visual de Soluções. Fica como pendência.
+- **Fase 6, Operação no celular e em telas baixas:** tudo à mostra no estado final (cinco etapas acesas, a Marina em "Fechado"). Descartado: avançar etapas pela rolagem sem prender o bloco. Motivo: no celular a lista fica longe do quadro e a troca por rolagem era a causa do CLS da lista antiga.
+- **Fase 6, quadro de oportunidades:** casos genéricos de climatização para combinar com a Marina da Norte. Descartado: manter os casos de reforma da prancha (banheiro, sala, fachada). Motivo: o prompt pede casos genéricos e sem nicho de arquitetura/reforma.
+- **Fase 6, Segmentos entre 1024 e 1179 px:** uma coluna. Descartado: manter as duas colunas do rascunho a partir de 1024. Motivo: as telas ficavam com 125 px e cortavam o conteúdo.
+- **Fase 6, CTA de Segmentos embaixo do texto:** a prancha 07 põe o CTA à direita do texto de abertura. Descartado: CTA ao lado. Motivo: com rótulos de tamanhos diferentes, a quebra mudava de aba para aba e o painel pulava (medido: 26 px a 1440 e 93 px a 1180).
+- **Fase 6, revisão de movimento item 7 (teclado e etapas 2/4):** não aplicado (ver Fase 6).
+- **Fase 6, CLS do painel da CLARA:** não mexido nesta fase. Descartado: reservar a altura do painel desde o início. Motivo: muda o visual aprovado da conversa enquanto a CLARA "digita"; fica para a Fase 8, com a investigação do `verificacao.mjs`.
 - **Fase 5, CTA a 360 px:** quebra em duas linhas com `text-wrap: balance`. Descartado: diminuir a fonte, que já está em 14 px. Motivo: é a menor mudança que conserta o transbordo sem perder legibilidade.
 
 ## Decisões e suposições
@@ -154,5 +204,5 @@ Em seguida, Fases 7 e 8, como no prompt original.
 - FAQ em 4 linhas a 1440/1280 px com o teto de 44 px (ver Fechamento da R1). Decidir: aceitar, ou dar 360 px à coluna do título (ex.: bases 360/400/220), o que faz as três colunas quebrarem abaixo de ~1281 px em vez de ~1208 px.
 - Arquivos já sem uso antes da R2 (não mexidos): `assets/icons/box.svg`, `check.svg`, `compass.svg`, `social-tiktok.svg`, `assets/hero/hero-mobile.webp`, `hero-ribbons.webp` e os keyframes c3in, c3pop, c3bar, c3drift, c3sweep, c3tw. Rever na Fase 7 (hero) e apagar o que continuar sem uso.
 - A 820 px o cabeçalho do site quebra "CORE 3" e "Fale com a Clara" em duas linhas (já era assim). Ver na Fase 8.
-- CLS a 390 px (0,07–0,11 na rolagem rápida): vem da lista antiga de Operação no celular e do bloco `#mercado` (ver "Estado na parada"); a Fase 6 refaz os dois.
+- CLS a 390 px: resolvido na Fase 6 para Operação e `#mercado`. Sobra, de forma intermitente, o crescimento do painel da CLARA (0,04–0,13 quando acontece com o chat na tela). Investigar na Fase 8.
 - `scripts/checks/verificacao.mjs` falha no fluxo da CLARA depois do reload (caixa de consentimento não encontrada). Já falhava em `c5b2dc5`, antes da L1; o `clara.mjs` sozinho passa. Investigar na Fase 8.

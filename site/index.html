@@ -139,6 +139,110 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-pb-topo{align-items:flex-start !important}.c3-pb-barra{display:none}
   .c3-pb-cel{display:flex}
 }
+/* Operação B (prancha 06): um contato, cinco momentos. Com data-preso="sim" (desktop, tela alta) o bloco fica preso por CSS sticky e a ficha avança uma etapa a cada trecho de rolagem; sem isso, tudo à mostra */
+.c3-op-trilho{position:relative}
+.c3-op-fixo{padding:clamp(52px,6vw,84px) 0 0}
+.c3-op-trilho[data-preso="sim"]{height:calc(100vh - 64px + 200vh)}
+.c3-op-trilho[data-preso="sim"] .c3-op-fixo{position:sticky;top:64px;height:calc(100vh - 64px);padding:0;display:flex;flex-direction:column;justify-content:center}
+.c3-op-grade{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(32px,4.4vw,64px);align-items:start}
+.c3-op-esq{display:flex;flex-direction:column;gap:28px;min-width:0}
+.c3-op-passos{list-style:none;margin:0;padding:0;border-left:1px solid rgba(255,255,255,0.14)}
+.c3-op-passo{margin-left:-1px;padding:10px 0 10px 20px;border-left:2px solid transparent;font-size:16px;line-height:1.4;color:#7B828A;transition:color .3s ease,border-color .3s ease}
+.c3-op-trilho[data-preso="sim"] .c3-op-passo[data-on="true"]{font-weight:600}
+.c3-op-passo[data-on="true"]{color:#FFFFFF;border-left-color:#22D3EE}
+.c3-op-dica{margin:0;font-size:13px;color:#7B828A}
+.c3-op-trilho:not([data-preso="sim"]) .c3-op-dica{display:none}
+@media (max-height:759px){.c3-op-dica{display:none}}
+.c3-op-painel{min-width:0;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:clamp(20px,2vw,28px);border-radius:24px;background:#0B0F12;border:1px solid rgba(255,255,255,0.10)}
+.c3-op-ficha{display:flex;flex-direction:column;gap:14px;min-width:0}
+.c3-op-linha{list-style:none;margin:0 0 0 6px;padding:0 0 0 14px;border-left:1px solid rgba(34,211,238,0.5);display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.35}
+.c3-op-linha li{display:flex;flex-direction:column;gap:1px;transition:opacity .4s ease}
+.c3-op-linha li>span{transition:color .3s ease}
+.c3-op-linha li>span:first-child{font-size:11px;color:#8B929A}
+.c3-op-linha li[data-st="fut"]{opacity:0.5}
+.c3-op-linha li[data-st="cur"]>span:first-child{color:#22D3EE}
+.c3-op-linha li[data-st="cur"]>span:last-child{color:#FFFFFF;font-weight:600}
+.c3-op-quadro{display:flex;flex-direction:column;gap:12px;min-width:0}
+.c3-op-cols{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;line-height:1.35}
+.c3-op-col{min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#10161A}
+.c3-op-col>span{color:#A3AAB1;transition:color .3s ease}.c3-op-col>span[data-on="true"]{color:#22D3EE}
+.c3-op-card{padding:10px;border-radius:10px;background:#1A2126;border:1px solid transparent}
+.c3-op-card[data-m="vazio"]{visibility:hidden}
+.c3-op-card[data-m="true"]{background:#0E2A33;border-color:#22D3EE;color:#FFFFFF;animation:c3rise .45s cubic-bezier(.23,1,.32,1) both}
+.c3-op-mercado{display:grid;grid-template-columns:minmax(0,300px) repeat(3,minmax(0,1fr));gap:32px;align-items:start;margin-top:clamp(40px,5vw,56px);padding-top:32px;border-top:1px solid rgba(255,255,255,0.10)}
+/* voltando pela rolagem, a ficha só reaparece (sem subir) */
+.c3-op-trilho[data-dir="volta"] .c3-op-card[data-m="true"]{animation:c3opv .2s ease both}
+@keyframes c3opv{from{opacity:0}to{opacity:1}}
+/* 1024 a 1279 px: a ficha em cima e o quadro embaixo (lado a lado, as colunas do quadro ficavam com ~60 px e o texto vazava) */
+@media (min-width:1024px) and (max-width:1279px){.c3-op-painel{grid-template-columns:1fr;gap:18px}.c3-op-linha{flex-direction:row;flex-wrap:wrap;gap:10px 18px;border-left:0;padding-left:0;margin-left:0}.c3-op-linha li{flex:1 1 140px}}
+@media (max-width:1023px){
+  .c3-op-grade{grid-template-columns:1fr}
+  .c3-op-mercado{grid-template-columns:repeat(3,minmax(0,1fr))}.c3-op-mercado>p{grid-column:1/-1}
+}
+@media (max-width:819px){
+  .c3-op-painel{grid-template-columns:1fr;padding:20px}
+  .c3-op-cols{gap:6px;font-size:11.5px}.c3-op-col{padding:8px}.c3-op-card{padding:8px}
+  .c3-op-mercado{grid-template-columns:1fr;gap:22px}
+}
+/* Segmentos B (prancha 07): lista tipográfica (tablist) e "um dia na/no ..." com três telas */
+.c3-sg{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(32px,4.4vw,64px);align-items:start}
+.c3-sg-esq{display:flex;flex-direction:column;gap:36px;min-width:0}
+.c3-sg-lista{display:flex;flex-direction:column}
+.c3-sg-tab{width:100%;display:flex;gap:16px;align-items:baseline;padding:16px 0;background:transparent;border:0;border-top:1px solid #DDE1E4;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(20px,1.9vw,26px);line-height:1.15;color:#6B7178;text-align:left;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.c3-sg-tab:last-child{border-bottom:1px solid #DDE1E4}
+.c3-sg-tab>span{flex:none;font-size:14px}
+.c3-sg-tab[aria-selected="true"]{color:#0A0A0A;border-top-color:#0A0A0A}
+.c3-sg-tab[aria-selected="true"]>span{color:#0E7490}
+@media (hover:hover) and (pointer:fine){.c3-sg-tab:hover{color:#0A0A0A}}
+.c3-sg-outro{align-self:flex-start;padding:10px 0;background:none;border:0;font-size:15px;font-weight:600;color:#0E7490;text-align:left;cursor:pointer}
+.c3-sg-painel{min-width:0;display:flex;flex-direction:column;gap:22px;padding:clamp(22px,2.6vw,36px);border-radius:28px;background:#06090B;color:#FFFFFF}
+.c3-sg-topo{display:flex;flex-direction:column;align-items:flex-start;gap:16px} /* CTA sempre embaixo do texto: ao lado, a quebra dependia do rótulo e o painel mudava de altura a cada aba */
+.c3-sg-cta{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+/* os quatro "dias" ficam na mesma célula e só o escolhido aparece: o painel tem a altura do maior e não pula ao trocar de aba */
+.c3-sg-dias{display:grid;min-width:0}
+.c3-sg-dia{grid-area:1/1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.c3-sg-dia[data-on="nao"]{visibility:hidden}
+@media (max-width:380px){.c3-sg-topo p{min-height:4lh}.c3-sg-topo h3{min-height:2lh}}
+.c3-sg-telas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.c3-sg-tela{margin:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.c3-sg-tela figcaption{font-size:14px;font-weight:700;line-height:1.3}
+.c3-sg-mock{height:290px;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;font-size:12px;line-height:1.35;overflow:hidden}
+.c3-sg-claro{background:#F4F5F6;color:#111111}
+.c3-sg-chat{background:#0F1A16}
+.c3-sg-escuro{background:#11171B}
+.c3-sg-marca{font-size:9px;letter-spacing:0.12em;text-transform:uppercase}
+.c3-sg-h{font-size:16px;line-height:1.15}
+.c3-sg-g3,.c3-sg-g2{display:grid;gap:6px;font-size:11px}.c3-sg-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.c3-sg-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3-sg-g3>span,.c3-sg-g2>span{padding:6px;border:1px solid #CCD2D7;border-radius:8px;text-align:center}
+.c3-sg-g3>[data-on]{background:#111111;border-color:#111111;color:#FFFFFF}.c3-sg-g2>[data-on]{background:#22D3EE;border-color:#22D3EE;color:#02131A}
+.c3-sg-btn{margin-top:auto;padding:8px;border-radius:999px;background:#111111;color:#FFFFFF;text-align:center}
+.c3-sg-bl,.c3-sg-br{max-width:88%;padding:8px;border-radius:10px}.c3-sg-bl{align-self:flex-start;background:#1F2C27}.c3-sg-br{align-self:flex-end;background:#0E7490}
+.c3-sg-selo{margin-top:auto;padding:7px;border:1px solid rgba(34,211,238,0.5);border-radius:8px;color:#22D3EE;text-align:center}
+.c3-sg-av{width:34px;height:34px;flex:none;border-radius:50%;background:#1A2126;display:flex;align-items:center;justify-content:center;font-weight:700}
+.c3-sg-row{padding:8px;border-radius:8px;background:#1A2126}
+.c3-sg-st{display:flex;justify-content:space-between;align-items:center;gap:8px}.c3-sg-st i{font-style:normal;font-size:11px;color:#A3AAB1;white-space:nowrap}.c3-sg-st i[data-on]{color:#22D3EE}
+.c3-sg-ok::before{content:"\2713\00a0";color:#22D3EE}
+.c3-sg-im{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.3}.c3-sg-im i{flex:none;width:48px;height:36px;border-radius:6px;background:#C9D4DC}
+.c3-sg-prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:11px}.c3-sg-prod>span{display:flex;flex-direction:column;gap:4px}.c3-sg-prod i{height:42px;border-radius:6px;background:#E2D9CC}
+.c3-sg-campo{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1px solid #CCD2D7;border-radius:8px;background:#FFFFFF}.c3-sg-campo i{font-style:normal;font-size:10px;color:#5B636B}
+.c3-sg-nota{margin:0;font-size:12px;color:#8B929A}
+/* lista ao lado das telas só a partir de 1180 px: abaixo disso as três telas ficariam com ~125 px */
+@media (max-width:1179px){
+  .c3-sg{grid-template-columns:1fr}
+  .c3-sg-esq{gap:22px}
+  .c3-sg-lista{flex-direction:row;gap:22px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(-1 * clamp(20px,4vw,48px));padding:0 clamp(20px,4vw,48px);scroll-padding-inline:clamp(20px,4vw,48px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 32px),transparent)}
+  /* abas logo acima do painel que controlam; o convite para falar com a CLARA vai para depois do painel */
+  .c3-sg{row-gap:22px}.c3-sg-esq{display:contents}#seg-painel{order:2}.c3-sg-outro{order:3;justify-self:start}
+  .c3-sg-tab{width:auto;flex:none;white-space:nowrap;padding:10px 0;border-top:0;border-bottom:2px solid transparent;font-size:18px}
+  .c3-sg-tab:last-child{border-bottom:2px solid transparent}
+  .c3-sg-tab[aria-selected="true"]{border-bottom-color:#0A0A0A}
+}
+@media (max-width:819px){
+  .c3-sg-telas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -22px;padding:0 22px;scroll-padding:0 22px}
+  .c3-sg-tela{flex:0 0 78%;scroll-snap-align:start}
+  .c3-sg-mock{height:270px}
+  .c3-sg-cta{width:100%;justify-content:center;text-align:center;min-height:calc(2lh + 24px)} /* duas linhas reservadas: o rótulo mais longo quebra e o painel não muda de altura entre as abas */
+}
 /* antes: :is(button,a[style*="border-radius:999px"]):not([style*="translate("]):active; a classe deve andar junto com o estilo inline */ :is(button,a.c3-pilula):not(.c3-no-fluxo):active{transform:scale(0.97)}
 /* Fase 3, estados de clique: área de toque ≥44 px sem mexer no layout (::after invisível centrado no próprio controle; dentro do zoom de Soluções compensa o zoom) */
 /* antes: ...,button[style*="padding:8px 14px"]; a classe deve andar junto com o estilo inline */ :is(header a,header button,#problemas button,#solucoes button,#operacao button,#diagnostico-form button,footer a:not(ul a),button[aria-label="Fechar aviso"],button.c3-toque){position:relative}
@@ -753,177 +857,227 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
   </div>
 </section>
 
-<!-- 06 OPERAÇÃO CONECTADA -->
-<section id="operacao" data-screen-label="06 Operação conectada" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 36% 40% at 64% 34%,rgba(34,211,238,0.09) 0%,rgba(34,211,238,0) 70%),radial-gradient(ellipse 30% 50% at -4% 78%,rgba(37,99,235,0.09) 0%,rgba(37,99,235,0) 70%),linear-gradient(180deg,#05080D 0%,#03070C 100%);color:#FFFFFF;padding:clamp(52px,6vw,84px) 0;scroll-margin-top:64px;">
+<!-- 06 OPERAÇÃO CONECTADA (R2 · B, prancha 06: um contato, cinco momentos; a ficha avança uma etapa por rolagem) -->
+<section id="operacao" data-screen-label="06 Operação conectada" style="position:relative;background:#05080A;color:#FFFFFF;scroll-margin-top:64px;">
+  <div ref="{{ opRef }}" class="c3-op-trilho" data-preso="{{ opPreso }}" data-dir="{{ opDir }}">
+  <div class="c3-op-fixo">
   <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
-    <div data-rv style="max-width:800px;margin:0 0 clamp(32px,4vw,52px);">
-      <p class="c3-rotulo-secao" style="margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Operação conectada</p>
-      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Do primeiro contato ao resultado, tudo no mesmo lugar.</h2>
-      <p style="margin:18px 0 0;max-width:720px;font-size:16px;line-height:1.6;color:#D1D1D1;text-wrap:pretty;">Hoje a jornada do seu cliente passa por ferramentas separadas. Aqui, cada etapa alimenta a próxima — e você acompanha tudo em um só painel.</p>
-    </div>
-    <div style="position:relative;border-radius:28px;border:1px solid rgba(255,255,255,0.10);background:linear-gradient(180deg,rgba(255,255,255,0.035) 0%,rgba(255,255,255,0.015) 100%);padding:clamp(24px,3.4vw,44px);overflow:hidden;">
-      <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 88% 6%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 70%);pointer-events:none;"></div>
-    <div style="position:relative;display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:center;">
-      <div data-rv style="flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;">
-        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;">
-        <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
-          <li style="display:flex;gap:14px;align-items:flex-start;">
-            <span style="width:30px;height:30px;flex:none;border-radius:50%;border:1px solid #22D3EE;display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:16px;"></span>
-            <span style="font-size:16px;font-weight:600;line-height:1.35;padding-top:3px;">{{ b.t }}</span>
-          </li>
-        </sc-for>
-        </ul>
-        <a class="c3-fundo-branco c3-pilula" href="#diagnostico" style="margin-top:24px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;">Converse com a CLARA <span aria-hidden="true">→</span></a>
-      </div>
-      <div data-rv style="flex:1.8 1 560px;min-width:0;">
-        <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
-        <div ref="{{ opRef }}" style="position:relative;width:100%;max-width:820px;margin:0 auto;aspect-ratio:1.45;">
-          <div aria-hidden="true" style="position:absolute;left:50%;top:48%;width:78%;height:100%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,{{ flowHalo }}),rgba(34,211,238,0));transition:background .8s ease;pointer-events:none;"></div>
-          <svg viewBox="0 0 145 100" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;">
-            <ellipse cx="72.5" cy="48" rx="60" ry="41" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.18"></ellipse>
-            <ellipse cx="72.5" cy="48" rx="38" ry="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.18" stroke-dasharray="0.4 1.4"></ellipse>
-            <sc-for list="{{ flowLinks }}" as="ln" hint-placeholder-count="0">
-              <path d="{{ ln.d }}" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="0.2" stroke-dasharray="0.6 1.1"></path>
-              <path d="{{ ln.d }}" pathLength="1" fill="none" stroke="#FFFFFF" stroke-width="{{ ln.w }}" stroke-linecap="round" stroke-dasharray="1 1" style="stroke-dashoffset:{{ ln.off }};stroke-opacity:{{ ln.op }};transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1), stroke-opacity .6s ease;"></path>
-              <path d="{{ ln.d }}" pathLength="1" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="0.02 2" style="stroke-dashoffset:{{ ln.sOff }};opacity:{{ ln.sOp }};transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1), opacity .4s ease;"></path>
-              <circle cx="{{ ln.sx }}" cy="{{ ln.sy }}" r="0.7" fill="#FFFFFF" style="opacity:{{ ln.pOp }};transition:opacity .6s ease;"></circle>
-              <circle cx="{{ ln.sx }}" cy="{{ ln.sy }}" r="2" fill="none" stroke="#FFFFFF" stroke-width="0.14" style="opacity:{{ ln.rOp }};transition:opacity .6s ease;"></circle>
-            </sc-for>
-          </svg>
-          <div aria-hidden="true" style="position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;">
-            <div style="width:{{ cubeSize }}px;height:{{ cubeSize }}px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 32%,rgba(34,211,238,0.20) 0%,rgba(10,18,28,0.96) 62%);border:1px solid rgba(34,211,238,0.45);box-shadow:0 0 0 10px rgba(34,211,238,0.04),0 0 0 22px rgba(34,211,238,0.025),0 0 70px rgba(34,211,238,{{ flowHalo }}),inset 0 1px 0 rgba(255,255,255,0.14);transition:box-shadow .8s ease;">
-              <img width="344" height="176" loading="lazy" decoding="async" src="assets/c3-symbol.png" alt="" style="width:40%;height:auto;">
-            </div>
-          </div>
-          <sc-for list="{{ flowNodes }}" as="f" hint-placeholder-count="0">
-            <button class="{{ f.cls }} c3-no-fluxo" onClick="{{ f.onClick }}" aria-pressed="{{ f.active }}" style="position:absolute;left:{{ f.x }}%;top:{{ f.y }}%;transform:translate(-50%,-50%) scale({{ f.sc }});z-index:4;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:14px;background:{{ f.bg }};border:1px solid {{ f.bd }};box-shadow:{{ f.glow }};-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-family:inherit;text-align:left;white-space:nowrap;cursor:pointer;transition:background .5s ease, border-color .5s ease, box-shadow .5s ease, transform .5s ease;">
-              <span style="width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:{{ f.tile }};border:1px solid {{ f.tileBd }};transition:background .5s ease, border-color .5s ease;"><img width="24" height="24" src="{{ f.icon }}" alt="" style="height:auto;width:17px;filter:{{ f.iconF }};"></span>
-              <span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:600;line-height:1.2;">{{ f.label }}</span><sc-if value="{{ f.showSub }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;line-height:1.2;color:#BDBDBD;">{{ f.sub }}</span></sc-if></span>
-            </button>
+    <div class="c3-op-grade">
+      <div class="c3-op-esq">
+        <div data-rv>
+          <p class="c3-rotulo-secao" style="margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Operação conectada</p>
+          <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-0.01em;text-wrap:balance;">Do primeiro contato ao resultado, tudo no mesmo lugar.</h2>
+        </div>
+        <ol class="c3-op-passos" data-rv>
+          <sc-for list="{{ opSteps }}" as="s" hint-placeholder-count="5">
+            <li class="c3-op-passo" data-on="{{ s.on }}" aria-current="{{ s.cur }}">{{ s.n }}. {{ s.t }}</li>
           </sc-for>
-        </div>
-        <div aria-live="polite" style="max-width:820px;margin:4px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:66px;">
-          <span aria-hidden="true" style="flex:none;display:flex;gap:5px;">
-            <sc-for list="{{ flowTicks }}" as="t" hint-placeholder-count="5"><span style="width:18px;height:2px;border-radius:2px;background:{{ t.bg }};transition:background .5s ease;"></span></sc-for>
-          </span>
-          <span style="flex:none;font-family:Orbitron,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">{{ flowTitle }}</span>
-          <span style="flex:1 1 260px;font-size:14px;line-height:1.5;color:#D1D1D1;text-wrap:pretty;">{{ flowCaption }}</span>
-          <sc-if value="{{ flowAds }}" hint-placeholder-val="{{ false }}">
-            <span style="display:flex;flex-wrap:wrap;gap:6px;">
-              <sc-for list="{{ adsChips }}" as="c" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);font-size:12px;font-weight:600;"><img width="24" height="24" src="{{ c.icon }}" alt="" style="height:auto;width:13px;filter:invert(1);">{{ c.l }}</span></sc-for>
-            </span>
-          </sc-if>
-          <sc-if value="{{ flowPaused }}" hint-placeholder-val="{{ false }}">
-            <button class="c3-toque c3-contorno-sutil" onClick="{{ flowResume }}" style="flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;"><img width="24" height="24" src="assets/icons/play.svg" alt="" style="height:auto;width:12px;filter:invert(1);">Retomar fluxo</button>
-          </sc-if>
-        </div>
-        </sc-if>
-        <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-        <div ref="{{ opRef }}" style="position:relative;">
-          <div style="position:relative;height:236px;">
-            <div aria-hidden="true" style="position:absolute;left:50%;top:44%;width:300px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,{{ flowHalo }}),rgba(34,211,238,0));transition:background .8s ease;pointer-events:none;"></div>
-            <div aria-hidden="true" style="position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;">
-            <div style="width:{{ cubeSize }}px;height:{{ cubeSize }}px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 32%,rgba(34,211,238,0.20) 0%,rgba(10,18,28,0.96) 62%);border:1px solid rgba(34,211,238,0.45);box-shadow:0 0 0 10px rgba(34,211,238,0.04),0 0 0 22px rgba(34,211,238,0.025),0 0 70px rgba(34,211,238,{{ flowHalo }}),inset 0 1px 0 rgba(255,255,255,0.14);transition:box-shadow .8s ease;">
-              <img width="344" height="176" loading="lazy" decoding="async" src="assets/c3-symbol.png" alt="" style="width:40%;height:auto;">
-            </div>
+        </ol>
+        <p class="c3-op-dica" aria-hidden="true">Ao rolar, a ficha ao lado avança uma etapa por vez.</p>
+      </div>
+      <div class="c3-op-painel" data-rv>
+        <p class="c3-sr">Exemplo ilustrativo: Marina, cliente fictícia da Norte Climatização, empresa fictícia. Clicou no anúncio do Google, viu a página de instalação no site, pediu orçamento pelo WhatsApp, recebeu a proposta e o serviço entrou no resultado do mês. No quadro de oportunidades, a ficha dela passa de Novo contato para Proposta e depois para Fechado.</p>
+        <div class="c3-op-ficha" aria-hidden="true">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:44px;height:44px;flex:none;border-radius:50%;background:#1A2126;display:flex;align-items:center;justify-content:center;font-weight:700;">M</span>
+            <span style="display:flex;flex-direction:column;min-width:0;"><b style="font-size:15px;">Marina</b><span style="font-size:13px;color:#A3AAB1;">Instalação de ar-condicionado</span></span>
           </div>
-          </div>
-          <div aria-hidden="true" style="position:relative;height:26px;">
-            <span style="position:absolute;left:50%;top:-{{ mBusUp }}px;width:1px;height:calc(13px + {{ mBusUp }}px);background:#FFFFFF;opacity:{{ mBusOp }};transition:opacity .5s ease;"></span>
-            <span style="position:absolute;left:22px;right:50%;top:13px;height:1px;background:#FFFFFF;opacity:{{ mBusOp }};transition:opacity .5s ease;"></span>
-            <span style="position:absolute;left:22px;top:13px;width:1px;height:13px;background:#FFFFFF;opacity:{{ mBusOp }};transition:opacity .5s ease;"></span>
-            <span style="position:absolute;left:calc(50% - 3px);top:calc(-3px - {{ mBusUp }}px);width:7px;height:7px;border-radius:50%;background:#FFFFFF;opacity:{{ mBusOp }};"></span>
-          </div>
-          <ol style="list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:6px;">
-            <span aria-hidden="true" style="position:absolute;left:22px;top:0;bottom:24px;width:1px;background:rgba(255,255,255,0.16);"></span>
-            <span aria-hidden="true" style="position:absolute;left:22px;top:0;width:1px;height:{{ mSpine }}%;background:#FFFFFF;transition:height .6s ease;"></span>
-            <sc-for list="{{ flowNodes }}" as="f" hint-placeholder-count="0">
-              <li style="position:relative;">
-                <button onClick="{{ f.onClick }}" aria-pressed="{{ f.active }}" style="width:100%;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;padding:6px 12px 6px 0;border-radius:14px;background:{{ f.mBg }};border:0;color:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;transition:background .5s ease;">
-                  <span style="position:relative;z-index:1;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:{{ f.mTile }};border:1px solid {{ f.bd }};box-shadow:{{ f.glow }};transition:background .5s ease, border-color .5s ease, box-shadow .5s ease;"><img width="24" height="24" src="{{ f.icon }}" alt="" style="height:auto;width:20px;filter:{{ f.iconF }};"></span>
-                  <span style="display:flex;flex-direction:column;gap:3px;padding-top:4px;min-width:0;">
-                    <span style="font-size:15px;font-weight:600;line-height:1.25;">{{ f.label }}</span>
-                    <span style="font-size:13px;line-height:1.35;color:#BDBDBD;">{{ f.sub }}</span>
-                    <sc-if value="{{ f.active }}" hint-placeholder-val="{{ false }}">
-                      <span style="margin-top:6px;font-size:14px;line-height:1.5;color:#D1D1D1;text-wrap:pretty;">{{ f.cap }}</span>
-                      <sc-if value="{{ f.isAds }}" hint-placeholder-val="{{ false }}">
-                        <span style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
-                          <sc-for list="{{ adsChips }}" as="c" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);font-size:12px;font-weight:600;"><img width="24" height="24" src="{{ c.icon }}" alt="" style="height:auto;width:13px;filter:invert(1);">{{ c.l }}</span></sc-for>
-                        </span>
-                      </sc-if>
-                    </sc-if>
-                  </span>
-                </button>
-              </li>
+          <ol class="c3-op-linha">
+            <sc-for list="{{ opRec }}" as="r" hint-placeholder-count="5">
+              <li data-st="{{ r.st }}"><span>{{ r.k }}</span><span>{{ r.v }}</span></li>
             </sc-for>
           </ol>
-          <div aria-live="polite" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);display:{{ mFootD }};flex-wrap:wrap;align-items:center;gap:10px 14px;">
-            <span style="flex:none;font-family:Orbitron,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">{{ flowTitle }}</span>
-            <span style="flex:1 1 220px;font-size:14px;line-height:1.5;color:#D1D1D1;text-wrap:pretty;">{{ mFoot }}</span>
-            <sc-if value="{{ flowPaused }}" hint-placeholder-val="{{ false }}">
-              <button class="c3-contorno-sutil" onClick="{{ flowResume }}" style="flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;"><img width="24" height="24" src="assets/icons/play.svg" alt="" style="height:auto;width:12px;filter:invert(1);">Retomar fluxo</button>
-            </sc-if>
+          <span style="margin-top:auto;font-size:11.5px;color:#7F8B97;">Exemplo ilustrativo: Marina e a Norte Climatização são fictícias.</span>
+        </div>
+        <div class="c3-op-quadro" aria-hidden="true">
+          <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;"><b>Oportunidades</b><span style="color:#8B929A;">Dados ilustrativos</span></div>
+          <div class="c3-op-cols">
+            <sc-for list="{{ opCols }}" as="c" hint-placeholder-count="3">
+              <div class="c3-op-col"><span data-on="{{ c.on }}">{{ c.t }}</span>
+                <sc-for list="{{ c.cards }}" as="k" hint-placeholder-count="2"><span class="c3-op-card" data-m="{{ k.m }}">{{ k.t }}</span></sc-for>
+              </div>
+            </sc-for>
           </div>
         </div>
-        </sc-if>
       </div>
     </div>
-
+  </div>
+  </div>
+  </div>
+  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px) clamp(52px,6vw,84px);">
     <!-- 07 MERCADO -->
-    <div id="mercado" ref="{{ statsRef }}" data-screen-label="07 Dados do mercado" style="position:relative;margin-top:clamp(32px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(255,255,255,0.10);display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,32px);align-items:center;">
-      <div data-rv style="flex:1 1 240px;max-width:320px;">
-        <p class="c3-rotulo-secao" style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Por que conectar importa</p>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:#D1D1D1;text-wrap:pretty;">As ferramentas já chegaram às empresas brasileiras. Conectá-las é o que ainda falta.</p>
-      </div>
-      <div data-rv style="flex:3 1 420px;min-width:0;display:flex;flex-wrap:wrap;gap:12px;">
-        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="0">
-          <div style="flex:1 1 160px;min-width:150px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-            <div style="flex:none;display:flex;align-items:baseline;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,2.4vw,32px);line-height:1;color:#67E8F9;"><span ref="{{ st.ref }}" style="display:inline-block;min-width:1.4em;text-align:right;font-variant-numeric:tabular-nums;">{{ st.init }}</span><span>%</span></div>
-            <span style="font-size:13.5px;font-weight:600;line-height:1.3;color:#FFFFFF;text-wrap:pretty;">{{ st.t }}</span>
-          </div>
-        </sc-for>
-        <p style="width:100%;margin:6px 0 0;font-size:11.5px;line-height:1.5;color:#8A8A8A;">Fonte: TIC Empresas 2025, Cetic.br/NIC.br. Empresas brasileiras com 10 ou mais pessoas ocupadas.</p>
-      </div>
+    <div id="mercado" ref="{{ statsRef }}" data-screen-label="07 Dados do mercado" class="c3-op-mercado">
+      <p data-rv style="margin:0;font-size:15px;line-height:1.5;color:#B4BAC1;text-wrap:pretty;">As ferramentas já chegaram às empresas brasileiras. Conectá-las é o que ainda falta.</p>
+      <sc-for list="{{ stats }}" as="st" hint-placeholder-count="0">
+        <div data-rv style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+          <span style="font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(34px,3.2vw,44px);line-height:1;color:#22D3EE;"><span ref="{{ st.ref }}" style="display:inline-block;min-width:1.3em;text-align:right;font-variant-numeric:tabular-nums;">{{ st.init }}</span>%</span>
+          <span style="font-size:14px;line-height:1.4;color:#C8CDD2;text-wrap:pretty;">{{ st.t }}</span>
+        </div>
+      </sc-for>
     </div>
-    </div>
+    <p style="margin:16px 0 0;font-size:12px;line-height:1.5;color:#7F8B97;">Fonte: TIC Empresas 2025, Cetic.br/NIC.br. Empresas brasileiras com 10 ou mais pessoas ocupadas. Fluxo ilustrativo: as integrações são definidas em cada projeto.</p>
   </div>
 </section>
 
-<!-- 08 SEGMENTOS -->
-<section id="segmentos" data-screen-label="08 Segmentos" style="background:radial-gradient(ellipse 40% 40% at 0% 0%,rgba(14,116,144,0.06) 0%,rgba(14,116,144,0) 70%),#FFFFFF;color:#000000;padding:clamp(52px,6vw,88px) 0;scroll-margin-top:64px;">
-  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
-    <div style="max-width:640px;">
-      <p class="c3-rotulo-secao" style="margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#0E7490;">Segmentos</p>
-      <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Soluções sob medida para o seu negócio.</h2>
-    </div>
-    <div data-rv style="margin-top:clamp(20px,2.4vw,30px);border-radius:28px;background:radial-gradient(ellipse 50% 70% at 100% 0%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 62%),#05090E;color:#FFFFFF;border:1px solid #12202C;box-shadow:0 30px 60px rgba(3,7,12,0.20);display:flex;flex-wrap:wrap;overflow:hidden;">
-      <div role="group" aria-label="Escolher segmento" style="flex:{{ segListFlex }};min-width:0;padding:clamp(12px,1.5vw,18px);display:flex;flex-direction:{{ segListDir }};gap:8px;overflow-x:auto;scrollbar-width:none;border-right:{{ segListBr }};border-bottom:{{ segListBb }};">
+<!-- 08 SEGMENTOS (R2 · B, prancha 07: lista tipográfica em abas e "um dia na/no ..." com três telas por segmento) -->
+<section id="segmentos" data-screen-label="08 Segmentos" style="background:#FFFFFF;color:#0A0A0A;padding:clamp(52px,6vw,96px) 0;scroll-margin-top:64px;">
+  <div class="c3-sg" style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
+    <div class="c3-sg-esq">
+      <div>
+        <p class="c3-rotulo-secao" style="margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#0E7490;">Segmentos</p>
+        <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-0.01em;text-wrap:balance;">Soluções sob medida para o seu negócio.</h2>
+      </div>
+      <div class="c3-sg-lista" role="tablist" aria-label="Segmentos" aria-orientation="{{ segOri }}" onKeyDown="{{ segKey }}">
         <sc-for list="{{ segments }}" as="sg" hint-placeholder-count="4">
-          <button class="c3-controle" onClick="{{ sg.onClick }}" aria-pressed="{{ sg.pressed }}" style="flex:none;display:flex;align-items:{{ sg.align }};gap:12px;padding:{{ sg.pad }};border-radius:14px;border:1px solid {{ sg.bd }};background:{{ sg.bg }};color:{{ sg.fg }};font-size:15px;font-weight:600;text-align:left;cursor:pointer;white-space:{{ sg.ws }};">
-          <span style="width:36px;height:36px;flex:none;border-radius:10px;border:1px solid {{ sg.ibd }};display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="{{ sg.icon }}" alt="" style="height:auto;width:18px;filter:{{ sg.filter }};"></span>
-          <span style="display:flex;flex-direction:column;gap:3px;min-width:0;">
-            <span style="display:block;line-height:1.25;">{{ sg.title }}</span>
-            <sc-if value="{{ sg.hasDesc }}" hint-placeholder-val="{{ false }}"><span style="display:block;font-size:12.5px;font-weight:400;line-height:1.35;color:{{ sg.descFg }};">{{ sg.desc }}</span></sc-if>
-          </span>
-        </button>
+          <button role="tab" id="{{ sg.id }}" aria-controls="seg-painel" aria-selected="{{ sg.sel }}" tabindex="{{ sg.ti }}" onClick="{{ sg.onClick }}" class="c3-sg-tab"><span>{{ sg.n }}</span>{{ sg.title }}</button>
         </sc-for>
-        <button class="c3-controle" onClick="{{ segOther }}" style="flex:none;margin-top:{{ segOtherMt }};display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(34,211,238,0.45);background:transparent;color:#A5F3FC;font-size:14px;font-weight:600;text-align:left;cursor:pointer;white-space:nowrap;">Outro segmento <span aria-hidden="true">→</span></button>
       </div>
-      <div aria-live="polite" style="flex:2.4 1 420px;min-width:0;padding:clamp(20px,2.6vw,36px);display:flex;flex-direction:column;gap:18px;">
-        <div data-sa style="display:flex;align-items:center;gap:14px;">
-          <span style="width:52px;height:52px;flex:none;border-radius:14px;background:rgba(34,211,238,0.10);border:1px solid rgba(34,211,238,0.45);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="{{ seg.iconCy }}" alt="" style="height:auto;width:26px;"></span>
-          <h3 style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-0.01em;">{{ seg.title }}</h3>
+      <button class="c3-sg-outro c3-controle" onClick="{{ segOther }}">Seu segmento não está aqui? Fale com a <span style="white-space:nowrap;">CLARA&nbsp;<span aria-hidden="true">→</span></span></button>
+    </div>
+    <div id="seg-painel" role="tabpanel" aria-labelledby="{{ segTabId }}" class="c3-sg-painel">
+      <div class="c3-sg-topo">
+        <div style="display:flex;flex-direction:column;gap:8px;max-width:460px;min-width:0;">
+          <h3 style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#22D3EE;">{{ segDia }}</h3>
+          <p style="margin:0;font-size:17px;line-height:1.5;color:#D6DADE;text-wrap:pretty;">{{ seg.intro }}</p>
         </div>
-        <p data-sa style="margin:0;font-size:16px;line-height:1.55;color:#B4BCC6;max-width:600px;text-wrap:pretty;">{{ seg.intro }}</p>
-        <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;">
-          <sc-for list="{{ seg.apps }}" as="a" hint-placeholder-count="4">
-            <li data-sa style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08);font-size:14.5px;line-height:1.35;color:#E6EBF0;"><span style="width:20px;height:20px;flex:none;border-radius:50%;border:1px solid rgba(34,211,238,0.6);display:flex;align-items:center;justify-content:center;"><img width="24" height="24" src="assets/icons/cy/check.svg" alt="" style="height:auto;width:11px;"></span>{{ a }}</li>
-          </sc-for>
-        </ul>
-        <div data-sa style="margin-top:auto;padding-top:6px;">
-          <button class="c3-fundo-branco c3-controle" onClick="{{ seg.onCta }}" style="display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 22px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;" style-hover="background:#22D3EE;color:#02131A;">{{ seg.cta }} <span aria-hidden="true">→</span></button>
-        </div>
+        <button class="c3-fundo-branco c3-controle c3-sg-cta" onClick="{{ seg.onCta }}" style-hover="background:#22D3EE;color:#02131A;">{{ seg.cta }} <span aria-hidden="true">→</span></button>
       </div>
+        <div class="c3-sg-dias">
+        <div class="c3-sg-dia" data-on="{{ segD0 }}">
+          <div class="c3-sg-telas">
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
+              <b class="c3-sg-marca">Clínica Viva</b>
+              <b class="c3-sg-h">Agende sua consulta online.</b>
+              <span class="c3-sg-g3"><span>Qua</span><span data-on>Qui</span><span>Sex</span></span>
+              <span class="c3-sg-g2"><span>10h</span><span data-on>14h</span></span>
+              <span class="c3-sg-btn">Confirmar horário</span>
+            </div>
+            <figcaption>Agendamento online com lembretes</figcaption>
+          </figure>
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-chat" aria-hidden="true">
+              <b>WhatsApp</b>
+              <span class="c3-sg-br">Lembrete: sua consulta é amanhã às 14h. Confirma?</span>
+              <span class="c3-sg-bl">Confirmo!</span>
+              <span class="c3-sg-selo">Consulta confirmada</span>
+            </div>
+            <figcaption>Confirmação por mensagem</figcaption>
+          </figure>
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-escuro" aria-hidden="true">
+              <span style="display:flex;align-items:center;gap:10px;"><span class="c3-sg-av">J</span><span style="display:flex;flex-direction:column;"><b>João</b><span style="color:#8B929A;font-size:11px;">Paciente fictício</span></span></span>
+              <span class="c3-sg-row">Última consulta · avaliação</span>
+              <span class="c3-sg-row">Próxima · quinta, 14h</span>
+              <span class="c3-sg-row">Observações registradas</span>
+            </div>
+            <figcaption>Cadastro e histórico de pacientes</figcaption>
+          </figure>
+          </div>
+          <p class="c3-sg-nota">Exemplo ilustrativo com clínica fictícia (Clínica Viva).</p>
+        </div>
+                <div class="c3-sg-dia" data-on="{{ segD1 }}">
+          <div class="c3-sg-telas">
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
+              <b class="c3-sg-marca">Prisma Imóveis</b>
+              <b class="c3-sg-h">Encontre seu imóvel.</b>
+              <span class="c3-sg-g3"><span data-on>Apto</span><span>Casa</span><span>2 quartos</span></span>
+              <span class="c3-sg-im"><i></i><span><b>Apartamento no centro</b><br>2 quartos · varanda</span></span>
+              <span class="c3-sg-im"><i></i><span><b>Casa com quintal</b><br>3 quartos · garagem</span></span>
+            </div>
+            <figcaption>Vitrine de imóveis com filtros</figcaption>
+          </figure>
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-chat" aria-hidden="true">
+              <b>WhatsApp</b>
+              <span class="c3-sg-bl">Quero visitar o apartamento do centro.</span>
+              <span class="c3-sg-br">Sábado às 10h está livre. Posso confirmar?</span>
+              <span class="c3-sg-bl">Pode sim!</span>
+              <span class="c3-sg-selo">Visita agendada</span>
+            </div>
+            <figcaption>Agendamento de visita</figcaption>
+          </figure>
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-escuro" aria-hidden="true">
+              <span style="display:flex;align-items:center;gap:10px;"><span class="c3-sg-av">R</span><span style="display:flex;flex-direction:column;"><b>Rafael</b><span style="color:#8B929A;font-size:11px;">Interessado fictício</span></span></span>
+              <span class="c3-sg-row">Procura · apartamento, 2 quartos</span>
+              <span class="c3-sg-row">Origem · site</span>
+              <span class="c3-sg-row">Visita · sábado, 10h</span>
+            </div>
+            <figcaption>Ficha do interessado</figcaption>
+          </figure>
+          </div>
+          <p class="c3-sg-nota">Exemplo ilustrativo com imobiliária fictícia (Prisma Imóveis).</p>
+        </div>
+                <div class="c3-sg-dia" data-on="{{ segD2 }}">
+          <div class="c3-sg-telas">
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
+              <b class="c3-sg-marca">Trama Moda</b>
+              <b class="c3-sg-h">Escolha e peça pelo WhatsApp.</b>
+              <span class="c3-sg-prod"><span><i></i>Camisa de linho</span><span><i></i>Vestido midi</span><span><i></i>Calça reta</span><span><i></i>Bolsa de palha</span></span>
+              <span class="c3-sg-btn">Fazer pedido</span>
+            </div>
+            <figcaption>Catálogo com pedido</figcaption>
+          </figure>
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-chat" aria-hidden="true">
+              <b>WhatsApp</b>
+              <span class="c3-sg-bl">Pedido: 1 camisa de linho (M) e 1 bolsa de palha.</span>
+              <span class="c3-sg-br">Recebido! Separamos hoje e enviamos o link de pagamento.</span>
+              <span class="c3-sg-selo">Pedido registrado</span>
+            </div>
+            <figcaption>Pedido pelo WhatsApp</figcaption>
+          </figure>
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-escuro" aria-hidden="true">
+              <b>Pedidos de hoje</b>
+              <span class="c3-sg-row c3-sg-st"><span>Pedido 1042</span><i data-on>Novo</i></span>
+              <span class="c3-sg-row c3-sg-st"><span>Pedido 1041</span><i>Em separação</i></span>
+              <span class="c3-sg-row c3-sg-st"><span>Pedido 1040</span><i>Enviado</i></span>
+            </div>
+            <figcaption>Painel de pedidos</figcaption>
+          </figure>
+          </div>
+          <p class="c3-sg-nota">Exemplo ilustrativo com loja fictícia (Trama Moda).</p>
+        </div>
+                <div class="c3-sg-dia" data-on="{{ segD3 }}">
+          <div class="c3-sg-telas">
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
+              <b class="c3-sg-marca">Norte Climatização</b>
+              <b class="c3-sg-h">Peça seu orçamento.</b>
+              <span class="c3-sg-campo"><i>Serviço</i>Instalação de split</span>
+              <span class="c3-sg-campo"><i>Bairro</i>Centro</span>
+              <span class="c3-sg-btn">Enviar pedido</span>
+            </div>
+            <figcaption>Orçamento online</figcaption>
+          </figure>
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-escuro" aria-hidden="true">
+              <b>Agenda da equipe · quinta</b>
+              <span class="c3-sg-row c3-sg-st"><span>09h · Equipe 1</span><i>Instalação</i></span>
+              <span class="c3-sg-row c3-sg-st"><span>14h · Equipe 2</span><i>Manutenção</i></span>
+              <span class="c3-sg-row c3-sg-st"><span>16h · Equipe 1</span><i data-on>Orçamento</i></span>
+            </div>
+            <figcaption>Agenda da equipe</figcaption>
+          </figure>
+          <figure class="c3-sg-tela">
+            <div class="c3-sg-mock c3-sg-escuro" aria-hidden="true">
+              <b>Ordem de serviço</b>
+              <span class="c3-sg-row">Instalação de split · Marina</span>
+              <span class="c3-sg-row c3-sg-ok">Materiais separados</span>
+              <span class="c3-sg-row c3-sg-ok">Serviço concluído</span>
+              <span class="c3-sg-row">Assinatura do cliente</span>
+            </div>
+            <figcaption>Ordem de serviço</figcaption>
+          </figure>
+          </div>
+          <p class="c3-sg-nota">Exemplo ilustrativo com empresa fictícia (Norte Climatização).</p>
+        </div>
+        </div>
+      <p class="c3-so-cel" aria-hidden="true" style="margin:0;font-size:13px;color:#8B929A;">Deslize para ver as três telas →</p>
     </div>
   </div>
 </section>

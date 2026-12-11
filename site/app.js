@@ -12,7 +12,7 @@ class Component extends DCLogic {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
     menuOpen: false, navActive: '', secActive: 'inicio', hsPin: false, solIdx: 0, problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
-    flowStep: 0, flowPaused: false, segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
+    opStep: 1, opDir: 'vai', segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
     chatTyping: true
@@ -50,20 +50,15 @@ class Component extends DCLogic {
   AUTO = [['message-circle', 'Mensagem recebida', 'WhatsApp · 09:12'], ['inbox', 'Solicitação registrada', 'Ficha criada com histórico'], ['calendar', 'Agenda atualizada', 'Qui, 14h · confirmado'], ['bell', 'Equipe avisada', 'Recepção recebeu o aviso']];
   /* cartão Sites: abas que trocam as capturas dos sites-demo (design/demos/, empresas fictícias; scripts/capturar-demos.mjs) */
   SITE_CATS = [['Institucional', 'institucional', 'Vértice Contabilidade', 'Site institucional: apresenta a empresa, os serviços e as formas de contato.'], ['Serviços', 'servicos', 'Norte Climatização', 'Site de serviços: destaca cada serviço e leva ao pedido de orçamento.'], ['Catálogo', 'catalogo', 'Trama Moda', 'Catálogo digital: produtos por categoria, com pedido pelo WhatsApp.'], ['Cardápio', 'cardapio', 'Grão Café', 'Cardápio digital: pedido pela mesa ou retirada no balcão.']];
-  FLOW_DONE = 'Tudo conectado: a empresa inteira trabalha com as mesmas informações.';
-  FLOW_CORE = 'A CORE 3 no centro. Cada solução funciona sozinha e se conecta às outras quando sua empresa precisar.';
-  FLOW = [
-    { label: 'Site', sub: 'Presença profissional', icon: 'globe', x: 50, y: 9, cap: 'Presença digital profissional: o cliente encontra sua empresa e pede um orçamento.' },
-    { label: 'Anúncios', sub: 'Atrai interessados', icon: 'target', x: 15, y: 33, cap: 'Campanhas atraem pessoas interessadas no que você oferece e levam até:' },
-    { label: 'Atendimento', sub: 'Recebe os contatos', icon: 'message-square', x: 22, y: 87, cap: 'A mensagem é respondida na hora e o contato fica registrado e acompanhado.' },
-    { label: 'Vendas', sub: 'Organiza oportunidades', icon: 'shopping-cart', x: 78, y: 87, cap: 'Oportunidades e solicitações organizadas, com o histórico do cliente à mão.' },
-    { label: 'Gestão', sub: 'Mostra os resultados', icon: 'trending-up', x: 85, y: 33, cap: 'Financeiro, estoque e resultados atualizados para você acompanhar a operação.' }
-  ];
+  /* Operação B (prancha 06): cinco momentos de um contato (Marina, cliente fictícia da Norte Climatização) e o quadro de oportunidades */
+  OP_STEPS = ['Anúncios atraem pessoas interessadas.', 'O site apresenta a empresa.', 'O atendimento recebe e organiza.', 'A oportunidade avança para vendas.', 'A gestão acompanha a operação.'];
+  OP_REC = [['Anúncio', 'Clicou no anúncio do Google'], ['Site', 'Viu a página de instalação'], ['Atendimento', 'Pediu orçamento pelo WhatsApp'], ['Vendas', 'Proposta enviada'], ['Gestão', 'Entra no resultado do mês']];
+  OP_COLS = [['Novo contato', ['Carlos · limpeza', 'Ana · conserto']], ['Proposta', ['Paulo · instalação']], ['Fechado', ['Lúcia · revisão']]];
   SEGMENTS = [
-    { slot: 'seg-clinicas', icon: 'heart-pulse', title: 'Clínicas e Saúde', desc: 'Mais organização, atendimento e controle de pacientes.', intro: 'Agenda, atendimento e informações dos pacientes organizados, com menos tempo gasto ao telefone.', apps: ['Agendamento online com lembretes automáticos', 'Confirmação de consultas por mensagem', 'Cadastro e histórico de pacientes', 'Controle financeiro da clínica'], benefits: ['Agenda organizada', 'Atendimento mais rápido', 'Financeiro claro'] },
-    { slot: 'seg-imobiliarias', icon: 'building-2', title: 'Imobiliárias', desc: 'Gestão de imóveis, contatos e oportunidades.', intro: 'Imóveis, interessados e visitas em um só lugar, com resposta rápida para cada contato.', apps: ['Site com vitrine de imóveis e filtros', 'Captação e distribuição de contatos', 'Agenda de visitas', 'Acompanhamento de propostas'], benefits: ['Nenhum contato perdido', 'Visitas organizadas', 'Propostas sob controle'] },
-    { slot: 'seg-comercios', icon: 'store', title: 'Comércios', desc: 'Controle de vendas, estoque e resultados.', intro: 'Vendas, estoque e caixa conectados para você saber o que vende, o que falta e quanto sobra.', apps: ['Loja ou catálogo online', 'Estoque atualizado a cada venda', 'Atendimento automático para pedidos', 'Relatórios de vendas'], benefits: ['Estoque sem surpresas', 'Pedidos mais rápidos', 'Resultados visíveis'] },
-    { slot: 'seg-servicos', icon: 'wrench', title: 'Prestadores de Serviços', desc: 'Orçamentos, agenda e clientes.', intro: 'Orçamentos, agenda e cobranças padronizados para atender mais clientes com menos retrabalho.', apps: ['Orçamentos padronizados', 'Agenda de serviços', 'Cobranças e lembretes', 'Histórico por cliente'], benefits: ['Menos retrabalho', 'Agenda cheia e organizada', 'Recebimentos em dia'] }
+    { slot: 'seg-clinicas', curto: 'clínicas', dia: 'Um dia na clínica', icon: 'heart-pulse', title: 'Clínicas e Saúde', desc: 'Mais organização, atendimento e controle de pacientes.', intro: 'Agenda, atendimento e informações dos pacientes organizados, com menos tempo gasto ao telefone.', apps: ['Agendamento online com lembretes automáticos', 'Confirmação de consultas por mensagem', 'Cadastro e histórico de pacientes', 'Controle financeiro da clínica'] },
+    { slot: 'seg-imobiliarias', curto: 'imobiliárias', dia: 'Um dia na imobiliária', icon: 'building-2', title: 'Imobiliárias', desc: 'Gestão de imóveis, contatos e oportunidades.', intro: 'Imóveis, interessados e visitas em um só lugar, com resposta rápida para cada contato.', apps: ['Site com vitrine de imóveis e filtros', 'Captação e distribuição de contatos', 'Agenda de visitas', 'Acompanhamento de propostas'] },
+    { slot: 'seg-comercios', curto: 'comércios', dia: 'Um dia no comércio', icon: 'store', title: 'Comércios', desc: 'Controle de vendas, estoque e resultados.', intro: 'Vendas, estoque e caixa conectados para você saber o que vende, o que falta e quanto sobra.', apps: ['Loja ou catálogo online', 'Estoque atualizado a cada venda', 'Atendimento automático para pedidos', 'Relatórios de vendas'] },
+    { slot: 'seg-servicos', curto: 'prestadores', dia: 'Um dia no prestador de serviços', icon: 'wrench', title: 'Prestadores de Serviços', desc: 'Orçamentos, agenda e clientes.', intro: 'Orçamentos, agenda e cobranças padronizados para atender mais clientes com menos retrabalho.', apps: ['Orçamentos padronizados', 'Agenda de serviços', 'Cobranças e lembretes', 'Histórico por cliente'] }
   ];
   PILOTO = [
     { title: 'Projeto', icon: 'target', desc: 'Entendemos seu negócio e seus desafios.', cube: 'Surge o núcleo.' },
@@ -133,7 +128,22 @@ class Component extends DCLogic {
     if (this.reduce) this.setStatText(1);
   }
   componentDidUpdate() { this.ensureObservers(); }
-  animSeg() { const g = window.gsap; if (!g || this.reduce) return; g.fromTo('#segmentos [data-sa]', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.42, ease: 'expo.out', stagger: 0.04, overwrite: true, clearProps: 'opacity,transform' }); }
+  pickSeg(i, foco) {
+    const mudou = i !== this.state.segment;
+    this.setState({ segment: i }, () => {
+      if (mudou) this.animSeg();
+      const b = document.getElementById('seg-tab-' + i); if (!b) return;
+      if (foco) b.focus({ preventScroll: true });
+      const row = b.parentElement; if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: this.reduce ? 'auto' : 'smooth' });
+    });
+  }
+  /* abas de Segmentos (padrão tablist): setas nos dois eixos, Home e End; a aba focada já é a selecionada */
+  segKey(e) {
+    const n = this.SEGMENTS.length, i = this.state.segment, k = e.key;
+    const j = k === 'ArrowDown' || k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowUp' || k === 'ArrowLeft' ? (i + n - 1) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+    if (j < 0) return; e.preventDefault(); this.pickSeg(j, true);
+  }
+  animSeg() { const g = window.gsap; if (!g || this.reduce) return; const els = document.querySelectorAll('#segmentos .c3-sg-dia[data-on="sim"] .c3-sg-tela'); g.fromTo(els, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.42, ease: 'expo.out', stagger: 0.05, overwrite: true, clearProps: 'opacity,transform' }); }
   hsParts(id) { const sec = document.getElementById(id); if (!sec) return null; return { sec, view: sec.querySelector('[data-hs-view]'), track: sec.querySelector('[data-hs-track]'), inner: sec.querySelector('[data-hs-inner]'), bar: sec.querySelector('[data-hs-bar]'), slides: [...sec.querySelectorAll('[data-hs-slide]')] }; }
   setupHScroll() {
     const g = window.gsap, ST = window.ScrollTrigger, pin = this.state.hsPin;
@@ -343,7 +353,7 @@ class Component extends DCLogic {
     if (this.revIO) this.revIO.disconnect();
     (this.hsKill || []).forEach(k => k.kill && k.kill()); document.removeEventListener('click', this.onAnchor); clearTimeout(this.hsT); cancelAnimationFrame(this.glRaf);
     window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); if (this.onHsGest) this.hsGestEv.forEach(t => window.removeEventListener(t, this.onHsGest, { capture: true }));
-    clearInterval(this.flowTimer); clearTimeout(this.toastT); clearTimeout(this.focusT); (this.autoT || []).forEach(clearTimeout);
+    clearTimeout(this.toastT); clearTimeout(this.focusT); (this.autoT || []).forEach(clearTimeout);
     cancelAnimationFrame(this.cuRaf); [this.opIO, this.statIO, this.pIO].forEach(o => o && o.disconnect());
   }
   handleScroll() {
@@ -365,10 +375,13 @@ class Component extends DCLogic {
       if (m !== this.state.pM) this.setState({ pM: m });
     }
     const op = this.opRef.current;
-    if (op && !this.state.flowPaused) {
-      const r = op.getBoundingClientRect(), vh = window.innerHeight, a = vh * 0.78, b = vh * 0.5 - r.height;
-      const st = Math.max(0, Math.min(6, Math.floor(((a - r.top) / Math.max(1, a - b)) * 7)));
-      if (st !== this.state.flowStep) this.setState({ flowStep: st });
+    if (op && op.dataset.preso === 'sim') {
+      /* bloco preso (sticky): 200vh de rolagem divididos em cinco etapas */
+      const r = op.getBoundingClientRect(), range = Math.max(1, op.offsetHeight - (window.innerHeight - 64));
+      /* margem de 8% de etapa nas fronteiras: um vaivém de poucos px não fica trocando a etapa */
+      const raw = Math.max(0, Math.min(0.9999, (64 - r.top) / range)) * 5, c = this.state.opStep - 1;
+      const st = raw >= c + 1.08 || raw < c - 0.08 ? 1 + Math.floor(raw) : this.state.opStep;
+      if (st !== this.state.opStep) this.setState({ opStep: st, opDir: st < this.state.opStep ? 'volta' : 'vai' });
     }
     const pr = this.progRef.current; if (pr) { const h = document.documentElement.scrollHeight - window.innerHeight; pr.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h).toFixed(4) : 0})`; }
     let sec = 'inicio'; this.SECS.forEach(([id]) => { const e = document.getElementById(id); if (e && e.getBoundingClientRect().top < window.innerHeight * 0.45) sec = id; });
@@ -572,29 +585,17 @@ class Component extends DCLogic {
     const solShort = S.hsPin && S.vh < 760;
     const ast = S.autoStep;
 
-    const fs = S.flowStep, allLit = fs === 6, hiCube = fs === 0 || allLit;
-    const FT = fs === 0 ? { label: 'Núcleo CORE 3', cap: this.FLOW_CORE } : allLit ? { label: 'Tudo conectado', cap: this.FLOW_DONE } : this.FLOW[fs - 1];
-    const flowNodes = this.FLOW.map((f, i) => {
-      const k = i + 1, act = fs === k, done = fs > k, on = act || allLit;
-      return { label: f.label, sub: f.sub, cap: f.cap, icon: I(f.icon), x: f.x, y: f.y, active: act, isAds: i === 1, showSub: S.vw >= 1180, sc: act ? 1.05 : 1,
-        bg: act ? 'rgba(40,40,40,0.92)' : 'rgba(12,12,12,0.88)', bd: on ? '#FFFFFF' : done ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.2)', cls: on ? 'c3-contorno-branco' : '',
-        glow: act ? '0 0 0 4px rgba(255,255,255,0.06), 0 0 28px rgba(255,255,255,0.22)' : 'none',
-        tile: act ? '#FFFFFF' : 'rgba(255,255,255,0.06)', mTile: act ? '#FFFFFF' : '#111111', tileBd: on || done ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.18)',
-        iconF: act ? 'none' : 'invert(1)', mBg: act ? 'rgba(255,255,255,0.06)' : 'transparent',
-        onClick: () => this.setState({ flowStep: k, flowPaused: true }) };
-    });
-    const r2 = v => v.toFixed(2), CX = 72.5, CY = 47;
-    const flowLinks = this.FLOW.map((f, i) => {
-      const k = i + 1, act = fs === k, done = fs > k, nx = f.x * 1.45, ny = f.y, dx = nx - CX, dy = ny - CY, dl = Math.hypot(dx, dy), ux = dx / dl, uy = dy / dl;
-      const R = 21 + 4 * Math.abs(ux), sx = CX + ux * R, sy = CY + uy * R, mx = (sx + nx) / 2, my = (sy + ny) / 2, bend = 3.5;
-      return { d: `M${r2(sx)} ${r2(sy)} Q${r2(mx - uy * bend)} ${r2(my + ux * bend)} ${r2(nx)} ${r2(ny)}`, sx: r2(sx), sy: r2(sy),
-        off: act || done ? 0 : 1, op: act ? 0.95 : done ? 0.45 : 0, w: act ? 0.42 : 0.3, sOff: act ? -0.97 : 0.03, sOp: act ? 1 : 0, pOp: act || done ? 1 : 0.3, rOp: act ? 0.55 : 0 };
-    });
-    const adsChips = [['globe', 'Site'], ['social-whatsapp', 'WhatsApp'], ['store', 'Loja física']].map(([ic, l]) => ({ icon: I(ic), l }));
+    /* Operação: presa e avançando por rolagem só com tela larga e alta e sem movimento reduzido; senão, tudo à mostra no estado final */
+    const opPreso = !this.reduce && S.vw >= 1024 && S.vh >= 700, ost = opPreso ? S.opStep : 5;
+    const opSteps = this.OP_STEPS.map((t, i) => ({ n: i + 1, t, on: String(opPreso ? i + 1 === ost : true), cur: opPreso && i + 1 === ost ? 'step' : 'false' }));
+    const opRec = this.OP_REC.map(([k, v], i) => ({ k, v, st: i + 1 < ost ? 'past' : i + 1 === ost ? 'cur' : 'fut' }));
+    const mCol = ost >= 5 ? 2 : ost === 4 ? 1 : ost === 3 ? 0 : -1; /* Marina entra no quadro quando faz contato (etapa 3) */
+    /* cada coluna tem sempre 3 vagas (as vazias ficam invisíveis): a altura do quadro não muda quando a ficha anda */
+    const opCols = this.OP_COLS.map(([t, cs], c) => { const cards = cs.map(x => ({ t: x, m: 'false' })); if (c === mCol) cards.push({ t: 'Marina · instalação', m: 'true' }); while (cards.length < 3) cards.push({ t: 'Marina · instalação', m: 'vazio' }); /* mesmo texto da ficha: a vaga reserva a mesma altura */ return { t, on: String(c === mCol), cards }; });
 
-    const segments = this.SEGMENTS.map((s, i) => { const on = S.segment === i; return { icon: I(s.icon).replace('icons/', on ? 'icons/cy/' : 'icons/'), title: s.title, desc: s.desc, hasDesc: !isMobile, pressed: on, bd: on ? 'rgba(34,211,238,0.6)' : 'rgba(255,255,255,0.08)', bg: on ? 'rgba(34,211,238,0.10)' : 'rgba(255,255,255,0.02)', fg: on ? '#FFFFFF' : '#C7D0DA', descFg: on ? '#9FD9E8' : '#737E8A', ibd: on ? 'rgba(34,211,238,0.5)' : 'rgba(255,255,255,0.14)', filter: on ? 'none' : 'invert(1)', align: isMobile ? 'center' : 'flex-start', pad: isMobile ? '12px 14px' : '13px 14px', ws: isMobile ? 'nowrap' : 'normal', onClick: () => this.setState({ segment: i }, () => this.animSeg()) }; });
+    const segments = this.SEGMENTS.map((s, i) => { const on = S.segment === i; return { id: 'seg-tab-' + i, sel: String(on), ti: on ? '0' : '-1', n: '0' + (i + 1), title: s.title, onClick: () => this.pickSeg(i) }; });
     const SG = this.SEGMENTS[S.segment];
-    const seg = { ...SG, iconCy: `assets/icons/cy/${SG.icon}.svg`, cta: `Diagnóstico para ${SG.title}`, onCta: () => this.openDiag({ segment: S.segment }, d.challenge === null ? 0 : 1) };
+    const seg = { intro: SG.intro, cta: `Diagnóstico para ${SG.curto}`, onCta: () => this.openDiag({ segment: S.segment }, d.challenge === null ? 0 : 1) };
 
     const pc = { ...this.PILOTO[S.piloto], letter: 'PILOTO'[S.piloto] };
     const pilotoSteps = this.PILOTO.map((p, i) => { const on = i === S.piloto, done = i < S.piloto; return { title: p.title, letter: 'PILOTO'[i], current: on ? 'step' : 'false', bg: on ? 'rgba(255,255,255,0.10)' : 'rgba(26,26,26,0.6)', bd: on ? '#FFFFFF' : done ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.14)', fill: on || done ? 100 : 0, lc: on || done ? '#FFFFFF' : '#6B6B6B', tc: on ? '#FFFFFF' : '#D1D1D1', onClick: () => this.goPiloto(i) }; });
@@ -715,21 +716,10 @@ class Component extends DCLogic {
       autoStatus: this.autoUser && S.autoStep >= 3 && !S.autoRunning ? 'Simulação concluída: mensagem recebida, solicitação registrada, agenda atualizada e equipe avisada.' : '', autoLabel: S.autoStep >= 3 && !S.autoRunning ? 'Simular de novo' : 'Simular atendimento',
       diagGestao: () => this.openDiag({ challenge: 3, intent: 'gest', intentChal: 3, q1: [], q2: null }, 1),
       opRef: this.opRef, statsRef: this.statsRef, formRef: this.formRef, pilotoListRef: this.pilotoListRef,
-      flowNodes, flowLinks, adsChips, flowTitle: FT.label, flowCaption: FT.cap, flowAds: fs === 2, mFoot: fs === 0 || allLit ? FT.cap : '', mFootD: (fs === 0 || allLit || S.flowPaused) ? 'flex' : 'none',
-      /* no celular a linha sai da borda de baixo do círculo (altura 236, centro em 42%) e desce até a lista */
-      mBusUp: Math.round(236 - 236 * 0.42 - (S.isMobile ? 150 : 172) / 2),
-      flowTicks: [1, 2, 3, 4, 5].map(k => ({ bg: fs >= k ? '#FFFFFF' : 'rgba(255,255,255,0.22)' })),
-      cubeSize: S.isMobile ? 150 : (S.vw >= 1200 ? 200 : 172), flowLight: hiCube ? 1 : 0.72, flowHalo: hiCube ? 0.17 : 0.09, flowFloor: hiCube ? 0.2 : 0.11,
-      mSpine: fs === 0 ? 0 : fs >= 5 ? 100 : Math.round((fs - 0.4) / 5 * 100), mBusOp: fs >= 1 ? 0.85 : 0.25,
-      flowPaused: S.flowPaused, flowResume: () => this.setState({ flowPaused: false }, () => this.handleScroll()),
-      benefits: [
-        { t: 'Nenhuma informação se perde pelo caminho.', d: 'As informações acompanham o cliente.' },
-        { t: 'Menos tarefas manuais, mais tempo para crescer.', d: 'Automatize atividades repetitivas.' },
-        { t: 'Acompanhe sua operação em tempo real.', d: 'Acompanhe vendas, despesas e resultados.' },
-        { t: 'Cresce junto com o seu negócio, sem recomeçar do zero.', d: 'Amplie suas soluções conforme sua evolução.' }
-      ],
+      opPreso: opPreso ? 'sim' : 'nao', opDir: S.opDir, opSteps, opRec, opCols,
       stats: this.STATS.map((s, i) => ({ ...s, ref: this.statRefs[i], init: this.statFinal || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? s.n : 0 })),
-      segListFlex: isMobile ? '1 1 100%' : '0 0 320px', segListDir: isMobile ? 'row' : 'column', segListBr: isMobile ? '0' : '1px solid rgba(255,255,255,0.08)', segListBb: isMobile ? '1px solid rgba(255,255,255,0.08)' : '0', segOtherMt: isMobile ? '0' : 'auto',
+      segD0: S.segment === 0 ? 'sim' : 'nao', segD1: S.segment === 1 ? 'sim' : 'nao', segD2: S.segment === 2 ? 'sim' : 'nao', segD3: S.segment === 3 ? 'sim' : 'nao',
+      segDia: SG.dia, segTabId: 'seg-tab-' + S.segment, segOri: S.vw >= 1180 ? 'vertical' : 'horizontal', segKey: e => this.segKey(e),
       segOther: () => this.openDiag({ segment: 4 }, d.challenge === null ? 0 : 1),
       segments, seg,
       pilotoRef: this.pilotoRef, pilotoHeight: isMobile ? 'auto' : '350vh', pilotoProgress: S.piloto + 1, pilotoNum: `0${S.piloto + 1}`,
@@ -782,69 +772,6 @@ class Component extends DCLogic {
       socials: [['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['whatsapp', 'WhatsApp']].map(([k, label]) => ({ label, href: k === 'whatsapp' ? waHref : C[k], icon: ['tiktok', 'whatsapp'].includes(k) ? `assets/icons/social-${k}.svg` : I(k), filter: ['tiktok', 'whatsapp'].includes(k) ? 'none' : 'invert(1)' })).filter(s => s.href),
       year: new Date().getFullYear(),
       toast: S.toast, toastShow, toastClose: () => this.setState({ toast: null }), toastAction: () => { this.setState({ toast: null }); this.openDiag({}, 0); }
-    };
-  }
-}
-
-return Component;
-});
-DC.register("GlassCube", "\n<div style=\"position:relative;width:{{ s }}px;height:{{ s }}px;perspective:{{ persp }}px;pointer-events:none;\">\n  <div style=\"position:absolute;inset:0;transform-style:preserve-3d;transform:{{ rot }};\">\n    <div style=\"position:absolute;left:50%;top:50%;width:{{ coreS }}px;height:{{ coreS }}px;margin:{{ coreM }}px 0 0 {{ coreM }}px;transform-style:preserve-3d;opacity:{{ coreOp }};transform:scale({{ coreScale }});transition:{{ tr }};\">\n      <sc-for list=\"{{ coreFaces }}\" as=\"c\" hint-placeholder-count=\"0\">\n        <div style=\"position:absolute;inset:0;transform:{{ c }};border:1px solid rgba(255,255,255,0.55);background:rgba(255,255,255,0.07);box-shadow:inset 0 0 {{ coreGlow }}px rgba(255,255,255,0.35);\"></div>\n      </sc-for>\n    </div>\n    <sc-for list=\"{{ lines }}\" as=\"l\" hint-placeholder-count=\"0\">\n      <div style=\"position:absolute;left:50%;top:50%;width:{{ l.len }}px;height:1px;margin-left:{{ l.m }}px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.85) 50%,rgba(255,255,255,0));transform:{{ l.t }};opacity:{{ l.op }};transition:{{ tr }};\"></div>\n    </sc-for>\n    <sc-for list=\"{{ faces }}\" as=\"f\" hint-placeholder-count=\"0\">\n      <div style=\"position:absolute;inset:0;transform:{{ f.t }};opacity:{{ f.op }};background:{{ f.bg }};border:1px solid {{ f.bd }};box-shadow:{{ f.shadow }};transition:{{ tr }};display:flex;align-items:center;justify-content:center;backface-visibility:visible;\">\n        <sc-if value=\"{{ f.spec }}\" hint-placeholder-val=\"{{ false }}\">\n          <span style=\"position:absolute;left:9%;top:7%;width:22%;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.95),rgba(255,255,255,0));opacity:{{ specOp }};transition:{{ tr }};\"></span>\n        </sc-if>\n        <sc-if value=\"{{ f.logo }}\" hint-placeholder-val=\"{{ false }}\">\n          <img width=\"344\" height=\"176\" loading=\"lazy\" decoding=\"async\" src=\"assets/c3-symbol.png\" alt=\"\" style=\"height:auto;width:52%;opacity:{{ logoOp }};transform:scale({{ logoScale }});filter:drop-shadow(0 0 6px rgba(255,255,255,0.45));transition:{{ tr }};\">\n        </sc-if>\n        <sc-if value=\"{{ f.glyph }}\" hint-placeholder-val=\"{{ false }}\">\n          <span style=\"font-family:Orbitron,sans-serif;font-weight:600;color:#FFFFFF;font-size:{{ glyphSize }}px;letter-spacing:0.02em;opacity:0.92;\">{{ glyph }}</span>\n        </sc-if>\n      </div>\n    </sc-for>\n  </div>\n</div>\n", function (DCLogic, React) {
-
-class Component extends DCLogic {
-  state = { ready: !this.props.assemble };
-  componentDidMount() {
-    this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (this.props.assemble && !this.reduce) this.t0 = setTimeout(() => this.setState({ ready: true }), Number(this.props.delay || 0) + 80);
-    else if (!this.state.ready) this.setState({ ready: true });
-  }
-  componentWillUnmount() { clearTimeout(this.t0); }
-  renderVals() {
-    const s = Number(this.props.size ?? 200), h = s / 2;
-    const progress = this.state.ready ? Number(this.props.progress ?? 6) : 0;
-    const glow = !!(this.props.glow ?? false);
-    const light = Math.max(0, Math.min(1, Number(this.props.light ?? (glow ? 1 : 0.4))));
-    const lit = progress >= 6;
-    const glyph = this.props.glyph || '';
-    const logo = this.props.logo ?? false;
-    const rx = Number(this.props.rx ?? -18), ry = Number(this.props.ry ?? 30);
-    // [transform, stage at which the face is closed]
-    const base = [['rotateY(180deg)', 2], ['rotateY(-90deg)', 2], ['rotateX(-90deg)', 2], ['rotateY(90deg)', 4], ['rotateX(90deg)', 4], ['rotateY(0deg)', 5]];
-    const L = lit ? light : light * 0.6;
-    const prem = this.props.finish === 'premium';
-    const SH = [0.35, 0.7, 0.3, 0.7, 1.45, 1];
-    const faces = base.map(([r, need], i) => {
-      const on = progress >= need, frame = !on && progress >= 1, front = i === 5;
-      if (prem) {
-        const k = SH[i] * (0.65 + 0.5 * L);
-        return {
-          t: `${r} translateZ(${on ? h : h + s * 0.16}px)`, op: on || frame ? 1 : 0,
-          bg: on ? `linear-gradient(155deg,rgba(255,255,255,${(0.17 * k).toFixed(3)}) 0%,rgba(255,255,255,${(0.035 * k).toFixed(3)}) 52%,rgba(255,255,255,${(0.09 * k).toFixed(3)}) 100%)` : 'transparent',
-          bd: on ? `rgba(255,255,255,${Math.min(1, 0.55 + 0.32 * SH[i] * (0.6 + 0.4 * L)).toFixed(2)})` : 'rgba(255,255,255,0.2)',
-          shadow: on ? `inset 0 0 ${Math.round(s * 0.12)}px rgba(255,255,255,${(0.06 + 0.1 * k).toFixed(3)}), inset 0 1px 0 rgba(255,255,255,${(0.35 * k).toFixed(2)})${lit && glow ? `, 0 0 ${Math.round(s * 0.18)}px rgba(255,255,255,${(0.06 + 0.07 * L).toFixed(3)})` : ''}` : 'none',
-          spec: (front || i === 4) && on, logo: front && logo, glyph: front && !!glyph
-        };
-      }
-      return {
-        t: `${r} translateZ(${on ? h : h + s * 0.16}px)`,
-        op: on ? 1 : frame ? 1 : 0,
-        bg: on ? `linear-gradient(140deg,rgba(255,255,255,${0.10 + 0.06 * L}) 0%,rgba(255,255,255,0.025) 48%,rgba(255,255,255,${0.04 + 0.05 * L}) 100%)` : 'transparent',
-        bd: on ? `rgba(255,255,255,${0.62 + 0.3 * L})` : 'rgba(255,255,255,0.2)',
-        shadow: on ? `inset 0 0 ${Math.round(s * 0.09)}px rgba(255,255,255,${0.08 + 0.14 * L})${lit && glow ? `, 0 0 ${Math.round(s * 0.14)}px rgba(255,255,255,${0.10 + 0.08 * L})` : ''}` : 'none',
-        spec: front && on, logo: front && logo, glyph: front && !!glyph
-      };
-    });
-    const coreS = Math.round(s * 0.3);
-    const coreFaces = ['rotateY(0deg)', 'rotateY(90deg)', 'rotateY(180deg)', 'rotateY(-90deg)', 'rotateX(90deg)', 'rotateX(-90deg)'].map(r => `${r} translateZ(${coreS / 2}px)`);
-    const len = Math.round(s * 0.62);
-    const lines = ['rotateZ(45deg)', 'rotateZ(-45deg)', 'rotateY(90deg) rotateZ(45deg)', 'rotateY(90deg) rotateZ(-45deg)']
-      .map(t => ({ len, m: -len / 2, t, op: progress >= 3 ? (lit ? 0.22 : 0.55) : 0 }));
-    return {
-      s, persp: Math.round(s * 5), rot: `rotateX(${rx}deg) rotateY(${ry}deg)`, faces, lines, glyph,
-      coreS, coreM: -coreS / 2, coreFaces, coreOp: progress >= 1 ? (lit ? 0 : 0.9) : 0, coreScale: progress >= 1 ? 1 : 0.6,
-      coreGlow: Math.round(coreS * 0.3),
-      tr: this.reduce ? 'none' : 'transform .8s cubic-bezier(.2,.8,.2,1), opacity .7s ease, box-shadow .7s ease, border-color .7s ease, background .7s ease',
-      glyphSize: Math.round(s * 0.22), logoOp: logo && lit ? 0.94 : 0, logoScale: logo && lit ? 1 : 0.9,
-      specOp: 0.5 + 0.5 * L
     };
   }
 }

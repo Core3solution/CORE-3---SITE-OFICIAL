@@ -3,8 +3,20 @@
 Registro curto para retomar o trabalho se a sessão for interrompida. Branch `redesign-r2` (criada de `lancamento-v1`).
 Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/2026; ver `LEIA-ME.md` da pasta). Quando prancha e prompt divergem, vale o prompt.
 
-## ESTADO NA PARADA (10/12/2026, fim da retomada autônoma: Fases 5 a 8 concluídas)
+## ESTADO NA PARADA (10/12/2026, noite: MOBILE parado no meio da M1 para desligar o PC)
 **Tudo na branch `redesign-r2` (PR #6), com push. Nada foi mesclado; `main` e `lancamento-v1` intocadas.**
+
+**Mobile (redesenho abaixo de 820 px; detalhes na seção "MOBILE" abaixo):**
+- **M0 concluída:** `075ec92` (planeta pelo nome, some o retângulo preto) e `4021758` (sem o fio abaixo de 820 px; WhatsApp do hero com 44 px de toque). Desktop provado igual ao `156ff5f` a 1440 e 1024.
+- **M1 interrompida** (commit "WIP: M1 mobile (parado para desligar o PC)"). O que já existe:
+  - auditoria das 7 frentes feita (resultado só no diário do workflow, fora do repositório: `~/.claude/projects/c--Users-Gustavo-CORE-3---SITE-OFICIAL/b1791e13-4a74-49ac-ad57-37a7f8d88cff/subagents/workflows/wf_ccfc7262-8d4/journal.jsonl`);
+  - pranchas `design/referencias-mobile/01-hero.html` a `07-faq-rodape-menu.html` escritas (Hero e CLARA com A/B);
+  - revisão adversarial: **04 Operação e 07 FAQ/rodapé/menu aprovadas**; **05 Segmentos reprovada**, correção interrompida no meio (o arquivo pode estar parcialmente corrigido); **01, 02, 03 e 06 sem revisão concluída**;
+  - ferramenta `design/referencias-mobile/ferramentas/medir-prancha.mjs` (mede cada `[data-quadro]` e gera prints WebP).
+- **Falta na M1:** terminar as revisões (01, 02, 03, 06) e a correção da 05; eu mesmo olhar cada prancha; gerar os prints 390 em WebP (`node design/referencias-mobile/ferramentas/medir-prancha.mjs design/referencias-mobile/NN-x.html design/referencias-mobile/prints`); criar `design/referencias-mobile/index.html` e `LEIA-ME.md`; tabelas da auditoria por seção e uma linha de recomendação por seção; commit e push; subir o servidor; **parar e esperar a escolha do Gustavo**.
+- **Próximo passo exato:** retomar o workflow com `Workflow({scriptPath: "<sessão>/workflows/scripts/mobile-m1-auditoria-pranchas-wf_ccfc7262-8d4.js", resumeFromRunId: "wf_ccfc7262-8d4"})` (só funciona na mesma sessão; em sessão nova, ler o `journal.jsonl` acima e rodar só as revisões de 01, 02, 03, 06 e a revisão/correção da 05). Depois, os itens de "Falta na M1" acima. Servidor para o celular: `python -m http.server 8080 --bind 0.0.0.0 --directory .` na raiz e abrir `http://192.168.15.9:8080/design/referencias-mobile/` (o Wi-Fi do PC está como rede **Pública** no Windows; mudar para Privada antes).
+
+**Desktop (Fases 5 a 8, já concluídas):**
 - Fase 5 `cf82bc6`: Problemas fechada (pin só com altura >= 700 px; setas só a partir de 1180 px).
 - Fase 6 `85fe28c`: Operação B e Segmentos B.
 - Fase 7 `265a96c`: Hero A (ecossistema da própria CORE 3) e Transição B (fio ciano nas divisas).

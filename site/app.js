@@ -781,8 +781,10 @@ class Component extends DCLogic {
       /* Problemas B do celular */
       pcAbas: ['Presença', 'Clientes', 'Atendimento', 'Gestão'].map((label, i) => ({ label, n: `0${i + 1}`, id: 'pc-slide-' + i, on: S.problem === i, go: () => this.trGo('problem', i) })),
       pcPos: `Problema ${S.problem + 1} de 4`, pcIn0: S.problem !== 0, pcIn1: S.problem !== 1, pcIn2: S.problem !== 2, pcIn3: S.problem !== 3,
-      pcPrev: () => this.pcPasso(-1), pcNext: () => this.pcPasso(1), pcPrevOff: S.problem === 0, pcNextOff: S.problem === 3,
-      pcNextLabel: S.problem < 3 ? `Próximo: ${['Presença', 'Clientes', 'Atendimento', 'Gestão'][S.problem + 1]}` : 'Próximo',
+      pcPrev: () => this.pcPasso(-1), pcPrevOff: S.problem === 0, pcNextOff: false,
+      /* no último problema o botão leva a Soluções (antes ficava desabilitado) */
+      pcNext: () => S.problem < 3 ? this.pcPasso(1) : this.scrollToId('solucoes'),
+      pcNextLabel: S.problem < 3 ? `Próximo: ${['Presença', 'Clientes', 'Atendimento', 'Gestão'][S.problem + 1]}` : 'Ver soluções',
       scFs: isMobile ? '12px' : '13.5px',
       /* Soluções B: cartões de larguras diferentes (Sites, Anúncios e Gestão largos; Atendimento mais estreito) */
       solW0: isMobile ? 'calc(100vw - 56px)' : (S.hsPin ? 'min(1160px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))' : 'min(1160px, calc((100vw - 160px) / var(--hsz,1)))'),
@@ -806,7 +808,7 @@ class Component extends DCLogic {
       smAb0: S.smAberto[0], smAb1: S.smAberto[1], smAb2: S.smAberto[2], smAb3: S.smAberto[3], smFe0: !S.smAberto[0], smFe1: !S.smAberto[1], smFe2: !S.smAberto[2], smFe3: !S.smAberto[3],
       smT0: () => this.smAbrir(0), smT1: () => this.smAbrir(1), smT2: () => this.smAbrir(2), smT3: () => this.smAbrir(3),
       smOp1: smA >= 0, smOp2: smA >= 1, smOp3: smA >= 2, smPassos: this.AUTO.map(([, label, sub], i) => ({ label, sub, on: i <= smA })),
-      smSim: !this.reduce, smSimLabel: S.autoRunning ? 'Simular atendimento' : 'Simular de novo',
+      smSim: !this.reduce, smSimLabel: S.autoRunning ? 'Simulando...' : 'Simular de novo', smSimOff: S.autoRunning ? 'true' : 'false',
       solTabs, mod, autoSteps, simulateAuto: () => { this.autoUser = true; this.simulateAuto(); },
       /* leitor de tela: um aviso só, no fim, e só quando a pessoa pediu a simulação */
       autoStatus: this.autoUser && S.autoStep >= 3 && !S.autoRunning ? 'Simulação concluída: mensagem recebida, solicitação registrada, agenda atualizada e equipe avisada.' : '', autoLabel: S.autoStep >= 3 && !S.autoRunning ? 'Simular de novo' : 'Simular atendimento',

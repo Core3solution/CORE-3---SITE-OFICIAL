@@ -281,7 +281,7 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-hb-ind i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.28);transition:width .25s cubic-bezier(.23,1,.32,1),background .25s}
   .c3-hb-ind i[data-on="sim"]{width:22px;background:#22D3EE}
   .c3-hb-ind span{margin-left:8px;font-size:14px;font-variant-numeric:tabular-nums;color:#B4BAC1}
-  .c3-hb-trilho{position:relative;display:flex;gap:20px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 0;scrollbar-width:none;overscroll-behavior-x:contain;text-align:left}
+  .c3-hb-trilho{position:relative;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:16px 0 0;scrollbar-width:none;overscroll-behavior-x:contain;text-align:left}
   .c3-hb-trilho::-webkit-scrollbar{display:none}
   .c3-hb-slide{flex:0 0 100%;box-sizing:border-box;padding:0 var(--hb-x);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:14px;min-width:0}
   .c3-hb-cap{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:15px;font-weight:500;color:#D1D1D1}
@@ -474,6 +474,7 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-sm-conv [data-on="false"],.c3-sm-passos li[data-on="false"]{opacity:0;transform:translateY(6px)}
   .c3-sm-simw{margin:24px 0 12px}
   .c3-sm-sim{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #03070C;background:#FFFFFF;color:#03070C;font:600 15px/1 Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .c3-sm-sim[aria-disabled="true"]{opacity:.5;cursor:default} /* durante a simulação: o toque não refaz a sequência (simulateAuto ignora) e o foco fica no botão */
   .c3-sm-passos{list-style:none;margin:20px 0 0;padding:0}
   .c3-sm-simw+.c3-sm-passos{margin-top:0}
   .c3-sm-passos li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #E1E4E7;transition:opacity .2s,transform .2s}
@@ -1468,7 +1469,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
             <span class="c3-sm-agenda" data-on="{{ smOp3 }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Qui, 14h · agenda atualizada</span>
           </div>
           <p class="c3-sr" aria-live="polite">{{ autoStatus }}</p>
-          <sc-if value="{{ smSim }}" hint-placeholder-val="{{ true }}"><div class="c3-sm-simw"><button type="button" class="c3-sm-sim" onClick="{{ simulateAuto }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"></path></svg>{{ smSimLabel }}</button></div></sc-if>
+          <sc-if value="{{ smSim }}" hint-placeholder-val="{{ true }}"><div class="c3-sm-simw"><button type="button" class="c3-sm-sim" onClick="{{ simulateAuto }}" aria-disabled="{{ smSimOff }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"></path></svg>{{ smSimLabel }}</button></div></sc-if>
           <ol class="c3-sm-passos" aria-label="Fluxo de atendimento ilustrativo">
             <sc-for list="{{ smPassos }}" as="a" hint-placeholder-count="4">
               <li data-on="{{ a.on }}"><span class="c3-sm-ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03070C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span><div><b>{{ a.label }}</b><span>{{ a.sub }}</span></div></li>

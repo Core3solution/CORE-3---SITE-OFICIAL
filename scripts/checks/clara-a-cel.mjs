@@ -52,11 +52,12 @@ export default async (p, { width, sleep }) => {
 
   /* 2. abre a folha */
   const sy0 = await ev('Math.round(scrollY)');
-  await ev(`document.querySelector('.c3-cv-btn').focus({ preventScroll: true })`); await clique('.c3-cv-btn'); /* como no teclado: o botão tem o foco */ await sleep(450);
+  await ev(`document.querySelector('.c3-cv-btn').focus({ preventScroll: true })`); await clique('.c3-cv-btn'); /* como no teclado: o botão tem o foco */
+  await sleep(120); r.digitando = (await ev(MEDE)).status; /* no celular a CLARA "digita" por ~400 ms */ await sleep(330);
   r.aberta = await ev(`(() => { const f = document.querySelector('.c3-fl'); return { tem: !!f, travada: document.body.classList.contains('c3-travada'), hist: !!(history.state && history.state.c3folha), foco: document.activeElement && document.activeElement.id,
     headerInert: !!document.querySelector('header').closest('[inert]'), cvInert: !!document.querySelector('.c3-cv').closest('[inert]'), z: document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('.c3-fl') !== null }; })()`);
   ok(r.aberta.tem && r.aberta.travada && r.aberta.hist && r.aberta.foco === 'c3-fl-q' && r.aberta.headerInert && r.aberta.cvInert && r.aberta.z, 'abertura da folha');
-  r.digitando = (await ev(MEDE)).status; await sleep(1400);
+  await sleep(1400);
   r.passo1 = await ev(MEDE);
   r.reduz = await ev(`matchMedia('(prefers-reduced-motion: reduce)').matches`); /* com movimento reduzido a CLARA não "digita" */
   ok((r.reduz ? r.digitando === '' : r.digitando === 'digitando…') && r.passo1.status === '', '"digitando…" ao abrir');

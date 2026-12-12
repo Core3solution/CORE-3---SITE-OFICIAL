@@ -8,7 +8,7 @@ Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/202
 
 - **M2 no site:** Hero B (`70f736e`), planeta só no hero (`7b8e1ec`), Problemas B (`4aed663`), Soluções B (`1bbd106`), correções do vídeo do iPhone (`33972b8`), Emenda B (`5eb479b`) e CLARA A com teclado (commit "Mobile M2: CLARA A…"). Checagem da grade `scripts/checks/grade-cel.mjs` (`8324a55`).
 - **Esperando do Gustavo:** testar no iPhone a CLARA com o teclado (abrir pelo convite, campos com "Próximo", erro de nome, autorização fora de vista, telefone colado e preenchido pelo iOS, Voltar do aparelho), o slide 4 e o balão do Hero (causa provável corrigida, só o aparelho confirma) e a Emenda B.
-- **Decisões pendentes (CLARA A):** "digitando…" ficou em 1,15 s, como hoje (a prancha propunha ~400 ms no celular); "Suas respostas (N)" não entrou (texto novo); o botão do convite é "Solicitar diagnóstico" (texto que já existe). `aria-label` novo, só para leitor de tela: "Fechar diagnóstico".
+- **Decididas em 12/12 (ver `docs/mobile-decisoes.md`):** "digitando…" em ~400 ms no celular (medido 399-410 ms a 390; desktop 1150 ms, igual à base; `scripts/checks/digitando.mjs`); "Suas respostas (N)" não entra; botão do convite "Solicitar diagnóstico"; "Fechar diagnóstico" só para leitor de tela.
 - **Rodapé (só proposta, nada mudou):** links de Soluções com os 4 nomes da seção e tirar o "Dúvidas" repetido.
 - **Próximo passo:** Operação B (prancha 04, B-2 se aprovada), Segmentos B, FAQ/rodapé/menu. Em cada seção: `grade-cel.mjs` (0 vazios > 40 px e 0 bordas fora dos 20 px) e `desktop-igual.mjs` contra a base.
 - Base para comparar o desktop: `git archive 5c6e0d8 site` em `%TEMP%/core3-base/5c6e0d8` (refazer se o TEMP for limpo).

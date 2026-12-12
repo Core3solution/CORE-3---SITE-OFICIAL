@@ -675,7 +675,7 @@ class Component extends DCLogic {
     clearTimeout(this.typeT);
     this.setState({ ...next, dErr: '', chatTyping: !this.reduce });
     this.chatScroll();
-    if (!this.reduce) this.typeT = setTimeout(() => { this.chatOptsPrep(); this.setState({ chatTyping: false }); this.chatScroll(); this.chatOptsIn(); }, 1150);
+    if (!this.reduce) this.typeT = setTimeout(() => { this.chatOptsPrep(); this.setState({ chatTyping: false }); this.chatScroll(); this.chatOptsIn(); }, this.state.isMobile ? 400 : 1150); /* celular: ~400 ms (aprovado em 12/12) */
   }
   chatScroll() { setTimeout(() => { const el = document.querySelector('[data-chat-log]'); if (el) el.scrollTo({ top: el.scrollHeight, behavior: this.reduce ? 'auto' : 'smooth' }); }, 30); }
   /* As opções já estão montadas (invisíveis) durante a digitação: zera a opacidade antes de mostrá-las, senão elas pintam inteiras por um quadro antes da entrada. */

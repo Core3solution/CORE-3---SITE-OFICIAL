@@ -15,10 +15,11 @@ class Component extends DCLogic {
     opStep: 1, opDir: 'vai', segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
-    chatTyping: true
+    chatTyping: true, flOn: false
   };
   pilotoRef = React.createRef();
   progRef = React.createRef();
+  flRef = React.createRef(); flCorpoRef = React.createRef(); /* CLARA A do celular: a folha e o miolo dela */
   SECS = [['inicio', 'Início'], ['problemas', 'Problemas'], ['solucoes', 'Soluções'], ['operacao', 'Operação'], ['segmentos', 'Segmentos'], ['diagnostico', 'Diagnóstico'], ['faq', 'Dúvidas']];
   opRef = React.createRef();
   statsRef = React.createRef();
@@ -106,6 +107,8 @@ class Component extends DCLogic {
       }
     }
     this.onResize = () => {
+      /* folha da CLARA aberta: a página está travada (scrollY = 0) e as posições sairiam erradas; refaz ao fechar. Virou desktop: fecha */
+      if (this.travada) { this.flResize = true; if (window.innerWidth >= 820) this.flFechar(true); return; }
       const pin = !this.reduce && !!(window.gsap && window.ScrollTrigger) && window.innerWidth >= 1180 && window.innerHeight >= 700; /* abaixo de 700 px de altura o zoom do trilho ficava < 0,9: trilho comum (decisão 10/12) */
       this.setState({ isMobile: window.innerWidth < 820, vw: window.innerWidth, vh: window.innerHeight, hsPin: pin });
       setTimeout(() => this.ensureObservers(), 60);
@@ -123,6 +126,8 @@ class Component extends DCLogic {
     /* Esc fecha o menu do celular e devolve o foco ao botão que o abriu */
     this.onKey = e => { if (e.key !== 'Escape' || !this.state.menuOpen) return; this.setState({ menuOpen: false }); const b = document.querySelector('header button[aria-expanded]'); if (b) b.focus(); };
     document.addEventListener('keydown', this.onKey);
+    this.onPop = () => { if (this.state.flOn) this.flFechar(true); };
+    window.addEventListener('popstate', this.onPop);
     /* trilhos do celular (Hero B, Problemas B): o deslize atualiza a aba e os pontos (scroll não sobe, por isso a captura) */
     this.onHeroTrilho = e => { const t = e.target; if (t && t.dataset && t.dataset.trilho) this.trSync(t); };
     document.addEventListener('scroll', this.onHeroTrilho, { capture: true, passive: true });
@@ -396,6 +401,7 @@ class Component extends DCLogic {
     if (this.fioRO) this.fioRO.disconnect(); if (this.fioBox) this.fioBox.remove();
     this.worldOff();
     document.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('popstate', this.onPop);
     if (this.heroIO) this.heroIO.disconnect();
     if (this.revIO) this.revIO.disconnect();
     (this.hsKill || []).forEach(k => k.kill && k.kill()); document.removeEventListener('click', this.onAnchor); clearTimeout(this.hsT); cancelAnimationFrame(this.glRaf);
@@ -404,6 +410,7 @@ class Component extends DCLogic {
     cancelAnimationFrame(this.cuRaf); [this.opIO, this.statIO, this.pIO].forEach(o => o && o.disconnect());
   }
   handleScroll() {
+    if (this.travada) return;
     this.ensureObservers();
     const y = window.scrollY;
     this.world();
@@ -540,7 +547,125 @@ class Component extends DCLogic {
     const S = this.state, moved = S.dDone || step !== S.dStep;
     this.setState(s => ({ menuOpen: false, d: { ...s.d, ...pre } }));
     if (moved) this.chatType({ dStep: step, dDone: false });
-    setTimeout(() => this.scrollToId(this.state.isMobile ? 'diagnostico-form' : 'diagnostico', this.state.isMobile ? 76 : 64), 40);
+    if (S.isMobile) return this.flAbrir(); /* celular (CLARA A): abre a folha já na etapa, sem rolar a página */
+    setTimeout(() => this.scrollToId('diagnostico', 64), 40);
+  }
+  /* ---------- CLARA A do celular: folha de tela cheia (prancha mobile 06-A, protótipo 09) ----------
+     A folha ocupa exatamente a área visível (visualViewport: no iOS o teclado não muda a janela, só a área visível). A página fica
+     travada por trás (body fixo, volta ao mesmo ponto ao fechar) e o resto da página fica inert. Esc, X e o Voltar do aparelho fecham
+     (history.pushState). Fechar não apaga as respostas. Mesmo estado e mesmo envio do desktop. */
+  flAbrir() {
+    if (this.state.flOn || this.travada) return; /* dois toques antes do render: o 2º leria scrollY = 0 com o body já fixo */
+    this.flQuem = document.activeElement; this.flSy = window.scrollY;
+    const b = document.body; b.style.top = -this.flSy + 'px'; b.classList.add('c3-travada'); this.travada = true;
+    try { history.pushState({ c3folha: 1 }, ''); this.flHist = true; } catch (e) { this.flHist = false; }
+    this.flVV = this.flVV || (() => this.flAjusta());
+    this.flFI = this.flFI || (e => { const c = this.flCorpoRef.current; if (c && c.contains(e.target)) requestAnimationFrame(() => this.flFoco()); });
+    const vv = window.visualViewport; if (vv) { vv.addEventListener('resize', this.flVV); vv.addEventListener('scroll', this.flVV); }
+    window.addEventListener('resize', this.flVV); document.addEventListener('focusin', this.flFI);
+    this.setState({ flOn: true, menuOpen: false }, () => {
+      const f = this.flRef.current, ins = [];
+      /* o resto da página sai do alcance do Tab e do leitor de tela enquanto a folha está aberta */
+      for (let n = f; n && n.parentElement && n !== document.body; n = n.parentElement) for (const x of n.parentElement.children) if (x !== n && !x.inert && !/^(SCRIPT|STYLE|TEMPLATE)$/.test(x.tagName)) { x.inert = true; ins.push(x); }
+      this.flInert = ins;
+      this.flAjusta(); this.flTopo();
+      /* no celular a saudação não "digitou" (o chat do desktop fica escondido): digita agora */
+      if (this.state.chatTyping && !this.state.dDone) this.chatType({});
+    });
+  }
+  flFechar(hist) {
+    if (!this.state.flOn) return;
+    /* fechou pelo X ou Esc: volta a entrada do histórico; o popstate fecha (com reserva, se ele não vier) */
+    if (!hist && this.flHist && history.state && history.state.c3folha) { this.flHist = false; history.back(); clearTimeout(this.flPopT); this.flPopT = setTimeout(() => this.flFechar(true), 450); return; }
+    clearTimeout(this.flPopT); this.flHist = false;
+    const vv = window.visualViewport; if (vv) { vv.removeEventListener('resize', this.flVV); vv.removeEventListener('scroll', this.flVV); }
+    window.removeEventListener('resize', this.flVV); document.removeEventListener('focusin', this.flFI);
+    (this.flInert || []).forEach(x => { x.inert = false; }); this.flInert = null;
+    const h = document.documentElement; h.style.removeProperty('--fl-h'); h.style.removeProperty('--fl-y'); h.style.removeProperty('--fl-qh'); h.removeAttribute('data-c3-tec');
+    this.setState({ flOn: false }, () => {
+      const b = document.body, sb = h.style.scrollBehavior;
+      b.classList.remove('c3-travada'); b.style.top = '';
+      h.style.scrollBehavior = 'auto'; window.scrollTo(0, this.flSy || 0); h.style.scrollBehavior = sb; /* html tem scroll-behavior:smooth */
+      this.travada = false;
+      if (this.flResize) { this.flResize = false; this.onResize(); } else this.handleScroll();
+      const q = this.flQuem; if (q && q.isConnected && q.focus) q.focus({ preventScroll: true });
+    });
+  }
+  /* altura e topo da folha = área visível real; teclado = área visível bem menor que a janela (pinça não conta) */
+  flAjusta() {
+    if (!this.state.flOn) return;
+    const vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, top = vv ? vv.offsetTop : 0, zoom = vv && vv.scale > 1.05, H = document.documentElement;
+    H.style.setProperty('--fl-h', Math.round(h) + 'px'); H.style.setProperty('--fl-y', Math.round(top) + 'px');
+    const tec = !zoom && h < window.innerHeight - 120; if (H.hasAttribute('data-c3-tec') !== tec) H.toggleAttribute('data-c3-tec', tec);
+    this.flFoco();
+  }
+  /* o campo em foco fica inteiro (rótulo incluído) logo abaixo da pergunta presa e do degradê dela, e acima do rodapé */
+  flFoco() {
+    const c = this.flCorpoRef.current, el = document.activeElement;
+    if (!c) return;
+    const q = c.querySelector('.c3-fl-qfixa'), qh = q ? q.offsetHeight + 14 : 0;
+    document.documentElement.style.setProperty('--fl-qh', qh + 'px');
+    if (!el || !c.contains(el) || el.tagName !== 'INPUT' || el.type === 'checkbox') return;
+    const erro = el.getAttribute('aria-invalid') === 'true' ? document.getElementById(el.getAttribute('aria-describedby')) : null;
+    this.flMostra(el.closest('label') || el, erro || el);
+  }
+  /* rola só o miolo para que o trecho [de, ate] fique inteiro entre a pergunta presa e o rodapé */
+  flMostra(de, ate) {
+    const c = this.flCorpoRef.current; if (!c || !de) return;
+    const q = c.querySelector('.c3-fl-qfixa'), qh = q ? q.offsetHeight + 14 : 0, cr = c.getBoundingClientRect();
+    const topo = de.getBoundingClientRect().top - cr.top + c.scrollTop, fim = (ate || de).getBoundingClientRect().bottom - cr.top + c.scrollTop;
+    let y = c.scrollTop;
+    if (topo - y < qh + 4) y = topo - qh - 4;
+    if (fim - y > c.clientHeight - 8) y = Math.min(topo - qh - 4, fim - c.clientHeight + 12);
+    c.scrollTop = Math.max(0, y);
+  }
+  /* troca de etapa: o miolo volta ao topo e o foco vai para a pergunta */
+  flTopo() {
+    setTimeout(() => { const c = this.flCorpoRef.current; if (c) c.scrollTop = 0; const q = document.getElementById('c3-fl-q'); if (q) q.focus({ preventScroll: true }); }, 40);
+  }
+  /* erro ao continuar ou enviar: foco no campo ou no grupo que falta; a autorização, se estiver fora de vista, rola até a tela com o erro */
+  flErroFoco(err) {
+    setTimeout(() => {
+      const c = this.flCorpoRef.current; if (!c) return;
+      const campo = this.flCampoErro(err);
+      if (campo === 'consentimento') { const g = c.querySelector('[data-grupo="consent"]'), cb = g && g.querySelector('input'); if (cb) cb.focus({ preventScroll: true }); this.flMostra(g); return; }
+      if (campo) { const el = c.querySelector(`input[name="${campo}"]`); if (el) { el.focus({ preventScroll: true }); this.flFoco(); } return; }
+      const S = this.state, d = S.d, g = S.dStep === 0 ? '0' : S.dStep === 1 ? (d.segment === null ? 'seg' : 'size') : (!d.q1.length ? 'q1' : 'q2');
+      const gr = c.querySelector(`[data-grupo="${g}"]`), bt = gr && gr.querySelector('button');
+      if (bt) { bt.focus({ preventScroll: true }); this.flMostra(gr.previousElementSibling || gr, gr); }
+    }, 40);
+  }
+  flCampoErro(err) {
+    return { 'Informe seu nome.': 'nome', 'Informe um telefone ou e-mail para contato.': 'telefone', 'Confira o telefone: use DDD + número.': 'telefone', 'Para contato por WhatsApp, informe um telefone.': 'telefone', 'Confira o e-mail informado.': 'email', 'Para contato por e-mail, informe o e-mail.': 'email', 'Confirme a autorização de contato.': 'consentimento' }[err] || '';
+  }
+  /* Esc fecha; Tab fica dentro da folha; Enter num campo anda para o próximo e, no último (e-mail), envia */
+  flTecla(e) {
+    const f = this.flRef.current; if (!f) return;
+    if (e.key === 'Escape') { e.preventDefault(); this.flFechar(); return; }
+    if (e.key === 'Tab') {
+      const it = [...f.querySelectorAll('button:not([disabled]),a[href],input,summary')].filter(x => x.getClientRects().length), a = it[0], z = it[it.length - 1], at = document.activeElement;
+      if (e.shiftKey && (at === a || at.id === 'c3-fl-q')) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && at === z) { e.preventDefault(); a.focus(); }
+      return;
+    }
+    const t = e.target;
+    if (e.key === 'Enter' && !e.isComposing && t.tagName === 'INPUT' && t.type !== 'checkbox') {
+      e.preventDefault();
+      const cs = [...f.querySelectorAll('.c3-fl-campo input')], i = cs.indexOf(t);
+      if (i >= 0 && i < cs.length - 1) cs[i + 1].focus(); else { const s = f.querySelector('.c3-fl-segue'); if (s) s.click(); }
+    }
+  }
+  /* telefone: (00) 00000-0000 ou (00) 0000-0000; aceita colar "+55 ..." e o preenchimento automático do iOS (tira o 55 do país e o 0 de longa distância) */
+  telDigitos(v) {
+    let n = String(v || '').replace(/\D/g, ''), lead = 0;
+    if (n.length > 11 && n.startsWith('55')) { n = n.slice(2); lead = 2; }
+    if (n.length > 11 && n.startsWith('0')) { const m = n.replace(/^0+/, ''); lead += n.length - m.length; n = m; }
+    return { n: n.slice(0, 11), lead };
+  }
+  mascaraTel(v) {
+    const n = this.telDigitos(v).n; if (!n) return '';
+    if (n.length <= 2) return `(${n}`;
+    const r = n.slice(2); if (r.length <= 4) return `(${n.slice(0, 2)}) ${r}`;
+    const k = n.length === 11 ? 5 : 4; return `(${n.slice(0, 2)}) ${r.slice(0, k)}-${r.slice(k)}`;
   }
   /* ---------- CLARA: formulário em modo de chat ----------
      As perguntas e respostas são montadas a partir das etapas (dStep) e das respostas (d).
@@ -717,6 +842,14 @@ class Component extends DCLogic {
       this.chatType({ dStep: S.dStep + 1 });
     };
     const field = k => e => this.setD({ [k]: e.target.value });
+    /* CLARA A do celular: o mesmo dNext (validate + envio) com foco no erro e a pergunta nova no topo do miolo */
+    const flCampo = S.dStep === 4 && !S.dDone ? this.flCampoErro(S.dErr) : '';
+    const flSegue = () => {
+      if (S.chatTyping || S.dSending) return;
+      const err = this.validate(S.dStep, d), pr = dNext();
+      if (err) return this.flErroFoco(err);
+      if (S.dStep < 4) this.flTopo(); else if (pr && pr.then) pr.then(() => { if (this.state.dDone) this.flTopo(); });
+    };
     const toastShow = !!S.toast;
     const first = d.name.trim().split(' ')[0] || '';
     const CQ = [
@@ -753,7 +886,7 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       progRef: this.progRef, showDots: S.vw >= 1180, showCue: !isMobile && (S.vh || 800) >= 720,
       dots: this.SECS.map(([id, label]) => { const on = S.secActive === id; return { href: '#' + id, label, cur: on ? 'true' : 'false', to: on ? 1 : 0, w: on ? '22px' : '6px', bg: on ? '#22D3EE' : 'rgba(150,165,180,0.55)', sh: on ? '0 0 10px rgba(34,211,238,0.6)' : '0 0 0 1px rgba(3,7,12,0.25)' }; }),
-      navLinks, openDiagTop: () => S.dDone ? this.scrollToId('diagnostico') : this.openDiag({}, S.dStep),
+      navLinks, openDiagTop: () => S.dDone ? (isMobile ? this.flAbrir() : this.scrollToId('diagnostico')) : this.openDiag({}, S.dStep),
       hasWhats: !!waHref, waHref, hasMail: !!C.email, mailHref: C.email ? `mailto:${C.email}` : '',
       /* Hero A (R2): falas reais da CLARA (as mesmas do diagnóstico) e os quatro segmentos, sem números (só desenho do quadro) */
       heroClara: { oi: CQ[0][0].t, q: CQ[0][1].t, ans: this.CHALLENGES[0], ok: 'Recebemos sua solicitação.' },
@@ -861,6 +994,35 @@ class Component extends DCLogic {
       dFallback: S.dFail && !!S.dErr && !!(waHref || C.email), dFallbackLabel: fbMail ? 'Enviar por e-mail' : 'Enviar pelo WhatsApp',
       dFallbackHref: (() => { const txt = `Olá! Fiz o diagnóstico com a CLARA no site da CORE 3.\n\n${dSummary.map(r => `${r.k}: ${r.v}`).join('\n')}`; return !fbMail && waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(txt)}` : C.email ? `mailto:${C.email}?subject=${encodeURIComponent('Diagnóstico CLARA')}&body=${encodeURIComponent(txt)}` : ''; })(),
       dSummary, dFirstName: d.name.trim().split(' ')[0] || '',
+      /* CLARA A do celular (folha) */
+      flOn: S.flOn, flRef: this.flRef, flCorpoRef: this.flCorpoRef, flAbrir: () => this.flAbrir(), flFechar: () => this.flFechar(), flTecla: e => this.flTecla(e),
+      flEtapas: stepNames.map((t, i) => ({ n: i + 1, t })),
+      flStatus: S.chatTyping ? 'digitando…' : S.dSending ? 'enviando…' : '',
+      flL2: S.dDone ? (this.LEADS.netlify ? 'Direcionamento por regras simples' : 'Regras simples · nenhum dado é enviado') : `Passo ${S.dStep + 1} de 5 · ${stepNames[S.dStep]}`,
+      flProg: [0, 1, 2, 3, 4].map(i => S.dDone || i <= S.dStep),
+      flS0: !S.dDone && S.dStep === 0, flS1: !S.dDone && S.dStep === 1, flS2: !S.dDone && S.dStep === 2, flS3: !S.dDone && S.dStep === 3, flS4: !S.dDone && S.dStep === 4, dS4f: !S.dDone && S.dStep === 4,
+      flDes: this.CHALLENGES.map((t, i) => ({ t, on: d.challenge === i, go: () => this.setD(d.challenge === i ? {} : { challenge: i, q1: [], q2: null }) })),
+      flSeg: this.SEGS.map((t, i) => ({ t, on: d.segment === i, go: () => this.setD({ segment: i }) })),
+      flSize: this.SIZES.map((t, i) => ({ t, on: d.size === i, go: () => this.setD({ size: i }) })),
+      flQ1: cond.o1.map(t => ({ t, on: d.q1.includes(t), go: () => this.setD({ q1: d.q1.includes(t) ? d.q1.filter(x => x !== t) : [...d.q1, t] }) })),
+      flQ2: cond.o2.map(t => ({ t, on: d.q2 === t, go: () => this.setD({ q2: t }) })),
+      flPref: ['WhatsApp', 'Ligação', 'E-mail'].map(t => ({ t, on: d.pref === t, go: () => this.setD({ pref: t }) })),
+      flRecs: R.items.map(it => ({ ...it, p: it.tag === 'Prioridade' })),
+      flTel: e => {
+        const el = e.target, v = el.value, f = this.mascaraTel(v);
+        if (f !== v) {
+          /* o cursor fica depois do mesmo dígito (editar no meio não joga o cursor para o fim) */
+          let k = f.length; const pos = el.selectionStart;
+          if (pos != null && pos < v.length) { const n = Math.max(0, v.slice(0, pos).replace(/\D/g, '').length - this.telDigitos(v).lead); k = 0; for (let c = 0; k < f.length && c < n; k++) if (/\d/.test(f[k])) c++; }
+          el.value = f; try { el.setSelectionRange(k, k); } catch (x) { /* tipo sem seleção */ }
+        }
+        this.setD({ phone: f });
+      },
+      flErrNome: flCampo === 'nome', flErrTel: flCampo === 'telefone', flErrMail: flCampo === 'email', flErrAut: flCampo === 'consentimento',
+      flAviso: !!S.dErr && !flCampo, flOcupado: S.chatTyping || S.dSending, flSegue,
+      flVolta: () => { if (S.dStep > 0 && !S.chatTyping) { clearTimeout(this.typeT); this.setState({ dStep: S.dStep - 1, dErr: '', chatTyping: false }); this.flTopo(); } },
+      flRecomecar: () => { this.chatType({ dDone: false, dSent: false, dFail: false, dStep: 0, d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false } }); this.flTopo(); },
+      flConf: S.dSent ? `Recebemos sua solicitação. Nossa equipe vai entrar em contato pelo canal que você escolheu (${d.pref}).` : `Por enquanto, este site ainda não envia a solicitação. Para falar com a nossa equipe, escreva para ${this.CONTACT.email}.`,
       dRestart: () => this.chatType({ dDone: false, dSent: false, dFail: false, dStep: 0, d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false } }),
       faqs: [
         ['Quais serviços a CORE 3 oferece?', 'Sites, anúncios, automação de atendimento e sistemas de gestão. Tudo pensado para sua empresa vender mais, atender melhor e se organizar.'],

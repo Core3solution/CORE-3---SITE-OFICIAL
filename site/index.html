@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
 <title>CORE 3 — Tecnologia que impulsiona seu negócio</title>
 <meta name="description" content="Sites, automações, inteligência artificial e um sistema completo para organizar, atender, vender e crescer.">
 <link rel="icon" href="assets/c3-symbol.png">
@@ -635,6 +635,127 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* Mobile M0 (só abaixo de 820 px): o fio das divisas fica 40 px antes da margem no desktop; no celular a margem é de 20 px e ele
    colava no texto e passava por cima dos trilhos. Sai o fio, fica o degradê da divisa. O WhatsApp do hero (32 px) ganha área de
    toque de 44 px sem mudar o visual (há 20 px livres acima e abaixo dele). */
+/* CLARA A do celular (prancha mobile 06-A + protótipo 09, aprovados em 12/12): a seção vira convite; a conversa abre numa folha de
+   tela cheia presa à área visível real. Altura e deslocamento da folha vêm do visualViewport (app.js flAjusta) por variáveis no <html>
+   (--fl-h, --fl-y) e o teclado por html[data-c3-tec]: o dc-lite reescreve style e atributos da folha a cada render. */
+body.c3-travada{position:fixed;left:0;right:0;overflow:hidden}
+@keyframes c3FlIn{from{translate:0 100%}}
+@media (max-width:819.98px){
+  .c3-dg-desk{display:none!important}
+  .c3-cv{padding:0 var(--cel-m)}
+  .c3-cv-top{display:grid;grid-template-columns:minmax(0,1fr) 150px;column-gap:8px;align-items:end}
+  .c3-cv-rot{margin:0;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE}
+  .c3-cv-h2{margin:14px 0 0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance}
+  .c3-cv-ret{position:relative;width:150px;margin-right:-12px}
+  .c3-cv-ret img{display:block;width:150px;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 62%,transparent 100%),linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 62%,transparent 100%),linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 100%);mask-composite:intersect}
+  .c3-cv-selo{position:absolute;left:8px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(3,7,12,0.85);border:1px solid rgba(34,211,238,0.4);font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#FFFFFF;white-space:nowrap}
+  .c3-cv-selo i{width:7px;height:7px;border-radius:50%;background:#22D3EE}
+  .c3-cv-sec{margin:16px 0 0;font-size:16px;line-height:1.5;color:#B4BAC1;text-wrap:pretty}
+  .c3-cv-fatos{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .c3-cv-fatos li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4;color:#D8DEE5}
+  .c3-cv-fatos img{width:18px;height:18px;flex:none;margin-top:2px}
+  .c3-cv-btn{display:block;margin-top:28px;width:100%;min-height:52px;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font:700 16px/1.2 Inter,sans-serif;cursor:pointer;touch-action:manipulation}
+  .c3-cv-btn:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+  .c3-cv-et{margin-top:28px;color:#8FA3B5}
+  .c3-cv-etapas{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;line-height:1.5;color:#B4BAC1}
+  .c3-cv-etapas b{color:#22D3EE}
+
+  .c3-fl{position:fixed;left:0;top:0;width:100%;height:100vh;height:var(--fl-h,100dvh);transform:translate3d(0,var(--fl-y,0px),0);display:flex;flex-direction:column;background:#05080A;color:#FFFFFF;z-index:1000;animation:c3FlIn .28s cubic-bezier(.23,1,.32,1)}
+  .c3-fl :focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+  .c3-fl-fh{flex:none;display:flex;align-items:center;gap:12px;padding:max(6px,env(safe-area-inset-top)) 6px 6px 20px}
+  .c3-fl-av{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#000000;border:1px solid rgba(34,211,238,0.4)}
+  .c3-fl-nm{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.3}
+  .c3-fl-l1{font-size:16px;font-weight:700}
+  .c3-fl-l1 em{margin-left:8px;font-size:14px;font-style:normal;font-weight:400;color:#B4BAC1}
+  .c3-fl-l2{font-size:14px;font-weight:600;color:#E8EEF3}
+  .c3-fl-l2[data-st="true"]{font-weight:400;color:#B4BAC1}
+  .c3-fl-x{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+  .c3-fl-x img{width:22px;height:22px;filter:invert(1)}
+  .c3-fl-prog{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .c3-fl-prog span{height:4px;border-radius:2px;background:rgba(255,255,255,0.14)}
+  .c3-fl-prog span[data-on="true"]{background:#22D3EE}
+  /* o miolo é o único elemento que rola; a margem de rolagem do topo é a pergunta presa + o degradê dela (--fl-qh) */
+  .c3-fl-corpo{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:20px 20px 24px;scroll-padding-top:var(--fl-qh,0px)}
+  .c3-fl-corpo[data-fixa="true"]{padding-top:0}
+  .c3-fl-corpo>*{transition:opacity .2s ease}
+  .c3-fl-corpo[data-esperando="true"]>*{opacity:0}
+  .c3-fl-sec{margin:0 0 10px;font-size:16px;line-height:1.5;color:#B4BAC1;text-wrap:pretty}
+  .c3-fl-q{margin:0;font-size:22px;font-weight:700;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere} /* "Obrigado, <nome>." com nome longo sem espaço não estoura */
+  .c3-fl-q:focus{outline:none}
+  .c3-fl-qfixa{position:sticky;top:0;z-index:2;margin:0 -20px;padding:18px 20px 12px;background:#05080A}
+  .c3-fl-qfixa::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(#05080A,rgba(5,8,10,0));pointer-events:none}
+  .c3-fl-ops{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .c3-fl-op{display:flex;align-items:center;width:100%;min-height:48px;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#FFFFFF;font:500 16px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}
+  .c3-fl-cap{margin:20px 0 12px;font-size:16px;font-weight:600;line-height:1.4}
+  .c3-fl-q+.c3-fl-cap{margin-top:16px}
+  .c3-fl-cap span{font-weight:400;color:#B4BAC1}
+  .c3-fl-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .c3-fl-chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#FFFFFF;font:500 16px/1.3 Inter,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}
+  .c3-fl-chip svg{display:none;flex:none}
+  .c3-fl-chip[aria-checked="true"] svg{display:block}
+  .c3-fl-op[aria-checked="true"],.c3-fl-chip[aria-checked="true"]{background:#22D3EE;border-color:#22D3EE;color:#02131A;font-weight:600}
+  .c3-fl-recs{list-style:none;margin:12px 0 0;padding:0}
+  .c3-fl-recs li{padding:16px 0;border-top:1px solid rgba(255,255,255,0.10)}
+  .c3-fl-tag{font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#B4BAC1}
+  .c3-fl-tag[data-p="true"]{color:#22D3EE}
+  .c3-fl-rt{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.35}
+  .c3-fl-rw{margin:4px 0 0;font-size:16px;line-height:1.5;color:#B4BAC1}
+  .c3-fl-prox{padding-top:16px;border-top:1px solid rgba(255,255,255,0.10);display:flex;flex-direction:column;gap:12px}
+  .c3-fl-fala{margin:0;font-size:16px;line-height:1.5;color:#E8EEF3;text-wrap:pretty}
+  .c3-fl-nota{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;color:#B4BAC1}
+  .c3-fl-nota img{width:18px;height:18px;flex:none;margin-top:1px;filter:invert(1);opacity:0.7}
+  .c3-fl-campos{display:flex;flex-direction:column;gap:18px;margin-top:16px} /* o 1º rótulo começa abaixo do degradê da pergunta presa (14 px) */
+  .c3-fl-campo{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;line-height:1.35}
+  .c3-fl-campo input{height:52px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.25);background:#0A0F14;color:#FFFFFF;font:400 16px Inter,sans-serif;scroll-margin-top:36px}
+  .c3-fl-campo input::placeholder{color:#8B949E}
+  .c3-fl-campo input:focus{outline:2px solid #22D3EE;outline-offset:2px;border-color:#22D3EE}
+  .c3-fl-campo input[aria-invalid="true"]{border:2px solid #F87171}
+  .c3-fl-erro{display:flex;align-items:center;gap:8px;margin:-10px 0 0;font-size:15px;font-weight:500;line-height:1.4;color:#FCA5A5}
+  .c3-fl-erro svg{flex:none}
+  .c3-fl-aut{margin-top:22px}
+  .c3-fl-aut .c3-fl-erro{margin:6px 0 0}
+  .c3-fl-consent{display:flex;gap:6px;align-items:flex-start;font-size:16px;line-height:1.5;color:#D8DEE5;cursor:pointer}
+  .c3-fl-consent input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:44px;margin:-10px 0 0 -10px;border:0;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='none' stroke='%23B4BAC1' stroke-width='2'/%3E%3C/svg%3E") center/24px no-repeat;cursor:pointer}
+  .c3-fl-consent input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='%2322D3EE'/%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%2302131A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .c3-fl-consent input[aria-invalid="true"]:not(:checked){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='none' stroke='%23F87171' stroke-width='2.5'/%3E%3C/svg%3E")}
+  .c3-fl-consent input:focus-visible{outline-offset:-6px}
+  .c3-fl-nw{white-space:nowrap}
+  .c3-fl-consent a{display:inline-block;padding:10px 0;margin:-10px 0;color:#22D3EE;text-decoration:underline;text-underline-offset:3px}
+  .c3-fl-ok{display:block;margin-top:16px}
+  .c3-fl-obg{margin-top:16px;font-size:26px}
+  .c3-fl-conf{margin-top:12px;overflow-wrap:anywhere}
+  /* resumo do fim: rótulo em cima, valor embaixo, na largura inteira (sem coluna espremida) */
+  .c3-fl-res{margin-top:28px}
+  .c3-fl-res summary{list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:600;cursor:pointer;border-top:1px solid rgba(255,255,255,0.10);border-bottom:1px solid rgba(255,255,255,0.10)}
+  .c3-fl-res summary::-webkit-details-marker{display:none}
+  .c3-fl-res summary img{width:20px;height:20px;flex:none;filter:invert(1);opacity:0.7;transform:rotate(90deg)}
+  .c3-fl-res[open] summary img{transform:rotate(-90deg)}
+  .c3-fl-res dl{margin:0}
+  .c3-fl-res dl div{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .c3-fl-res dt{font-size:14px;line-height:1.4;color:#8FA3B5}
+  .c3-fl-res dd{margin:4px 0 0;font-size:16px;line-height:1.45;color:#E8EEF3;overflow-wrap:anywhere}
+  .c3-fl-ff{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,0.08);background:#05080A}
+  .c3-fl-aviso{flex:1 0 100%;display:flex;gap:8px;align-items:flex-start;margin:0;font-size:15px;line-height:1.45;font-weight:500;color:#FCA5A5}
+  .c3-fl-aviso svg{flex:none;margin-top:1px}
+  .c3-fl-alt{flex:1 0 100%;display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:#22D3EE}
+  .c3-fl-volta{min-height:52px;min-width:88px;padding:0 8px;border:0;background:transparent;color:#B4BAC1;font:500 16px Inter,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}
+  .c3-fl-volta:disabled{color:#6B7480;cursor:default}
+  .c3-fl-segue{flex:1;min-height:52px;border:0;border-radius:999px;background:#22D3EE;color:#02131A;font:700 16px Inter,sans-serif;cursor:pointer;touch-action:manipulation}
+  .c3-fl-segue[aria-disabled="true"]{opacity:.5;cursor:default}
+  .c3-fl-contorno{width:100%;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#FFFFFF;font:600 16px Inter,sans-serif;cursor:pointer;touch-action:manipulation}
+  /* teclado aberto: cabeçalho numa linha só, barra fina, pergunta e rodapé mais baixos */
+  html[data-c3-tec] .c3-fl-fh{padding-top:0;padding-bottom:0;min-height:44px}
+  html[data-c3-tec] .c3-fl-av{display:none}
+  html[data-c3-tec] .c3-fl-nm{flex-direction:row;align-items:baseline;gap:8px;white-space:nowrap}
+  html[data-c3-tec] .c3-fl-l2{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:400;color:#B4BAC1}
+  html[data-c3-tec] .c3-fl-prog{padding:0 20px 8px}
+  html[data-c3-tec] .c3-fl-prog span{height:3px}
+  html[data-c3-tec] .c3-fl-qfixa{padding:12px 20px 10px;font-size:20px}
+  html[data-c3-tec] .c3-fl-ff{padding-top:8px;padding-bottom:8px}
+  html[data-c3-tec] .c3-fl-volta,html[data-c3-tec] .c3-fl-segue{min-height:48px}
+}
+@media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-fl-op:hover,.c3-fl-chip:hover,.c3-fl-contorno:hover{border-color:#22D3EE}}
+@media (prefers-reduced-motion:reduce){.c3-fl{animation:none}.c3-fl-corpo>*{transition:none}}
 /* Emenda B do celular (prancha mobile 08, aprovada em 12/12): corte seco, sem degradê; na divisa, na margem de 20 px, um traço ciano
    de 40 px que some para a direita e o ponto de 9 px na ponta. O ponto começa apagado e acende uma vez quando a divisa passa de 60% da
    tela (só opacidade e escala). Os traços só existem abaixo de 820 px (app.js setupFio): o desktop não ganha nó. */
@@ -1745,7 +1866,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 
 <!-- 11 DIAGNÓSTICO -->
 <section id="diagnostico" data-screen-label="11 Diagnóstico" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 40% 50% at 10% 85%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 70%),radial-gradient(ellipse 50% 70% at 80% 10%,rgba(37,99,235,0.10) 0%,rgba(37,99,235,0) 70%),#03070C;color:#FFFFFF;padding:clamp(52px,6vw,88px) 0;scroll-margin-top:64px;">
-  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:stretch;">
+  <div class="c3-dg-desk" style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:stretch;">
     <div data-rv style="flex:1 1 320px;min-width:0;max-width:470px;display:flex;flex-direction:column;">
       <p class="c3-rotulo-secao" style="margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE;">Diagnóstico gratuito</p>
       <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Prazer, eu sou a CLARA.</h2>
@@ -1895,6 +2016,126 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
     </div>
   </div>
+  <!-- celular (prancha mobile 06-A + protótipo 09, aprovados): a seção vira convite e a conversa abre numa folha de tela cheia,
+       presa à área visível real (visualViewport), com a página travada por trás. Só o miolo da folha rola. Último filho da seção:
+       o desktop não ganha nó. Mesmo estado (d, dStep) e mesmo envio (leadData) do desktop: os campos do Netlify não mudam. -->
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div class="c3-cv">
+      <div class="c3-cv-top">
+        <div><p class="c3-cv-rot">Diagnóstico gratuito</p><h2 class="c3-cv-h2">Prazer, eu sou a CLARA.</h2></div>
+        <div class="c3-cv-ret"><img width="184" height="224" loading="lazy" decoding="async" src="assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="c3-cv-selo"><i></i>CLARA · CORE 3</span></div>
+      </div>
+      <p class="c3-cv-sec">Sou a atendente da CORE 3. Responda algumas perguntas rápidas e eu indico por onde começar.</p>
+      <ul class="c3-cv-fatos">
+        <sc-for list="{{ diagFacts }}" as="df" hint-placeholder-count="3"><li><img width="24" height="24" src="{{ df.icon }}" alt="">{{ df.t }}</li></sc-for>
+      </ul>
+      <button type="button" class="c3-cv-btn" aria-haspopup="dialog" onClick="{{ flAbrir }}">Solicitar diagnóstico <span aria-hidden="true">→</span></button>
+      <p class="c3-cv-rot c3-cv-et">Etapas do diagnóstico</p>
+      <ol class="c3-cv-etapas">
+        <sc-for list="{{ flEtapas }}" as="e" hint-placeholder-count="5"><li><b>{{ e.n }}</b> {{ e.t }}</li></sc-for>
+      </ol>
+    </div>
+    <sc-if value="{{ flOn }}" hint-placeholder-val="{{ false }}">
+      <div class="c3-fl" role="dialog" aria-modal="true" aria-labelledby="c3-fl-q" ref="{{ flRef }}" onKeyDown="{{ flTecla }}">
+        <div class="c3-fl-fh">
+          <img class="c3-fl-av" width="184" height="224" src="assets/clara.png" alt="">
+          <span class="c3-fl-nm"><span class="c3-fl-l1">CLARA<em>{{ flStatus }}</em></span><span class="c3-fl-l2" data-st="{{ dDone }}">{{ flL2 }}</span></span>
+          <button type="button" class="c3-fl-x" aria-label="Fechar diagnóstico" onClick="{{ flFechar }}"><img width="24" height="24" src="assets/icons/x.svg" alt=""></button>
+        </div>
+        <div class="c3-fl-prog" aria-hidden="true"><sc-for list="{{ flProg }}" as="p" hint-placeholder-count="5"><span data-on="{{ p }}"></span></sc-for></div>
+        <div class="c3-fl-corpo" ref="{{ flCorpoRef }}" data-esperando="{{ chatTyping }}" data-fixa="{{ dS4f }}">
+          <sc-if value="{{ flS0 }}" hint-placeholder-val="{{ true }}">
+            <p class="c3-fl-sec">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</p>
+            <h3 class="c3-fl-q" id="c3-fl-q" tabindex="-1">Qual é o principal desafio do seu negócio hoje?</h3>
+            <div class="c3-fl-ops" role="radiogroup" aria-labelledby="c3-fl-q" data-grupo="0">
+              <sc-for list="{{ flDes }}" as="o" hint-placeholder-count="5"><button type="button" class="c3-fl-op" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}">{{ o.t }}</button></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ flS1 }}" hint-placeholder-val="{{ false }}">
+            <h3 class="c3-fl-q" id="c3-fl-q" tabindex="-1">Conte sobre a sua empresa.</h3>
+            <p class="c3-fl-cap" id="c3-fl-c1">Segmento</p>
+            <div class="c3-fl-chips" role="radiogroup" aria-labelledby="c3-fl-c1" data-grupo="seg">
+              <sc-for list="{{ flSeg }}" as="o" hint-placeholder-count="5"><button type="button" class="c3-fl-chip" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}">{{ o.t }}</button></sc-for>
+            </div>
+            <p class="c3-fl-cap" id="c3-fl-c2">Quantas pessoas trabalham na empresa?</p>
+            <div class="c3-fl-chips" role="radiogroup" aria-labelledby="c3-fl-c2" data-grupo="size">
+              <sc-for list="{{ flSize }}" as="o" hint-placeholder-count="4"><button type="button" class="c3-fl-chip" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}">{{ o.t }}</button></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ flS2 }}" hint-placeholder-val="{{ false }}">
+            <h3 class="c3-fl-q" id="c3-fl-q" tabindex="-1">Algumas perguntas rápidas.</h3>
+            <p class="c3-fl-cap" id="c3-fl-c1">{{ dQ1Label }} <span>(marque quantas quiser)</span></p>
+            <div class="c3-fl-chips" role="group" aria-labelledby="c3-fl-c1" data-grupo="q1">
+              <sc-for list="{{ flQ1 }}" as="o" hint-placeholder-count="4"><button type="button" class="c3-fl-chip" role="checkbox" aria-checked="{{ o.on }}" onClick="{{ o.go }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{ o.t }}</button></sc-for>
+            </div>
+            <p class="c3-fl-cap" id="c3-fl-c2">{{ dQ2Label }}</p>
+            <div class="c3-fl-chips" role="radiogroup" aria-labelledby="c3-fl-c2" data-grupo="q2">
+              <sc-for list="{{ flQ2 }}" as="o" hint-placeholder-count="3"><button type="button" class="c3-fl-chip" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}">{{ o.t }}</button></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ flS3 }}" hint-placeholder-val="{{ false }}">
+            <h3 class="c3-fl-q" id="c3-fl-q" tabindex="-1">Seu direcionamento inicial</h3>
+            <ol class="c3-fl-recs">
+              <sc-for list="{{ flRecs }}" as="r" hint-placeholder-count="2"><li><span class="c3-fl-tag" data-p="{{ r.p }}">{{ r.tag }}</span><p class="c3-fl-rt">{{ r.title }}</p><p class="c3-fl-rw">{{ r.why }}</p></li></sc-for>
+            </ol>
+            <div class="c3-fl-prox">
+              <p class="c3-fl-fala"><b>Primeira aplicação sugerida:</b> {{ dRec.segApp }}</p>
+              <p class="c3-fl-fala"><b>Próximo passo:</b> {{ dRec.next }}</p>
+              <p class="c3-fl-nota"><img width="24" height="24" src="assets/icons/info.svg" alt="">Direcionamento gerado por regras simples. Não é uma análise de inteligência artificial.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ flS4 }}" hint-placeholder-val="{{ false }}">
+            <h3 class="c3-fl-q c3-fl-qfixa" id="c3-fl-q" tabindex="-1">Para onde enviamos o retorno?</h3>
+            <div class="c3-fl-campos">
+              <label class="c3-fl-campo">Seu nome *
+                <input name="nome" value="{{ d.name }}" onChange="{{ fName }}" autocomplete="name" enterkeyhint="next" placeholder="Como podemos te chamar?" aria-invalid="{{ flErrNome }}" aria-describedby="c3-fl-e-nome">
+              </label>
+              <div style="display:contents"><sc-if value="{{ flErrNome }}" hint-placeholder-val="{{ false }}"><p class="c3-fl-erro" id="c3-fl-e-nome"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{ dErr }}</p></sc-if></div>
+              <label class="c3-fl-campo">Empresa
+                <input name="empresa" value="{{ d.company }}" onChange="{{ fCompany }}" autocomplete="organization" enterkeyhint="next" placeholder="Nome da empresa (opcional)">
+              </label>
+              <label class="c3-fl-campo">WhatsApp ou telefone
+                <input name="telefone" type="tel" inputmode="tel" value="{{ d.phone }}" onChange="{{ flTel }}" autocomplete="tel" enterkeyhint="next" placeholder="(00) 00000-0000" aria-invalid="{{ flErrTel }}" aria-describedby="c3-fl-e-tel">
+              </label>
+              <div style="display:contents"><sc-if value="{{ flErrTel }}" hint-placeholder-val="{{ false }}"><p class="c3-fl-erro" id="c3-fl-e-tel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{ dErr }}</p></sc-if></div>
+              <label class="c3-fl-campo">E-mail
+                <input name="email" type="email" inputmode="email" value="{{ d.email }}" onChange="{{ fEmail }}" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="voce@empresa.com.br" aria-invalid="{{ flErrMail }}" aria-describedby="c3-fl-e-mail">
+              </label>
+              <div style="display:contents"><sc-if value="{{ flErrMail }}" hint-placeholder-val="{{ false }}"><p class="c3-fl-erro" id="c3-fl-e-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{ dErr }}</p></sc-if></div>
+            </div>
+            <p class="c3-fl-cap" id="c3-fl-c3">Como prefere ser contatado?</p>
+            <div class="c3-fl-chips" role="radiogroup" aria-labelledby="c3-fl-c3">
+              <sc-for list="{{ flPref }}" as="o" hint-placeholder-count="3"><button type="button" class="c3-fl-chip" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}">{{ o.t }}</button></sc-for>
+            </div>
+            <div class="c3-fl-aut" data-grupo="consent">
+              <label class="c3-fl-consent"><input type="checkbox" name="consentimento" checked="{{ d.consent }}" onChange="{{ fConsent }}" aria-invalid="{{ flErrAut }}" aria-describedby="c3-fl-e-aut"><span>Autorizo a CORE 3 a entrar em contato sobre este diagnóstico <span class="c3-fl-nw">(<a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>).</span></span></label>
+              <div style="display:contents"><sc-if value="{{ flErrAut }}" hint-placeholder-val="{{ false }}"><p class="c3-fl-erro" id="c3-fl-e-aut"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{ dErr }}</p></sc-if></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ dDone }}" hint-placeholder-val="{{ false }}">
+            <svg class="c3-fl-ok" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12.5 2.8 2.8L16.5 9"></path></svg>
+            <h3 class="c3-fl-q c3-fl-obg" id="c3-fl-q" tabindex="-1">Obrigado, {{ dFirstName }}.</h3>
+            <p class="c3-fl-fala c3-fl-conf">{{ flConf }}</p>
+            <details class="c3-fl-res">
+              <summary>Este é o resumo do seu diagnóstico <img width="24" height="24" src="assets/icons/chevron-right.svg" alt=""></summary>
+              <dl>
+                <sc-for list="{{ dSummary }}" as="sr" hint-placeholder-count="7"><div><dt>{{ sr.k }}</dt><dd>{{ sr.v }}</dd></div></sc-for>
+              </dl>
+            </details>
+          </sc-if>
+        </div>
+        <div class="c3-fl-ff">
+          <div style="display:contents"><sc-if value="{{ flAviso }}" hint-placeholder-val="{{ false }}"><p class="c3-fl-aviso" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{ dErr }}</p></sc-if>
+          <sc-if value="{{ dFallback }}" hint-placeholder-val="{{ false }}"><a class="c3-fl-alt" href="{{ dFallbackHref }}" target="_blank" rel="noopener noreferrer">{{ dFallbackLabel }} <span aria-hidden="true">→</span></a></sc-if></div>
+          <sc-if value="{{ dNotDone }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="c3-fl-volta" disabled="{{ dBackDisabled }}" onClick="{{ flVolta }}">← Voltar</button>
+            <button type="button" class="c3-fl-segue" aria-disabled="{{ flOcupado }}" onClick="{{ flSegue }}">{{ dNextLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ dDone }}" hint-placeholder-val="{{ false }}"><button type="button" class="c3-fl-contorno" onClick="{{ flRecomecar }}">Recomeçar diagnóstico</button></sc-if>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
 </section>
 
 <!-- 12 FAQ -->

@@ -33,6 +33,10 @@ export default async (p, ctx) => {
   // Tab dentro dos carrosséis de Problemas e Soluções: todo controle focado tem de estar no slide ativo, aceso e na tela
   r.tabCarrossel = { problemas: await tabWalk(p, sleep, 'problemas'), solucoes: await tabWalk(p, sleep, 'solucoes') };
   r.tabCarrossel.ok = r.tabCarrossel.problemas.ruins === 0 && r.tabCarrossel.solucoes.ruins === 0;
+  // links de contato e privacidade
+  r.links = await p.eval(`[...document.querySelectorAll('a[href^="mailto:"], a[href*="instagram"], a[href*="wa.me"], a[href$="privacidade.html"]')].map(a => a.getAttribute('href'))`);
+  // abaixo de 820 px a CLARA é a folha (CLARA A): o fluxo dela é medido por scripts/checks/clara-a-cel.mjs
+  if (ctx.width < 820) { r.clara = 'celular: ver clara-a-cel.mjs'; return r; }
   // Enter numa opção da CLARA
   await p.eval(`document.getElementById('diagnostico-form').scrollIntoView()`); await sleep(1800);
   r.enter = [];

@@ -34,16 +34,16 @@ h1{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:35px;line-
 .btns{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .btn{height:52px;width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;cursor:pointer}
 .btn-p{border:0;color:#000000;background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E8 48%,#C9C9CE 52%,#F2F2F4 100%);box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -1px 0 rgba(0,0,0,0.25),0 6px 24px rgba(255,255,255,0.12)}
-.btn-p span{color:#0E7490}
+.btn-p span{color:#000000}
 .btn-s{color:#FFFFFF;background:rgba(255,255,255,0.04);border:1px solid rgba(34,211,238,0.5)}
 .wa{margin:8px auto 0;width:fit-content;max-width:100%;min-height:44px;display:flex;align-items:center;gap:8px;color:#D1D1D1;font-size:14px;line-height:1.4;text-decoration:none;text-align:left}
 .wa img{width:20px;height:20px;flex:none;filter:invert(1)}
 .wa span{text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* número de passo e aviso de exemplo */
-.cap{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#FFFFFF}
+.cap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:15px;font-weight:600;color:#FFFFFF}
 .n{flex:none;width:28px;height:28px;border-radius:50%;background:#22D3EE;color:#02131A;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.ex{margin-left:auto;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8B929A}
+.ex{margin-left:auto;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8B929A}
 /* conversa da CLARA em tamanho real, direto no fundo (sem moldura de celular) */
 .conversa{display:flex;flex-direction:column;gap:10px}
 .quem{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:15px;font-weight:600}
@@ -65,13 +65,17 @@ h1{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:35px;line-
 .linha small{font-size:14px;line-height:1.4;color:#B4BAC1}
 .linha .chev{width:20px;height:20px;flex:none;filter:invert(0.75);transition:transform .2s cubic-bezier(.23,1,.32,1)}
 details[open]>.linha .chev{transform:rotate(90deg)}
-.linha.fixa{cursor:default}
+/* passo 3: não é acordeão, é âncora para a conversa acima (seta para cima, texto em ciano) */
+a.linha.ancora{color:inherit;text-decoration:none}
+a.linha.ancora small{color:#22D3EE}
+a.linha.ancora .chev{transform:rotate(-90deg)}
 .corpo{padding:2px 0 24px 42px}
 /* anúncio: um cartão */
 .ad{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;background:#0B0F12;border:1px solid rgba(255,255,255,0.10)}
 .ad .pat{font-size:14px;color:#B4BAC1}
 .ad strong{font-size:20px;font-weight:600;line-height:1.3;text-wrap:balance}
 .ad p{margin:0;font-size:16px;line-height:1.5;color:#B4BAC1}
+.ad-alto{min-height:254px;box-sizing:border-box;justify-content:space-between}
 /* site: recorte ampliado da barra + planeta (sem repetir h1, texto e botão) */
 .site{border-radius:20px;overflow:clip;background:#05080C;border:1px solid rgba(255,255,255,0.12)}
 .site .bar{display:flex;flex-direction:column;gap:6px;padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,0.08)}
@@ -92,10 +96,12 @@ details[open]>.linha .chev{transform:rotate(90deg)}
 .abas{display:flex;justify-content:space-between;margin:0 20px;border-bottom:1px solid rgba(255,255,255,0.12)}
 .aba{min-height:48px;padding:0 4px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;font:600 15px/1 Inter,sans-serif;color:#9AA2AA;cursor:pointer;white-space:nowrap}
 .aba b{color:#22D3EE;margin-right:5px}
-.aba[aria-selected="true"]{color:#FFFFFF;border-bottom-color:#22D3EE}
-.trilho{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:16px 20px 0;scrollbar-width:none;overscroll-behavior-x:contain}
+.aba[aria-current="step"]{color:#FFFFFF;border-bottom-color:#22D3EE}
+/* slide = 100% do trilho (= largura da tela), recuo de 20 px DENTRO do slide e vão de 20 px: a 360, 390, 412 ou 430 px o próximo slide começa 20 px fora da tela */
+.trilho{display:flex;gap:20px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 0;scrollbar-width:none;overscroll-behavior-x:contain}
 .trilho::-webkit-scrollbar{display:none}
-.slide{flex:0 0 350px;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px}
+.slide .cap .ex{margin-left:0;flex-basis:100%}
+.slide{flex:0 0 100%;box-sizing:border-box;padding:0 20px;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px}
 .ind{display:flex;align-items:center;gap:8px;margin:14px 20px 0;min-height:20px}
 .ind i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.28)}
 .ind i.on{width:22px;background:#22D3EE}
@@ -152,7 +158,7 @@ aside code{font-size:13px;color:#A5F3FC}
         <p class="sr">Exemplo ilustrativo de como a CORE 3 conecta o seu negócio em quatro camadas: um anúncio atrai o cliente, o site apresenta a empresa, a CLARA atende na conversa e o sistema de gestão organiza as oportunidades por segmento: Clínicas e Saúde, Imobiliárias, Comércios e Prestadores de Serviços.</p>
 
         <!-- o único visual da dobra: a conversa (camada 3), em tamanho real -->
-        <div class="conversa" aria-hidden="true" style="padding:28px 20px 0">
+        <div class="conversa" id="a-conversa" aria-hidden="true" style="padding:28px 20px 0">
           <div class="cap"><span class="n">3</span>A CLARA atende<span class="ex">Exemplo ilustrativo</span></div>
           <div class="quem"><span class="av"><img width="24" height="24" src="../../site/assets/icons/message-square.svg" alt=""></span>CLARA</div>
           <div class="b bl">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</div>
@@ -167,7 +173,7 @@ aside code{font-size:13px;color:#A5F3FC}
           <ol class="passos" aria-labelledby="a-passos">
             <li><details name="passos-a"><summary class="linha"><span class="n">1</span><span class="tx"><b>Atrai</b><small>Um anúncio atrai o cliente</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details></li>
             <li><details name="passos-a"><summary class="linha"><span class="n">2</span><span class="tx"><b>Apresenta</b><small>O site apresenta a empresa</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details></li>
-            <li><div class="linha fixa"><span class="n">3</span><span class="tx"><b>Atende</b><small>A CLARA atende na conversa, acima</small></span></div></li>
+            <li><a class="linha ancora" href="#a-conversa"><span class="n">3</span><span class="tx"><b>Atende</b><small>A CLARA atende na conversa: ver acima</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></a></li>
             <li><details name="passos-a"><summary class="linha"><span class="n">4</span><span class="tx"><b>Organiza</b><small>A gestão organiza as oportunidades</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details></li>
           </ol>
         </div>
@@ -208,7 +214,7 @@ aside code{font-size:13px;color:#A5F3FC}
             </div>
           </div>
         </details></li>
-        <li><div class="linha fixa"><span class="n">3</span><span class="tx"><b>Atende</b><small>A CLARA atende na conversa, acima</small></span></div></li>
+        <li><a class="linha ancora" href="#a-conversa"><span class="n">3</span><span class="tx"><b>Atende</b><small>A CLARA atende na conversa: ver acima</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></a></li>
         <li><details open><summary class="linha"><span class="n">4</span><span class="tx"><b>Organiza</b><small>A gestão organiza as oportunidades</small></span><img class="chev" width="24" height="24" src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
           <div class="corpo" aria-hidden="true" style="padding-left:0">
             <div class="crm-h"><b>Oportunidades</b><span class="ex">Exemplo ilustrativo</span></div>
@@ -249,40 +255,38 @@ aside code{font-size:13px;color:#A5F3FC}
         <p class="sr">Exemplo ilustrativo de como a CORE 3 conecta o seu negócio em quatro camadas: um anúncio atrai o cliente, o site apresenta a empresa, a CLARA atende na conversa e o sistema de gestão organiza as oportunidades por segmento: Clínicas e Saúde, Imobiliárias, Comércios e Prestadores de Serviços.</p>
 
         <div style="padding-top:20px">
-          <div class="abas" role="tablist" aria-label="Como a CORE 3 conecta o seu negócio">
-            <button class="aba" role="tab" aria-selected="true"><b>1</b>Atrai</button>
-            <button class="aba" role="tab" aria-selected="false"><b>2</b>Apresenta</button>
-            <button class="aba" role="tab" aria-selected="false"><b>3</b>Atende</button>
-            <button class="aba" role="tab" aria-selected="false"><b>4</b>Organiza</button>
+          <div class="abas" role="group" aria-label="Como a CORE 3 conecta o seu negócio">
+            <button class="aba" aria-label="Passo 1 de 4: Atrai" aria-current="step"><b>1</b>Atrai</button>
+            <button class="aba" aria-label="Passo 2 de 4: Apresenta"><b>2</b>Apresenta</button>
+            <button class="aba" aria-label="Passo 3 de 4: Atende"><b>3</b>Atende</button>
+            <button class="aba" aria-label="Passo 4 de 4: Organiza"><b>4</b>Organiza</button>
           </div>
           <div class="ind" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><span>1 / 4</span><em>deslize</em></div>
           <div class="trilho" aria-hidden="true">
             <div class="slide">
-              <div class="cap" style="font-weight:500;color:#D1D1D1">Um anúncio atrai o cliente</div>
-              <div class="ad">
-                <span class="pat">Patrocinado · core3solution.com.br</span>
-                <strong style="font-size:22px">Tecnologia que impulsiona seu negócio</strong>
-                <p>Sites, automações e tecnologia para sua empresa vender mais e atender melhor.</p>
+              <div class="cap" style="font-weight:500;color:#D1D1D1">Um anúncio atrai o cliente<span class="ex">Exemplo ilustrativo</span></div>
+              <div class="ad ad-alto">
+                <span style="display:flex;align-items:center;gap:12px"><span class="av" style="width:40px;height:40px;background:#000000;border:1px solid rgba(255,255,255,0.16)"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="" style="width:24px"></span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">CORE 3</b><span class="pat">Patrocinado · core3solution.com.br</span></span></span>
+                <span style="display:flex;flex-direction:column;gap:8px"><strong style="font-size:22px">Tecnologia que impulsiona seu negócio</strong>
+                <p>Sites, automações e tecnologia para sua empresa vender mais e atender melhor.</p></span>
               </div>
-              <div class="ex" style="margin:0">Exemplo ilustrativo</div>
             </div>
         <div class="slide">
-          <div class="cap" style="font-weight:500;color:#D1D1D1">O site apresenta a empresa</div>
+          <div class="cap" style="font-weight:500;color:#D1D1D1">O site apresenta a empresa<span class="ex">Exemplo ilustrativo</span></div>
           <div class="site">
             <div class="bar">
               <span class="marca" style="min-height:0;font-size:16px"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="" style="height:20px">CORE 3</span>
               <span class="nav"><span>Problemas</span><span>Soluções</span><span>Segmentos</span></span>
             </div>
-            <div class="arte" style="height:170px"><img width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy" style="top:-196px"></div>
+            <div class="arte" style="height:184px"><img width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy" style="top:-186px"></div>
           </div>
         </div>
         <div class="slide conversa" style="gap:10px">
-          <div class="cap" style="font-weight:500;color:#D1D1D1">A CLARA atende na conversa</div>
+          <div class="cap" style="font-weight:500;color:#D1D1D1">A CLARA atende na conversa<span class="ex">Exemplo ilustrativo</span></div>
           <div class="b bl">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</div>
           <div class="b bl">Qual é o principal desafio do seu negócio hoje?</div>
           <div class="b br">Perco oportunidades de venda</div>
           <p class="selo"><i></i>Recebemos sua solicitação.</p>
-          <div class="ex" style="margin:4px 0 0">Exemplo ilustrativo</div>
         </div>
         <div class="slide" style="gap:0">
           <div class="crm-h"><span class="cap" style="font-weight:500;color:#D1D1D1">A gestão organiza</span><span class="ex">Exemplo ilustrativo</span></div>
@@ -311,55 +315,54 @@ aside code{font-size:13px;color:#A5F3FC}
   <p class="titulo-q">B-2 — passos 2, 3 e 4 (depois de deslizar ou tocar na aba)</p>
   <div data-quadro="B-2">
     <div class="estado">
-      <div class="abas" role="tablist" aria-label="Passo 2 ativo">
-        <button class="aba" role="tab" aria-selected="false"><b>1</b>Atrai</button>
-        <button class="aba" role="tab" aria-selected="true"><b>2</b>Apresenta</button>
-        <button class="aba" role="tab" aria-selected="false"><b>3</b>Atende</button>
-        <button class="aba" role="tab" aria-selected="false"><b>4</b>Organiza</button>
+      <div class="abas" role="group" aria-label="Como a CORE 3 conecta o seu negócio (passo 2 ativo)">
+        <button class="aba" aria-label="Passo 1 de 4: Atrai"><b>1</b>Atrai</button>
+        <button class="aba" aria-label="Passo 2 de 4: Apresenta" aria-current="step"><b>2</b>Apresenta</button>
+        <button class="aba" aria-label="Passo 3 de 4: Atende"><b>3</b>Atende</button>
+        <button class="aba" aria-label="Passo 4 de 4: Organiza"><b>4</b>Organiza</button>
       </div>
       <div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><span>2 / 4</span><em>deslize</em></div>
-      <div style="padding:16px 20px 0" aria-hidden="true">
-        <div class="slide" style="width:350px">
-          <div class="cap" style="font-weight:500;color:#D1D1D1">O site apresenta a empresa</div>
+      <div style="padding:16px 0 0" aria-hidden="true">
+        <div class="slide">
+          <div class="cap" style="font-weight:500;color:#D1D1D1">O site apresenta a empresa<span class="ex">Exemplo ilustrativo</span></div>
           <div class="site">
             <div class="bar">
               <span class="marca" style="min-height:0;font-size:16px"><img width="344" height="176" src="../../site/assets/c3-symbol.png" alt="" style="height:20px">CORE 3</span>
               <span class="nav"><span>Problemas</span><span>Soluções</span><span>Segmentos</span></span>
             </div>
-            <div class="arte" style="height:170px"><img width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy" style="top:-196px"></div>
+            <div class="arte" style="height:184px"><img width="2400" height="1351" src="../../site/assets/hero/hero-horizon.webp" alt="" loading="lazy" style="top:-186px"></div>
           </div>
         </div>
       </div>
     </div>
     <div class="estado">
-      <div class="abas" role="tablist" aria-label="Passo 3 ativo">
-        <button class="aba" role="tab" aria-selected="false"><b>1</b>Atrai</button>
-        <button class="aba" role="tab" aria-selected="false"><b>2</b>Apresenta</button>
-        <button class="aba" role="tab" aria-selected="true"><b>3</b>Atende</button>
-        <button class="aba" role="tab" aria-selected="false"><b>4</b>Organiza</button>
+      <div class="abas" role="group" aria-label="Como a CORE 3 conecta o seu negócio (passo 3 ativo)">
+        <button class="aba" aria-label="Passo 1 de 4: Atrai"><b>1</b>Atrai</button>
+        <button class="aba" aria-label="Passo 2 de 4: Apresenta"><b>2</b>Apresenta</button>
+        <button class="aba" aria-label="Passo 3 de 4: Atende" aria-current="step"><b>3</b>Atende</button>
+        <button class="aba" aria-label="Passo 4 de 4: Organiza"><b>4</b>Organiza</button>
       </div>
       <div class="ind" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><span>3 / 4</span><em>deslize</em></div>
-      <div style="padding:16px 20px 0" aria-hidden="true">
-        <div class="slide conversa" style="width:350px;gap:10px">
-          <div class="cap" style="font-weight:500;color:#D1D1D1">A CLARA atende na conversa</div>
+      <div style="padding:16px 0 0" aria-hidden="true">
+        <div class="slide conversa" style="gap:10px">
+          <div class="cap" style="font-weight:500;color:#D1D1D1">A CLARA atende na conversa<span class="ex">Exemplo ilustrativo</span></div>
           <div class="b bl">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</div>
           <div class="b bl">Qual é o principal desafio do seu negócio hoje?</div>
           <div class="b br">Perco oportunidades de venda</div>
           <p class="selo"><i></i>Recebemos sua solicitação.</p>
-          <div class="ex" style="margin:4px 0 0">Exemplo ilustrativo</div>
         </div>
       </div>
     </div>
     <div class="estado">
-      <div class="abas" role="tablist" aria-label="Passo 4 ativo">
-        <button class="aba" role="tab" aria-selected="false"><b>1</b>Atrai</button>
-        <button class="aba" role="tab" aria-selected="false"><b>2</b>Apresenta</button>
-        <button class="aba" role="tab" aria-selected="false"><b>3</b>Atende</button>
-        <button class="aba" role="tab" aria-selected="true"><b>4</b>Organiza</button>
+      <div class="abas" role="group" aria-label="Como a CORE 3 conecta o seu negócio (passo 4 ativo)">
+        <button class="aba" aria-label="Passo 1 de 4: Atrai"><b>1</b>Atrai</button>
+        <button class="aba" aria-label="Passo 2 de 4: Apresenta"><b>2</b>Apresenta</button>
+        <button class="aba" aria-label="Passo 3 de 4: Atende"><b>3</b>Atende</button>
+        <button class="aba" aria-label="Passo 4 de 4: Organiza" aria-current="step"><b>4</b>Organiza</button>
       </div>
       <div class="ind" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><span>4 / 4</span><em>deslize</em></div>
-      <div style="padding:16px 20px 0" aria-hidden="true">
-        <div class="slide" style="width:350px;gap:0">
+      <div style="padding:16px 0 0" aria-hidden="true">
+        <div class="slide" style="gap:0">
           <div class="crm-h"><span class="cap" style="font-weight:500;color:#D1D1D1">A gestão organiza</span><span class="ex">Exemplo ilustrativo</span></div>
           <div class="crm-h" style="margin-top:6px"><b>Oportunidades</b></div>
           <div class="mx" style="grid-template-columns:minmax(0,1fr) repeat(3,64px)">
@@ -384,14 +387,16 @@ aside code{font-size:13px;color:#A5F3FC}
   <h3>A — CLARA na dobra (recomendada)</h3>
   <ul>
     <li>Visual da dobra: a conversa da camada 3 em tamanho real (balões 16 px, sem aparelho). É o único mockup que o celular mostra legível e leva direto ao produto (o diagnóstico com a CLARA). Começa em ~470 px, dentro da dobra de 664.</li>
-    <li>A legenda "1 Atrai · 2 Apresenta · 3 Atende · 4 Organiza" desce para baixo da conversa e vira a lista dos passos (acordeão, <code>&lt;details name&gt;</code>: um aberto por vez). 1, 2 e 4 abrem o seu exemplo (quadro A-2); o 3 não abre: aponta para a conversa acima.</li>
+    <li>A legenda "1 Atrai · 2 Apresenta · 3 Atende · 4 Organiza" desce para baixo da conversa e vira a lista dos passos (acordeão, <code>&lt;details name&gt;</code>: um aberto por vez). 1, 2 e 4 abrem o seu exemplo (quadro A-2). O 3 não é acordeão: é um link (<code>&lt;a href="#…conversa"&gt;</code>, 64 px de altura) que sobe até a conversa, com a seta virada para cima e o texto "ver acima" em ciano, para não parecer uma linha que abre.</li>
     <li>Prós: nada escondido atrás de gesto lateral; leitura vertical; a mensagem principal (diagnóstico) fica repetida pelo visual. Contra: a ordem 1-4 não é a ordem em que a pessoa vê (o 3 vem primeiro).</li>
   </ul>
 
   <h3>B — quatro passos em deslize</h3>
   <ul>
-    <li>A legenda vira as abas (48 px de altura) de um trilho de largura inteira com <code>scroll-snap-type:x mandatory</code>, um passo por vez, sem pedaço do próximo (vão de 40 px depois da margem de 20 px). Indicador: pontos (ativo = barra 22×8 ciano) + "1 / 4" logo abaixo das abas.</li>
-    <li>Na dobra entra o passo 1 (anúncio). Prós: mantém a ordem da jornada; hero mais curto (1,24 tela). Contras: 3 de 4 passos dependem de deslizar ou tocar; a altura do trilho é a do slide mais alto (a CLARA), então o anúncio deixa ~110 px vazios embaixo (no site dá para animar a altura com o JS, opcional).</li>
+    <li>A legenda vira quatro botões de 48 px (<code>aria-label="Passo N de 4: …"</code>, o ativo com <code>aria-current="step"</code>; sem <code>role=tab</code>, porque não há painéis ligados) sobre um trilho com <code>scroll-snap-type:x mandatory</code>, um passo por vez. Indicador: pontos (ativo = barra 22×8 ciano) + "1 / 4" logo abaixo dos botões.</li>
+    <li><b>Largura do slide relativa à tela</b>: <code>.slide{flex:0 0 100%; padding:0 20px}</code> dentro de um trilho sem recuo lateral, com <code>gap:20px</code>. O slide sempre tem a largura da tela e o seguinte começa 20 px depois da borda direita, em qualquer largura. Medido numa cópia temporária com o quadro em 360 / 412 / 430 px: slides com 360 / 412 / 430 px, o seguinte começa em 380 / 432 / 450; o conteúdo termina a 20 px da borda (340 / 392 / 410). Nada cortado nem espiando. Os quatro botões ocupam 316 de 320 px a 360.</li>
+    <li>Alturas iguais: <code>align-items:flex-start</code> no trilho e os slides igualados por conteúdo ("Exemplo ilustrativo" fica logo abaixo do título de cada slide; o anúncio ganha a linha do anunciante, com o símbolo e o nome CORE 3 sobre "Patrocinado · core3solution.com.br" (marca e textos que já existem), e altura mínima de 254 px com o título embaixo; a arte do site fica com 184 px). A 390 px: 306 / 310 / 312 / 306 px, então nenhum slide deixa mais que 6 px de sobra (antes eram ~110 px pretos sob o anúncio).</li>
+    <li>Na dobra entra o passo 1 (anúncio). Prós: mantém a ordem da jornada; é o hero mais curto (1,23 tela). Contra: 3 dos 4 passos dependem de deslizar ou tocar.</li>
   </ul>
 
   <h3>Para onde foi cada item (nada some)</h3>
@@ -399,7 +404,7 @@ aside code{font-size:13px;color:#A5F3FC}
     <li>h1, subtítulo, "Solicitar diagnóstico →", "Conhecer soluções": no topo, iguais. Botões 52 px, largura total.</li>
     <li>WhatsApp: logo depois dos botões, 14 px, quebra permitida (antes nowrap a 13,65 px), alvo de 44 px. Continua condicional (<code>hasWhats</code>).</li>
     <li>Camada 1 (anúncio): A = passo 1 aberto; B = slide 1. Texto 14/20-22/16 px. Ganha "Exemplo ilustrativo" visível.</li>
-    <li>Camada 2 (mini-site): vira recorte ampliado da barra (logo, Problemas, Soluções, Segmentos em 15 px) + o planeta. Saem a repetição do h1, do subtítulo e o falso botão (já estão no topo da página). A = passo 2; B = slide 2.</li>
+    <li>Camada 2 (mini-site): vira recorte ampliado da barra (logo, Problemas, Soluções, Segmentos em 15 px) + o planeta. A repetição do h1, do subtítulo e do falso botão "Solicitar diagnóstico" sai do recorte <b>de propósito</b>: era <code>aria-hidden</code> (só decoração) e o mesmo conteúdo continua real no topo do hero, então nada se perde. A = passo 2; B = slide 2.</li>
     <li>Camada 3 (CLARA): A = visual da dobra; B = slide 3. Textos reais (CQ[0], CHALLENGES[0], "Recebemos sua solicitação."). Ganha "Exemplo ilustrativo".</li>
     <li>Camada 4 (Oportunidades): quadro plano (sem célula com fundo), 4 segmentos × Novo contato / Proposta / Fechado, Comércios em ciano, "Exemplo ilustrativo". A = passo 4; B = slide 4.</li>
     <li>Parágrafo <code>.c3-sr</code> para leitor de tela: mantido nas duas. Os exemplos seguem <code>aria-hidden</code>; abas e acordeão são controles reais.</li>
@@ -411,18 +416,19 @@ aside code{font-size:13px;color:#A5F3FC}
 
   <h3>Comportamento e movimento</h3>
   <ul>
-    <li>Sem pin, sem scrub, sem GSAP no hero do celular. Saem as flutuações infinitas (<code>c3hfl</code>) e o brilho em loop do planeta (<code>c3glow</code>).</li>
+    <li>Sem pin, sem scrub, sem GSAP no hero do celular. Saem as flutuações infinitas (<code>c3hfl</code>), o brilho em loop do planeta (<code>c3glow</code>) e também o pulso da célula de Comércios no quadro Oportunidades: no celular o destaque fica só na cor ciano, parado.</li>
     <li>Fica uma entrada curta: balões da CLARA em sequência (0,4 s cada, atrasos 0 / 0,15 / 0,3 / 0,45 s), só quando a conversa entra na tela. Em B, o slide trocado não anima (o próprio deslize é o movimento); aba tocada rola o trilho com <code>scrollTo({behavior:'smooth'})</code>.</li>
-    <li>Acordeão: o chevron gira 90° (0,2 s). Hover só em <code>@media (hover:hover)</code>.</li>
+    <li>Acordeão: o chevron gira 90° (0,2 s). Passo 3: o toque rola até a conversa (<code>scroll-behavior:smooth</code> só sem reduced-motion). Hover só em <code>@media (hover:hover)</code>.</li>
     <li><code>prefers-reduced-motion</code>: tudo estático e visível; o trilho rola sem suavização.</li>
   </ul>
 
-  <h3>Medidas (medir-prancha.mjs, 10/12/2026)</h3>
+  <h3>Medidas (medir-prancha.mjs, 11/12/2026, 390 px)</h3>
   <ul>
     <li>A: 1333 px = 1,58 tela; texto &lt; 14 px: 0; alvos &lt; 44: nenhum; caixa: 1 nível; sem rolagem aninhada; sem carrossel cortado.</li>
     <li>A-2 (passos abertos): 1165 px = 1,38; tudo zero; caixa 1.</li>
-    <li>B: 1045 px = 1,24 tela; tudo zero; caixa 1; trilho com 4 slides e nenhum cortado.</li>
-    <li>B-2 (passos 2, 3, 4): 1381 px; tudo zero; caixa 1.</li>
+    <li>B: 1035 px = 1,23 tela; tudo zero; caixa 1; trilho com 4 slides e nenhum cortado.</li>
+    <li>B-2 (passos 2, 3, 4): 1404 px = 1,66; tudo zero; caixa 1.</li>
+    <li>Cópia temporária a 360 px: A 1,65; A-2 1,45; B 1,24; B-2 1,69, com as mesmas metas zeradas. A 412: iguais às de 390.</li>
     <li>Dobra de 664 px: em A, h1, subtítulo, os dois botões, o WhatsApp e o início da conversa (2 balões); em B, abas, indicador e metade do anúncio.</li>
   </ul>
 

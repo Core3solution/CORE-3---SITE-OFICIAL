@@ -33,8 +33,14 @@ h3{margin:0;font-size:22px;font-weight:700;line-height:1.27;letter-spacing:-0.00
 .chip{min-height:48px;padding:0 10px;border-radius:999px;border:1px solid #D5DADF;background:#FFFFFF;color:#374151;font-size:15px;font-weight:600;cursor:pointer}
 .chip[aria-pressed="true"],.chip[aria-selected="true"]{background:#03070C;border-color:#03070C;color:#FFFFFF}
 /* recorte ampliado da captura de 390 px (escala 350/390 = 0,90) */
-.tela{position:relative;overflow:hidden;border:1px solid #E1E4E7;border-bottom:0;border-radius:20px 20px 0 0;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent)}
-.tela img{display:block;width:350px;height:auto}
+.tela{position:relative;overflow:hidden;border:1px solid #E1E4E7;border-bottom:0;border-radius:20px 20px 0 0}
+.tela::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(180deg,rgba(255,255,255,0),#FFFFFF);pointer-events:none}
+.tela img,.recorte img{display:block;width:100%;height:auto}
+.recorte{position:relative;overflow:hidden;border-radius:20px}
+.recorte::after{content:"";position:absolute;left:0;right:0;bottom:0;height:84px;background:linear-gradient(180deg,rgba(11,37,69,0),#0B2545 78%);pointer-events:none}
+/* etiqueta logo acima da captura: avisa que é imagem (os botões dentro dela não são tocáveis) sem cobrir nada */
+.selo{display:block;margin:0 0 8px;color:#4B5563;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}
+.c3-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .legenda{margin:12px 0 0;font-size:15px;line-height:1.5;color:#4B5563}
 .legenda strong{color:#03070C;font-weight:600}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:28px;border:0;border-radius:999px;background:#0A0A0A;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer}
@@ -48,7 +54,7 @@ h3{margin:0;font-size:22px;font-weight:700;line-height:1.27;letter-spacing:-0.00
 .et::after{content:"";flex:1;height:1px;background:#E1E4E7}
 .no{width:28px;height:28px;box-sizing:border-box;flex:none;border-radius:50%;border:1px solid #0E7490;color:#0E7490;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .no.fim{background:#0E7490;color:#FFFFFF}
-.busca{display:flex;align-items:center;gap:8px;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:24px;border:1px solid #D5DADF;font-size:14px;white-space:nowrap;line-height:1.35;color:#374151}
+.busca{display:flex;align-items:center;gap:8px;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:24px;border:1px solid #D5DADF;font-size:14px;white-space:normal;line-height:1.35;color:#374151}
 .bal{max-width:84%;padding:10px 14px;font-size:16px;line-height:1.4}
 .bal.cli{align-self:flex-start;border-radius:18px 18px 18px 4px;background:#EEF1F3}
 .bal.emp{align-self:flex-end;border-radius:18px 18px 4px 18px;background:#0E7490;color:#FFFFFF}
@@ -61,7 +67,7 @@ h3{margin:0;font-size:22px;font-weight:700;line-height:1.27;letter-spacing:-0.00
 .passos{list-style:none;margin:0;padding:0}
 .passos li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #E1E4E7}
 .passos li:first-child{border-top:1px solid #E1E4E7}
-.ok{width:28px;height:28px;flex:none;border-radius:50%;background:#0E7490;display:flex;align-items:center;justify-content:center}
+.ok{width:28px;height:28px;flex:none;box-sizing:border-box;border-radius:50%;border:1.5px solid #374151;display:flex;align-items:center;justify-content:center}
 .passos b{display:block;font-size:16px;font-weight:600;line-height:1.4}
 .passos div span{display:block;font-size:14px;line-height:1.4;color:#4B5563}
 .sim{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #03070C;background:#FFFFFF;color:#03070C;font-size:15px;font-weight:600;cursor:pointer}
@@ -120,8 +126,11 @@ aside code{font-size:13px;color:#A5F3FC}
   <h4>Para onde foi cada item (nada foi apagado)</h4>
   <ul>
     <li>Serviços 02 a 04: atrás das abas e do "Próximo". Os âncoras <code>#sol-sites</code>, <code>#sol-ads</code>, <code>#sol-auto</code> e <code>#sol-gestao</code> abrem a aba certa e rolam até as abas.</li>
-    <li>Rótulos "01 Sites profissionais" etc. dos cartões: o número e o nome ficam na aba. O nome longo ("Anúncios e tráfego pago") entra como <code>aria-label</code> do painel.</li>
-    <li>Captura do notebook (1440): botão "Ver como fica no computador", que abre a captura em tela cheia (overlay de 100dvh com safe-area, pinça para ampliar e "Fechar" de 44 px). A mensagem "responsivo" continua no primeiro item da lista.</li>
+    <li>Rótulos "01 Sites profissionais" etc. dos cartões: o número vai para a aba e o nome longo ("Sites profissionais", "Anúncios e tráfego pago", "Atendimento e digitalização", "Gestão empresarial") continua <b>visível</b>, em 12 px caixa alta acima do h3, como no site e na B; ele também nomeia o painel (<code>aria-labelledby</code>).</li>
+    <li>Captura do notebook (1440): botão "Ver como fica no computador", que abre a captura em tela cheia (quadro <b>A-1-2</b>: overlay de 100dvh, <code>padding</code> com <code>env(safe-area-inset-top/bottom)</code> (47 e 34 px no quadro), <code>role=dialog</code>, foco preso, "Fechar" de 44 px que devolve o foco ao botão, Esc fecha, pinça para ampliar, rolagem da página travada por trás). Mostra a captura do tipo escolhido e a mesma legenda. A mensagem "responsivo" continua no primeiro item da lista.</li>
+    <li>Estado inicial "Simular atendimento" e disparo automático (hoje a simulação roda sozinha ao chegar no cartão, com as mensagens a 0,35): no celular o disparo automático <b>sai</b> e a aba 03 abre no estado final (A-3). O rótulo "Simular atendimento" continua existindo pela lógica do site (<code>autoLabel</code>): aparece enquanto a sequência roda depois do toque em "Simular de novo" e volta a "Simular de novo" no fim. O aviso "Simulação concluída: …" (<code>aria-live</code>) é preenchido só depois desse toque (<code>autoUser</code>), como hoje. Pendência do Gustavo (abaixo): se preferir manter o disparo automático, ele roda uma vez quando o painel 03 entra na tela, nunca com <code>prefers-reduced-motion</code>.</li>
+    <li>Resumo para leitor de tela da conversa ("Exemplo ilustrativo: um cliente pede pelo WhatsApp…", <code>p.c3-sr</code>) e aviso <code>aria-live</code> da simulação: mantidos no A-3, visualmente ocultos.</li>
+    <li>Ícones dos 6 módulos de Gestão (users, shopping-cart, shopping-bag, package, wallet, trending-up), <code>play.svg</code> do "Simular" e <code>calendar.svg</code> da agenda: <b>saem no celular</b>. São decorativos (<code>alt=""</code>), não carregam informação; o play vira um triângulo em SVG inline e o calendário também.</li>
     <li>Captura do celular (390): virou o visual principal, em tamanho de leitura.</li>
     <li>Pílula desenhada "Falar no WhatsApp" da etapa 2: o recorte agora mostra o botão de verdade da página da Norte ("Pedir orçamento pelo WhatsApp").</li>
     <li>Busca "instalação de ar-condicionado perto de mim" e "Origem: Google" (no desktop baixo ficam escondidas): voltam a aparecer.</li>
@@ -135,21 +144,32 @@ aside code{font-size:13px;color:#A5F3FC}
     <li>Abas: <code>role=tablist</code>, setas ← → movem o foco e Home/End vão às pontas, com <code>aria-controls</code>/<code>aria-labelledby</code>. Os painéis fora de vista ficam com <code>hidden</code>, então não entram no Tab, ao contrário dos 8 controles fora da tela de hoje. Trocar de aba não mexe na rolagem: as abas ficam acima do painel.</li>
     <li>Tipo de site: as 4 pílulas trocam o recorte e a legenda (<code>aria-live=polite</code>). No toque, as 4 WebP de 390 são pré-carregadas quando a aba Sites aparece na tela (IntersectionObserver), e não no hover. A largura e a altura já estão fixas, então nada salta.</li>
     <li>Atendimento: começa no <b>estado final</b> (as 3 mensagens e os 4 passos marcados), sem o 0,35 de opacidade. "Simular de novo" refaz a sequência: entrada de 200 ms por passo, com opacidade e um deslocamento de 6 px. Sem disparo automático.</li>
-    <li>Gestão: as pílulas são <code>role=tab</code>, com o painel em <code>aria-live=polite</code>. O módulo padrão continua Clientes, como hoje.</li>
+    <li>Gestão: as pílulas são <code>role=tab</code>, com o painel em <code>aria-live=polite</code>. O módulo padrão continua Clientes, como hoje. Abaixo de 375 px as 6 pílulas passam a 2 colunas (3 linhas): a 360, em 3 colunas, cada pílula teria ~101 px e "Financeiro" ficaria sem folga.</li>
+    <li>Recortes de captura (Sites e etapa 2 de Anúncios): largura 100% da coluna (<code>width:100%;height:auto</code>), altura do recorte proporcional à largura (<code>aspect-ratio</code> 350/430 e 350/476), então o recorte mostra o mesmo trecho da captura em qualquer largura e nada corta na lateral nem sobra vazio em 360 ou 412. Cada recorte leva, logo acima dele, o rótulo "Exemplo ilustrativo" (12 px caixa alta, cinza, <code>aria-hidden</code>), para os botões desenhados dentro da imagem não parecerem tocáveis; o rótulo fica fora da imagem para não cobrir nenhum botão da captura. O fim do recorte esmaece num degradê por cima.</li>
+    <li>Atendimento: os 4 passos marcados têm check em grafite com contorno (sem círculo ciano) e a pílula da agenda tem contorno cinza; no A-3, o ciano fica só no balão da empresa (como no site) e no número da aba.</li>
     <li>Sem pin, sem scrub, sem GSAP na seção. O único movimento é a troca de painel: opacidade de 0 a 1 em 160 ms.</li>
     <li><b>prefers-reduced-motion</b>: a troca de aba e de módulo é imediata, a simulação fica parada no estado final e o botão "Simular de novo" some. O conteúdo continua todo visível.</li>
     <li>Hover (fundo ciano nos CTAs) só em <code>@media (hover:hover)</code>.</li>
   </ul>
 
-  <h4>Medidas (medir-prancha.mjs, ver o JSON no fim)</h4>
-  <p id="medidas">Altura da seção por aba: A-1 Sites 1460 px (1,73 telas), A-2 Anúncios 1893 px (2,24, a mais alta), A-3 Atendimento 1260 px (1,49), A-4 Gestão 1383 px (1,64). Nenhuma passa de 2,5 telas. A-4b (só o painel de Resultados) 687 px; B, fechada, 1262 px (1,50). <b>Em todos os quadros:</b> textoAbaixo14 = 0, alvosAbaixo44 = [], profundidadeCaixa = 1 (B = 0), rolagem aninhada = [], carrossel cortado = []. A ferramenta não lê texto dentro de imagem: pelo cálculo, as capturas a 350 px ficam com o texto de 16 px em 14,4 px. <b>Hoje</b> (audm-390): 1541 px (1,83 telas), 21 textos abaixo de 14 px (6 abaixo de 12), profundidade 3, 1 carrossel espiando e capturas com o texto de 16 px em 2,9 px.</p>
+  <h4>Medidas (medir-prancha.mjs)</h4>
+  <p id="medidas">Última execução a 390 px: A-1 Sites 1482 px (1,76 telas), A-2 Anúncios 1982 px (2,35, a mais alta), A-3 Atendimento 1285 px (1,52), A-4 Gestão 1408 px (1,67). Nenhuma passa de 2,5 telas. A-1-2 (overlay) 844 px; A-4b (só o painel de Resultados) 687 px; B, fechada, 1262 px (1,50). <b>Em todos os quadros:</b> textoAbaixo14 = 0, alvosAbaixo44 = [], profundidadeCaixa = 1 (B = 0), rolagem aninhada = [], carrossel cortado = []. Conferido numa cópia temporária com os quadros a <b>360</b> (A-2 1976 px, 2,34) e a <b>412</b> (A-2 1961 px, 2,32): as mesmas metas batem, a busca quebra em 2 linhas a 360 e nada corta nem estoura. A ferramenta não lê texto dentro de imagem: pelo cálculo, nas capturas de 390 mostradas a 100% da coluna o texto de 16 px vira 13,0 px a 360 (escala 0,82), 14,3 px a 390 (0,89) e 15,2 px a 412 (0,95); o h1 da demo fica entre 29 e 34 px. <b>Hoje</b> (audm-390): 1541 px (1,83 telas), 21 textos abaixo de 14 px (6 abaixo de 12), profundidade 3, 1 carrossel espiando e capturas com o texto de 16 px em 2,9 px.</p>
   <p>Por que a profundidade 1 vale: o único nível de caixa é o que se toca (pílula, CTA), o recorte da captura, a barra de busca, o balão, a ficha da oportunidade ou o painel de Gestão. Nada disso fica dentro de outra caixa. Os KPIs e as linhas do painel são separados só por filete.</p>
 
   <h4>Capturas novas</h4>
   <p>Nenhuma é obrigatória: os recortes saem das <code>demo-*-390-v1.webp</code> com <code>object-fit</code>/<code>overflow</code>. Opcional, para economizar bytes: uma <code>demo-*-390x470-v1.webp</code> só com o topo (o recorte usa ~55% da imagem).</p>
 
   <h4>Alternativa B (empilhada)</h4>
-  <p>Os 4 serviços em sequência, cada um com um "Ver exemplo" fechado. Fica com menos de 2 telas fechada, mas o visual (a parte que convence) só aparece com um toque, e com 1 exemplo aberto passa de 2,5 telas. Foi descartada.</p>
+  <p>Os 4 serviços em sequência, cada um com um "Ver exemplo" fechado. Fica com menos de 2 telas fechada, mas o visual (a parte que convence) só aparece com um toque, e com 1 exemplo aberto passa de 2,5 telas. Não recomendada; a decisão é do Gustavo.</p>
+
+  <h4>Pendências do Gustavo</h4>
+  <ul>
+    <li><b>Fonte do h3:</b> a prancha usa Inter 700 de 22 px (sistema comum das pranchas mobile); no site o h3 dos serviços é Orbitron 700 (clamp de 22 a 30 px). Escolher qual vale no celular. Os números das abas continuam em Orbitron.</li>
+    <li>Abas (A, recomendada) ou empilhada (B).</li>
+    <li>Notebook de 1440 no overlay A-1-2, ou fora do celular.</li>
+    <li>Atendimento começando no estado final, sem disparo automático.</li>
+    <li>Módulo padrão de Gestão: Clientes (como hoje), Vendas ou Financeiro.</li>
+  </ul>
 </aside>
 
 <!-- ============================== A-1 SITES ============================== -->
@@ -164,7 +184,8 @@ aside code{font-size:13px;color:#A5F3FC}
       <button class="aba" role="tab" aria-selected="false"><b>03</b>Atendimento</button>
       <button class="aba" role="tab" aria-selected="false"><b>04</b>Gestão</button>
     </div>
-    <div class="painel" id="sol-sites" role="tabpanel" aria-label="Sites profissionais">
+    <div class="painel" id="sol-sites" role="tabpanel" aria-labelledby="r-sol-sites">
+      <p class="cap" id="r-sol-sites" style="margin-bottom:10px;">Sites profissionais</p>
       <h3>Sua empresa merece um site à altura do seu negócio.</h3>
       <ul class="checks">
         <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Design profissional e responsivo.</li>
@@ -178,13 +199,29 @@ aside code{font-size:13px;color:#A5F3FC}
         <button class="chip" aria-pressed="false">Catálogo</button>
         <button class="chip" aria-pressed="false">Cardápio</button>
       </div>
-      <div class="tela" style="margin-top:16px;height:430px;background:none;">
-        <img src="../../site/assets/demos/demo-institucional-390-v1.webp" width="390" height="844" loading="lazy" decoding="async" alt="Página inicial da Vértice Contabilidade (empresa fictícia) no celular">
+      <span class="selo" aria-hidden="true" style="margin-top:16px;">Exemplo ilustrativo</span>
+      <div class="tela" style="aspect-ratio:350/430;">
+        <img src="../../site/assets/demos/demo-institucional-390-v1.webp" width="390" height="844" loading="lazy" decoding="async" alt="Página inicial da Vértice Contabilidade, empresa fictícia, no celular">
       </div>
       <p class="legenda" aria-live="polite"><strong>Site institucional: apresenta a empresa, os serviços e as formas de contato.</strong> Exemplo ilustrativo com empresa fictícia.</p>
       <div><button class="link" style="margin-top:4px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Ver como fica no computador</button></div>
       <button class="cta" style="margin-top:20px;">Quero criar meu site <span aria-hidden="true">→</span></button>
       <div class="rodape-p"><span class="cont">1 / 4</span><button class="prox">Próximo: Anúncios <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================== A-1-2 OVERLAY (notebook 1440) ============================== -->
+<div class="col">
+  <p class="titulo-q">A-1-2 — Overlay "Ver como fica no computador" (tela cheia, 100dvh)</p>
+  <section data-quadro="A-1-2 Overlay computador" role="dialog" aria-modal="true" aria-labelledby="h-ov" style="height:844px;display:flex;flex-direction:column;padding:47px 0 34px;background:#03070C;color:#FFFFFF;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,0.10);">
+      <p id="h-ov" class="cap" style="color:#22D3EE;">Exemplo ilustrativo</p>
+      <button style="display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.28);background:none;color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Fechar</button>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 20px;">
+      <img src="../../site/assets/demos/demo-institucional-1440-v1.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Página inicial da Vértice Contabilidade, empresa fictícia, no computador" style="display:block;width:100%;height:auto;aspect-ratio:1440/900;border-radius:8px;background:#E9ECEF;">
+      <p style="margin:0;font-size:15px;line-height:1.5;color:#B4BAC1;"><strong style="color:#FFFFFF;font-weight:600;">Site institucional: apresenta a empresa, os serviços e as formas de contato.</strong> Exemplo ilustrativo com empresa fictícia.</p>
     </div>
   </section>
 </div>
@@ -201,7 +238,8 @@ aside code{font-size:13px;color:#A5F3FC}
       <button class="aba" role="tab" aria-selected="false"><b>03</b>Atendimento</button>
       <button class="aba" role="tab" aria-selected="false"><b>04</b>Gestão</button>
     </div>
-    <div class="painel" id="sol-ads" role="tabpanel" aria-label="Anúncios e tráfego pago">
+    <div class="painel" id="sol-ads" role="tabpanel" aria-labelledby="r-sol-ads">
+      <p class="cap" id="r-sol-ads" style="margin-bottom:10px;">Anúncios e tráfego pago</p>
       <h3>Pessoas interessadas encontram o seu negócio.</h3>
       <p class="txt" style="margin-top:12px;">Campanhas no Google e no Instagram que levam quem procura o seu serviço até o canal de contato certo.</p>
       <ol class="jor" aria-label="Exemplo de jornada, do anúncio à oportunidade">
@@ -216,8 +254,9 @@ aside code{font-size:13px;color:#A5F3FC}
         </li>
         <li>
           <div class="et"><span class="no">2</span>Página de destino</div>
-          <div style="height:412px;overflow:hidden;border-radius:20px;">
-            <img src="../../site/assets/demos/demo-servicos-390-v1.webp" width="390" height="844" loading="lazy" decoding="async" alt="Página da Norte Climatização (empresa fictícia) no celular, com o botão de pedir orçamento pelo WhatsApp" style="display:block;width:350px;height:auto;">
+          <span class="selo" aria-hidden="true">Exemplo ilustrativo</span>
+          <div class="recorte" style="aspect-ratio:350/476;">
+            <img src="../../site/assets/demos/demo-servicos-390-v1.webp" width="390" height="844" loading="lazy" decoding="async" alt="Página da Norte Climatização (empresa fictícia) no celular">
           </div>
         </li>
         <li>
@@ -259,8 +298,10 @@ aside code{font-size:13px;color:#A5F3FC}
       <button class="aba" role="tab" aria-selected="true"><b>03</b>Atendimento</button>
       <button class="aba" role="tab" aria-selected="false"><b>04</b>Gestão</button>
     </div>
-    <div class="painel" id="sol-auto" role="tabpanel" aria-label="Atendimento e digitalização">
+    <div class="painel" id="sol-auto" role="tabpanel" aria-labelledby="r-sol-auto">
+      <p class="cap" id="r-sol-auto" style="margin-bottom:10px;">Atendimento e digitalização</p>
       <h3>Cada pedido recebido, registrado e respondido.</h3>
+      <p class="c3-sr">Exemplo ilustrativo: um cliente pede pelo WhatsApp uma avaliação na quinta à tarde e a empresa confirma quinta às 14h.</p>
       <div class="conv" aria-hidden="true">
         <div class="conv-cab">
           <span class="wa"><img src="../../site/assets/icons/social-whatsapp.svg" width="24" height="24" alt="" style="width:16px;height:auto;filter:brightness(0) invert(1);"></span>
@@ -269,14 +310,15 @@ aside code{font-size:13px;color:#A5F3FC}
         </div>
         <span class="bal cli" style="margin-top:4px;">Olá! Quero agendar uma avaliação para quinta à tarde.</span>
         <span class="bal emp">Recebemos sua solicitação. Quinta às 14h está disponível.</span>
-        <span class="agenda"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Qui, 14h · agenda atualizada</span>
+        <span class="agenda" style="border-color:#9CA3AF;color:#374151;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Qui, 14h · agenda atualizada</span>
       </div>
+      <p class="c3-sr" aria-live="polite">Simulação concluída: mensagem recebida, solicitação registrada, agenda atualizada e equipe avisada.</p>
       <div style="margin:24px 0 12px;"><button class="sim"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Simular de novo</button></div>
       <ol class="passos" aria-label="Fluxo de atendimento ilustrativo">
-        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Mensagem recebida</b><span>WhatsApp · 09:12</span></div></li>
-        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Solicitação registrada</b><span>Ficha criada com histórico</span></div></li>
-        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Agenda atualizada</b><span>Qui, 14h · confirmado</span></div></li>
-        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Equipe avisada</b><span>Recepção recebeu o aviso</span></div></li>
+        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03070C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Mensagem recebida</b><span>WhatsApp · 09:12</span></div></li>
+        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03070C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Solicitação registrada</b><span>Ficha criada com histórico</span></div></li>
+        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03070C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Agenda atualizada</b><span>Qui, 14h · confirmado</span></div></li>
+        <li><span class="ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03070C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Equipe avisada</b><span>Recepção recebeu o aviso</span></div></li>
       </ol>
       <button class="cta">Quero organizar meu atendimento <span aria-hidden="true">→</span></button>
       <div class="rodape-p"><span class="cont">3 / 4</span><button class="prox">Próximo: Gestão <span aria-hidden="true">→</span></button></div>
@@ -296,7 +338,8 @@ aside code{font-size:13px;color:#A5F3FC}
       <button class="aba" role="tab" aria-selected="false"><b>03</b>Atendimento</button>
       <button class="aba" role="tab" aria-selected="true"><b>04</b>Gestão</button>
     </div>
-    <div class="painel" id="sol-gestao" role="tabpanel" aria-label="Gestão empresarial">
+    <div class="painel" id="sol-gestao" role="tabpanel" aria-labelledby="r-sol-gestao">
+      <p class="cap" id="r-sol-gestao" style="margin-bottom:10px;">Gestão empresarial</p>
       <h3>Sua empresa organizada em um só sistema.</h3>
       <p class="txt" style="margin-top:12px;">Clientes, vendas, compras, estoque, financeiro e resultados reunidos para facilitar o controle da operação.</p>
       <p class="cap" style="margin-top:28px;">Módulos da empresa</p>
@@ -351,7 +394,7 @@ aside code{font-size:13px;color:#A5F3FC}
       <div class="kpi"><b>+12%</b><span>vendas vs. mês anterior</span></div>
       <div class="kpi"><b>3,1x</b><span>giro de estoque</span></div>
       <div class="kpi" style="border-bottom:0;"><b>92%</b><span>contas em dia</span></div>
-      <div class="barras" role="img" aria-label="Gráfico ilustrativo de vendas de janeiro a junho, em alta">
+      <div class="barras" role="img" aria-label="Gráfico ilustrativo de Jan a Jun">
         <div><i style="height:38%"></i><span>Jan</span></div>
         <div><i style="height:52%"></i><span>Fev</span></div>
         <div><i style="height:47%"></i><span>Mar</span></div>

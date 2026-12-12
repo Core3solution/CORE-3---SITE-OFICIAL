@@ -38,19 +38,43 @@ button,input{font:inherit}
 .fh img.av{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#000;border:1px solid rgba(34,211,238,0.4)}
 .fh .nm{display:flex;flex-direction:column;flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.3}
 .fh .nm span{font-size:14px;font-weight:400;color:#B4BAC1}
+.fh .nm .l1{font-size:16px;font-weight:700;color:#FFFFFF}
+.fh .nm .l1 em{margin-left:8px;font-size:14px;font-style:normal;font-weight:400;color:#B4BAC1}
+.fh .nm .l2{font-size:14px;font-weight:600;color:#E8EEF3}
+.fh .nm .l2.st{font-weight:400;color:#B4BAC1}
 .x{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer}
 .x img{width:22px;height:22px;filter:invert(1)}
 .prog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.08)}
 .prog span{height:4px;border-radius:2px;background:rgba(255,255,255,0.14)}
 .prog span.on{background:#22D3EE}
-.corpo{flex:1;min-height:0;padding:20px 20px 16px;display:flex;flex-direction:column}
-.ff{display:flex;align-items:center;gap:12px;padding:12px 20px 12px;border-top:1px solid rgba(255,255,255,0.08)}
+.corpo{flex:1;min-height:0;overflow:hidden;padding:20px 20px 16px;display:flex;flex-direction:column}
+.corpo>*{flex:none}
+/* corpo maior que a folha: na prancha estática ele é recortado (overflow:hidden) e mostra a posição da rolagem; no site é o ÚNICO elemento que rola (overflow-y:auto), com a página travada */
+.corpo.rola{position:relative;overflow:hidden;padding-bottom:0}
+.corpo.rola.fim{justify-content:flex-end;padding-top:0;padding-bottom:16px}
+.corpo.rola:not(.fim)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(to bottom,rgba(5,8,10,0),#05080A);pointer-events:none}
+.corpo.rola.fim::before{content:"";position:absolute;left:0;right:0;top:0;height:32px;background:linear-gradient(to top,rgba(5,8,10,0),#05080A);pointer-events:none;z-index:1}
+.thumb{position:absolute;right:3px;width:3px;border-radius:2px;background:rgba(255,255,255,0.38)}
+.ff{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px 12px;border-top:1px solid rgba(255,255,255,0.08)}
+.ff .aviso{flex:1 0 100%;display:flex;gap:8px;align-items:flex-start;margin:0;font-size:15px;line-height:1.45;font-weight:500;color:#FCA5A5}
+.ff .aviso svg{flex:none;margin-top:1px}
+.alt-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);color:#FFFFFF;font-size:16px;font-weight:600;text-decoration:none}
+/* histórico recolhível (A) */
+details.hr summary{list-style:none;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#E8EEF3;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.08)}
+details.hr summary::-webkit-details-marker{display:none}
+details.hr summary img{width:18px;height:18px;margin-left:auto;filter:invert(1);opacity:0.6;transform:rotate(90deg)}
+/* autorização LGPD: frase literal do site; o link "Política de Privacidade" fica dentro do parêntese, como no site, com área de toque de 44 px (padding vertical compensado por margem negativa) */
+.consent{display:flex;gap:6px;align-items:flex-start;font-size:16px;line-height:1.5;color:#D8DEE5;cursor:pointer}
+.consent input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:44px;margin:-10px 0 0 -10px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='none' stroke='%23B4BAC1' stroke-width='2'/%3E%3C/svg%3E") center/24px no-repeat;cursor:pointer}
+.consent input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='%2322D3EE'/%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%2302131A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.consent .nw{white-space:nowrap}
+.consent a{display:inline-block;padding:10px 0;margin:-10px 0;color:#22D3EE;text-decoration:underline;text-underline-offset:3px}
 .volta{min-height:52px;min-width:88px;padding:0 8px;border:0;background:transparent;color:#B4BAC1;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
 .volta[disabled]{color:#6B7480;cursor:default}
 .segue{flex:1;height:52px;border:0;border-radius:999px;background:#22D3EE;color:#02131A;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(34,211,238,0.22)}
 .contorno{width:100%;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer}
 .safari{height:133px;position:relative;padding:10px 20px 0;background:repeating-linear-gradient(135deg,#1B1E22 0 10px,#202328 10px 20px)}
-.safari .url{height:48px;border-radius:14px;background:#2C3036;display:flex;align-items:center;justify-content:center;font-size:14px;color:#AEB5BD}
+.safari .url{height:48px;border-radius:14px;background:#2C3036}
 .anot{font-size:14px;font-style:italic;color:#AEB5BD}
 .home{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#FFFFFF}
 /* campos */
@@ -67,10 +91,9 @@ button,input{font:inherit}
 .teclado .linha{display:flex;gap:6px;justify-content:center;margin-top:10px;padding:0 4px}
 .teclado .k{width:32px;height:42px;border-radius:5px;background:#5A5E64}
 .teclado .k.e{background:#3E4247}
-.teclado .rot-tec{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%);padding:6px 12px;background:rgba(3,7,12,0.85);font-size:14px;font-style:italic;color:#E2E6EA;white-space:nowrap}
 /* página (B) */
 .retrato{position:relative;width:150px}
-.retrato img{display:block;width:150px;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 68%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 68%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.retrato img{display:block;width:150px;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 62%,transparent 100%),linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 62%,transparent 100%),linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 100%);mask-composite:intersect}
 .selo{position:absolute;left:8px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(3,7,12,0.85);border:1px solid rgba(34,211,238,0.4);font-size:12px;font-weight:600;letter-spacing:0.04em;color:#FFFFFF;white-space:nowrap}
 .selo i{width:7px;height:7px;border-radius:50%;background:#22D3EE}
 .fatos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -124,77 +147,92 @@ aside b{color:#FFFFFF}
 <!-- ============ NOTAS ============ -->
 <aside>
   <p class="cab">06 · CLARA</p>
-  <p style="margin:0 0 24px;color:#AEB5BD">Seção Diagnóstico (#diagnostico), celular abaixo de 820 px. Desktop não muda. Prancha estática de composição: textos reais do <code>app.js</code> (CQ, CHALLENGES, SEGS, SIZES, COND, rótulos). Nome, telefone e respostas dos quadros são <b>exemplo ilustrativo</b>.</p>
+  <p style="margin:0 0 24px;color:#AEB5BD">Seção Diagnóstico (#diagnostico), celular abaixo de 820 px. Desktop não muda. Prancha estática de composição: textos reais do <code>app.js</code> (CQ, CHALLENGES, SEGS, SIZES, COND, rec(), validate, rótulos) e da autorização em <code>index.html</code>. Nome, telefone e respostas dos quadros são <b>exemplo ilustrativo</b>. Rótulo de interface novo: só "Suas respostas (N)".</p>
 
   <h2>Recomendação</h2>
   <p><b>A, folha em tela cheia.</b> É a única das duas que resolve o teclado do iOS, a barra do Safari e o "Continuar" sempre no mesmo lugar, sem depender de onde a pessoa parou de rolar. B fica como plano mais barato se o Gustavo não quiser tirar a pessoa da página.</p>
 
   <h2>Por que não existe mais "rolagem dentro da rolagem"</h2>
   <p>Hoje a página rola e, dentro dela, a caixa da conversa rola e o painel de opções rola de novo. O dedo nunca sabe qual das três vai mexer, e a pergunta fica cortada.</p>
-  <p><b>Em A</b>, quando a folha abre, a página de trás fica parada (travada). Só a folha existe na tela: se uma etapa for maior que a tela, quem rola é a folha, e mais nada. Quando a folha fecha, só a página rola. Nunca as duas ao mesmo tempo.</p>
+  <p><b>Em A</b>, quando a folha abre, a página de trás fica parada (travada). Só a folha existe na tela. Se uma etapa for maior que a tela (passo 4 com 3 recomendações, A-5 e A-6; passo 5 com teclado fechado, A-8), quem rola é o miolo da folha, e mais nada: o topo (CLARA, passo, barra) e o rodapé ("Continuar") ficam parados. Quando a folha fecha, só a página rola. Nunca as duas ao mesmo tempo.</p>
   <p><b>Em B</b> não existe mais caixa com altura fixa: a conversa é parte da página. Pergunta, opções e "Continuar" ficam um embaixo do outro, e o dedo sempre move a página inteira.</p>
+  <p>Na prancha, que é estática, o miolo que passa da tela aparece recortado: em A-5 ele some esmaecendo atrás do rodapé (barrinha de rolagem no topo); em A-6 e A-8 ele está rolado até o fim (barrinha embaixo, conteúdo de cima esmaecendo sob o cabeçalho).</p>
 
   <h2>O que mudou em relação ao celular de hoje</h2>
   <ul>
     <li><b>Sem caixa.</b> Sai o cartão de 640 px com borda, sombra e bolhas. A CLARA fala em texto sobre o fundo; a única borda é a das opções e dos campos, porque são tocáveis (profundidade 1).</li>
-    <li><b>Uma pergunta por vez</b>, em 22 px, com as opções logo abaixo. As respostas anteriores viram linhas curtas (B) ou ficam guardadas na folha (A).</li>
+    <li><b>Uma pergunta por vez</b>, em 22 px, com as opções logo abaixo. As respostas anteriores viram linhas curtas: em B, abertas (B-2, B-3); em A, recolhidas em "Suas respostas (N)" no topo do miolo da folha (A-3 a A-6), que abre ao toque com as mesmas linhas de B.</li>
     <li><b>Opções longas viram linha inteira</b> (passo 1); curtas continuam pílula (segmento, equipe, perguntas, preferência). Todas com 48 px de altura visual e 16 px de texto (hoje 40 px e 14 px).</li>
-    <li><b>Passos com nome:</b> "Passo 2 de 5 · Empresa" em 14 px + barra de 5 partes (hoje só "1 2 3 4 5" em 12 px).</li>
+    <li><b>Passos com nome:</b> "Passo 2 de 5 · Empresa" em 14 px + barra de 5 partes (hoje só "1 2 3 4 5" em 12 px). Na folha, essa linha fica sempre visível no cabeçalho.</li>
     <li><b>CLARA uma vez só por tela:</b> retrato grande no topo da seção, avatar de 36 px no cabeçalho da folha. Sai o avatar de 30 px em cada mensagem.</li>
-    <li><b>Direcionamento sem caixa em caixa:</b> os cartões de recomendação viram lista com fio separador; a prioridade fica marcada pela etiqueta, não por um cartão ciano.</li>
+    <li><b>Retrato sem bloco escuro:</b> o brilho ciano saiu de trás da foto (foi para o canto de baixo, à esquerda) e a máscara da foto esmaece mais nas bordas; o fundo preto de <code>clara.png</code> some no fundo da seção.</li>
+    <li><b>Direcionamento sem caixa em caixa:</b> os cartões de recomendação viram lista com fio separador; a prioridade fica marcada pela etiqueta ciano.</li>
     <li><b>Erro junto do campo</b>, com ícone (não só cor), borda vermelha e foco no campo; hoje é um aviso solto no fim do painel.</li>
   </ul>
 
   <h2>Para onde foi cada item (nada sumiu)</h2>
   <ul>
     <li>Rótulo, título, parágrafo, foto com selo "CLARA · CORE 3" (12 px, caixa alta) e os 3 fatos: topo da seção em A e B.</li>
-    <li>Nomes dos 5 passos: lista "Etapas do diagnóstico" no convite (A) e no "Passo N de 5" do cabeçalho (A e B).</li>
-    <li>Status do cabeçalho do chat: "digitando…" e "enviando…" no lugar do subtítulo da folha; "Direcionamento por regras simples" no subtítulo da folha no fim (A) e na linha de passo do fim (B); nos outros passos o subtítulo diz "Passo N de 5 · Nome". A nota completa "Direcionamento gerado por regras simples…" fica no passo 4, agora em 14 px e #B4BAC1 (hoje 13 px, #8FA3B5).</li>
+    <li>Nomes dos 5 passos: lista "Etapas do diagnóstico" no convite (A) e no "Passo N de 5 · Nome" (A e B).</li>
+    <li>Status do cabeçalho do chat: na folha, a 1ª linha é "CLARA" e o status de momento ("digitando…", "enviando…") aparece à direita do nome; a 2ª linha, "Passo N de 5 · Nome", nunca é trocada. No fim não há passo: a 2ª linha mostra o status "Direcionamento por regras simples" (A-9). Em B, o status do fim fica na linha de passo (B-5). A nota completa "Direcionamento gerado por regras simples…" fica no passo 4, em 14 px e #B4BAC1 (A-6, B-3).</li>
     <li>Saudação "Oi! Eu sou a CLARA…": primeira fala do passo 1 (A-2 e B).</li>
-    <li>Histórico de respostas: em B, linhas "1. Desafio / 2. Empresa…" tocáveis; em A, as respostas ficam guardadas e "← Voltar" volta etapa por etapa; no fim, aparecem todas no resumo.</li>
+    <li>Histórico de respostas: B, linhas tocáveis; A, "Suas respostas (N)" recolhível + "← Voltar" etapa por etapa; no fim, todas no resumo.</li>
     <li>Tabela-resumo (7 linhas): em A, recolhida em "Este é o resumo do seu diagnóstico" (abre ao toque); em B, aberta.</li>
-    <li>Link "Política de Privacidade": sai de dentro da frase do consentimento e vira linha própria de 44 px logo abaixo (o texto da autorização continua igual). Assim o toque no link não marca a caixa por engano.</li>
-    <li>"Recomeçar diagnóstico": rodapé do fim (A) e fim da conversa (B).</li>
-    <li>Aviso de falha + "Enviar por e-mail / pelo WhatsApp": mesmo lugar do erro de campo, acima do botão, com o link de 44 px (não desenhado; mesma composição do erro de A-4).</li>
+    <li><b>Autorização (LGPD):</b> a frase é a do site, literal: "Autorizo a CORE 3 a entrar em contato sobre este diagnóstico (Política de Privacidade)." O trecho "Política de Privacidade" continua sendo o link, dentro do parêntese, como no site, abrindo <code>privacidade.html</code> em nova aba (<code>target="_blank" rel="noopener"</code>). No celular o link ganha área de toque de 44 px (padding vertical compensado por margem negativa, sem mexer na linha) e o parêntese fica junto do link, sem quebrar. A caixa de marcar tem 44 px. Aparece em A-8 (marcada) e B-4b.</li>
+    <li>"Recomeçar diagnóstico": rodapé do fim (A-9, A-10) e fim da conversa (B-5).</li>
+    <li>Falha de envio ("Não conseguimos enviar sua solicitação agora. Tente de novo em instantes ou envie o resumo pelo link abaixo.") + "Enviar pelo WhatsApp" / "Enviar por e-mail" (o link segue a preferência escolhida): em A, no topo do rodapé fixo, acima de "Enviar solicitação", com o link de 44 px (A-8); em B, logo acima de "Enviar solicitação" na página.</li>
+    <li><b>Estados de <code>LEADS.netlify = false</code></b> (envio desligado), nos mesmos lugares dos textos normais:
+      <ul>
+        <li>3º fato "Por enquanto, nenhum dado é enviado." no lugar de "Contato só com a sua autorização.": topo da seção em A (convite) e em B.</li>
+        <li>Status "Regras simples · nenhum dado é enviado" no lugar de "Direcionamento por regras simples": 2ª linha do cabeçalho da folha no fim (A-10, desenhado) e linha de passo do fim em B (B-5).</li>
+        <li>"Por enquanto, este site ainda não envia a solicitação. Para falar com a nossa equipe, escreva para c3tec.solution@gmail.com." no lugar de "Recebemos sua solicitação…": logo depois de "Obrigado, …" (A-10 e B-5).</li>
+      </ul></li>
   </ul>
 
   <h2>Teclado, Safari e áreas seguras</h2>
   <ul>
-    <li>A folha usa <code>position:fixed; inset:0; height:100dvh</code>, <code>overscroll-behavior:contain</code> e trava a página por trás. Com as barras do Safari à mostra, 100dvh = 664 px (desenhado). Rodapé com <code>padding-bottom:max(12px, env(safe-area-inset-bottom))</code>: com as barras recolhidas ele sobe acima da barra de início.</li>
-    <li>Com o teclado (~300 px), o rodapé fixo fica atrás dele, de propósito: sobra espaço para a pergunta e 3 campos. Os campos andam com o "Próximo" do teclado (<code>enterkeyhint="next"</code>, "Enviar" no último); ao fechar o teclado, o rodapé volta. O campo focado é levado para a área visível com <code>visualViewport</code>.</li>
+    <li>A folha usa <code>position:fixed; inset:0; height:100dvh</code>, <code>overscroll-behavior:contain</code> no miolo e trava a página por trás. Com as barras do Safari à mostra, 100dvh = 664 px (desenhado). Rodapé com <code>padding-bottom:max(12px, env(safe-area-inset-bottom))</code>: com as barras recolhidas ele sobe acima da barra de início.</li>
+    <li>Com o teclado (~300 px, A-7), o rodapé fixo fica atrás dele, de propósito: sobra espaço para a pergunta e 3 campos. Os campos andam com o "Próximo" do teclado (<code>enterkeyhint="next"</code>, "Enviar" no último); ao fechar o teclado, o rodapé volta (A-8). O campo focado é levado para a área visível com <code>visualViewport</code>.</li>
     <li>Campos com 16 px (sem zoom no iOS), <code>name</code>, <code>type="tel"</code> no telefone, e-mail com <code>autocapitalize="off"</code> e <code>spellcheck="false"</code>.</li>
     <li>Em B, o teclado cobre a página normalmente; o cabeçalho do site (64 px) come parte do espaço: sobram 433 px contra 497 px em A.</li>
+    <li>Nos quadros, a área listrada embaixo é a barra do Safari e a área cinza com teclas é o teclado: desenhos sem texto.</li>
   </ul>
 
   <h2>Erro, envio e estados (harden)</h2>
   <ul>
-    <li>Erro: a validação continua a mesma (<code>validate</code>). A mensagem aparece embaixo do campo certo, com <code>aria-invalid</code>, <code>aria-describedby</code> e foco no primeiro campo inválido. Erros sem campo (consentimento, "telefone ou e-mail") ficam embaixo do grupo correspondente.</li>
-    <li>Enviando: botão "Enviando…" desabilitado (sem duplo envio) e subtítulo "enviando…".</li>
-    <li>Falhou: texto atual "Não conseguimos enviar…" acima do botão + link alternativo de 44 px; as respostas ficam preenchidas.</li>
-    <li>LEADS.netlify = false: o fim troca "Recebemos sua solicitação…" pela frase atual "Por enquanto, este site ainda não envia…", no mesmo lugar.</li>
+    <li>Erro de campo (A-7, B-4): a validação continua a mesma (<code>validate</code>). A mensagem aparece embaixo do campo certo, com <code>aria-invalid</code>, <code>aria-describedby</code> e foco no primeiro campo inválido.</li>
+    <li>Erro sem campo (A-4: "Responda as duas perguntas para continuar."; também "Escolha o principal desafio para continuar.", "Informe o segmento e o tamanho da equipe.", "Informe um telefone ou e-mail para contato.", "Confirme a autorização de contato."): em A, no topo do rodapé fixo, logo acima de "Continuar", sempre visível mesmo com o miolo rolado; o foco vai para o grupo que falta. Em B, logo acima de "Continuar", na página. <code>role="alert"</code>, ícone + texto. Some ao responder (como hoje, <code>setD</code> limpa o erro).</li>
+    <li>Enviando: botão "Enviando…" desabilitado (sem duplo envio) e "enviando…" ao lado de "CLARA".</li>
+    <li>Falhou (A-8): texto atual "Não conseguimos enviar…" + link alternativo de 44 px; as respostas ficam preenchidas e "Enviar solicitação" tenta de novo.</li>
     <li>"Recebemos sua solicitação." sobe para logo depois de "Obrigado, …": é a confirmação, precisa estar na primeira vista.</li>
+    <li><b>Trocar o desafio zera as respostas do passo 3</b> (regra atual do app: escolher outro desafio grava <code>q1: [], q2: null</code>, porque as perguntas do passo 3 dependem do desafio). Vale para A e B, inclusive quando a pessoa volta pelo histórico.</li>
   </ul>
 
   <h2>Comportamento e movimento</h2>
   <ul>
-    <li><b>A:</b> "Solicitar diagnóstico" e qualquer <code>openDiag</code> (cabeçalho, hero, Problemas, Soluções, Segmentos, aviso) abrem a folha já na etapa e com as respostas pré-preenchidas, sem rolar a página. A folha é <code>role="dialog" aria-modal="true"</code>, foco no título da etapa, foco preso, Esc e "X" fecham, gesto/botão Voltar do aparelho fecha (<code>history.pushState</code>). Fechar não apaga as respostas; reabrir volta à mesma etapa. Foco volta ao botão de origem.</li>
+    <li><b>A:</b> "Solicitar diagnóstico" e qualquer <code>openDiag</code> (cabeçalho, hero, Problemas, Soluções, Segmentos, aviso) abrem a folha já na etapa e com as respostas pré-preenchidas, sem rolar a página. A folha é <code>role="dialog" aria-modal="true"</code>, foco no título da etapa, foco preso, Esc e "X" fecham, gesto/botão Voltar do aparelho fecha (<code>history.pushState</code>). Fechar não apaga as respostas; reabrir volta à mesma etapa. Foco volta ao botão de origem. Ao trocar de etapa, o miolo volta ao topo.</li>
     <li><b>B:</b> ao avançar, a página rola até "Passo N de 5" (<code>scroll-margin-top</code> de 76 px) e o foco vai para a pergunta nova. A linha "Passo N de 5" pode ficar <code>position:sticky</code> sob o cabeçalho do site enquanto a conversa está na tela.</li>
-    <li>Entrada da folha: sobe em 280 ms (ease-out). "digitando…" cai de 1,15 s para ~400 ms no celular, só no subtítulo (sem bolha de 3 pontos ocupando espaço). Opções entram com opacidade curta, sem cascata.</li>
+    <li>Entrada da folha: sobe em 280 ms (ease-out). "digitando…" cai de 1,15 s para ~400 ms no celular, só ao lado do nome (sem bolha de 3 pontos ocupando espaço). Opções entram com opacidade curta, sem cascata.</li>
     <li><b>prefers-reduced-motion:</b> a folha aparece sem deslizar, sem "digitando…", sem entrada das opções; rolagem de B instantânea.</li>
     <li>Leitor de tela: só a pergunta nova é anunciada (região viva pequena), não o histórico inteiro.</li>
     <li>Hover (borda ciano) só em <code>@media (hover:hover) and (pointer:fine)</code>.</li>
   </ul>
 
+  <h2>Larguras 360 e 412</h2>
+  <ul>
+    <li>Tudo é fluido (largura 100% menos 20 px de cada lado). Pílulas quebram de linha. A 360 px (conferido numa cópia da prancha com quadros de 360 e 412 px: metas zeradas nas duas) o passo 2 (A-3) e o passo 3 longo (A-4) ganham linhas e o miolo passa a rolar como em A-5, com o rodapé e o aviso parados; a 412 px tudo cabe como a 390. "(Política de Privacidade)." não quebra e cabe na coluna de texto a 360. "Regras simples · nenhum dado é enviado" ocupa 2 linhas no cabeçalho da folha a 390 e a 360 px (o cabeçalho cresce 18 px; A-10).</li>
+  </ul>
+
   <h2>Medidas (medir-prancha.mjs)</h2>
-  <p>Rodada final (Chrome, quadros de 390 px). Em todos: texto abaixo de 14 px = 0, alvos abaixo de 44 px = nenhum, rolagem vertical aninhada = nenhuma, carrossel cortado = nenhum, profundidade de caixa = 1 (a única caixa é a opção, o campo ou o botão).</p>
+  <p>Rodada final (Chrome, quadros de 390 px). Em todos os 16 quadros: texto abaixo de 14 px = 0, alvos abaixo de 44 px = nenhum, rolagem vertical aninhada = nenhuma, carrossel cortado = nenhum, profundidade de caixa = 1 (a única caixa é a opção, o campo ou o botão).</p>
   <ul>
     <li>A convite: 692 px (0,82 tela).</li>
-    <li>A-2, A-3, A-4, A-5: 844 px cada (tela inteira do iPhone; a folha tem 664 px e cabe sem rolar nos passos 1, 2 e no fim).</li>
+    <li>A-2 a A-10: 844 px cada (tela inteira do iPhone; folha de 664 px).</li>
     <li>B (passo 1): 1173 px (1,39). B-2: 1273 (1,51). B-3: 1398 (1,66). B-5: 1421 (1,68).</li>
-    <li>B-4 (teclado): 844; B-4b (resto do passo 5): 534 (0,63).</li>
+    <li>B-4 (teclado): 844; B-4b (resto do passo 5): 514 (0,61).</li>
     <li>Hoje: seção com 1134 px (1,34), 8 textos abaixo de 14 px (mín. 10,5), caixa em 2 a 4 níveis e 2 rolagens dentro da página.</li>
   </ul>
-  <p>A primeira pergunta de B começa a ~600 px do topo da seção; em A, a primeira pergunta aparece a 150 px do topo da folha, sempre inteira.</p>
+  <p>A primeira pergunta de B começa a ~600 px do topo da seção; em A, a primeira pergunta aparece a ~150 px do topo da folha, sempre inteira.</p>
 
   <h2>Capturas novas</h2>
   <p>Nenhuma. Só <code>clara.png</code>, <code>c3-symbol.png</code> e ícones Lucide de <code>assets/icons/</code>.</p>
@@ -203,7 +241,7 @@ aside b{color:#FFFFFF}
   <ul>
     <li>A (folha) ou B (página)?</li>
     <li>Pode reduzir o "digitando…" para ~400 ms no celular?</li>
-    <li>Em B, as respostas anteriores podem ser tocáveis para voltar direto àquela etapa? (Hoje só existe "← Voltar" de uma em uma; precisa de um ajuste pequeno no <code>dBack</code>.)</li>
+    <li>As respostas anteriores podem ser tocáveis para voltar direto àquela etapa (B, e A ao abrir "Suas respostas")? Hoje só existe "← Voltar" de uma em uma; precisa de um ajuste pequeno no <code>dBack</code>.</li>
     <li>O botão do convite fica "Solicitar diagnóstico" (texto que já existe no hero) ou ganha um texto próprio, como "Começar o diagnóstico"?</li>
   </ul>
 </aside>
@@ -213,12 +251,14 @@ aside b{color:#FFFFFF}
 <!-- ================= ALTERNATIVA A ================= -->
 <section>
   <p class="alt">A — folha em tela cheia <span>(recomendada) · a seção vira convite; a conversa abre por cima de tudo, em 100dvh</span></p>
+  <p class="tit" style="max-width:none;margin-bottom:18px">Nos quadros A-2 a A-10 o quadro é a tela inteira do iPhone (844 px): barra de status (47 px), a folha de 100dvh (664 px com as barras do Safari à mostra) e, embaixo, a área listrada da barra do Safari com o indicador de início. Nada dentro dos quadros é anotação.</p>
+  <p class="tit" style="margin-bottom:14px;max-width:none"><b>A · linha 1 — entrada e passos 1 a 4</b></p>
   <div class="fila">
 
   <!-- A: convite -->
   <div>
-    <p class="tit"><b>A — Convite na página.</b> Seção curta: CLARA, o que esperar e um botão que abre a folha.</p>
-    <div data-quadro="A" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 40% at 90% 18%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(37,99,235,0.10) 0%,rgba(37,99,235,0) 70%)">
+    <p class="tit"><b>A — Convite na página.</b> Seção curta: CLARA, o que esperar e um botão que abre a folha. Com <code style="color:#A5F3FC">LEADS.netlify = false</code>, o 3º fato vira "Por enquanto, nenhum dado é enviado." (mesmo ícone, mesmo lugar).</p>
+    <div data-quadro="A" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 70% 40% at 0% 100%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 70%)">
       <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
         <div>
           <p class="rot">Diagnóstico gratuito</p>
@@ -245,11 +285,11 @@ aside b{color:#FFFFFF}
 
   <!-- A-2: folha, passo 1 -->
   <div>
-    <p class="tit"><b>A-2 — Folha aberta, passo 1.</b> Tela do iPhone inteira: barra de status, folha de 664 px (100dvh) e barra do Safari.</p>
+    <p class="tit"><b>A-2 — Folha aberta, passo 1.</b> Cabeçalho da folha em duas linhas: "CLARA" (com "digitando…" ou "enviando…" à direita do nome, quando houver) e, embaixo, "Passo N de 5 · Nome", sempre visível. O rodapé com "Continuar" fica acima da barra do Safari.</p>
     <div data-quadro="A-2" style="height:844px;background-color:#05080A">
       <div class="status">9:41<i></i></div>
       <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a2q">
-        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm">CLARA<span>Passo 1 de 5 · Desafio</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2">Passo 1 de 5 · Desafio</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
         <div class="prog" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
         <div class="corpo">
           <p class="sec">Oi! Eu sou a CLARA. Vou fazer algumas perguntas rápidas para entender a sua empresa.</p>
@@ -264,57 +304,139 @@ aside b{color:#FFFFFF}
         </div>
         <div class="ff"><button class="volta" type="button" disabled>← Voltar</button><button class="segue" type="button">Continuar</button></div>
       </div>
-      <div class="safari"><div class="url">barra do Safari (o rodapé da folha fica acima)</div><span class="home"></span></div>
+      <div class="safari" aria-hidden="true"><div class="url"></div><span class="home"></span></div>
     </div>
   </div>
 
   <!-- A-3: folha, passo 2 -->
   <div>
-    <p class="tit"><b>A-3 — Passo 2, o mais cheio (9 opções em 2 grupos).</b> Cabe nos 664 px sem rolar nada.</p>
+    <p class="tit"><b>A-3 — Passo 2 (9 opções em 2 grupos).</b> No topo do corpo, a linha recolhível "Suas respostas (1)": ao tocar, abre as respostas anteriores (como as linhas de B-2). A 390 px cabe nos 664 px sem rolar; a 360 px o miolo rola (só ele).
     <div data-quadro="A-3" style="height:844px;background-color:#05080A">
       <div class="status">9:41<i></i></div>
       <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a3q">
-        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm">CLARA<span>Passo 2 de 5 · Empresa</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2">Passo 2 de 5 · Empresa</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
         <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
         <div class="corpo">
-          <h3 class="h3" id="a3q" tabindex="-1">Conte sobre a sua empresa.</h3>
-          <p class="cap" style="margin-top:20px">Segmento</p>
+          <details class="hr"><summary>Suas respostas (1) <img src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details>
+          <h3 class="h3" id="a3q" tabindex="-1" style="margin-top:16px">Conte sobre a sua empresa.</h3>
+          <p class="cap" style="margin-top:16px">Segmento</p>
           <div class="chips" role="radiogroup" aria-label="Segmento">
-            <button class="chip" role="radio" aria-checked="false">Clínicas e Saúde</button>
-            <button class="chip" role="radio" aria-checked="false">Imobiliárias</button>
-            <button class="chip" role="radio" aria-checked="true">Comércios</button>
-            <button class="chip" role="radio" aria-checked="false">Prestadores de Serviços</button>
-            <button class="chip" role="radio" aria-checked="false">Outro segmento</button>
+            <button class="chip" role="radio" aria-checked="false">Clínicas e Saúde</button><button class="chip" role="radio" aria-checked="false">Imobiliárias</button><button class="chip" role="radio" aria-checked="true">Comércios</button><button class="chip" role="radio" aria-checked="false">Prestadores de Serviços</button><button class="chip" role="radio" aria-checked="false">Outro segmento</button>
           </div>
-          <p class="cap" style="margin-top:24px">Quantas pessoas trabalham na empresa?</p>
+          <p class="cap" style="margin-top:20px">Quantas pessoas trabalham na empresa?</p>
           <div class="chips" role="radiogroup" aria-label="Porte">
-            <button class="chip" role="radio" aria-checked="false">Só eu</button>
-            <button class="chip" role="radio" aria-checked="true">2 a 9 pessoas</button>
-            <button class="chip" role="radio" aria-checked="false">10 a 49 pessoas</button>
-            <button class="chip" role="radio" aria-checked="false">50 ou mais</button>
+            <button class="chip" role="radio" aria-checked="false">Só eu</button><button class="chip" role="radio" aria-checked="true">2 a 9 pessoas</button><button class="chip" role="radio" aria-checked="false">10 a 49 pessoas</button><button class="chip" role="radio" aria-checked="false">50 ou mais</button>
           </div>
         </div>
         <div class="ff"><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Continuar</button></div>
       </div>
-      <div class="safari"><div class="url">barra do Safari</div><span class="home"></span></div>
+      <div class="safari" aria-hidden="true"><div class="url"></div><span class="home"></span></div>
     </div>
   </div>
 
-  <!-- A-4: contato, teclado, erro -->
+  <!-- A-4: passo 3, variante mais longa, erro sem campo -->
   <div>
-    <p class="tit"><b>A-4 — Contato com teclado aberto e erro.</b> Tocou em "Enviar solicitação" sem nome: o campo fica marcado, a mensagem aparece embaixo dele e o foco volta ao campo (o teclado abre).</p>
+    <p class="tit"><b>A-4 — Passo 3, a variante mais longa, com erro sem campo.</b> Desafio "Minha empresa precisa de mais organização e controle" (5 + 4 opções, as mais compridas: "Desempenho da equipe", "Na cabeça do dono"). Tocou em "Continuar" sem a 2ª resposta: o aviso aparece no topo do rodapé fixo, logo acima do botão, sempre à vista; o foco vai para o grupo que falta. A 390 px ainda cabe sem rolar, com o aviso; a 360 px as opções quebram em mais uma linha e o corpo passa a rolar como em A-5 (só ele; o rodapé com o aviso fica parado). Respostas: exemplo ilustrativo.</p>
     <div data-quadro="A-4" style="height:844px;background-color:#05080A">
       <div class="status">9:41<i></i></div>
-      <div style="height:497px;overflow:hidden;display:flex;flex-direction:column">
-        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm">CLARA<span>Passo 5 de 5 · Contato</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a4q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2">Passo 3 de 5 · Perguntas</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+        <div class="corpo">
+          <details class="hr"><summary>Suas respostas (2) <img src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details>
+          <h3 class="h3" id="a4q" tabindex="-1" style="margin-top:16px">Algumas perguntas rápidas.</h3>
+          <p class="cap" style="margin-top:14px">Quais informações faltam para decidir? <span>(marque quantas quiser)</span></p>
+          <div class="chips" role="group" aria-label="Quais informações faltam para decidir?">
+            <button class="chip" role="checkbox" aria-checked="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#02131A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vendas</button><button class="chip" role="checkbox" aria-checked="false">Despesas</button><button class="chip" role="checkbox" aria-checked="false">Clientes</button><button class="chip" role="checkbox" aria-checked="false">Estoque</button><button class="chip" role="checkbox" aria-checked="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#02131A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Desempenho da equipe</button>
+          </div>
+          <p class="cap" id="a4q2" style="margin-top:20px">Onde ficam os dados hoje?</p>
+          <div class="chips" role="radiogroup" aria-labelledby="a4q2" aria-describedby="a4e">
+            <button class="chip" role="radio" aria-checked="false">Planilhas</button><button class="chip" role="radio" aria-checked="false">Vários sistemas</button><button class="chip" role="radio" aria-checked="false">Papel</button><button class="chip" role="radio" aria-checked="false">Na cabeça do dono</button>
+          </div>
+        </div>
+        <div class="ff"><p class="aviso" id="a4e" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Responda as duas perguntas para continuar.</p><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Continuar</button></div>
+      </div>
+      <div class="safari" aria-hidden="true"><div class="url"></div><span class="home"></span></div>
+    </div>
+  </div>
+
+  <!-- A-5: passo 4 topo -->
+  <div>
+    <p class="tit"><b>A-5 — Passo 4 com 3 recomendações, início.</b> Equipe de 10 a 49 pessoas acrescenta "Integração entre setores · A considerar" (regra de <code style="color:#A5F3FC">rec()</code>). O corpo é maior que a folha: continua por baixo do rodapé (esmaece na borda) e rola dentro da folha; a página de trás está travada, então é a única coisa que rola. "Quero receber o contato" fica sempre visível. Respostas: exemplo ilustrativo (Perco oportunidades de venda · Comércios · 10 a 49 pessoas · WhatsApp, Instagram · Não tenho).</p>
+    <div data-quadro="A-5" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a5q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2">Passo 4 de 5 · Direcionamento</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+        <div class="corpo rola">
+          <details class="hr"><summary>Suas respostas (3) <img src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details>
+          <h3 class="h3" id="a5q" tabindex="-1" style="margin-top:16px">Seu direcionamento inicial</h3>
+          <ol class="recs" style="margin-top:12px">
+            <li><span class="tag" style="color:#22D3EE">Prioridade</span><p class="t">Sites profissionais</p><p class="w">Um site que apresenta sua marca e facilita pedidos de orçamento.</p></li>
+            <li><span class="tag">Complemento</span><p class="t">Atendimento e tarefas no automático</p><p class="w">Respostas, agendamentos e cadastros sem trabalho manual.</p></li>
+            <li><span class="tag">A considerar</span><p class="t">Integração entre setores</p><p class="w">Com uma equipe maior, conectar as áreas evita retrabalho.</p></li>
+          </ol>
+          <div style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.10);display:flex;flex-direction:column;gap:12px">
+            <p class="fala"><b>Primeira aplicação sugerida:</b> Loja ou catálogo online (Comércios).</p>
+            <p class="fala"><b>Próximo passo:</b> Uma conversa para entender sua operação e definir escopo e prazo.</p>
+            <p class="sec" style="font-size:14px;display:flex;gap:8px;align-items:flex-start"><img src="../../site/assets/icons/info.svg" alt="" style="width:18px;height:18px;flex:none;margin-top:1px;filter:invert(1);opacity:0.7">Direcionamento gerado por regras simples. Não é uma análise de inteligência artificial.</p>
+          </div>
+          <span class="thumb" aria-hidden="true" style="top:4px;height:250px"></span>
+        </div>
+        <div class="ff"><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Quero receber o contato</button></div>
+      </div>
+      <div class="safari" aria-hidden="true"><div class="url"></div><span class="home"></span></div>
+    </div>
+  </div>
+
+  <!-- A-6: passo 4 rolado -->
+  <div>
+    <p class="tit"><b>A-6 — O mesmo passo 4, corpo rolado até o fim.</b> Mesmo cabeçalho, mesmo rodapé: só o miolo andou. Aparecem a 3ª recomendação, a aplicação sugerida, o próximo passo e a nota "regras simples" (14 px).</p>
+    <div data-quadro="A-6" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a6q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2">Passo 4 de 5 · Direcionamento</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+        <div class="corpo rola fim">
+          <details class="hr"><summary>Suas respostas (3) <img src="../../site/assets/icons/chevron-right.svg" alt=""></summary></details>
+          <h3 class="h3" id="a6q" style="margin-top:16px">Seu direcionamento inicial</h3>
+          <ol class="recs" style="margin-top:12px">
+            <li><span class="tag" style="color:#22D3EE">Prioridade</span><p class="t">Sites profissionais</p><p class="w">Um site que apresenta sua marca e facilita pedidos de orçamento.</p></li>
+            <li><span class="tag">Complemento</span><p class="t">Atendimento e tarefas no automático</p><p class="w">Respostas, agendamentos e cadastros sem trabalho manual.</p></li>
+            <li><span class="tag">A considerar</span><p class="t">Integração entre setores</p><p class="w">Com uma equipe maior, conectar as áreas evita retrabalho.</p></li>
+          </ol>
+          <div style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.10);display:flex;flex-direction:column;gap:12px">
+            <p class="fala"><b>Primeira aplicação sugerida:</b> Loja ou catálogo online (Comércios).</p>
+            <p class="fala"><b>Próximo passo:</b> Uma conversa para entender sua operação e definir escopo e prazo.</p>
+            <p class="sec" style="font-size:14px;display:flex;gap:8px;align-items:flex-start"><img src="../../site/assets/icons/info.svg" alt="" style="width:18px;height:18px;flex:none;margin-top:1px;filter:invert(1);opacity:0.7">Direcionamento gerado por regras simples. Não é uma análise de inteligência artificial.</p>
+          </div>
+          <span class="thumb" aria-hidden="true" style="bottom:12px;height:250px"></span>
+        </div>
+        <div class="ff"><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Quero receber o contato</button></div>
+      </div>
+      <div class="safari" aria-hidden="true"><div class="url"></div><span class="home"></span></div>
+    </div>
+  </div>
+
+  </div>
+  <p class="tit" style="margin:40px 0 14px;max-width:none"><b>A · linha 2 — contato, falha de envio e fim</b></p>
+  <div class="fila">
+
+  <!-- A-7: contato com teclado e erro de campo -->
+  <div>
+    <p class="tit"><b>A-7 — Passo 5, teclado aberto e erro de campo.</b> Tocou em "Enviar solicitação" sem nome: o campo fica marcado, "Informe seu nome." aparece embaixo dele (ícone + texto, não só cor) e o foco volta ao campo. Embaixo, cinza, o teclado do iOS (~300 px); o rodapé fixo da folha fica atrás dele e os campos andam pelas setas/"Próximo".</p>
+    <div data-quadro="A-7" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div style="height:497px;overflow:hidden;display:flex;flex-direction:column;background:#05080A" role="dialog" aria-modal="true" aria-labelledby="a7q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2">Passo 5 de 5 · Contato</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
         <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
         <div class="corpo" style="padding-top:18px">
-          <h3 class="h3">Para onde enviamos o retorno?</h3>
+          <h3 class="h3" id="a7q">Para onde enviamos o retorno?</h3>
           <div class="campos" style="margin-top:16px">
             <label class="campo">Seu nome *
-              <input name="nome" autocomplete="name" enterkeyhint="next" placeholder="Como podemos te chamar?" aria-invalid="true" aria-describedby="a4e">
+              <input name="nome" autocomplete="name" enterkeyhint="next" placeholder="Como podemos te chamar?" aria-invalid="true" aria-describedby="a7e">
             </label>
-            <p class="erro" id="a4e" role="alert" style="margin-top:-10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Informe seu nome.</p>
+            <p class="erro" id="a7e" style="margin-top:-10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Informe seu nome.</p>
             <label class="campo">Empresa
               <input name="empresa" autocomplete="organization" enterkeyhint="next" placeholder="Nome da empresa (opcional)">
             </label>
@@ -330,31 +452,88 @@ aside b{color:#FFFFFF}
         <div class="linha"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
         <div class="linha"><i class="k e" style="width:44px"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k e" style="width:44px"></i></div>
         <div class="linha"><i class="k e" style="width:88px"></i><i class="k" style="width:180px"></i><i class="k e" style="width:88px"></i></div>
-        <span class="rot-tec">teclado do iOS (~300 px) · rodapé da folha atrás dele</span>
       </div>
     </div>
-    <p class="tit" style="margin-top:14px">Abaixo da área visível, na mesma folha: E-mail, "Como prefere ser contatado?" (WhatsApp, Ligação, E-mail), autorização e o link da Política (igual a B-4). Ao fechar o teclado, volta o rodapé com "← Voltar" e "Enviar solicitação".</p>
   </div>
 
-  <!-- A-5: fim -->
+  <!-- A-8: contato rolado, autorização marcada, falha de envio -->
   <div>
-    <p class="tit"><b>A-5 — Fim.</b> Confirmação primeiro; o resumo de 7 linhas (as mesmas de B-5) fica recolhido e abre ao toque. Nome e respostas: exemplo ilustrativo.</p>
-    <div data-quadro="A-5" style="height:844px;background-color:#05080A">
+    <p class="tit"><b>A-8 — Passo 5 rolado até o fim, autorização marcada, envio falhou.</b> Teclado fechado: o rodapé fixo volta. A autorização usa a frase do site sem mudar uma vírgula, com "Política de Privacidade" como link dentro do parêntese (abre <code style="color:#A5F3FC">privacidade.html</code> em nova aba; toque de 44 px). A falha aparece no mesmo lugar do erro sem campo (topo do rodapé), com o link alternativo de 44 px; as respostas continuam preenchidas e "Enviar solicitação" tenta de novo. Nome e telefone: exemplo ilustrativo.</p>
+    <div data-quadro="A-8" style="height:844px;background-color:#05080A">
       <div class="status">9:41<i></i></div>
-      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a5q">
-        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm">CLARA<span>Direcionamento por regras simples</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a8q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2">Passo 5 de 5 · Contato</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <div class="corpo rola fim">
+          <h3 class="h3" id="a8q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Para onde enviamos o retorno?</h3>
+          <div class="campos">
+            <label class="campo">Seu nome *
+              <input name="nome" autocomplete="name" value="Marina">
+            </label>
+            <label class="campo">Empresa
+              <input name="empresa" autocomplete="organization" placeholder="Nome da empresa (opcional)">
+            </label>
+            <label class="campo">WhatsApp ou telefone
+              <input name="telefone" type="tel" autocomplete="tel" value="(00) 00000-0000">
+            </label>
+            <label class="campo">E-mail
+              <input name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="voce@empresa.com.br">
+            </label>
+          </div>
+          <p class="cap" style="margin-top:20px">Como prefere ser contatado?</p>
+          <div class="chips" role="radiogroup" aria-label="Preferência de contato">
+            <button class="chip" role="radio" aria-checked="true">WhatsApp</button><button class="chip" role="radio" aria-checked="false">Ligação</button><button class="chip" role="radio" aria-checked="false">E-mail</button>
+          </div>
+          <div style="margin-top:20px"><label class="consent"><input type="checkbox" name="consentimento" checked><span>Autorizo a CORE 3 a entrar em contato sobre este diagnóstico <span class="nw">(<a href="../../site/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>).</span></span></label></div>
+          <span class="thumb" aria-hidden="true" style="bottom:12px;height:150px"></span>
+        </div>
+        <div class="ff"><p class="aviso" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Não conseguimos enviar sua solicitação agora. Tente de novo em instantes ou envie o resumo pelo link abaixo.</p><a class="alt-link" href="https://wa.me/5511959443337" target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp <span aria-hidden="true">→</span></a><span style="flex:1 0 100%;height:0"></span><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Enviar solicitação</button></div>
+      </div>
+      <div class="safari" aria-hidden="true"><div class="url"></div><span class="home"></span></div>
+    </div>
+  </div>
+
+  <!-- A-9: fim -->
+  <div>
+    <p class="tit"><b>A-9 — Fim.</b> Confirmação primeiro; o resumo de 7 linhas (as mesmas de B-5) fica recolhido e abre ao toque. A segunda linha do cabeçalho mostra o status "Direcionamento por regras simples" (não há mais passo). Nome e respostas: exemplo ilustrativo.</p>
+    <div data-quadro="A-9" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a9q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2 st">Direcionamento por regras simples</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
         <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
         <div class="corpo" style="padding-top:36px">
           <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg>
-          <h3 class="h3" id="a5q" tabindex="-1" style="margin-top:16px;font-size:26px">Obrigado, Marina.</h3>
-          <p class="fala" style="margin-top:12px">Recebemos sua solicitação. Nossa equipe vai entrar em contato pelo canal que você escolheu (WhatsApp).</p>
+          <h3 class="h3" id="a9q" tabindex="-1" style="margin-top:16px;font-size:26px">Obrigado, Marina.</h3>
+          <p class="fala" style="margin-top:12px;overflow-wrap:anywhere">Recebemos sua solicitação. Nossa equipe vai entrar em contato pelo canal que você escolheu (WhatsApp).</p>
           <details class="res" style="margin-top:28px">
             <summary>Este é o resumo do seu diagnóstico <img src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
           </details>
         </div>
         <div class="ff"><button class="contorno" type="button">Recomeçar diagnóstico</button></div>
       </div>
-      <div class="safari"><div class="url">barra do Safari</div><span class="home"></span></div>
+      <div class="safari" aria-hidden="true"><div class="url"></div><span class="home"></span></div>
+    </div>
+  </div>
+
+  <!-- A-10: fim com LEADS.netlify = false -->
+  <div>
+    <p class="tit"><b>A-10 — Fim com <code style="color:#A5F3FC">LEADS.netlify = false</code>.</b> Mesmo lugar dos textos de A-9: o status vira "Regras simples · nenhum dado é enviado" e a confirmação vira a frase atual do site com o e-mail de contato. No convite (A), o 3º fato vira "Por enquanto, nenhum dado é enviado.".</p>
+    <div data-quadro="A-10" style="height:844px;background-color:#05080A">
+      <div class="status">9:41<i></i></div>
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="a10q">
+        <div class="fh"><img class="av" src="../../site/assets/clara.png" alt=""><span class="nm"><span class="l1">CLARA</span><span class="l2 st">Regras simples · nenhum dado é enviado</span></span><button class="x" type="button" aria-label="Fechar diagnóstico"><img src="../../site/assets/icons/x.svg" alt=""></button></div>
+        <div class="prog" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <div class="corpo" style="padding-top:36px">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg>
+          <h3 class="h3" id="a10q" tabindex="-1" style="margin-top:16px;font-size:26px">Obrigado, Marina.</h3>
+          <p class="fala" style="margin-top:12px;overflow-wrap:anywhere">Por enquanto, este site ainda não envia a solicitação. Para falar com a nossa equipe, escreva para c3tec.solution@gmail.com.</p>
+          <details class="res" style="margin-top:28px">
+            <summary>Este é o resumo do seu diagnóstico <img src="../../site/assets/icons/chevron-right.svg" alt=""></summary>
+          </details>
+        </div>
+        <div class="ff"><button class="contorno" type="button">Recomeçar diagnóstico</button></div>
+      </div>
+      <div class="safari" aria-hidden="true"><div class="url"></div><span class="home"></span></div>
     </div>
   </div>
 
@@ -369,7 +548,7 @@ aside b{color:#FFFFFF}
   <!-- B: seção com passo 1 -->
   <div>
     <p class="tit"><b>B — Seção com o passo 1.</b> O topo é o mesmo de A; em vez do botão, a primeira pergunta já está na página.</p>
-    <div data-quadro="B" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 30% at 90% 10%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%)">
+    <div data-quadro="B" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 70% 40% at 0% 100%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 70%)">
       <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
         <div><p class="rot">Diagnóstico gratuito</p><h2 class="h2">Prazer, eu sou a CLARA.</h2></div>
         <div class="retrato" style="margin-right:-12px"><img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="selo"><i></i>CLARA · CORE 3</span></div>
@@ -400,7 +579,7 @@ aside b{color:#FFFFFF}
   <!-- B-2: passo 3 com histórico -->
   <div>
     <p class="tit"><b>B-2 — Passo 3, com as respostas anteriores em linhas.</b> Cada linha leva de volta à sua etapa. Respostas: exemplo ilustrativo.</p>
-    <div data-quadro="B-2" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 30% at 90% 10%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%)">
+    <div data-quadro="B-2" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 70% 40% at 0% 100%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 70%)">
       <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
         <div><p class="rot">Diagnóstico gratuito</p><h2 class="h2">Prazer, eu sou a CLARA.</h2></div>
         <div class="retrato" style="margin-right:-12px"><img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="selo"><i></i>CLARA · CORE 3</span></div>
@@ -441,7 +620,7 @@ aside b{color:#FFFFFF}
   <!-- B-3: passo 4 direcionamento -->
   <div>
     <p class="tit"><b>B-3 — Passo 4, direcionamento.</b> Lista com fio em vez de cartões dentro de bolha. (Em A é igual, dentro da folha.)</p>
-    <div data-quadro="B-3" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 30% at 90% 10%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%)">
+    <div data-quadro="B-3" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 70% 40% at 0% 100%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 70%)">
       <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
         <div><p class="rot">Diagnóstico gratuito</p><h2 class="h2">Prazer, eu sou a CLARA.</h2></div>
         <div class="retrato" style="margin-right:-12px"><img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="selo"><i></i>CLARA · CORE 3</span></div>
@@ -477,7 +656,7 @@ aside b{color:#FFFFFF}
 
   <!-- B-4: contato com teclado e erro -->
   <div>
-    <p class="tit"><b>B-4 — Contato com teclado aberto e erro.</b> Mesma regra de erro de A-4; aqui a página rola até o campo, e o cabeçalho do site ocupa 64 px.</p>
+    <p class="tit"><b>B-4 — Contato com teclado aberto e erro.</b> Mesma regra de erro de A-7; aqui a página rola até o campo, e o cabeçalho do site ocupa 64 px. Embaixo, cinza, o teclado do iOS (~300 px).</p>
     <div data-quadro="B-4" style="height:844px">
       <div class="status" style="background:#03070C">9:41<i></i></div>
       <div class="siteh"><span><img src="../../site/assets/c3-symbol.png" width="344" height="176" alt="" style="height:20px;width:auto">CORE 3</span><button class="menu" type="button" aria-label="Abrir menu"><img src="../../site/assets/icons/menu.svg" alt=""></button></div>
@@ -501,10 +680,9 @@ aside b{color:#FFFFFF}
         <div class="linha"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
         <div class="linha"><i class="k e" style="width:44px"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k e" style="width:44px"></i></div>
         <div class="linha"><i class="k e" style="width:88px"></i><i class="k" style="width:180px"></i><i class="k e" style="width:88px"></i></div>
-        <span class="rot-tec">teclado do iOS (~300 px)</span>
       </div>
     </div>
-    <p class="tit" style="margin-top:22px"><b>B-4, continuação (teclado fechado).</b> O resto do passo 5, na página, como a pessoa vê depois de rolar:</p>
+    <p class="tit" style="margin-top:22px"><b>B-4, continuação (teclado fechado).</b> O resto do passo 5, na página, como a pessoa vê depois de rolar. A autorização é a frase do site, literal, com o link dentro do parêntese (toque de 44 px). Erro sem campo e falha de envio ficam logo acima de "Enviar solicitação", como em A-8.</p>
     <div data-quadro="B-4b" style="padding:24px 20px 48px">
       <div class="campos">
         <label class="campo">WhatsApp ou telefone
@@ -520,19 +698,15 @@ aside b{color:#FFFFFF}
         <button class="chip" role="radio" aria-checked="false">Ligação</button>
         <button class="chip" role="radio" aria-checked="false">E-mail</button>
       </div>
-      <label style="margin-top:20px;display:flex;gap:6px;align-items:flex-start;font-size:16px;line-height:1.5;color:#D8DEE5;cursor:pointer">
-        <input type="checkbox" name="consentimento" style="appearance:none;-webkit-appearance:none;flex:none;width:44px;height:44px;margin:-10px 0 0 -10px;border:0;background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='none' stroke='%23B4BAC1' stroke-width='2'/%3E%3C/svg%3E&quot;) center/24px no-repeat;cursor:pointer">
-        <span>Autorizo a CORE 3 a entrar em contato sobre este diagnóstico.</span>
-      </label>
-      <a href="#" style="margin-left:34px;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;color:#22D3EE;text-decoration:underline;text-underline-offset:3px">Política de Privacidade<span aria-hidden="true">↗</span></a>
+      <div style="margin-top:20px"><label class="consent"><input type="checkbox" name="consentimento"><span>Autorizo a CORE 3 a entrar em contato sobre este diagnóstico <span class="nw">(<a href="../../site/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>).</span></span></label></div>
       <div style="margin-top:20px;display:flex;gap:12px;align-items:center"><button class="volta" type="button">← Voltar</button><button class="segue" type="button">Enviar solicitação</button></div>
     </div>
   </div>
 
   <!-- B-5: fim -->
   <div>
-    <p class="tit"><b>B-5 — Fim.</b> As linhas de resposta viram o resumo completo, aberto. Nome e respostas: exemplo ilustrativo.</p>
-    <div data-quadro="B-5" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 60% 30% at 90% 10%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 70%)">
+    <p class="tit"><b>B-5 — Fim.</b> As linhas de resposta viram o resumo completo, aberto. Nome e respostas: exemplo ilustrativo. Com <code style="color:#A5F3FC">LEADS.netlify = false</code>, nos mesmos lugares: a linha de passo vira "Regras simples · nenhum dado é enviado", a confirmação vira "Por enquanto, este site ainda não envia a solicitação. Para falar com a nossa equipe, escreva para c3tec.solution@gmail.com." (como A-10) e o 3º fato do topo vira "Por enquanto, nenhum dado é enviado.".</p>
+    <div data-quadro="B-5" style="padding:64px 20px 64px;background-image:radial-gradient(ellipse 70% 40% at 0% 100%,rgba(34,211,238,0.08) 0%,rgba(34,211,238,0) 70%)">
       <div style="display:grid;grid-template-columns:1fr 150px;column-gap:8px;align-items:end">
         <div><p class="rot">Diagnóstico gratuito</p><h2 class="h2">Prazer, eu sou a CLARA.</h2></div>
         <div class="retrato" style="margin-right:-12px"><img width="184" height="224" src="../../site/assets/clara.png" alt="CLARA, atendente da CORE 3, segurando um tablet"><span class="selo"><i></i>CLARA · CORE 3</span></div>

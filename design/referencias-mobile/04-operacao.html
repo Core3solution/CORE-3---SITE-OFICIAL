@@ -78,6 +78,23 @@ aside h2:first-child{margin-top:0}
 aside p,aside ul{margin:0 0 8px}aside ul{padding-left:18px}aside li{margin-bottom:4px}
 aside code{font-size:13px;color:#E6E9EC}
 @media (prefers-reduced-motion:reduce){details.qd>summary svg{transition:none}}
+/* B-2 (proposta de 11/12): o quadro deixa de ser acordeão, fica sempre à mostra e acompanha a etapa */
+.passo-tr{display:flex;gap:20px;margin:16px -20px 0;padding:0 20px;overflow:hidden}
+.passo{flex:0 0 100%;box-sizing:border-box;min-height:136px}
+.qd2{margin-top:20px;padding:16px 20px 18px;border:1px solid rgba(255,255,255,0.10);border-radius:20px;background:#0B0F12}
+.qd2 .qd-cab{padding-bottom:10px}
+.qd2 .grp{padding:12px 0}
+.qd2 .grp:last-child{padding-bottom:0}
+.qd2 .grp.vaga{min-height:28px}
+.qd2 li.m{animation:entra .2s cubic-bezier(.23,1,.32,1) both}
+.qd2 .reserva{height:28px}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nav2{display:flex;gap:12px;margin-top:16px}
+.nav2 button{flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#FFFFFF;font:600 15px Inter,sans-serif}
+.nav2 button[disabled]{color:#5B636B;border-color:rgba(255,255,255,0.10)}
+.nav2 svg{width:18px;height:18px}
+.estado2{padding-top:28px;margin-top:28px;border-top:1px dashed rgba(255,255,255,0.16)}
+.estado2:first-child{border-top:0;margin-top:0;padding-top:0}
 </style>
 </head>
 <body>
@@ -239,7 +256,124 @@ aside code{font-size:13px;color:#E6E9EC}
 </section>
 </div>
 
+<!-- ===================== B-2: proposta de 11/12 (quadro sempre visível, acompanha a etapa) ===================== -->
+<div class="col">
+<p class="titulo-q">B-2 — proposta (11/12): o quadro fica à mostra e acompanha a etapa (etapa 4 de 5)</p>
+<section data-quadro="B-2" aria-labelledby="b2-h2">
+  <p class="rotulo">Operação conectada</p>
+  <h2 id="b2-h2">Do primeiro contato ao resultado, tudo no mesmo lugar.</h2>
+
+  <div class="cli">
+    <span class="av" aria-hidden="true">M</span>
+    <span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:17px">Marina</b><span style="font-size:15px;color:#B4BAC1">Instalação de ar-condicionado</span></span>
+  </div>
+  <p class="nota" style="margin-top:10px">Exemplo ilustrativo: Marina e a Norte Climatização são fictícias.</p>
+
+  <div class="seg" role="tablist" aria-label="Etapas da Marina">
+    <button class="p" role="tab" aria-selected="false" aria-label="Etapa 1, Anúncio">1</button>
+    <button class="p" role="tab" aria-selected="false" aria-label="Etapa 2, Site">2</button>
+    <button class="p" role="tab" aria-selected="false" aria-label="Etapa 3, Atendimento">3</button>
+    <button class="a" role="tab" aria-selected="true" aria-label="Etapa 4, Vendas">4</button>
+    <button role="tab" aria-selected="false" aria-label="Etapa 5, Gestão">5</button>
+  </div>
+  <div class="passo-tr">
+    <div class="passo" role="tabpanel">
+      <div class="cont" style="margin-top:0"><b>Vendas</b><span>4 / 5</span></div>
+      <p class="fr" style="font-size:22px;margin:8px 0 12px">A oportunidade avança para vendas.</p>
+      <div class="reg"><span class="mini" aria-hidden="true">M</span>Proposta enviada</div>
+    </div>
+  </div>
+
+  <div class="qd2" aria-label="Quadro de oportunidades: Marina está em Proposta">
+    <div class="qd-cab"><span style="color:#FFFFFF;font-weight:600">Oportunidades</span><span>Dados ilustrativos</span></div>
+    <div class="grp"><h3>Novo contato</h3><ul><li>Carlos · limpeza</li><li>Ana · conserto</li></ul></div>
+    <div class="grp fim"><h3>Proposta</h3><ul><li>Paulo · instalação</li><li class="m">Marina · instalação</li></ul></div>
+    <div class="grp"><h3>Fechado</h3><ul><li>Lúcia · revisão</li></ul></div>
+  </div>
+
+  <div class="nav2">
+    <button type="button"><svg aria-hidden="true"><use href="#i-esq"/></svg>Etapa anterior</button>
+    <button type="button">Próxima etapa<svg aria-hidden="true"><use href="#i-dir"/></svg></button>
+  </div>
+  <p class="nota" style="margin-top:14px">Fluxo ilustrativo: as integrações são definidas em cada projeto.</p>
+
+  <div class="merc" id="b2-mercado">
+    <p class="merc-t">As ferramentas já chegaram às empresas brasileiras. Conectá-las é o que ainda falta.</p>
+    <ul class="ind">
+      <li><span class="num">79%</span><span>já mantêm presença no WhatsApp ou Telegram</span></li>
+      <li><span class="num">31%</span><span>usam sistemas para organizar o relacionamento com clientes</span></li>
+      <li><span class="num">17%</span><span>utilizam tecnologias de inteligência artificial</span></li>
+    </ul>
+    <p class="fonte">Fonte: TIC Empresas 2025, Cetic.br/NIC.br. Empresas brasileiras com 10 ou mais pessoas ocupadas.</p>
+  </div>
+</section>
+</div>
+
+<!-- ===================== B-3: o cartão da Marina avançando (etapas 2, 3 e 5) ===================== -->
+<div class="col">
+<p class="titulo-q">B-3 — o mesmo bloco nas etapas 2, 3 e 5: o cartão da Marina entra e avança</p>
+<section data-quadro="B-3" aria-label="Estados da Operação B-2">
+  <div class="estado2">
+    <div class="seg" style="margin-top:0" aria-hidden="true"><button class="p">1</button><button class="a">2</button><button>3</button><button>4</button><button>5</button></div>
+    <div class="passo-tr"><div class="passo">
+      <div class="cont" style="margin-top:0"><b>Site</b><span>2 / 5</span></div>
+      <p class="fr" style="font-size:22px;margin:8px 0 12px">O site apresenta a empresa.</p>
+      <div class="reg"><span class="mini" aria-hidden="true">M</span>Viu a página de instalação</div>
+    </div></div>
+    <div class="qd2" aria-hidden="true">
+      <div class="qd-cab"><span style="color:#FFFFFF;font-weight:600">Oportunidades</span><span>Dados ilustrativos</span></div>
+      <div class="grp"><h3>Novo contato</h3><ul><li>Carlos · limpeza</li><li>Ana · conserto</li></ul></div>
+      <div class="grp"><h3>Proposta</h3><ul><li>Paulo · instalação</li></ul></div>
+      <div class="grp"><h3>Fechado</h3><ul><li>Lúcia · revisão</li></ul></div>
+      <div class="reserva"></div>
+    </div>
+    <div class="nav2"><button type="button"><svg aria-hidden="true"><use href="#i-esq"/></svg>Etapa anterior</button><button type="button">Próxima etapa<svg aria-hidden="true"><use href="#i-dir"/></svg></button></div>
+  </div>
+  <div class="estado2">
+    <div class="seg" style="margin-top:0" aria-hidden="true"><button class="p">1</button><button class="p">2</button><button class="a">3</button><button>4</button><button>5</button></div>
+    <div class="passo-tr"><div class="passo">
+      <div class="cont" style="margin-top:0"><b>Atendimento</b><span>3 / 5</span></div>
+      <p class="fr" style="font-size:22px;margin:8px 0 12px">O atendimento recebe e organiza.</p>
+      <div class="reg"><span class="mini" aria-hidden="true">M</span>Pediu orçamento pelo WhatsApp</div>
+    </div></div>
+    <div class="qd2" aria-hidden="true">
+      <div class="qd-cab"><span style="color:#FFFFFF;font-weight:600">Oportunidades</span><span>Dados ilustrativos</span></div>
+      <div class="grp fim"><h3>Novo contato</h3><ul><li>Carlos · limpeza</li><li>Ana · conserto</li><li class="m">Marina · instalação</li></ul></div>
+      <div class="grp"><h3>Proposta</h3><ul><li>Paulo · instalação</li></ul></div>
+      <div class="grp"><h3>Fechado</h3><ul><li>Lúcia · revisão</li></ul></div>
+    </div>
+    <div class="nav2"><button type="button"><svg aria-hidden="true"><use href="#i-esq"/></svg>Etapa anterior</button><button type="button">Próxima etapa<svg aria-hidden="true"><use href="#i-dir"/></svg></button></div>
+  </div>
+  <div class="estado2">
+    <div class="seg" style="margin-top:0" aria-hidden="true"><button class="p">1</button><button class="p">2</button><button class="p">3</button><button class="p">4</button><button class="a">5</button></div>
+    <div class="passo-tr"><div class="passo">
+      <div class="cont" style="margin-top:0"><b>Gestão</b><span>5 / 5</span></div>
+      <p class="fr" style="font-size:22px;margin:8px 0 12px">A gestão acompanha a operação.</p>
+      <div class="reg"><span class="mini" aria-hidden="true">M</span>Entra no resultado do mês</div>
+    </div></div>
+    <div class="qd2" aria-hidden="true">
+      <div class="qd-cab"><span style="color:#FFFFFF;font-weight:600">Oportunidades</span><span>Dados ilustrativos</span></div>
+      <div class="grp"><h3>Novo contato</h3><ul><li>Carlos · limpeza</li><li>Ana · conserto</li></ul></div>
+      <div class="grp"><h3>Proposta</h3><ul><li>Paulo · instalação</li></ul></div>
+      <div class="grp fim"><h3>Fechado</h3><ul><li>Lúcia · revisão</li><li class="m">Marina · instalação</li></ul></div>
+    </div>
+    <div class="nav2"><button type="button"><svg aria-hidden="true"><use href="#i-esq"/></svg>Etapa anterior</button><button type="button" disabled>Próxima etapa<svg aria-hidden="true"><use href="#i-dir"/></svg></button></div>
+  </div>
+</section>
+</div>
+
 <aside>
+<h2>B-2: proposta de 11/12 (escolha: B, com o quadro sempre à mostra)</h2>
+<ul>
+<li><b>Sai o acordeão e sai a "trilha" de três pontos.</b> O quadro de oportunidades vira a própria trilha: fica sempre à mostra logo abaixo da etapa e o cartão "Marina · instalação" muda de grupo com ela (Novo contato na etapa 3, Proposta na 4, Fechado na 5; nas etapas 1 e 2 ela ainda não está no quadro, como no desktop). O grupo onde ela está fica com o título em ciano.</li>
+<li><b>Altura fixa.</b> O quadro reserva a linha da Marina nas etapas 1 e 2 (espaço vazio no fim), então nada abaixo dele pula quando ela entra; da 3 à 5 ela só troca de grupo e a altura total não muda. "Etapa anterior / Próxima etapa" ficam embaixo do quadro, sempre no mesmo lugar: a pessoa toca e vê o cartão andar logo acima do dedo.</li>
+<li><b>Deslize e abas.</b> O texto da etapa (nome, "N / 5", frase, registro da Marina) fica num trilho com scroll-snap, um por vez na largura inteira (o seguinte começa fora da tela). Deslizar, tocar numa aba de 1 a 5 ou nos botões dá no mesmo estado. Abas de 48 px (<code>role=tab</code>), botões de 48 px; "Etapa anterior" desligado na 1, "Próxima etapa" desligado na 5.</li>
+<li><b>Movimento:</b> o cartão da Marina entra no grupo novo com opacidade e 6 px de subida (200 ms, ease-out). Com movimento reduzido: troca direta, sem transição, e o trilho vai sem rolagem suave.</li>
+<li><b>Leitura:</b> o quadro é texto real (sai o <code>aria-hidden</code>) com o rótulo "Quadro de oportunidades: Marina está em …"; o <code>.c3-sr</code> continua resumindo a história inteira.</li>
+<li><b>CTA:</b> "Quero organizar minha empresa" não entra (decisão de 11/12); a seção segue sem botão próprio, como hoje.</li>
+<li><b>Textos novos, para aprovar:</b> "Etapa anterior", "Próxima etapa", o rótulo das abas "Etapas da Marina" e "Etapa N, &lt;nome&gt;", e o rótulo do quadro "Quadro de oportunidades: Marina está em &lt;grupo&gt;" (os dois últimos só para leitor de tela).</li>
+<li>Medidas na prancha: B-2 com a etapa 4; B-3 mostra as etapas 2, 3 e 5.</li>
+</ul>
 <h2>Notas — Operação conectada (celular &lt; 820 px)</h2>
 <h2>O que muda em relação ao celular de hoje</h2>
 <ul>

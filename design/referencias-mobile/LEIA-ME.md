@@ -6,6 +6,7 @@ Redesenho do celular (abaixo de 820 px) da Home da CORE 3. **Só referência**: 
 - Prints em `prints/`: `NN-secao-<quadro>.webp` (cada quadro, DPR 2) e `NN-secao.webp` (a prancha inteira).
 - Medição: `node design/referencias-mobile/ferramentas/medir-prancha.mjs <prancha.html> [pastaDePrints]` (altura em telas de 844 px, texto < 14 px, alvos < 44 px, caixa dentro de caixa, rolagem aninhada, carrossel cortado).
 - Hero e CLARA têm alternativas A e B. Escolha por seção antes da M2 (implementação).
+- **Escolha de 11/12:** Hero B, Problemas B, Soluções B, Operação B com o quadro sempre à mostra (quadros B-2 e B-3 da prancha 04, proposta para aprovar), Segmentos B, CLARA A, prancha 07 como está. Emenda escuro/claro: prancha 08 (proposta para aprovar).
 
 ## Recomendação por seção
 
@@ -18,6 +19,7 @@ Redesenho do celular (abaixo de 820 px) da Home da CORE 3. **Só referência**: 
 | Segmentos | [05-segmentos.html](05-segmentos.html) | A (lista + dia em 3 momentos): os 4 segmentos sempre visíveis e o dia contado em texto real, sem deslize e com uma caixa só (1,86 a 2,00 telas). |
 | Diagnóstico (CLARA) | [06-clara.html](06-clara.html) | A (folha em tela cheia): o "Continuar" fica sempre no mesmo lugar, acima do teclado e da barra do Safari, e só uma coisa rola por vez. |
 | FAQ, rodapé e menu | [07-faq-rodape-menu.html](07-faq-rodape-menu.html) | Aprovar como está: menu em tela cheia com "Fale com a Clara" no alcance do polegar, FAQ em lista com divisores, rodapé em 4 grupos recolhíveis. |
+| Emenda escuro/claro (proposta de 11/12) | [08-emenda-celular.html](08-emenda-celular.html) | A (degradê curto de 24 px, com curva): sem a faixa cinza de hoje e longe do texto. B: corte seco com um traço ciano na divisa. |
 
 ## Medidas finais das pranchas (390 px)
 

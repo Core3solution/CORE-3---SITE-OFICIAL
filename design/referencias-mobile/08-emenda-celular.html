@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mobile 08 — Emenda escuro/claro no celular (390 px): hoje, A (degradê curto) e B (corte seco com traço ciano)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#15181B;font-family:Inter,sans-serif;color:#FFFFFF}
+.topo{padding:48px 48px 0;max-width:1200px}
+.topo h1{margin:0;font-size:22px;font-weight:700;line-height:1.3}
+.topo p{margin:8px 0 0;font-size:14px;line-height:1.55;color:#C7CDD3}
+.prancha{display:flex;gap:48px;align-items:flex-start;padding:48px}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.titulo-q{margin:0;font-size:14px;color:#C7CDD3}
+[data-quadro]{width:390px;box-sizing:border-box;overflow:hidden;position:relative}
+/* fim de Problemas (escuro) */
+.esc{position:relative;background:#03070C;color:#FFFFFF;padding:24px 20px 40px}
+.esc.op{background:#05080A;padding:60px 20px 40px}
+.cartao{height:120px;border-radius:24px 24px 24px 24px;background:#10151A;border:1px solid rgba(255,255,255,0.08)}
+.ind{display:flex;align-items:center;justify-content:space-between;margin-top:28px;padding:14px 20px;border-radius:999px;background:#070B10;font-size:15px;color:#C7CDD3}
+.ind span:last-child{display:flex;gap:8px}
+.ind i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.28)}
+.ind i.on{width:22px;background:#22D3EE}
+/* topo de Soluções (claro) */
+.clr{position:relative;background:#FFFFFF;color:#0A0A0A;padding:40px 20px 28px}
+.clr.fim{padding:24px 20px 40px}
+.rot{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase}
+.clr .rot{color:#0E7490}.esc .rot{color:#22D3EE}
+h2{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.08;letter-spacing:-0.01em}
+.dica{margin:0;font-size:15px;color:#5B6570}
+.cartao-c{height:110px;border-radius:24px;background:#F3F5F7;border:1px solid #E3E7EB}
+/* hoje: 40 px lineares do escuro dentro do claro (site atual, .c3-divisa) */
+.hoje-d{position:absolute;left:0;right:0;height:40px;pointer-events:none}
+.hoje-d.baixo{top:0;background:linear-gradient(180deg,#05080A,rgba(5,8,10,0))}
+.hoje-d.cima{bottom:0;background:linear-gradient(0deg,#05080A,rgba(5,8,10,0))}
+/* A: 24 px com curva (sem a faixa cinza do meio), todo dentro do espaço vazio antes do texto */
+.a-d{position:absolute;left:0;right:0;height:24px;pointer-events:none}
+.a-d.baixo{top:0;background:linear-gradient(180deg,rgba(5,8,10,1) 0%,rgba(5,8,10,.74) 19%,rgba(5,8,10,.54) 34%,rgba(5,8,10,.38) 47%,rgba(5,8,10,.27) 56%,rgba(5,8,10,.18) 65%,rgba(5,8,10,.11) 73%,rgba(5,8,10,.06) 80%,rgba(5,8,10,.03) 87%,rgba(5,8,10,.01) 93%,rgba(5,8,10,0) 100%)}
+.a-d.cima{bottom:0;background:linear-gradient(0deg,rgba(5,8,10,1) 0%,rgba(5,8,10,.74) 19%,rgba(5,8,10,.54) 34%,rgba(5,8,10,.38) 47%,rgba(5,8,10,.27) 56%,rgba(5,8,10,.18) 65%,rgba(5,8,10,.11) 73%,rgba(5,8,10,.06) 80%,rgba(5,8,10,.03) 87%,rgba(5,8,10,.01) 93%,rgba(5,8,10,0) 100%)}
+/* B: corte seco + traço ciano de 40 px sobre a divisa, na margem de 20 px, com o ponto que acende ao cruzar (o "fio" do desktop deitado) */
+.b-f{position:absolute;left:20px;width:40px;height:1px;z-index:2;background:linear-gradient(90deg,#22D3EE,rgba(34,211,238,0))}
+.b-f::before{content:"";position:absolute;left:-1px;top:-4px;width:9px;height:9px;border-radius:50%;background:#22D3EE;box-shadow:0 0 0 5px rgba(34,211,238,0.15)}
+.b-f.cima{top:-1px}
+.b-f.baixo{bottom:0}
+.b-f.apagado::before{opacity:.3;transform:scale(.55);box-shadow:none}
+.b-f.apagado{opacity:.5}
+.meio{height:16px;background:#15181B}
+aside{width:380px;flex:none;font-size:14px;line-height:1.55;color:#C7CDD3}
+aside h2{font-family:Inter,sans-serif;font-size:16px;font-weight:700;color:#FFFFFF;margin:22px 0 6px;letter-spacing:0;line-height:1.3}
+aside h2:first-child{margin-top:0}
+aside p,aside ul{margin:0 0 8px}aside ul{padding-left:18px}aside li{margin-bottom:5px}
+aside code{font-size:13px;color:#A5F3FC}
+</style>
+</head>
+<body>
+<div class="topo">
+  <h1>Mobile 08 · Emenda entre seção escura e clara no celular (390 px)</h1>
+  <p>As duas divisas mais vistas: fim de Problemas (escuro) → Soluções (claro) e fim de Soluções (claro) → Operação (escuro). Cada quadro mostra as duas, separadas por uma faixa cinza da prancha. Só abaixo de 820 px; o desktop continua com o fio da Transição B.</p>
+</div>
+<div class="prancha">
+
+<!-- ============ hoje ============ -->
+<div class="col">
+  <p class="titulo-q">Hoje (depois da M0): degradê linear de 40 px</p>
+  <div data-quadro="hoje">
+    <div class="esc"><div class="cartao"></div><div class="ind"><span>Deslize para o próximo →</span><span><i class="on"></i><i></i><i></i><i></i></span></div></div>
+    <div class="clr"><div class="hoje-d baixo"></div><p class="rot">Nossas soluções</p><h2>Tudo o que seu negócio precisa para evoluir.</h2></div>
+    <div class="meio"></div>
+    <div class="clr fim"><div class="cartao-c"></div><p class="dica" style="margin-top:28px">Deslize para o lado para trocar de serviço →</p><div class="hoje-d cima"></div></div>
+    <div class="esc op"><p class="rot">Operação conectada</p><h2>Do primeiro contato ao resultado, tudo no mesmo lugar.</h2></div>
+  </div>
+</div>
+
+<!-- ============ A ============ -->
+<div class="col">
+  <p class="titulo-q">A — degradê curto (24 px, com curva)</p>
+  <div data-quadro="A">
+    <div class="esc"><div class="cartao"></div><div class="ind"><span>Deslize para o próximo →</span><span><i class="on"></i><i></i><i></i><i></i></span></div></div>
+    <div class="clr"><div class="a-d baixo"></div><p class="rot">Nossas soluções</p><h2>Tudo o que seu negócio precisa para evoluir.</h2></div>
+    <div class="meio"></div>
+    <div class="clr fim"><div class="cartao-c"></div><p class="dica" style="margin-top:28px">Deslize para o lado para trocar de serviço →</p><div class="a-d cima"></div></div>
+    <div class="esc op"><p class="rot">Operação conectada</p><h2>Do primeiro contato ao resultado, tudo no mesmo lugar.</h2></div>
+  </div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="col">
+  <p class="titulo-q">B — corte seco com traço ciano na divisa (acende ao cruzar)</p>
+  <div data-quadro="B">
+    <div class="esc"><div class="cartao"></div><div class="ind"><span>Deslize para o próximo →</span><span><i class="on"></i><i></i><i></i><i></i></span></div></div>
+    <div class="clr"><div class="b-f cima"></div><p class="rot">Nossas soluções</p><h2>Tudo o que seu negócio precisa para evoluir.</h2></div>
+    <div class="meio"></div>
+    <div class="clr fim"><div class="cartao-c"></div><p class="dica" style="margin-top:28px">Deslize para o lado para trocar de serviço →</p><div class="b-f baixo apagado"></div></div>
+    <div class="esc op"><p class="rot">Operação conectada</p><h2>Do primeiro contato ao resultado, tudo no mesmo lugar.</h2></div>
+  </div>
+</div>
+
+<aside>
+  <h2>O problema (fato, print de hoje a 390 px)</h2>
+  <p>No celular o fio saiu na M0 e ficou o degradê de 40 px da Transição B. Sobre o branco, o escuro linear vira uma faixa cinza encardida (o meio do degradê é cinza médio), e 40 px é quase todo o respiro antes do texto: em Soluções o degradê termina a ~1 px do rótulo "NOSSAS SOLUÇÕES"; na volta para a Operação ele começa logo abaixo de "Deslize para o lado para trocar de serviço".</p>
+
+  <h2>A — degradê curto (recomendada)</h2>
+  <ul>
+    <li>24 px em vez de 40, sempre no lado claro (como hoje), com uma curva de opacidade em 11 paradas: o escuro cai rápido e some devagar, então não aparece a faixa cinza do meio. Fica todo dentro do espaço vazio, a ≥ 16 px do texto mais próximo.</li>
+    <li>Mesma cor da divisa de hoje (<code>#05080A</code>), nas 6 divisas do celular. Muda só o CSS da <code>.c3-divisa</code> abaixo de 820 px (altura e o <code>background</code>); o <code>setupFio</code> já cria as divisas. Desktop intocado.</li>
+    <li>Sem movimento, sem JS novo.</li>
+  </ul>
+
+  <h2>B — corte seco com traço ciano</h2>
+  <ul>
+    <li>Sem degradê: o branco começa seco. Sobre a divisa, na margem de 20 px (alinhado ao texto), um traço ciano de 40 px que some para a direita, com o ponto de 9 px na ponta. É o fio do desktop deitado: o ponto começa apagado (30%, menor) e acende quando a divisa passa de ~60% da tela, uma vez, só opacidade e escala (0,35 s). Com movimento reduzido, aceso desde o início.</li>
+    <li>Fica no espaço vazio (o texto começa 40 px abaixo ou acima), não cruza trilho nem cartão.</li>
+    <li>Custa um pouco de JS (o <code>fioScroll</code> que já existe, com outro desenho abaixo de 820 px). É mais marca e mais um detalhe para a pessoa notar.</li>
+  </ul>
+
+  <h2>Pedido</h2>
+  <p>Escolher hoje, A ou B. Aplico na seção de Soluções da M2, que é onde a primeira divisa aparece, com a prova do desktop igual.</p>
+</aside>
+</div>
+</body>
+</html>

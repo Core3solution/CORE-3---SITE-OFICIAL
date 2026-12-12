@@ -3,12 +3,16 @@
 Registro curto para retomar o trabalho se a sessão for interrompida. Branch `redesign-r2` (criada de `lancamento-v1`).
 Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/2026; ver `LEIA-ME.md` da pasta). Quando prancha e prompt divergem, vale o prompt.
 
-## ESTADO NA PARADA (10/12/2026, noite: MOBILE parado no meio da M1 para desligar o PC)
+## ESTADO NA PARADA (11/12/2026: M2 parada depois do Hero, esperando o teste no iPhone)
 **Tudo na branch `redesign-r2` (PR #6), com push. Nada foi mesclado; `main` e `lancamento-v1` intocadas.**
 
-**Mobile (redesenho abaixo de 820 px; detalhes na seção "MOBILE" abaixo):**
+- **M1 concluída** (`af5f81d`). **M2:** Hero B no site (`70f736e`); propostas para aprovar em `ecf982b` (Operação B-2/B-3 na prancha 04 e a emenda escuro/claro na prancha 08).
+- **Esperando do Gustavo:** (1) ver o Hero na prévia pelo iPhone; (2) aprovar a Operação B-2; (3) escolher a emenda A ou B; (4) aprovar ou cortar os textos novos (lista no relatório de 11/12: Problemas, Soluções, Operação, Segmentos, CLARA, rodapé).
+- **Próximo passo:** Problemas B (prancha 02, quadro B), com `scripts/checks/desktop-igual.mjs` contra o `af5f81d` (retrato "antes" em `%TEMP%/core3-medicoes/hero-antes`; refazer se o TEMP for limpo: `git archive af5f81d site`).
+
+**Histórico (10/12, M0 e M1):**
 - **M0 concluída:** `075ec92` (planeta pelo nome, some o retângulo preto) e `4021758` (sem o fio abaixo de 820 px; WhatsApp do hero com 44 px de toque). Desktop provado igual ao `156ff5f` a 1440 e 1024.
-- **M1 interrompida** (commit "WIP: M1 mobile (parado para desligar o PC)"). O que já existe:
+- **M1** (concluída depois, em `af5f81d`). Na parada de 10/12 já existia:
   - auditoria das 7 frentes feita (resultado só no diário do workflow, fora do repositório: `~/.claude/projects/c--Users-Gustavo-CORE-3---SITE-OFICIAL/b1791e13-4a74-49ac-ad57-37a7f8d88cff/subagents/workflows/wf_ccfc7262-8d4/journal.jsonl`);
   - pranchas `design/referencias-mobile/01-hero.html` a `07-faq-rodape-menu.html` escritas (Hero e CLARA com A/B);
   - revisão adversarial: **04 Operação e 07 FAQ/rodapé/menu aprovadas**; **05 Segmentos reprovada**, correção interrompida no meio (o arquivo pode estar parcialmente corrigido); **01, 02, 03 e 06 sem revisão concluída**;

@@ -450,7 +450,8 @@ class Component extends DCLogic {
     this.worldOff();
     /* a imagem do planeta pelo nome, não pela ordem: no celular a 1ª hero-horizon do hero é a arte do mini-site (Fase 7), não a faixa */
     const img = document.getElementById('c3horizon') || document.querySelector('#inicio img[data-mundo]');
-    if (this.reduce || !img) return;
+    /* celular (M2, 11/12): o planeta fica só no hero, na faixa que fecha a seção; a camada fixa passava atrás de 79/31/17, da CLARA e de outros textos */
+    if (this.reduce || !img || !img.id) return;
     const mobile = !img.id, H = window.innerHeight, r = img.getBoundingClientRect(), docTop = r.top + window.scrollY;
     /* no celular a imagem vive dentro do bloco de conteúdo (z-index:2): fica intocada e um clone (mesmo arquivo, sem novo download) assume */
     let el = img;

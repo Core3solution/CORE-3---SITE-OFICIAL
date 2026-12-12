@@ -12,7 +12,7 @@ class Component extends DCLogic {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
     menuOpen: false, navActive: '', secActive: 'inicio', heroStep: 0, hsPin: false, solIdx: 0, smAberto: [false, false, false, false], problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
-    opStep: 1, opDir: 'vai', segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
+    opStep: 1, opDir: 'vai', omStep: 0, segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
     chatTyping: true, flOn: false
@@ -179,6 +179,8 @@ class Component extends DCLogic {
     this.trGo('problem', i);
     const ab = document.querySelector('.c3-pc-abas'); if (ab && ab.getBoundingClientRect().top < 64) window.scrollTo({ top: ab.getBoundingClientRect().top + window.scrollY - 64 - 16, behavior: this.reduce ? 'auto' : 'smooth' });
   }
+  /* Operação B-2 do celular: "Etapa anterior / Próxima etapa" levam o trilho da etapa; o quadro acompanha pelo estado */
+  omPasso(d) { const i = Math.max(0, Math.min(4, (this.state.omStep || 0) + d)); if (i !== this.state.omStep) this.trGo('omStep', i); }
   pickSeg(i, foco) {
     const mudou = i !== this.state.segment;
     this.setState({ segment: i }, () => {
@@ -805,6 +807,12 @@ class Component extends DCLogic {
     /* cada coluna tem sempre 3 vagas (as vazias ficam invisíveis): a altura do quadro não muda quando a ficha anda */
     const opCols = this.OP_COLS.map(([t, cs], c) => { const cards = cs.map(x => ({ t: x, m: 'false' })); if (c === mCol) cards.push({ t: 'Marina · instalação', m: 'true' }); while (cards.length < 3) cards.push({ t: 'Marina · instalação', m: 'vazio' }); /* mesmo texto da ficha: a vaga reserva a mesma altura */ return { t, on: String(c === mCol), cards }; });
 
+    /* Operação B-2 do celular: a Marina entra no quadro na etapa 3 (Novo contato), vai a Proposta na 4 e a Fechado na 5, como no desktop */
+    const om = S.omStep || 0, omCol = om >= 4 ? 2 : om === 3 ? 1 : om === 2 ? 0 : -1;
+    const omAbas = this.OP_REC.map(([k], i) => ({ n: i + 1, k, id: 'om-passo-' + i, on: String(i === om), st: i < om ? 'past' : i === om ? 'cur' : 'fut', go: () => this.trGo('omStep', i) }));
+    const omPassos = this.OP_REC.map(([k, v], i) => ({ k, v, t: this.OP_STEPS[i], n: i + 1, id: 'om-passo-' + i, inert: i !== om }));
+    const omCols = this.OP_COLS.map(([t, cs], c) => ({ t, on: String(c === omCol), cards: cs.map(x => ({ t: x, m: 'false' })).concat(c === omCol ? [{ t: 'Marina · instalação', m: 'true' }] : c === 0 && omCol < 0 ? [{ t: 'Marina · instalação', m: 'vazio' }] : []) }));
+
     const segments = this.SEGMENTS.map((s, i) => { const on = S.segment === i; return { id: 'seg-tab-' + i, sel: String(on), ti: on ? '0' : '-1', n: '0' + (i + 1), title: s.title, onClick: () => this.pickSeg(i) }; });
     const SG = this.SEGMENTS[S.segment];
     const seg = { intro: SG.intro, cta: `Diagnóstico para ${SG.curto}`, onCta: () => this.openDiag({ segment: S.segment }, d.challenge === null ? 0 : 1) };
@@ -954,6 +962,7 @@ class Component extends DCLogic {
       diagGestao: () => this.openDiag({ challenge: 3, intent: 'gest', intentChal: 3, q1: [], q2: null }, 1),
       opRef: this.opRef, statsRef: this.statsRef, formRef: this.formRef, pilotoListRef: this.pilotoListRef,
       opPreso: opPreso ? 'sim' : 'nao', opDir: S.opDir, opSteps, opRec, opCols,
+      omAbas, omPassos, omCols, omPrev: () => this.omPasso(-1), omNext: () => this.omPasso(1), omPrevOff: om === 0, omNextOff: om === 4,
       stats: this.STATS.map((s, i) => ({ ...s, ref: this.statRefs[i], init: this.statFinal || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? s.n : 0 })),
       segD0: S.segment === 0 ? 'sim' : 'nao', segD1: S.segment === 1 ? 'sim' : 'nao', segD2: S.segment === 2 ? 'sim' : 'nao', segD3: S.segment === 3 ? 'sim' : 'nao',
       segDia: SG.dia, segTabId: 'seg-tab-' + S.segment, segOri: S.vw >= 1180 ? 'vertical' : 'horizontal', segKey: e => this.segKey(e),

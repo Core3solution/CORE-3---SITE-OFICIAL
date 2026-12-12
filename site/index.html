@@ -510,6 +510,64 @@ html{scrollbar-color:#1E3A4A #03070C}
 @media (max-width:374.98px){.c3-sm-chips3{grid-template-columns:1fr 1fr}}
 @media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-sm-chip:not([aria-pressed="true"]):not([aria-selected="true"]):hover{border-color:#0E7490}.c3-sm-link:hover{color:#03070C}}
 @media (max-width:819.98px) and (prefers-reduced-motion:reduce){.c3-sm-ex{animation:none}.c3-sm-ver svg,.c3-sm-bal,.c3-sm-agenda,.c3-sm-passos li{transition:none}}
+/* Operação B-2 do celular (prancha 04, quadro B-2): o bloco .c3-om substitui a lista de passos, a dica e o painel do desktop; o quadro de oportunidades fica sempre à mostra */
+@media (max-width:819.98px){
+  #operacao .c3-op-passos,#operacao .c3-op-dica,#operacao .c3-op-painel,#operacao>div:last-child>p:not(.c3-om-fonte){display:none!important}
+  .c3-om{margin-top:4px}
+  .c3-om p{margin:0}
+  .c3-om-cli{display:flex;align-items:center;gap:12px}
+  .c3-om-av{width:44px;height:44px;flex:none;border-radius:50%;background:#1A2126;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  .c3-om-cn{display:flex;flex-direction:column;min-width:0}
+  .c3-om-cn b{font-size:17px;line-height:1.35}
+  .c3-om-cn span{font-size:15px;line-height:1.4;color:#B4BAC1}
+  .c3-om-nota{margin-top:10px!important;font-size:14px;line-height:1.45;color:#8B939B}
+  /* abas 1-5: barra em cima, número embaixo (48 px de toque) */
+  .c3-om-seg{display:flex;gap:6px;margin-top:28px}
+  .c3-om-aba{flex:1;min-width:0;height:48px;padding:0;border:0;border-top:3px solid rgba(255,255,255,0.14);background:transparent;color:#7B828A;font:600 15px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:border-color .2s ease,color .2s ease}
+  .c3-om-aba[data-st="past"]{border-top-color:rgba(34,211,238,0.5);color:#B4BAC1}
+  .c3-om-aba[data-st="cur"]{border-top-color:#22D3EE;color:#FFFFFF}
+  .c3-om-aba:focus-visible,.c3-om-navb:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+  /* texto da etapa: trilho com scroll-snap, um por vez; todos com a altura do mais alto (nada abaixo pula ao trocar de etapa) */
+  .c3-om-trilho{display:flex;margin:16px calc(-1 * var(--cel-m)) 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;height:auto!important}
+  .c3-om-trilho::-webkit-scrollbar{display:none}
+  .c3-om-passo{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:0 var(--cel-m);scroll-snap-align:start;scroll-snap-stop:always}
+  .c3-om-cont{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;line-height:1.4;color:#9AA2AA;font-variant-numeric:tabular-nums}
+  .c3-om-cont b{color:#22D3EE;font-weight:600}
+  .c3-om-fr{margin:8px 0 12px!important;font-size:22px;font-weight:600;line-height:1.3;color:#FFFFFF;text-wrap:pretty}
+  .c3-om-reg{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4;color:#B4BAC1}
+  .c3-om-reg span{width:22px;height:22px;flex:none;border-radius:50%;background:#1A2126;color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  /* quadro: faixa de ponta a ponta, texto na margem de 20 px; o ponto da Marina fica na margem */
+  .c3-om-qd{margin:20px calc(-1 * var(--cel-m)) 0;padding:16px var(--cel-m) 18px;background:#0B0F12;border-top:1px solid rgba(255,255,255,0.10);border-bottom:1px solid rgba(255,255,255,0.10)}
+  .c3-om-qcab{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;font-size:14px;line-height:1.4;color:#8B939B}
+  .c3-om-qcab b{color:#FFFFFF;font-weight:600}
+  .c3-om-grp{border-top:1px solid rgba(255,255,255,0.08);padding:10px 0}
+  .c3-om-grp:nth-of-type(3){padding-bottom:0}
+  .c3-om-gt{margin-bottom:6px!important;font-size:14px;font-weight:600;line-height:1.4;color:#9AA2AA;transition:color .2s ease}
+  .c3-om-grp[data-on="true"] .c3-om-gt{color:#22D3EE}
+  .c3-om-grp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:1.4;color:#D7DCE0}
+  .c3-om-grp li[data-m="true"]{position:relative;color:#FFFFFF;font-weight:600;animation:c3omin .2s cubic-bezier(.23,1,.32,1) both}
+  .c3-om-grp li[data-m="true"]::before{content:"";position:absolute;left:-14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#22D3EE}
+  /* vaga da Marina em "Novo contato" nas etapas 1 e 2 (ela entra ali na 3): a altura do quadro nunca muda */
+  .c3-om-grp li[data-m="vazio"]{visibility:hidden}
+  .c3-om-nav{display:flex;gap:12px;margin-top:16px}
+  .c3-om-navb{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#FFFFFF;font:600 15px/1.2 Inter,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:border-color .15s ease}
+  .c3-om-navb svg{flex:none}
+  .c3-om-navb:active:not(:disabled){border-color:#22D3EE}
+  .c3-om-navb:disabled{color:#5B636B;border-color:rgba(255,255,255,0.10);cursor:default}
+  .c3-om-fluxo{margin-top:14px!important}
+  /* mercado: título do bloco, linhas "número + frase" e a fonte colada aos números */
+  #operacao .c3-op-mercado{display:block;margin-top:36px;padding-top:32px}
+  #operacao .c3-op-mercado>p{font-size:20px!important;font-weight:600;line-height:1.35!important;color:#FFFFFF!important}
+  #operacao .c3-op-mercado>div{display:grid!important;grid-template-columns:100px minmax(0,1fr);column-gap:12px;align-items:start;padding:14px 0;border-top:1px solid rgba(255,255,255,0.08)}
+  #operacao .c3-op-mercado>p+div{margin-top:20px;padding-top:4px;border-top:0}
+  #operacao .c3-op-mercado>div>span:first-child{font-size:38px!important}
+  #operacao .c3-op-mercado>div>span:first-child>span{min-width:0!important;text-align:left!important}
+  #operacao .c3-op-mercado>div>span:last-child{padding-top:3px;font-size:16px!important;line-height:1.4!important}
+  .c3-om-fonte{margin:12px 0 0;font-size:14px;line-height:1.45;color:#8B939B}
+}
+@keyframes c3omin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-om-navb:not(:disabled):hover,.c3-om-aba:hover{border-top-color:#22D3EE}.c3-om-navb:not(:disabled):hover{border-color:#22D3EE}}
+@media (max-width:819.98px) and (prefers-reduced-motion:reduce){.c3-om-grp li[data-m="true"]{animation:none}.c3-om-aba,.c3-om-gt,.c3-om-navb{transition:none}}
 @keyframes c3smIn{from{opacity:0}to{opacity:1}}
 @media (max-width:559.98px){
   .c3-h-btns>*{width:100%;min-height:52px;font-size:16px!important}
@@ -1656,6 +1714,41 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </sc-for>
         </ol>
         <p class="c3-op-dica" aria-hidden="true">Ao rolar, a ficha ao lado avança uma etapa por vez.</p>
+        <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+          <!-- Operação B-2 do celular (prancha 04, quadro B-2): etapas 1-5, quadro de oportunidades sempre à mostra, Etapa anterior / Próxima etapa -->
+          <div class="c3-om">
+            <div class="c3-om-cli"><span class="c3-om-av" aria-hidden="true">M</span><span class="c3-om-cn"><b>Marina</b><span>Instalação de ar-condicionado</span></span></div>
+            <p class="c3-om-nota">Exemplo ilustrativo: Marina e a Norte Climatização são fictícias.</p>
+            <div class="c3-om-seg">
+              <sc-for list="{{ omAbas }}" as="a" hint-placeholder-count="5">
+                <button type="button" class="c3-om-aba" data-st="{{ a.st }}" aria-pressed="{{ a.on }}" aria-controls="{{ a.id }}" onClick="{{ a.go }}">{{ a.n }}<span class="c3-sr">. {{ a.k }}</span></button>
+              </sc-for>
+            </div>
+            <div class="c3-om-trilho" data-trilho="omStep">
+              <sc-for list="{{ omPassos }}" as="s" hint-placeholder-count="5">
+                <div class="c3-om-passo" id="{{ s.id }}" inert="{{ s.inert }}">
+                  <p class="c3-om-cont"><b>{{ s.k }}</b><span>{{ s.n }} / 5</span></p>
+                  <p class="c3-om-fr">{{ s.t }}</p>
+                  <p class="c3-om-reg"><span aria-hidden="true">M</span>{{ s.v }}</p>
+                </div>
+              </sc-for>
+            </div>
+            <div class="c3-om-qd">
+              <p class="c3-om-qcab"><b>Oportunidades</b><span>Dados ilustrativos</span></p>
+              <sc-for list="{{ omCols }}" as="c" hint-placeholder-count="3">
+                <div class="c3-om-grp" data-on="{{ c.on }}">
+                  <p class="c3-om-gt">{{ c.t }}</p>
+                  <ul><sc-for list="{{ c.cards }}" as="k" hint-placeholder-count="2"><li data-m="{{ k.m }}">{{ k.t }}</li></sc-for></ul>
+                </div>
+              </sc-for>
+            </div>
+            <div class="c3-om-nav">
+              <button type="button" class="c3-om-navb" onClick="{{ omPrev }}" disabled="{{ omPrevOff }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Etapa anterior</button>
+              <button type="button" class="c3-om-navb" onClick="{{ omNext }}" disabled="{{ omNextOff }}">Próxima etapa<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            </div>
+            <p class="c3-om-nota c3-om-fluxo">Fluxo ilustrativo: as integrações são definidas em cada projeto.</p>
+          </div>
+        </sc-if>
       </div>
       <div class="c3-op-painel" data-rv>
         <p class="c3-sr">Exemplo ilustrativo: Marina, cliente fictícia da Norte Climatização, empresa fictícia. Clicou no anúncio do Google, viu a página de instalação no site, pediu orçamento pelo WhatsApp, recebeu a proposta e o serviço entrou no resultado do mês. No quadro de oportunidades, a ficha dela passa de Novo contato para Proposta e depois para Fechado.</p>
@@ -1698,6 +1791,9 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </sc-for>
     </div>
     <p style="margin:16px 0 0;font-size:12px;line-height:1.5;color:#7F8B97;">Fonte: TIC Empresas 2025, Cetic.br/NIC.br. Empresas brasileiras com 10 ou mais pessoas ocupadas. Fluxo ilustrativo: as integrações são definidas em cada projeto.</p>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <p class="c3-om-fonte">Fonte: TIC Empresas 2025, Cetic.br/NIC.br. Empresas brasileiras com 10 ou mais pessoas ocupadas.</p>
+    </sc-if>
   </div>
 </section>
 

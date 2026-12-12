@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- interactive-widget=resizes-visual: no Chrome do Android o teclado encolhe só a área visível, como no iOS (um comportamento só para testar) -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<title>Protótipo: CLARA A com teclado (passo 5, contato)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Protótipo de referência (M2, 12/12/2026): não é código do site. Mostra a folha da CLARA A presa à área visível real
+   (window.visualViewport), com o teclado aberto: cabeçalho compacto, pergunta presa no topo do miolo, campo em foco logo
+   abaixo dela e "← Voltar / Enviar solicitação" sempre acima do teclado. Só o miolo da folha rola; a página fica travada. */
+*{box-sizing:border-box}
+html,body{margin:0;background:#03070C;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,input{font:inherit}
+:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+.c3-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* página por trás: só o convite */
+.convite{padding:52px 20px;min-height:200vh}
+.convite p.r{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#22D3EE}
+.convite h2{margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;line-height:1.06;letter-spacing:-0.01em}
+.convite button{margin-top:28px;width:100%;min-height:52px;border:0;border-radius:999px;background:#22D3EE;color:#02131A;font-weight:700;font-size:16px;cursor:pointer}
+body.travada{position:fixed;left:0;right:0;overflow:hidden}
+/* folha: a área visível real, nem mais nem menos */
+.folha{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#05080A;z-index:100;will-change:transform}
+.folha[hidden]{display:none}
+.fh{flex:none;display:flex;align-items:center;gap:12px;padding:max(6px,env(safe-area-inset-top)) 6px 6px 20px}
+.fh img{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#000;border:1px solid rgba(34,211,238,0.4)}
+.nm{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.3}
+.nm b{font-size:16px}
+.nm span{font-size:14px;font-weight:600;color:#E8EEF3}
+.x{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#FFFFFF;cursor:pointer}
+.prog{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.prog span{height:4px;border-radius:2px;background:#22D3EE}
+/* o miolo é o único elemento que rola */
+.corpo{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 20px 20px}
+.q{position:sticky;top:0;z-index:2;margin:0 -20px;padding:18px 20px 12px;background:#05080A;font-size:22px;font-weight:700;line-height:1.3;text-wrap:balance}
+/* o que rola por baixo da pergunta some num degradê, em vez de aparecer cortado ao meio */
+.q::after{content:'';position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(#05080A,rgba(5,8,10,0));pointer-events:none}
+.campos{display:flex;flex-direction:column;gap:18px;margin-top:4px}
+.campo{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;line-height:1.35;scroll-margin-top:72px}
+.campo input{height:52px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.25);background:#0A0F14;color:#FFFFFF;font-size:16px;font-weight:400}
+.campo input::placeholder{color:#8B949E}
+.campo input:focus{outline:2px solid #22D3EE;outline-offset:2px;border-color:#22D3EE}
+.campo input[aria-invalid="true"]{border:2px solid #F87171}
+.erro{display:flex;align-items:center;gap:8px;margin:-10px 0 0;font-size:15px;font-weight:500;color:#FCA5A5}
+.erro[hidden]{display:none}
+.cap{margin:24px 0 12px;font-size:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#FFFFFF;font-size:16px;font-weight:500;cursor:pointer}
+.chip[aria-checked="true"]{background:#22D3EE;border-color:#22D3EE;color:#02131A;font-weight:600}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:16px;line-height:1.5;color:#D8DEE5}
+.consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#22D3EE}
+.consent a{color:#22D3EE}
+.ff{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,0.08);background:#05080A}
+.aviso{flex:1 0 100%;display:flex;gap:8px;align-items:flex-start;margin:0;font-size:15px;line-height:1.45;font-weight:500;color:#FCA5A5}
+.aviso[hidden]{display:none}
+.volta{min-height:52px;min-width:88px;padding:0 8px;border:0;background:transparent;color:#B4BAC1;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
+.segue{flex:1;height:52px;border:0;border-radius:999px;background:#22D3EE;color:#02131A;font-size:16px;font-weight:700;cursor:pointer}
+/* teclado aberto: cabeçalho numa linha só, barra fina, rodapé mais baixo */
+.folha[data-teclado="sim"] .fh{padding-top:0;padding-bottom:0;min-height:44px}
+.folha[data-teclado="sim"] .fh img{display:none}
+.folha[data-teclado="sim"] .nm{flex-direction:row;align-items:baseline;gap:8px}
+.folha[data-teclado="sim"] .nm span{font-weight:400;color:#B4BAC1}
+.folha[data-teclado="sim"] .prog{padding:0 20px 8px}
+.folha[data-teclado="sim"] .prog span{height:3px}
+.folha[data-teclado="sim"] .q{padding:12px 20px 10px;font-size:20px}
+.folha[data-teclado="sim"] .ff{padding-top:8px;padding-bottom:8px}
+.folha[data-teclado="sim"] .volta,.folha[data-teclado="sim"] .segue{height:48px;min-height:48px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="convite" aria-labelledby="t">
+  <p class="r">Diagnóstico gratuito</p>
+  <h2 id="t">Converse com a CLARA</h2>
+  <button type="button" id="abrir">Abrir no passo 5 (contato)</button>
+</section>
+
+<div class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="q" data-teclado="nao" hidden>
+  <div class="fh"><img src="../../site/assets/clara.png" width="36" height="36" alt=""><span class="nm"><b>CLARA</b><span>Passo 5 de 5 · Contato</span></span><button class="x" type="button" id="fechar" aria-label="Fechar diagnóstico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="prog" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="corpo" id="corpo">
+    <h3 class="q" id="q">Para onde enviamos o retorno?</h3>
+    <div class="campos">
+      <label class="campo">Seu nome *
+        <input id="nome" name="nome" autocomplete="name" enterkeyhint="next" placeholder="Como podemos te chamar?" aria-describedby="erro-nome">
+      </label>
+      <p class="erro" id="erro-nome" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Informe seu nome.</p>
+      <label class="campo">Empresa
+        <input name="empresa" autocomplete="organization" enterkeyhint="next" placeholder="Nome da empresa (opcional)">
+      </label>
+      <label class="campo">WhatsApp ou telefone
+        <input name="telefone" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="(00) 00000-0000">
+      </label>
+      <label class="campo">E-mail
+        <input name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="voce@empresa.com.br">
+      </label>
+    </div>
+    <p class="cap">Como prefere ser contatado?</p>
+    <div class="chips" role="radiogroup" aria-label="Preferência de contato"><button class="chip" type="button" role="radio" aria-checked="true">WhatsApp</button><button class="chip" type="button" role="radio" aria-checked="false">Ligação</button><button class="chip" type="button" role="radio" aria-checked="false">E-mail</button></div>
+    <label class="consent"><input type="checkbox" name="consentimento"><span>Autorizo a CORE 3 a entrar em contato sobre este diagnóstico (<a href="../../site/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>).</span></label>
+  </div>
+  <div class="ff">
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+    <button class="volta" type="button">← Voltar</button>
+    <button class="segue" type="button" id="enviar">Enviar solicitação</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const folha = document.getElementById('folha'), corpo = document.getElementById('corpo'), q = document.getElementById('q');
+  const nome = document.getElementById('nome'), erroNome = document.getElementById('erro-nome');
+  let sy = 0, quem = null;
+  /* a folha ocupa exatamente a área visível: altura e topo do visualViewport (no iOS o teclado não muda a janela, só a área visível) */
+  const ajusta = () => {
+    if (folha.hidden) return;
+    const vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, top = vv ? vv.offsetTop : 0;
+    const zoom = vv && vv.scale > 1.05; /* pinça: não trata como teclado */
+    folha.style.height = Math.round(h) + 'px';
+    folha.style.transform = `translate3d(0,${Math.round(top)}px,0)`;
+    const teclado = !zoom && h < window.innerHeight - 120;
+    if (folha.dataset.teclado !== (teclado ? 'sim' : 'nao')) folha.dataset.teclado = teclado ? 'sim' : 'nao';
+    mostraFoco();
+  };
+  /* o campo em foco fica logo abaixo da pergunta (que fica presa no topo do miolo) */
+  const mostraFoco = () => {
+    const el = document.activeElement; if (!el || !corpo.contains(el) || el.tagName !== 'INPUT') return;
+    const alvo = el.closest('label') || el, qh = q.offsetHeight;
+    const topo = alvo.getBoundingClientRect().top - corpo.getBoundingClientRect().top + corpo.scrollTop;
+    const fim = el.getBoundingClientRect().bottom - corpo.getBoundingClientRect().top + corpo.scrollTop + (el === nome && !erroNome.hidden ? erroNome.offsetHeight + 8 : 0);
+    let y = corpo.scrollTop;
+    if (topo - y < qh + 4) y = topo - qh - 8;                                  /* escondido embaixo da pergunta */
+    if (fim - y > corpo.clientHeight - 8) y = Math.min(topo - qh - 8, fim - corpo.clientHeight + 12); /* atrás do rodapé */
+    corpo.scrollTop = Math.max(0, y);
+  };
+  const abre = () => {
+    quem = document.activeElement; sy = window.scrollY;
+    document.body.style.top = -sy + 'px'; document.body.classList.add('travada'); /* a página para por trás */
+    folha.hidden = false; ajusta(); document.getElementById('fechar').focus();
+  };
+  const fecha = () => {
+    folha.hidden = true; document.body.classList.remove('travada'); document.body.style.top = ''; window.scrollTo(0, sy);
+    if (quem) quem.focus();
+  };
+  document.getElementById('abrir').addEventListener('click', abre);
+  document.getElementById('fechar').addEventListener('click', fecha);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !folha.hidden) fecha(); });
+  if (window.visualViewport) { visualViewport.addEventListener('resize', ajusta); visualViewport.addEventListener('scroll', ajusta); }
+  window.addEventListener('resize', ajusta);
+  corpo.addEventListener('focusin', () => requestAnimationFrame(mostraFoco));
+  /* "Próximo" do teclado anda para o campo seguinte; no último, fecha o teclado */
+  const campos = [...corpo.querySelectorAll('.campo input')];
+  campos.forEach((c, i) => c.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); if (campos[i + 1]) campos[i + 1].focus(); else c.blur(); }));
+  nome.addEventListener('input', () => { if (nome.value.trim()) { erroNome.hidden = true; nome.removeAttribute('aria-invalid'); } });
+  corpo.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => corpo.querySelectorAll('.chip').forEach(o => o.setAttribute('aria-checked', String(o === b)))));
+  document.getElementById('enviar').addEventListener('click', () => {
+    if (!nome.value.trim()) { erroNome.hidden = false; nome.setAttribute('aria-invalid', 'true'); nome.focus(); requestAnimationFrame(mostraFoco); return; }
+    const av = document.getElementById('aviso'); av.hidden = false; av.textContent = 'Protótipo: o envio não acontece aqui.';
+  });
+  window.__abreClara = abre; /* atalho para o teste automático */
+})();
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ Redesenho do celular (abaixo de 820 px) da Home da CORE 3. **Só referência**: 
 - Cada prancha (`NN-*.html`) tem os quadros de 390 px lado a lado e uma coluna de notas (o que muda, para onde foi cada item, medidas, comportamento).
 - Prints em `prints/`: `NN-secao-<quadro>.webp` (cada quadro, DPR 2) e `NN-secao.webp` (a prancha inteira).
 - Medição: `node design/referencias-mobile/ferramentas/medir-prancha.mjs <prancha.html> [pastaDePrints]` (altura em telas de 844 px, texto < 14 px, alvos < 44 px, caixa dentro de caixa, rolagem aninhada, carrossel cortado).
+- Teclado do iOS simulado: `node design/referencias-mobile/ferramentas/teclado-sim.mjs [pagina.html] [pastaDePrints]` (troca `window.visualViewport` por um falso, abre o teclado em 360/390/412 e mede folha = área visível, pergunta inteira, campo em foco entre a pergunta e o rodapé, Voltar e Enviar à vista, uma só área de rolagem, página travada).
 - Hero e CLARA têm alternativas A e B. Escolha por seção antes da M2 (implementação).
 - **Escolha de 11/12:** Hero B, Problemas B, Soluções B, Operação B com o quadro sempre à mostra (quadros B-2 e B-3 da prancha 04, proposta para aprovar), Segmentos B, CLARA A, prancha 07 como está. Emenda escuro/claro: prancha 08 (proposta para aprovar).
 
@@ -20,6 +21,7 @@ Redesenho do celular (abaixo de 820 px) da Home da CORE 3. **Só referência**: 
 | Diagnóstico (CLARA) | [06-clara.html](06-clara.html) | A (folha em tela cheia): o "Continuar" fica sempre no mesmo lugar, acima do teclado e da barra do Safari, e só uma coisa rola por vez. |
 | FAQ, rodapé e menu | [07-faq-rodape-menu.html](07-faq-rodape-menu.html) | Aprovar como está: menu em tela cheia com "Fale com a Clara" no alcance do polegar, FAQ em lista com divisores, rodapé em 4 grupos recolhíveis. |
 | Emenda escuro/claro (proposta de 11/12) | [08-emenda-celular.html](08-emenda-celular.html) | A (degradê curto de 24 px, com curva): sem a faixa cinza de hoje e longe do texto. B: corte seco com um traço ciano na divisa. |
+| CLARA A com o teclado aberto (protótipo de 12/12, para aprovar antes de implementar) | [09-clara-teclado.html](09-clara-teclado.html) | Folha presa à área visível real (visualViewport), cabeçalho compacto, pergunta presa no topo, campo em foco abaixo dela, Voltar e Enviar sempre acima do teclado. Prints: `prints/09-clara-teclado-390.webp` e `-360-412.webp`. |
 
 ## Medidas finais das pranchas (390 px)
 

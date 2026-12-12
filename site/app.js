@@ -11,7 +11,7 @@ class Component extends DCLogic {
   state = {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
-    menuOpen: false, navActive: '', secActive: 'inicio', hsPin: false, solIdx: 0, problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
+    menuOpen: false, navActive: '', secActive: 'inicio', heroStep: 0, hsPin: false, solIdx: 0, problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
     opStep: 1, opDir: 'vai', segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
@@ -123,6 +123,9 @@ class Component extends DCLogic {
     /* Esc fecha o menu do celular e devolve o foco ao botão que o abriu */
     this.onKey = e => { if (e.key !== 'Escape' || !this.state.menuOpen) return; this.setState({ menuOpen: false }); const b = document.querySelector('header button[aria-expanded]'); if (b) b.focus(); };
     document.addEventListener('keydown', this.onKey);
+    /* Hero B do celular: o deslize no trilho atualiza a aba e os pontos (scroll não sobe, por isso a captura) */
+    this.onHeroTrilho = e => { const t = e.target; if (t && t.hasAttribute && t.hasAttribute('data-hb-trilho')) this.heroSync(t); };
+    document.addEventListener('scroll', this.onHeroTrilho, { capture: true, passive: true });
     /* a CLARA "digita" a saudação quando a conversa aparece na tela */
     const form = document.getElementById('diagnostico-form');
     if (this.reduce || !form || !('IntersectionObserver' in window)) this.setState({ chatTyping: false });
@@ -133,6 +136,19 @@ class Component extends DCLogic {
     if (this.reduce) this.setStatText(1);
   }
   componentDidUpdate() { this.ensureObservers(); }
+  /* Hero B do celular: aba tocada leva o trilho ao passo (sem suavização com movimento reduzido); durante a ida, os passos do meio não piscam na aba */
+  heroGo(i) {
+    const tr = document.querySelector('[data-hb-trilho]'), s = tr && tr.children[i]; if (!s) return;
+    this.hbAlvo = i; clearTimeout(this.hbT); this.hbT = setTimeout(() => { this.hbAlvo = null; this.heroSync(tr); }, 900);
+    tr.scrollTo({ left: s.offsetLeft, behavior: this.reduce ? 'auto' : 'smooth' });
+    if (i !== this.state.heroStep) this.setState({ heroStep: i });
+  }
+  heroSync(tr) {
+    const s = tr.children, passo = s.length > 1 ? s[1].offsetLeft - s[0].offsetLeft : 1;
+    const i = Math.max(0, Math.min(s.length - 1, Math.round(tr.scrollLeft / passo)));
+    if (this.hbAlvo != null) { if (i !== this.hbAlvo) return; this.hbAlvo = null; clearTimeout(this.hbT); }
+    if (i !== this.state.heroStep) this.setState({ heroStep: i });
+  }
   pickSeg(i, foco) {
     const mudou = i !== this.state.segment;
     this.setState({ segment: i }, () => {
@@ -709,6 +725,9 @@ class Component extends DCLogic {
       /* Hero A (R2): falas reais da CLARA (as mesmas do diagnóstico) e os quatro segmentos, sem números (só desenho do quadro) */
       heroClara: { oi: CQ[0][0].t, q: CQ[0][1].t, ans: this.CHALLENGES[0], ok: 'Recebemos sua solicitação.' },
       heroCrm: this.SEGS.slice(0, 4).map((t, i) => ({ t, cells: [['b', 'b', ''], ['b', '', 'b'], ['hi', 'b', ''], ['', 'b', 'b']][i].map(k => ({ k })) })),
+      /* Hero B do celular (prancha mobile 01-B): a legenda 1-4 vira as abas do trilho */
+      heroPassos: ['Atrai', 'Apresenta', 'Atende', 'Organiza'].map((t, i) => ({ n: i + 1, t, cur: i === S.heroStep ? 'step' : false, on: i === S.heroStep ? 'sim' : 'nao', go: () => this.heroGo(i) })),
+      heroPos: `${S.heroStep + 1} / 4`,
 
       services: [
         { icon: I('monitor'), title: 'Presença Digital', desc: 'Site que atrai clientes.', href: '#sol-sites' },

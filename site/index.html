@@ -262,24 +262,66 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-h-h1{font-size:clamp(40px,5.2vw,52px)}
 }
 
-/* celular: o texto vem primeiro; as quatro camadas viram uma coluna em zigue-zague (cada cartão se ajusta à largura do palco) */
-@media (max-width:819px){
-  .c3-h-wrap{padding-top:28px;padding-bottom:28px}
-  .c3-h-vis{width:100%;max-width:380px}
-  .c3-h-stage{aspect-ratio:auto;font-size:calc(100cqw/34);display:flex;flex-direction:column;gap:2.2em}
-  .c3-h-lig{display:none}
-  .c3-h-pos{position:relative;left:auto;top:auto}
-  .c3-h-p1{width:90%;align-self:flex-start;font-size:calc(100cqw*.9/33)}
-  .c3-h-p2{width:100%;font-size:calc(100cqw/48);align-self:center}
-  .c3-h-p3{width:min(100%,290px);align-self:flex-end;font-size:10.5px}
-  .c3-h-fone{min-height:0;border-radius:2.4em}
-  .c3-h-chat{border-radius:1.9em;padding:1.4em 1.1em 1.1em}
-  .c3-h-b{max-width:21em}
-  .c3-h-selo{margin-top:.4em}
-  .c3-h-p4{width:100%;font-size:calc(100cqw/32)}
-  .c3-h-pos+.c3-h-pos::before{content:"";position:absolute;left:12%;top:-2.2em;height:2.2em;border-left:1px dashed rgba(34,211,238,0.55)}
-  .c3-h-p3::before{left:72%}
-  .c3-h-p4::before{left:30%}
+/* celular (prancha mobile 01-B): texto e botões primeiro; o palco de quatro camadas e a legenda saem e entram os quatro passos
+   em deslize, um por vez, com a largura da tela (o seguinte começa fora dela: nada espiando nem cortado). Sem animação de entrada. */
+@media (max-width:819.98px){
+  .c3-h-wrap{--hb-x:clamp(20px,4vw,48px);padding-top:28px;padding-bottom:0}
+  .c3-h-grid{row-gap:20px}
+  .c3-h-stage,.c3-h-legenda{display:none}
+  .c3-h-vis{width:100%;max-width:none}
+  .c3-h-wa{margin-top:8px;font-size:14px;white-space:normal;text-align:left}
+  .c3-h-wa span{max-width:17em;text-wrap:balance} /* sempre em 2 linhas, na fonte reserva e na Inter: sem salto quando a fonte chega */
+  .c3-hb{margin:0 calc(-1 * var(--hb-x))}
+  .c3-hb-abas{display:flex;justify-content:space-between;margin:0 var(--hb-x);border-bottom:1px solid rgba(255,255,255,0.12)}
+  .c3-hb-aba{min-height:48px;min-width:44px;padding:0 4px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;font:600 15px/1 Inter,sans-serif;color:#9AA2AA;cursor:pointer;white-space:nowrap;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:color .2s,border-color .2s}
+  .c3-hb-aba b{color:#22D3EE;margin-right:5px}
+  .c3-hb-aba[aria-current="step"]{color:#FFFFFF;border-bottom-color:#22D3EE}
+  .c3-hb-aba:focus-visible{outline:2px solid #22D3EE;outline-offset:-2px;border-radius:6px}
+  .c3-hb-ind{display:flex;align-items:center;gap:8px;margin:14px var(--hb-x) 0;min-height:20px}
+  .c3-hb-ind i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.28);transition:width .25s cubic-bezier(.23,1,.32,1),background .25s}
+  .c3-hb-ind i[data-on="sim"]{width:22px;background:#22D3EE}
+  .c3-hb-ind span{margin-left:8px;font-size:14px;font-variant-numeric:tabular-nums;color:#B4BAC1}
+  .c3-hb-trilho{position:relative;display:flex;gap:20px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 0;scrollbar-width:none;overscroll-behavior-x:contain;text-align:left}
+  .c3-hb-trilho::-webkit-scrollbar{display:none}
+  .c3-hb-slide{flex:0 0 100%;box-sizing:border-box;padding:0 var(--hb-x);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:14px;min-width:0}
+  .c3-hb-cap{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:15px;font-weight:500;color:#D1D1D1}
+  .c3-hb-cap span{font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8B929A}
+  .c3-hb-ad{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:254px;box-sizing:border-box;padding:20px;border-radius:20px;background:#0B0F12;border:1px solid rgba(255,255,255,0.10)}
+  .c3-hb-anun{display:flex;align-items:center;gap:12px}
+  .c3-hb-anun>span:last-child{display:flex;flex-direction:column;gap:2px;font-size:15px}
+  .c3-hb-anun small{font-size:14px;color:#B4BAC1}
+  .c3-hb-sim{width:40px;height:40px;flex:none;border-radius:50%;background:#000000;border:1px solid rgba(255,255,255,0.16);display:grid;place-items:center}
+  .c3-hb-sim img{width:24px;height:auto}
+  .c3-hb-adt{display:flex;flex-direction:column;gap:8px}
+  .c3-hb-adt strong{font-size:22px;font-weight:600;line-height:1.3;color:#FFFFFF;text-wrap:balance}
+  .c3-hb-adt span{font-size:16px;line-height:1.5;color:#B4BAC1}
+  .c3-hb-site{border-radius:20px;overflow:clip;background:#05080C;border:1px solid rgba(255,255,255,0.12)}
+  .c3-hb-bar{display:flex;flex-direction:column;gap:6px;padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .c3-hb-marca{display:flex;align-items:center;gap:10px;font-family:Orbitron,sans-serif;font-weight:800;font-size:16px;letter-spacing:0.04em;color:#FFFFFF}
+  .c3-hb-marca img{height:20px;width:auto}
+  .c3-hb-nav{display:flex;gap:16px;font-size:15px;color:#8FA3B5}
+  .c3-hb-arte{position:relative;height:184px;overflow:clip;background:radial-gradient(ellipse 85% 60% at 60% 20%,rgba(103,232,249,0.28) 0%,rgba(37,99,235,0.10) 45%,rgba(0,0,0,0) 72%),linear-gradient(155deg,#1E3A5F 0%,#0B1424 55%,#05080F 100%)}
+  .c3-hb-arte img{position:absolute;left:50%;top:-186px;width:200%;max-width:none;height:auto;transform:translateX(-50%);mix-blend-mode:screen;filter:sepia(1) hue-rotate(160deg) saturate(2.6) brightness(0.95)}
+  .c3-hb-slide:nth-child(3){gap:10px}
+  .c3-hb-b{max-width:86%;box-sizing:border-box;padding:12px 16px;border-radius:18px;font-size:16px;line-height:1.45}
+  .c3-hb-bl{align-self:flex-start;background:#161B20;color:#F2F5F8;border-bottom-left-radius:6px}
+  .c3-hb-br{align-self:flex-end;background:#FFFFFF;color:#05080C;font-weight:500;border-bottom-right-radius:6px}
+  .c3-hb-selo{margin:4px 0 0;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#22D3EE}
+  .c3-hb-selo i{width:8px;height:8px;border-radius:50%;background:#22D3EE;box-shadow:0 0 0 4px rgba(34,211,238,0.18)}
+  .c3-hb-slide:nth-child(4){gap:0}
+  .c3-hb-crmt{margin:20px 0 10px;font-size:16px;font-weight:600;color:#FFFFFF}
+  .c3-hb-mx{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,64px);column-gap:8px;align-items:center}
+  .c3-hb-ch{font-size:14px;line-height:1.25;color:#8B929A;padding-bottom:8px}
+  .c3-hb-sg{font-size:15px;line-height:1.3;color:#E6E9EC;padding:12px 0;border-top:1px solid rgba(255,255,255,0.08)}
+  .c3-hb-ce{height:100%;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,0.08)}
+  .c3-hb-ce i{display:block;width:40px;height:8px;border-radius:4px;background:rgba(255,255,255,0.10)}
+  .c3-hb-ce[data-k="b"] i{background:rgba(255,255,255,0.34)}
+  .c3-hb-ce[data-k="hi"] i{background:#22D3EE;box-shadow:0 0 0 4px rgba(34,211,238,0.18)}
+  .c3-hb-planeta{position:relative;height:150px;margin:8px calc(-1 * var(--hb-x)) 0;overflow:hidden}
+}
+@media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-hb-aba:hover{color:#FFFFFF}}
+@media (max-width:559.98px){
+  .c3-h-btns>*{width:100%;min-height:52px;font-size:16px!important}
 }
 
 /* movimento reduzido: tudo parado e visível (o *{animation:none} global já faz isso; aqui fica explícito para as camadas do hero) */
@@ -600,10 +642,52 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
             </div>
           </div>
         </div>
-        <!-- celular: o planeta fecha o hero, como antes; o setupWorld usa esta imagem para o "mundo" que atravessa a página -->
+        <!-- celular (prancha mobile 01-B): os quatro passos em deslize, um por vez, e o planeta fecha o hero; o setupWorld usa esta imagem para o "mundo" que atravessa a página -->
         <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-        <div aria-hidden="true" style="position:relative;width:calc(100% + 40px);margin:8px -20px 0;height:calc(100vw * 0.56);max-height:280px;overflow:hidden;">
-          <img data-mundo width="2400" height="1351" src="assets/hero/hero-horizon.webp" alt="" loading="lazy" style="position:absolute;left:50%;bottom:-4%;width:240%;height:auto;transform:translateX(-50%);mix-blend-mode:screen;filter:sepia(1) hue-rotate(160deg) saturate(2.6) brightness(0.95);animation:c3glow 7s ease-in-out infinite alternate;">
+        <div class="c3-hb">
+          <div class="c3-hb-abas" role="group" aria-label="Como a CORE 3 conecta o seu negócio">
+            <sc-for list="{{ heroPassos }}" as="s" hint-placeholder-count="4">
+              <button type="button" class="c3-hb-aba" aria-current="{{ s.cur }}" onClick="{{ s.go }}"><b>{{ s.n }}</b>{{ s.t }}</button>
+            </sc-for>
+          </div>
+          <div class="c3-hb-ind" aria-hidden="true"><sc-for list="{{ heroPassos }}" as="s" hint-placeholder-count="4"><i data-on="{{ s.on }}"></i></sc-for><span>{{ heroPos }}</span></div>
+          <div class="c3-hb-trilho" data-hb-trilho aria-hidden="true" tabindex="-1">
+            <div class="c3-hb-slide">
+              <div class="c3-hb-cap">Um anúncio atrai o cliente<span>Exemplo ilustrativo</span></div>
+              <div class="c3-hb-ad">
+                <span class="c3-hb-anun"><span class="c3-hb-sim"><img width="344" height="176" src="assets/c3-symbol.png" alt=""></span><span><b>CORE 3</b><small>Patrocinado · core3solution.com.br</small></span></span>
+                <span class="c3-hb-adt"><strong>Tecnologia que impulsiona seu negócio</strong><span>Sites, automações e tecnologia para sua empresa vender mais e atender melhor.</span></span>
+              </div>
+            </div>
+            <div class="c3-hb-slide">
+              <div class="c3-hb-cap">O site apresenta a empresa<span>Exemplo ilustrativo</span></div>
+              <div class="c3-hb-site">
+                <div class="c3-hb-bar"><span class="c3-hb-marca"><img width="344" height="176" src="assets/c3-symbol.png" alt="">CORE 3</span><span class="c3-hb-nav"><span>Problemas</span><span>Soluções</span><span>Segmentos</span></span></div>
+                <div class="c3-hb-arte"><img width="2400" height="1351" src="assets/hero/hero-horizon.webp" alt="" loading="lazy" decoding="async"></div>
+              </div>
+            </div>
+            <div class="c3-hb-slide">
+              <div class="c3-hb-cap">A CLARA atende na conversa<span>Exemplo ilustrativo</span></div>
+              <div class="c3-hb-b c3-hb-bl">{{ heroClara.oi }}</div>
+              <div class="c3-hb-b c3-hb-bl">{{ heroClara.q }}</div>
+              <div class="c3-hb-b c3-hb-br">{{ heroClara.ans }}</div>
+              <p class="c3-hb-selo"><i></i>{{ heroClara.ok }}</p>
+            </div>
+            <div class="c3-hb-slide">
+              <div class="c3-hb-cap">A gestão organiza<span>Exemplo ilustrativo</span></div>
+              <b class="c3-hb-crmt">Oportunidades</b>
+              <div class="c3-hb-mx">
+                <span></span><span class="c3-hb-ch">Novo contato</span><span class="c3-hb-ch">Proposta</span><span class="c3-hb-ch">Fechado</span>
+                <sc-for list="{{ heroCrm }}" as="r" hint-placeholder-count="4">
+                  <span class="c3-hb-sg">{{ r.t }}</span>
+                  <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><span class="c3-hb-ce" data-k="{{ c.k }}"><i></i></span></sc-for>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div aria-hidden="true" class="c3-hb-planeta">
+          <img data-mundo width="2400" height="1351" src="assets/hero/hero-horizon.webp" alt="" loading="lazy" style="position:absolute;left:50%;top:0;width:240%;max-width:none;height:auto;transform:translate(-50%,-57%);mix-blend-mode:screen;filter:sepia(1) hue-rotate(160deg) saturate(2.6) brightness(0.95);animation:c3glow 7s ease-in-out infinite alternate;">
         </div>
         </sc-if>
       </div>

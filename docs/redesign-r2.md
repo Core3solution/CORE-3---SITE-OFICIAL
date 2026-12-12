@@ -40,6 +40,20 @@ Prévia: https://deploy-preview-6--core3-site-oficial.netlify.app (atualiza sozi
 ## MOBILE: redesenho abaixo de 820 px (a partir de 10/12/2026)
 Regras: toda mudança fica em `@media (max-width: 819.98px)` ou no ramo `isMobile` do app.js; o desktop (>= 820 px) não muda. Prints em `design/referencias-mobile/prints/`.
 
+### Mobile M2: implementação das pranchas escolhidas (a partir de 11/12/2026)
+Escolha do Gustavo (11/12): Hero B, Problemas B, Soluções B, Operação B (quadro de oportunidades sempre visível e acompanhando a etapa, proposta antes), Segmentos B, CLARA A, prancha 07 como está. Os "menores" das revisões entram, menos o CTA novo da Operação; texto que não existe no site precisa de aprovação antes. Ordem: Hero → Problemas → Soluções → Operação → Segmentos → CLARA → FAQ/rodapé/menu, um commit e um push por seção, parando depois do Hero para o teste no iPhone.
+Regra das variantes B: slide com a largura inteira, indicador de posição, nada do próximo slide aparecendo; deslize e abas funcionando; sem animação de troca com movimento reduzido; 44 px nas abas e setas.
+Prova do desktop a cada seção: `scripts/checks/desktop-igual.mjs` (retrato de cada elemento, com posição e estilo calculado, a 1440 e 1024 com movimento reduzido, comparado com o `af5f81d`). Controle: duas rodadas do mesmo site dão 0 diferenças.
+
+- **Hero B.** Abaixo de 820 px o palco de quatro camadas e a legenda saem (`display:none`); entram as abas 1-4 (botões de 48 px, `aria-current="step"`), os pontos com "N / 4" e o trilho com `scroll-snap` (slide = largura da tela, o seguinte começa 20 px fora dela). O bloco novo fica dentro do `sc-if isMobile` que já existia (o do planeta): o desktop não ganha nenhum nó. Aba tocada rola com `smooth` (com movimento reduzido, direto); o deslize atualiza a aba e os pontos por um ouvinte de scroll em captura (`heroSync`). Sem animação de entrada no celular.
+  - Textos: só os que já existem (legenda, parágrafo para leitor de tela, anúncio, falas da CLARA, quadro de oportunidades). O "deslize" da prancha ficou de fora (texto novo).
+  - Planeta: a regra global `img{max-width:100%}` limitava a imagem a 100% da largura (o planeta nunca teve os 240%); agora `max-width:none`, faixa de 150 px, como na prancha. O clone do "mundo" copia o estilo inline e continua igual.
+  - WhatsApp a 14 px, sempre em 2 linhas (`max-width:17em`): em uma linha na fonte reserva e duas na Inter, ele empurrava o trilho 20 px quando a fonte chegava (CLS 0,0323 → 0,0153 a 390; base 0,0155).
+  - Medido (`scripts/checks/hero-b-cel.mjs`, 390 / 360 / 412): hero 1692 → 1006 / 1020 / 990 px (1,19 a 1,21 tela); um slide visível em todo passo, sobra 0; deslize por toque 1→2→1 sem rolar a página; aba 3 → passo 3; com movimento reduzido a aba chega ao passo em menos de 40 ms; mudar a altura da janela (barra do Safari) não troca o passo; texto < 14 px: 0; botões de 52 px; sem estouro lateral.
+  - Desktop: 1440 com 1062 elementos e 1024 com 1032, 0 diferenças. `verificacao.mjs` a 390, 360, 768 e 1440: menu, Tab (as abas entram depois do WhatsApp), CLARA de ponta a ponta; único erro é o 501 do POST no servidor local.
+  - Print: `design/referencias-mobile/prints/m2-hero-antes-depois.webp`.
+  - **Precisa do iPhone:** deslize do trilho (headless só valida com eventos de toque sintéticos), a camada fixa do planeta (M0) e o toque nas abas.
+
 ### Mobile M0: bugs objetivos (sem redesenho)
 - **Bug 6, retângulo preto com o planeta (causa encontrada).** O `setupWorld` pegava a primeira imagem `hero-horizon` do `#inicio`. No desktop é o `#c3horizon` (a faixa); no celular, desde a Fase 7, passou a ser a arte do mini-site da CORE 3 dentro do notebook (104×59 px, fundo preto, sem `screen`). O código clonava essa arte e a prendia como camada fixa da página: era o retângulo. Ao mesmo tempo, o "mundo" do celular deixou de funcionar e a arte sumia do mini-site.
   - Correção: o planeta é escolhido pelo nome (`#c3horizon` no desktop, `img[data-mundo]` no celular).

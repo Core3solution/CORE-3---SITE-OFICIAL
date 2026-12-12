@@ -568,6 +568,82 @@ html{scrollbar-color:#1E3A4A #03070C}
 @keyframes c3omin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-om-navb:not(:disabled):hover,.c3-om-aba:hover{border-top-color:#22D3EE}.c3-om-navb:not(:disabled):hover{border-color:#22D3EE}}
 @media (max-width:819.98px) and (prefers-reduced-motion:reduce){.c3-om-grp li[data-m="true"]{animation:none}.c3-om-aba,.c3-om-gt,.c3-om-navb{transition:none}}
+/* Segmentos B do celular (prancha 05-B): lista vertical com os 4 segmentos à vista, o branco da seção como superfície,
+   as 3 telas do dia num trilho (uma por vez, faixa de ponta a ponta, altura da tela da vez) e o CTA no fim */
+@media (max-width:819.98px){
+  #segmentos .c3-sg{row-gap:0}
+  #segmentos .c3-sg-lista{flex-direction:column;gap:0;margin:28px 0 0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none;border-bottom:1px solid #DDE1E4}
+  #segmentos .c3-sg-tab{width:100%;min-height:56px;flex:none;align-items:baseline;gap:12px;padding:16px 0;white-space:normal;border-top:1px solid #DDE1E4;border-bottom:0;font-size:20px;line-height:1.15;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #segmentos .c3-sg-tab:last-child{border-bottom:0}
+  #segmentos .c3-sg-tab[aria-selected="true"]{border-top-color:#0A0A0A;border-bottom-color:transparent}
+  #segmentos .c3-sg-tab>span{width:24px;font-family:Inter,sans-serif;font-size:14px;font-weight:600}
+  #segmentos .c3-sg-outro{order:0;justify-self:stretch;width:100%;min-height:48px;padding:12px 0;font:600 15px/1.4 Inter,sans-serif;text-underline-offset:4px;text-decoration-thickness:1px}
+  #segmentos .c3-sg-painel{margin-top:24px;padding:0;gap:0;border-radius:0;background:transparent;color:#0A0A0A}
+  #segmentos .c3-sg-topo{display:contents}
+  #segmentos .c3-sg-topo h3{min-height:0!important;font-size:22px!important;font-weight:700!important;line-height:1.25;letter-spacing:0!important;text-transform:none!important;color:#0A0A0A!important}
+  #segmentos .c3-sg-topo p{min-height:0!important;font-size:16px!important;color:#4B5563!important}
+  #segmentos .c3-sg-cta{order:3;width:100%;min-height:52px;margin-top:32px;padding:14px 24px;justify-content:center;background:#0A0A0A;color:#FFFFFF;font:600 16px/1.3 Inter,sans-serif;text-wrap:balance;touch-action:manipulation}
+  #segmentos .c3-sg-cta>span[aria-hidden="true"]{color:inherit}
+  #segmentos .c3-sg-dias{order:2;display:block}
+  #segmentos .c3-sg-dia{gap:0}
+  #segmentos .c3-sg-dia[data-on="nao"]{display:none}
+  #segmentos .c3-so-cel{display:none!important} /* a dica "Deslize…" sai: o contador e as setas fazem esse papel (prancha 05-B) */
+  #segmentos .c3-sg-nota{order:-2;margin-top:14px;font-size:14px;line-height:1.45;color:#4B5563}
+  .c3-sgm-ind{order:-1;display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+  .c3-sgm-pts{display:flex;gap:6px;align-items:center}
+  .c3-sgm-pts i{display:block;width:8px;height:8px;border-radius:4px;background:#CCD2D7;transition:width .25s cubic-bezier(.23,1,.32,1),background .25s}
+  .c3-sgm-pts i[data-on="true"]{width:22px;background:#0E7490}
+  .c3-sgm-cont{margin-left:12px;margin-right:auto;font-size:14px;font-weight:600;line-height:20px;font-variant-numeric:tabular-nums;color:#0A0A0A}
+  .c3-sgm-setas{display:flex;gap:8px}
+  .c3-sgm-seta{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid #CCD2D7;border-radius:50%;background:#FFFFFF;color:#0A0A0A;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .c3-sgm-seta:disabled{color:#B4BAC1;border-color:#E1E4E7;cursor:default}
+  .c3-sgm-seta:focus-visible,#segmentos .c3-sg-tab:focus-visible,#segmentos .c3-sg-outro:focus-visible,#segmentos .c3-sg-cta:focus-visible{outline:2px solid #0E7490;outline-offset:3px}
+  /* trilho das 3 telas */
+  #segmentos .c3-sg-telas{display:flex;align-items:flex-start;gap:0;margin:12px calc(-1 * var(--cel-m)) 0;padding:0;scroll-padding:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  #segmentos .c3-sg-telas::-webkit-scrollbar{display:none}
+  #segmentos .c3-sg-tela{flex:0 0 100%;box-sizing:border-box;gap:0;padding:0 var(--cel-m);scroll-snap-align:start;scroll-snap-stop:always}
+  #segmentos .c3-sg-tela figcaption{margin-top:12px;font-size:16px;line-height:1.3;color:#0A0A0A}
+  /* telas: faixa de ponta a ponta, texto na margem de 20 px, sem peça com cara de controle */
+  #segmentos .c3-sg-mock{height:auto;margin:0 calc(-1 * var(--cel-m));padding:20px var(--cel-m);gap:0;border-radius:0;overflow:visible;font-size:15px;line-height:1.4}
+  #segmentos .c3-sg-chat{background:#0F1A16;color:#FFFFFF}
+  #segmentos .c3-sg-escuro{background:#11171B;color:#FFFFFF}
+  #segmentos .c3-sg-marca,#segmentos .c3-sg-chat>b:first-child{display:block;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:#4B5563}
+  #segmentos .c3-sg-chat>b:first-child{color:#B4BAC1}
+  #segmentos .c3-sg-escuro>b:first-child{font-size:17px;line-height:1.35}
+  #segmentos .c3-sg-h{margin-top:6px;font-size:18px;line-height:1.25}
+  #segmentos .c3-sg-g3,#segmentos .c3-sg-g2{display:flex;flex-wrap:wrap;gap:6px 4px;margin:12px 0 0 -10px;font-size:15px}
+  #segmentos .c3-sg-g2{margin-top:4px}
+  #segmentos .c3-sg-g3>span,#segmentos .c3-sg-g2>span{display:inline-flex;align-items:center;height:32px;padding:0 10px;border:0;border-radius:8px;color:#4B5563;text-align:left}
+  #segmentos .c3-sg-g3>[data-on]{background:#0A0A0A;color:#FFFFFF;font-weight:600}
+  #segmentos .c3-sg-g2>[data-on]{background:#0E7490;color:#FFFFFF;font-weight:600}
+  #segmentos .c3-sg-btn{margin-top:16px;padding:12px 0 0;border-top:1px solid #DDE1E4;border-radius:0;background:none;color:#0A0A0A;font-size:15px;font-weight:600;text-align:left}
+  #segmentos .c3-sg-bl,#segmentos .c3-sg-br{max-width:84%;box-sizing:border-box;margin-top:8px;padding:10px 14px;font-size:16px;line-height:1.4;color:#FFFFFF}
+  #segmentos .c3-sg-chat>b+span{margin-top:12px}
+  #segmentos .c3-sg-br{border-radius:16px 16px 4px 16px;background:#0E7490}
+  #segmentos .c3-sg-bl{border-radius:16px 16px 16px 4px;background:#1F2C27}
+  #segmentos .c3-sg-selo{margin-top:4px;padding:12px 0 0;border:0;border-radius:0;font-size:15px;font-weight:600;color:#22D3EE;text-align:left}
+  #segmentos .c3-sg-selo::before{content:"\2713\00a0"}
+  #segmentos .c3-sg-escuro>span:first-child b{font-size:17px}
+  #segmentos .c3-sg-escuro>span:first-child>span:last-child>span{font-size:15px!important;color:#B4BAC1!important}
+  #segmentos .c3-sg-av{width:40px;height:40px;font-size:16px}
+  #segmentos .c3-sg-row{padding:11px 0;border-radius:0;background:none;border-top:1px solid rgba(255,255,255,0.10);font-size:15px}
+  #segmentos .c3-sg-mock>.c3-sg-row:first-of-type,#segmentos .c3-sg-mock>span:first-child+.c3-sg-row{margin-top:12px}
+  #segmentos .c3-sg-mock>.c3-sg-row:last-child{border-bottom:1px solid rgba(255,255,255,0.10)}
+  #segmentos .c3-sg-st i{font-size:15px;font-weight:600;color:#FFFFFF}
+  #segmentos .c3-sg-st i[data-on]{color:#22D3EE}
+  #segmentos .c3-sg-im{gap:12px;padding:12px 0;border-top:1px solid #DDE1E4;font-size:15px;line-height:1.35;color:#4B5563}
+  #segmentos .c3-sg-g3+.c3-sg-im{margin-top:14px}
+  #segmentos .c3-sg-im i{width:56px;height:42px}
+  #segmentos .c3-sg-im b{font-size:16px;color:#0A0A0A}
+  #segmentos .c3-sg-prod{gap:16px 12px;margin-top:14px;font-size:15px;line-height:1.3;font-weight:500}
+  #segmentos .c3-sg-prod>span{gap:6px}
+  #segmentos .c3-sg-prod i{width:56px;height:42px}
+  #segmentos .c3-sg-campo{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border:0;border-top:1px solid #DDE1E4;border-radius:0;background:none;font-size:15px;font-weight:600}
+  #segmentos .c3-sg-h+.c3-sg-campo{margin-top:12px}
+  #segmentos .c3-sg-campo i{font-size:15px;font-weight:400;color:#4B5563}
+}
+@media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-sgm-seta:not(:disabled):hover{border-color:#0E7490}#segmentos .c3-sg-cta:hover{background:#0E7490;color:#FFFFFF}}
+@media (max-width:819.98px) and (prefers-reduced-motion:reduce){.c3-sgm-pts i{transition:none}}
 @keyframes c3smIn{from{opacity:0}to{opacity:1}}
 @media (max-width:559.98px){
   .c3-h-btns>*{width:100%;min-height:52px;font-size:16px!important}
@@ -1822,7 +1898,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
         <div class="c3-sg-dias">
         <div class="c3-sg-dia" data-on="{{ segD0 }}">
-          <div class="c3-sg-telas">
+          <div class="c3-sg-telas" data-trilho="sgT0">
           <figure class="c3-sg-tela">
             <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
               <b class="c3-sg-marca">Clínica Viva</b>
@@ -1853,9 +1929,16 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </figure>
           </div>
           <p class="c3-sg-nota">Exemplo ilustrativo com clínica fictícia (Clínica Viva).</p>
+          <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+            <div class="c3-sgm-ind">
+              <span class="c3-sgm-pts" aria-hidden="true"><i data-on="{{ sgm0.p0 }}"></i><i data-on="{{ sgm0.p1 }}"></i><i data-on="{{ sgm0.p2 }}"></i></span>
+              <span class="c3-sgm-cont" aria-live="polite">{{ sgm0.pos }}</span>
+              <span class="c3-sgm-setas"><button type="button" class="c3-sgm-seta" aria-label="{{ sgm0.prevLabel }}" disabled="{{ sgm0.prevOff }}" onClick="{{ sgm0.prev }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="c3-sgm-seta" aria-label="{{ sgm0.nextLabel }}" disabled="{{ sgm0.nextOff }}" onClick="{{ sgm0.next }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></span>
+            </div>
+          </sc-if>
         </div>
                 <div class="c3-sg-dia" data-on="{{ segD1 }}">
-          <div class="c3-sg-telas">
+          <div class="c3-sg-telas" data-trilho="sgT1">
           <figure class="c3-sg-tela">
             <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
               <b class="c3-sg-marca">Prisma Imóveis</b>
@@ -1887,9 +1970,16 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </figure>
           </div>
           <p class="c3-sg-nota">Exemplo ilustrativo com imobiliária fictícia (Prisma Imóveis).</p>
+          <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+            <div class="c3-sgm-ind">
+              <span class="c3-sgm-pts" aria-hidden="true"><i data-on="{{ sgm1.p0 }}"></i><i data-on="{{ sgm1.p1 }}"></i><i data-on="{{ sgm1.p2 }}"></i></span>
+              <span class="c3-sgm-cont" aria-live="polite">{{ sgm1.pos }}</span>
+              <span class="c3-sgm-setas"><button type="button" class="c3-sgm-seta" aria-label="{{ sgm1.prevLabel }}" disabled="{{ sgm1.prevOff }}" onClick="{{ sgm1.prev }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="c3-sgm-seta" aria-label="{{ sgm1.nextLabel }}" disabled="{{ sgm1.nextOff }}" onClick="{{ sgm1.next }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></span>
+            </div>
+          </sc-if>
         </div>
                 <div class="c3-sg-dia" data-on="{{ segD2 }}">
-          <div class="c3-sg-telas">
+          <div class="c3-sg-telas" data-trilho="sgT2">
           <figure class="c3-sg-tela">
             <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
               <b class="c3-sg-marca">Trama Moda</b>
@@ -1919,9 +2009,16 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </figure>
           </div>
           <p class="c3-sg-nota">Exemplo ilustrativo com loja fictícia (Trama Moda).</p>
+          <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+            <div class="c3-sgm-ind">
+              <span class="c3-sgm-pts" aria-hidden="true"><i data-on="{{ sgm2.p0 }}"></i><i data-on="{{ sgm2.p1 }}"></i><i data-on="{{ sgm2.p2 }}"></i></span>
+              <span class="c3-sgm-cont" aria-live="polite">{{ sgm2.pos }}</span>
+              <span class="c3-sgm-setas"><button type="button" class="c3-sgm-seta" aria-label="{{ sgm2.prevLabel }}" disabled="{{ sgm2.prevOff }}" onClick="{{ sgm2.prev }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="c3-sgm-seta" aria-label="{{ sgm2.nextLabel }}" disabled="{{ sgm2.nextOff }}" onClick="{{ sgm2.next }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></span>
+            </div>
+          </sc-if>
         </div>
                 <div class="c3-sg-dia" data-on="{{ segD3 }}">
-          <div class="c3-sg-telas">
+          <div class="c3-sg-telas" data-trilho="sgT3">
           <figure class="c3-sg-tela">
             <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
               <b class="c3-sg-marca">Norte Climatização</b>
@@ -1953,6 +2050,13 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </figure>
           </div>
           <p class="c3-sg-nota">Exemplo ilustrativo com empresa fictícia (Norte Climatização).</p>
+          <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+            <div class="c3-sgm-ind">
+              <span class="c3-sgm-pts" aria-hidden="true"><i data-on="{{ sgm3.p0 }}"></i><i data-on="{{ sgm3.p1 }}"></i><i data-on="{{ sgm3.p2 }}"></i></span>
+              <span class="c3-sgm-cont" aria-live="polite">{{ sgm3.pos }}</span>
+              <span class="c3-sgm-setas"><button type="button" class="c3-sgm-seta" aria-label="{{ sgm3.prevLabel }}" disabled="{{ sgm3.prevOff }}" onClick="{{ sgm3.prev }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="c3-sgm-seta" aria-label="{{ sgm3.nextLabel }}" disabled="{{ sgm3.nextOff }}" onClick="{{ sgm3.next }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></span>
+            </div>
+          </sc-if>
         </div>
         </div>
       <p class="c3-so-cel" aria-hidden="true" style="margin:0;font-size:13px;color:#8B929A;">Deslize para ver as três telas →</p>

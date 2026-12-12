@@ -12,7 +12,7 @@ class Component extends DCLogic {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
     menuOpen: false, navActive: '', secActive: 'inicio', heroStep: 0, hsPin: false, solIdx: 0, smAberto: [false, false, false, false], problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
-    opStep: 1, opDir: 'vai', omStep: 0, segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
+    opStep: 1, opDir: 'vai', omStep: 0, segment: 0, sgT0: 0, sgT1: 0, sgT2: 0, sgT3: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
     chatTyping: true, flOn: false
@@ -53,6 +53,8 @@ class Component extends DCLogic {
   /* Operação B (prancha 06): cinco momentos de um contato (Marina, cliente fictícia da Norte Climatização) e o quadro de oportunidades */
   OP_STEPS = ['Anúncios atraem pessoas interessadas.', 'O site apresenta a empresa.', 'O atendimento recebe e organiza.', 'A oportunidade avança para vendas.', 'A gestão acompanha a operação.'];
   OP_REC = [['Anúncio', 'Clicou no anúncio do Google'], ['Site', 'Viu a página de instalação'], ['Atendimento', 'Pediu orçamento pelo WhatsApp'], ['Vendas', 'Proposta enviada'], ['Gestão', 'Entra no resultado do mês']];
+  /* Segmentos B do celular: as legendas das 3 telas de cada dia (as mesmas do template), nome das setas */
+  SG_TELAS = [['Agendamento online com lembretes', 'Confirmação por mensagem', 'Cadastro e histórico de pacientes'], ['Vitrine de imóveis com filtros', 'Agendamento de visita', 'Ficha do interessado'], ['Catálogo com pedido', 'Pedido pelo WhatsApp', 'Painel de pedidos'], ['Orçamento online', 'Agenda da equipe', 'Ordem de serviço']];
   OP_COLS = [['Novo contato', ['Carlos · limpeza', 'Ana · conserto']], ['Proposta', ['Paulo · instalação']], ['Fechado', ['Lúcia · revisão']]];
   SEGMENTS = [
     { slot: 'seg-clinicas', curto: 'clínicas', dia: 'Um dia na clínica', icon: 'heart-pulse', title: 'Clínicas e Saúde', desc: 'Mais organização, atendimento e controle de pacientes.', intro: 'Agenda, atendimento e informações dos pacientes organizados, com menos tempo gasto ao telefone.', apps: ['Agendamento online com lembretes automáticos', 'Confirmação de consultas por mensagem', 'Cadastro e histórico de pacientes', 'Controle financeiro da clínica'] },
@@ -183,7 +185,9 @@ class Component extends DCLogic {
   omPasso(d) { const i = Math.max(0, Math.min(4, (this.state.omStep || 0) + d)); if (i !== this.state.omStep) this.trGo('omStep', i); }
   pickSeg(i, foco) {
     const mudou = i !== this.state.segment;
-    this.setState({ segment: i }, () => {
+    /* celular (Segmentos B): o segmento escolhido abre na primeira tela */
+    this.setState(this.state.isMobile && mudou ? { segment: i, ['sgT' + i]: 0 } : { segment: i }, () => {
+      if (mudou && this.state.isMobile) { const t = document.querySelector(`[data-trilho="sgT${i}"]`); if (t) t.scrollLeft = 0; }
       if (mudou) this.animSeg();
       const b = document.getElementById('seg-tab-' + i); if (!b) return;
       if (foco) b.focus({ preventScroll: true });
@@ -964,8 +968,11 @@ class Component extends DCLogic {
       opPreso: opPreso ? 'sim' : 'nao', opDir: S.opDir, opSteps, opRec, opCols,
       omAbas, omPassos, omCols, omPrev: () => this.omPasso(-1), omNext: () => this.omPasso(1), omPrevOff: om === 0, omNextOff: om === 4,
       stats: this.STATS.map((s, i) => ({ ...s, ref: this.statRefs[i], init: this.statFinal || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? s.n : 0 })),
+      /* Segmentos B do celular: pontos, "n / 3" e setas de cada dia; a seta leva o nome da tela de destino (a legenda dela) */
+      ...Object.fromEntries([0, 1, 2, 3].map(d => { const i = S['sgT' + d] || 0, a = Math.max(0, i - 1), b = Math.min(2, i + 1);
+        return ['sgm' + d, { p0: String(i === 0), p1: String(i === 1), p2: String(i === 2), pos: `${i + 1} / 3`, prevLabel: this.SG_TELAS[d][a], nextLabel: this.SG_TELAS[d][b], prevOff: i === 0, nextOff: i === 2, prev: () => this.trGo('sgT' + d, a), next: () => this.trGo('sgT' + d, b) }]; })),
       segD0: S.segment === 0 ? 'sim' : 'nao', segD1: S.segment === 1 ? 'sim' : 'nao', segD2: S.segment === 2 ? 'sim' : 'nao', segD3: S.segment === 3 ? 'sim' : 'nao',
-      segDia: SG.dia, segTabId: 'seg-tab-' + S.segment, segOri: S.vw >= 1180 ? 'vertical' : 'horizontal', segKey: e => this.segKey(e),
+      segDia: SG.dia, segTabId: 'seg-tab-' + S.segment, segOri: S.vw >= 1180 || isMobile ? 'vertical' : 'horizontal', segKey: e => this.segKey(e),
       segOther: () => this.openDiag({ segment: 4 }, d.challenge === null ? 0 : 1),
       segments, seg,
       pilotoRef: this.pilotoRef, pilotoHeight: isMobile ? 'auto' : '350vh', pilotoProgress: S.piloto + 1, pilotoNum: `0${S.piloto + 1}`,

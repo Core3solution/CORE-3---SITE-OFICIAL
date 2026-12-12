@@ -1,6 +1,7 @@
 // Grade do celular (exigências 2, 3 e 4 da M2, 11/12/2026): mede cada seção abaixo de 820 px.
 //   CHECK=scripts/checks/grade-cel.mjs node design/rascunhos-r2/par.mjs grade 360,390,412x915
 //   M=20 (margem lateral alvo, px); SECOES=inicio,problemas (só essas)
+//   ANTES='<js>' roda na página antes de medir (ex.: tocar numa aba para medir outro estado)
 // Mede por seção:
 //  - vazios: faixas verticais sem nada visível (texto, imagem, controle, borda ou fundo de caixa) maiores que 40 px,
 //    entre o primeiro e o último elemento da seção, com o que fica acima e abaixo. A borda de baixo de um cartão conta
@@ -16,6 +17,7 @@ export default async (p, { width, sleep }) => {
   await p.eval('window.scrollTo(0,0)'); await sleep(400);
   /* a faixa do planeta no fim do hero entra com fade: espera ela aparecer, senão a faixa conta como vazia */
   for (let i = 0; i < 20 && await p.eval(`(() => { const i = document.querySelector('.c3-hb-planeta img'); return !!i && +getComputedStyle(i).opacity < 0.9; })()`); i++) await sleep(200);
+  if (process.env.ANTES) { await p.eval(process.env.ANTES); await sleep(1200); await p.eval('window.scrollTo(0,0)'); await sleep(300); }
   const mk = SEC => `(() => { const M = ${M}, vw = document.documentElement.clientWidth, sy = scrollY, SEC = ${JSON.stringify(SEC)};
     const secs = [...document.querySelectorAll('main section[id], body > section[id], footer')].filter(s => s.offsetHeight > 0 && (!SEC || SEC.split(',').includes(s.id || 'rodape')));
     const tr = a => a.toFixed ? Math.round(a) : a;

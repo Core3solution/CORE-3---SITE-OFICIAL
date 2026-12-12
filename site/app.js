@@ -12,7 +12,7 @@ class Component extends DCLogic {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
     menuOpen: false, navActive: '', secActive: 'inicio', heroStep: 0, hsPin: false, solIdx: 0, smAberto: [false, false, false, false], problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
-    opStep: 1, opDir: 'vai', omStep: 0, segment: 0, sgT0: 0, sgT1: 0, sgT2: 0, sgT3: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
+    opStep: 1, opDir: 'vai', omStep: 0, segment: 0, sgT0: 0, sgT1: 0, sgT2: 0, sgT3: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: typeof window !== 'undefined' && window.innerWidth < 820 ? -1 : 0, toast: null, /* celular: as perguntas começam fechadas (prancha 07) */
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
     chatTyping: true, flOn: false
@@ -126,7 +126,15 @@ class Component extends DCLogic {
     this.onAnchor = e => { const a = e.target.closest && e.target.closest('a[href^="#sol-"]'); if (!a) return; const i = ['#sol-sites', '#sol-ads', '#sol-auto', '#sol-gestao'].indexOf(a.getAttribute('href')); if (i < 0) return; e.preventDefault(); if (this.state.isMobile) { this.smAbrir(i, true); return; } this.goHs('solucoes', i); };
     document.addEventListener('click', this.onAnchor);
     /* Esc fecha o menu do celular e devolve o foco ao botão que o abriu */
-    this.onKey = e => { if (e.key !== 'Escape' || !this.state.menuOpen) return; this.setState({ menuOpen: false }); const b = document.querySelector('header button[aria-expanded]'); if (b) b.focus(); };
+    this.onKey = e => {
+      if (!this.state.menuOpen) return;
+      if (e.key === 'Escape') { this.setState({ menuOpen: false }); const b = document.querySelector('header button[aria-expanded]'); if (b) b.focus(); return; }
+      /* menu do celular aberto: o Tab fica entre o botão do menu e o que está no menu */
+      if (e.key !== 'Tab') return;
+      const els = [...document.querySelectorAll('header button[aria-expanded], #menu-movel a, #menu-movel button')], i = els.indexOf(document.activeElement);
+      if (!els.length) return;
+      if (e.shiftKey && i <= 0) { e.preventDefault(); els[els.length - 1].focus(); } else if (!e.shiftKey && (i === els.length - 1 || i < 0)) { e.preventDefault(); els[0].focus(); }
+    };
     document.addEventListener('keydown', this.onKey);
     this.onPop = () => { if (this.state.flOn) this.flFechar(true); };
     window.addEventListener('popstate', this.onPop);
@@ -142,7 +150,31 @@ class Component extends DCLogic {
     this.obsT = setTimeout(() => this.ensureObservers(), 400);
     if (this.reduce) this.setStatText(1);
   }
-  componentDidUpdate() { this.ensureObservers(); this.trAltura(); }
+  componentDidUpdate() {
+    this.ensureObservers(); this.trAltura();
+    /* menu do celular (prancha 07): a página atrás fica parada enquanto ele está aberto; ao abrir, o foco vai para o primeiro link */
+    const mn = !!(this.state.isMobile && this.state.menuOpen);
+    if (mn && !this.mnOn && !this.travada) {
+      this.mnOn = true; this.mnSy = window.scrollY;
+      const b = document.body; b.style.top = -this.mnSy + 'px'; b.classList.add('c3-travada'); document.documentElement.classList.add('c3-menu-on');
+      const a = document.querySelector('#menu-movel a'); if (a) a.focus({ preventScroll: true });
+    } else if (!mn && this.mnOn) this.mnSoltar();
+  }
+  /* solta a página do menu e volta ao mesmo ponto (antes de um link levar a outra seção ou de a folha da CLARA abrir) */
+  mnSoltar() {
+    if (!this.mnOn) return; this.mnOn = false;
+    const h = document.documentElement, b = document.body, sb = h.style.scrollBehavior;
+    h.classList.remove('c3-menu-on'); b.classList.remove('c3-travada'); b.style.top = '';
+    h.style.scrollBehavior = 'auto'; window.scrollTo(0, this.mnSy || 0); h.style.scrollBehavior = sb;
+  }
+  /* FAQ: abre uma pergunta por vez; no celular a pergunta tocada fica no mesmo lugar da tela quando a de cima fecha */
+  faqTocar(i, open) {
+    const b = this.state.isMobile && document.querySelector(`[aria-controls="faq-${i}"]`), t0 = b ? b.getBoundingClientRect().top : 0;
+    this.setState({ faq: open ? -1 : i }, () => {
+      if (!b) return; const d = b.getBoundingClientRect().top - t0; if (Math.abs(d) < 1) return;
+      const h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollBy(0, d); h.style.scrollBehavior = sb;
+    });
+  }
   /* Trilhos do celular (Hero B e Problemas B): data-trilho = a chave do passo no estado. A aba ou o botão leva o trilho ao slide
      (sem suavização com movimento reduzido); durante a ida, os passos do meio não piscam na aba */
   trGo(k, i) {
@@ -562,6 +594,7 @@ class Component extends DCLogic {
      (history.pushState). Fechar não apaga as respostas. Mesmo estado e mesmo envio do desktop. */
   flAbrir() {
     if (this.state.flOn || this.travada) return; /* dois toques antes do render: o 2º leria scrollY = 0 com o body já fixo */
+    this.mnSoltar(); /* aberta pelo menu: a página volta ao lugar antes de a folha guardar a rolagem */
     this.flQuem = document.activeElement; this.flSy = window.scrollY;
     const b = document.body; b.style.top = -this.flSy + 'px'; b.classList.add('c3-travada'); this.travada = true;
     try { history.pushState({ c3folha: 1 }, ''); this.flHist = true; } catch (e) { this.flHist = false; }
@@ -788,7 +821,7 @@ class Component extends DCLogic {
     const S = this.state, I = this.I, d = S.d, isMobile = S.isMobile;
     const opt = sel => ({ bg: sel ? '#22D3EE' : 'transparent', fg: sel ? '#02131A' : '#FFFFFF', bd: sel ? '#22D3EE' : 'rgba(255,255,255,0.22)', sel });
     const nav = [['Problemas', 'problemas'], ['Soluções', 'solucoes'], ['Segmentos', 'segmentos'], ['Diagnóstico', 'diagnostico'], ['Dúvidas', 'faq']];
-    const navLinks = nav.map(([label, id]) => ({ label, href: '#' + id, color: S.navActive === id ? '#FFFFFF' : '#D1D1D1', line: S.navActive === id ? '#22D3EE' : 'transparent', onClick: () => this.setState({ menuOpen: false }) }));
+    const navLinks = nav.map(([label, id]) => ({ label, href: '#' + id, color: S.navActive === id ? '#FFFFFF' : '#D1D1D1', line: S.navActive === id ? '#22D3EE' : 'transparent', cur: S.navActive === id ? 'true' : 'false', onClick: e => { if (this.mnOn) { e.preventDefault(); this.mnSoltar(); this.setState({ menuOpen: false }); this.scrollToId(id); } else this.setState({ menuOpen: false }); } }));
     const C = this.CONTACT, waDigits = (C.whatsapp || '').replace(/\D/g, '');
     const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(this.WA_TEXT)}` : '';
 
@@ -1045,12 +1078,19 @@ class Component extends DCLogic {
         ['Como funciona o diagnóstico?', `Você responde algumas perguntas sobre o seu negócio. Com isso, indicamos um primeiro caminho e combinamos uma conversa. ${this.LEADS.netlify ? 'Suas respostas chegam à nossa equipe, que retorna pelo canal que você escolher.' : 'Por enquanto, nenhum dado é enviado pelo site.'}`],
         ['Como funciona o atendimento depois da entrega?', 'Depois da entrega, acompanhamos a solução em uso, fazemos ajustes e planejamos as próximas evoluções.'],
         ['Quanto tempo leva para um projeto?', 'Depende do tamanho do projeto. O prazo é definido depois do diagnóstico, junto com o escopo.']
-      ].map(([q, a, provisional], i) => { const open = S.faq === i; return { q, a, provisional: !!provisional, open, id: `faq-${i}`, sign: open ? '−' : '+', signBg: open ? '#000000' : 'transparent', signFg: open ? '#FFFFFF' : '#000000', bd: open ? '#000000' : '#D1D1D1', onClick: () => this.setState({ faq: open ? -1 : i }) }; }),
+      ].map(([q, a, provisional], i) => { const open = S.faq === i; return { q, a, provisional: !!provisional, open, id: `faq-${i}`, sign: open ? '−' : '+', signBg: open ? '#000000' : 'transparent', signFg: open ? '#FFFFFF' : '#000000', bd: open ? '#000000' : '#D1D1D1', onClick: () => this.faqTocar(i, open) }; }),
       footCols: [
         { title: 'Soluções', links: [['Presença Digital', '#sol-sites'], ['Gestão da Empresa', '#sol-gestao'], ['Automação Inteligente', '#sol-auto'], ['Suporte Contínuo', '#faq']] },
         { title: 'Segmentos', links: this.SEGMENTS.map(s => [s.title, '#segmentos']) },
         { title: 'Atendimento', links: [['Diagnóstico com a CLARA', '#diagnostico'], ['Dúvidas', '#faq']] },
         { title: 'CORE 3', links: [['Sobre', '#operacao'], ['Dúvidas', '#faq'], ['Contato', '#diagnostico']] }
+      ].map(c => ({ title: c.title, links: c.links.map(([label, href]) => ({ label, href })) })),
+      /* rodapé do celular (proposta aprovada em 12/12): Soluções com os 4 nomes da seção, cada um abre o seu serviço; um só "Dúvidas", o de Atendimento */
+      footColsCel: [
+        { title: 'Soluções', links: [['Sites profissionais', '#sol-sites'], ['Anúncios e tráfego pago', '#sol-ads'], ['Atendimento e digitalização', '#sol-auto'], ['Gestão empresarial', '#sol-gestao']] },
+        { title: 'Segmentos', links: this.SEGMENTS.map(s => [s.title, '#segmentos']) },
+        { title: 'Atendimento', links: [['Diagnóstico com a CLARA', '#diagnostico'], ['Dúvidas', '#faq']] },
+        { title: 'CORE 3', links: [['Sobre', '#operacao'], ['Contato', '#diagnostico']] }
       ].map(c => ({ title: c.title, links: c.links.map(([label, href]) => ({ label, href })) })),
       socials: [['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['whatsapp', 'WhatsApp']].map(([k, label]) => ({ label, href: k === 'whatsapp' ? waHref : C[k], icon: ['tiktok', 'whatsapp'].includes(k) ? `assets/icons/social-${k}.svg` : I(k), filter: ['tiktok', 'whatsapp'].includes(k) ? 'none' : 'invert(1)' })).filter(s => s.href),
       year: new Date().getFullYear(),

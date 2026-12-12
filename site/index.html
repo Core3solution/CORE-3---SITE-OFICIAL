@@ -644,6 +644,63 @@ html{scrollbar-color:#1E3A4A #03070C}
 }
 @media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-sgm-seta:not(:disabled):hover{border-color:#0E7490}#segmentos .c3-sg-cta:hover{background:#0E7490;color:#FFFFFF}}
 @media (max-width:819.98px) and (prefers-reduced-motion:reduce){.c3-sgm-pts i{transition:none}}
+/* Menu, FAQ e rodapé do celular (prancha 07) */
+@media (max-width:819.98px){
+  /* menu: camada de tela cheia abaixo do cabeçalho; a página atrás fica parada; Clara e contatos no alcance do polegar */
+  html.c3-menu-on header{position:fixed!important;top:0;left:0;right:0} /* o body fica fixo (trava da página): o cabeçalho sai do sticky e fica preso no topo */
+  .c3-mn{position:fixed;top:64px;left:0;right:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);box-sizing:border-box;display:flex;flex-direction:column;padding:8px var(--cel-m) calc(20px + env(safe-area-inset-bottom,0px));background:#03070C;overflow-y:auto;overscroll-behavior:contain;animation:c3mnin .18s cubic-bezier(.23,1,.32,1) both}
+  .c3-mn-link{flex:none;display:flex;align-items:center;min-height:56px;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:#B4BAC1;border-bottom:1px solid rgba(255,255,255,0.08);touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:c3mnlk .18s cubic-bezier(.23,1,.32,1) both}
+  .c3-mn-link[aria-current="true"]>span{color:#FFFFFF;padding-bottom:5px;border-bottom:2px solid #22D3EE;margin-bottom:-7px}
+  .c3-mn-link:focus-visible,.c3-mn-clara:focus-visible,.c3-mn-ctl:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+  .c3-mn-pe{flex:none;margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:12px}
+  .c3-mn-clara{width:100%;height:52px;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font:600 16px/1 Inter,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .c3-mn-ct{display:flex;gap:12px}
+  .c3-mn-ctl{flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,0.3);border-radius:999px;font-size:15px;font-weight:600;color:#FFFFFF;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .c3-mn-ctl img{width:18px;height:18px}
+  /* FAQ: lista com divisores no branco, a linha inteira é o botão, +/− desenhado em CSS */
+  #faq .c3-fq-lista{gap:0!important;border-top:1px solid #DDE1E4}
+  #faq .c3-fq-item{border:0!important;border-bottom:1px solid #DDE1E4!important;border-radius:0!important;background:none!important}
+  #faq .c3-fq-q{min-height:64px;padding:16px 0!important;gap:16px!important;font-size:17px!important;line-height:1.35;scroll-margin-top:64px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #faq .c3-fq-q:focus-visible{outline:2px solid #0E7490;outline-offset:2px}
+  #faq .c3-fq-sinal{position:relative;width:20px!important;height:20px!important;border:0!important;border-radius:0!important;background:none!important;font-size:0!important;color:transparent!important}
+  #faq .c3-fq-sinal::before,#faq .c3-fq-sinal::after{content:"";position:absolute;left:3px;right:3px;top:9px;height:2px;border-radius:1px;background:#0A0A0A;transition:transform .2s ease}
+  #faq .c3-fq-sinal::after{transform:rotate(90deg)}
+  #faq .c3-fq-q[aria-expanded="true"] .c3-fq-sinal::after{transform:none}
+  #faq .c3-fq-a{padding:0 0 20px!important;font-size:16px!important;line-height:1.6!important}
+  /* "Ainda com dúvidas?": sem o cartão preto; WhatsApp principal (preto), e-mail secundário (contorno), 52 px */
+  #faq .c3-fq-mais{flex-basis:100%!important;padding:0!important;border-radius:0!important;background:none!important;color:#0A0A0A!important}
+  #faq .c3-fq-mais>p:nth-child(2){font-size:16px!important;color:#4B5563!important}
+  #faq .c3-fq-wa,#faq .c3-fq-mail{min-height:52px;font-size:16px!important}
+  #faq .c3-fq-wa{background:#0A0A0A!important;color:#FFFFFF!important}
+  #faq .c3-fq-wa img{filter:invert(1)}
+  #faq .c3-fq-mail{color:#0A0A0A!important;border-color:#0A0A0A!important}
+  #faq .c3-fq-mail img{filter:none!important}
+  /* rodapé: o do desktop sai; 4 grupos recolhíveis, links de 44 px, ícones de 48 px, pé com a safe-area */
+  #contato{padding:52px 0 calc(40px + env(safe-area-inset-bottom,0px))!important} /* 40 + os 12 px do toque de 44 px do link da Política = 52 até o texto */
+  #contato .c3-ft-desk{display:none!important}
+  .c3-ftm-marca{display:flex;align-items:center;gap:10px}
+  .c3-ftm-marca img{width:auto;height:26px}
+  .c3-ftm-marca span{font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;letter-spacing:0.04em}
+  .c3-ftm-tag{margin:12px 0 0;font-size:15px;line-height:1.45;color:#D1D1D1}
+  .c3-ftm-grupos{margin-top:28px;border-top:1px solid rgba(255,255,255,0.10)}
+  .c3-ftm-g{border-bottom:1px solid rgba(255,255,255,0.10)}
+  .c3-ftm-g>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-size:16px;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .c3-ftm-g>summary::-webkit-details-marker{display:none}
+  .c3-ftm-g>summary:focus-visible,.c3-ftm-g a:focus-visible,.c3-ftm-redes a:focus-visible,.c3-ftm-pe a:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+  .c3-ftm-g>summary svg{flex:none;color:#B4BAC1;transition:transform .2s ease}
+  .c3-ftm-g[open]>summary svg{transform:rotate(180deg)}
+  #contato .c3-ftm-g ul{list-style:none;margin:0;padding:0 0 12px;gap:0!important}
+  #contato .c3-ftm-g a{display:flex!important;align-items:center;min-height:44px;padding:0!important;font-size:16px;color:#D1D1D1}
+  .c3-ftm-redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .c3-ftm-redes a{width:48px;height:48px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center}
+  .c3-ftm-redes img{width:18px;height:18px}
+  .c3-ftm-pe{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:20px;font-size:14px;line-height:1.45;color:#D1D1D1}
+  .c3-ftm-pe a{display:inline-flex;align-items:center;min-height:44px;color:#D1D1D1;text-decoration:underline}
+}
+@keyframes c3mnin{from{opacity:0}to{opacity:1}}
+@keyframes c3mnlk{from{transform:translateY(8px)}to{transform:none}}
+@media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-mn-link:hover{color:#FFFFFF}.c3-mn-ctl:hover{border-color:#22D3EE}.c3-ftm-g a:hover{color:#FFFFFF}}
+@media (max-width:819.98px) and (prefers-reduced-motion:reduce){.c3-mn,.c3-mn-link{animation:none}#faq .c3-fq-sinal::before,#faq .c3-fq-sinal::after,.c3-ftm-g>summary svg{transition:none}}
 @keyframes c3smIn{from{opacity:0}to{opacity:1}}
 @media (max-width:559.98px){
   .c3-h-btns>*{width:100%;min-height:52px;font-size:16px!important}
@@ -964,7 +1021,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <button class="c3-fundo-branco-hover c3-contorno-branco" onClick="{{ openDiagTop }}" style="display:inline-flex;flex:none;align-items:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid #FFFFFF;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s;" style-hover="background:#FFFFFF;color:#000000;">Fale com a Clara <span aria-hidden="true">→</span></button>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-      <button class="c3-contorno-sutil" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:12px;cursor:pointer;">
+      <button class="c3-contorno-sutil" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="menu-movel" aria-label="{{ menuLabel }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:12px;cursor:pointer;">
         <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><img width="24" height="24" src="assets/icons/x.svg" alt="" style="height:auto;width:20px;filter:invert(1);"></sc-if>
         <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><img width="24" height="24" src="assets/icons/menu.svg" alt="" style="height:auto;width:20px;filter:invert(1);"></sc-if>
       </button>
@@ -972,11 +1029,17 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
   </div>
   <div style="display:contents">
   <sc-if value="{{ menuVisible }}" hint-placeholder-val="{{ false }}">
-    <nav aria-label="Menu móvel" style="border-top:1px solid rgba(255,255,255,0.1);padding:12px 20px 24px;display:flex;flex-direction:column;gap:4px;background:#000000;">
+    <nav id="menu-movel" class="c3-mn" aria-label="Menu móvel">
       <sc-for list="{{ navLinks }}" as="n" hint-placeholder-count="5">
-        <a href="{{ n.href }}" onClick="{{ n.onClick }}" style="font-size:17px;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,0.08);color:#FFFFFF;">{{ n.label }}</a>
+        <a class="c3-mn-link" href="{{ n.href }}" onClick="{{ n.onClick }}" aria-current="{{ n.cur }}"><span>{{ n.label }}</span></a>
       </sc-for>
-      <button class="c3-fundo-branco" onClick="{{ openDiagTop }}" style="margin-top:14px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;">Fale com a Clara →</button>
+      <div class="c3-mn-pe">
+        <button type="button" class="c3-mn-clara" onClick="{{ openDiagTop }}">Fale com a Clara <span aria-hidden="true">→</span></button>
+        <div class="c3-mn-ct">
+          <sc-if value="{{ hasWhats }}" hint-placeholder-val="{{ false }}"><a class="c3-mn-ctl" href="{{ waHref }}" target="_blank" rel="noopener noreferrer"><img width="24" height="24" src="assets/icons/social-whatsapp.svg" alt="">WhatsApp</a></sc-if>
+          <sc-if value="{{ hasMail }}" hint-placeholder-val="{{ true }}"><a class="c3-mn-ctl" href="{{ mailHref }}"><img width="24" height="24" src="assets/icons/mail.svg" alt="" style="filter:invert(1);">E-mail</a></sc-if>
+        </div>
+      </div>
     </nav>
   </sc-if>
   </div>
@@ -1800,7 +1863,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
                 <button type="button" class="c3-om-aba" data-st="{{ a.st }}" aria-pressed="{{ a.on }}" aria-controls="{{ a.id }}" onClick="{{ a.go }}">{{ a.n }}<span class="c3-sr">. {{ a.k }}</span></button>
               </sc-for>
             </div>
-            <div class="c3-om-trilho" data-trilho="omStep">
+            <div class="c3-om-trilho" data-trilho="omStep" tabindex="-1">
               <sc-for list="{{ omPassos }}" as="s" hint-placeholder-count="5">
                 <div class="c3-om-passo" id="{{ s.id }}" inert="{{ s.inert }}">
                   <p class="c3-om-cont"><b>{{ s.k }}</b><span>{{ s.n }} / 5</span></p>
@@ -1898,7 +1961,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       </div>
         <div class="c3-sg-dias">
         <div class="c3-sg-dia" data-on="{{ segD0 }}">
-          <div class="c3-sg-telas" data-trilho="sgT0">
+          <div class="c3-sg-telas" data-trilho="sgT0" tabindex="-1">
           <figure class="c3-sg-tela">
             <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
               <b class="c3-sg-marca">Clínica Viva</b>
@@ -1938,7 +2001,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </sc-if>
         </div>
                 <div class="c3-sg-dia" data-on="{{ segD1 }}">
-          <div class="c3-sg-telas" data-trilho="sgT1">
+          <div class="c3-sg-telas" data-trilho="sgT1" tabindex="-1">
           <figure class="c3-sg-tela">
             <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
               <b class="c3-sg-marca">Prisma Imóveis</b>
@@ -1979,7 +2042,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </sc-if>
         </div>
                 <div class="c3-sg-dia" data-on="{{ segD2 }}">
-          <div class="c3-sg-telas" data-trilho="sgT2">
+          <div class="c3-sg-telas" data-trilho="sgT2" tabindex="-1">
           <figure class="c3-sg-tela">
             <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
               <b class="c3-sg-marca">Trama Moda</b>
@@ -2018,7 +2081,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
           </sc-if>
         </div>
                 <div class="c3-sg-dia" data-on="{{ segD3 }}">
-          <div class="c3-sg-telas" data-trilho="sgT3">
+          <div class="c3-sg-telas" data-trilho="sgT3" tabindex="-1">
           <figure class="c3-sg-tela">
             <div class="c3-sg-mock c3-sg-claro" aria-hidden="true">
               <b class="c3-sg-marca">Norte Climatização</b>
@@ -2346,16 +2409,16 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <h2 style="margin:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.06;letter-spacing:-0.01em;text-wrap:balance;">Tire suas dúvidas e fale com a gente.</h2>
       <p style="margin:18px 0 0;font-size:16px;line-height:1.6;color:#6B6B6B;">Respostas para as perguntas mais comuns sobre a CORE 3, nossos serviços e como podemos ajudar o seu negócio.</p>
     </div>
-    <div data-rv style="flex:2 1 400px;min-width:0;display:flex;flex-direction:column;gap:8px;">
+    <div class="c3-fq-lista" data-rv style="flex:2 1 400px;min-width:0;display:flex;flex-direction:column;gap:8px;">
       <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
-        <div style="border-radius:14px;border:1px solid {{ f.bd }};background:linear-gradient(160deg,#FFFFFF 40%,#D1D1D1 300%);transition:border-color .2s;">
+        <div class="c3-fq-item" style="border-radius:14px;border:1px solid {{ f.bd }};background:linear-gradient(160deg,#FFFFFF 40%,#D1D1D1 300%);transition:border-color .2s;">
           <h3 style="margin:0;">
-            <button onClick="{{ f.onClick }}" aria-expanded="{{ f.open }}" aria-controls="{{ f.id }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 18px;background:transparent;border:0;text-align:left;font-size:15px;font-weight:600;color:#000000;cursor:pointer;">
-              {{ f.q }}<span aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:50%;border:1px solid #000000;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;background:{{ f.signBg }};color:{{ f.signFg }};">{{ f.sign }}</span>
+            <button class="c3-fq-q" onClick="{{ f.onClick }}" aria-expanded="{{ f.open }}" aria-controls="{{ f.id }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 18px;background:transparent;border:0;text-align:left;font-size:15px;font-weight:600;color:#000000;cursor:pointer;">
+              {{ f.q }}<span class="c3-fq-sinal" aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:50%;border:1px solid #000000;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;background:{{ f.signBg }};color:{{ f.signFg }};">{{ f.sign }}</span>
             </button>
           </h3>
           <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
-            <div id="{{ f.id }}" style="padding:0 18px 14px;font-size:15px;line-height:1.6;color:#1A1A1A;">
+            <div class="c3-fq-a" id="{{ f.id }}" style="padding:0 18px 14px;font-size:15px;line-height:1.6;color:#1A1A1A;">
               {{ f.a }}
               <sc-if value="{{ f.provisional }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;margin-left:6px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid #6B6B6B;color:#6B6B6B;">Resposta provisória</span></sc-if>
             </div>
@@ -2363,12 +2426,12 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         </div>
       </sc-for>
     </div>
-    <aside data-rv style="flex:1 1 260px;min-width:0;border-radius:20px;background:#000000;color:#FFFFFF;padding:24px;">
+    <aside class="c3-fq-mais" data-rv style="flex:1 1 260px;min-width:0;border-radius:20px;background:#000000;color:#FFFFFF;padding:24px;">
       <p style="margin:0;font-family:Orbitron,sans-serif;font-weight:700;font-size:20px;">Ainda com dúvidas?</p>
       <p style="margin:8px 0 20px;font-size:15px;color:#D1D1D1;">Fale diretamente com a nossa equipe.</p>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <sc-if value="{{ hasWhats }}" hint-placeholder-val="{{ false }}"><a class="c3-fundo-branco c3-pilula" href="{{ waHref }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:#22D3EE;color:#02131A;"><img width="24" height="24" src="assets/icons/message-circle.svg" alt="" style="height:auto;width:18px;">Conversar no WhatsApp</a></sc-if>
-        <sc-if value="{{ hasMail }}" hint-placeholder-val="{{ true }}"><a class="c3-pilula" href="{{ mailHref }}" style="display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.5);border-radius:999px;padding:13px 18px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:rgba(255,255,255,0.1);"><img width="24" height="24" src="assets/icons/mail.svg" alt="" style="height:auto;width:18px;filter:invert(1);">Enviar um e-mail</a></sc-if>
+        <sc-if value="{{ hasWhats }}" hint-placeholder-val="{{ false }}"><a class="c3-fundo-branco c3-pilula c3-fq-wa" href="{{ waHref }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#FFFFFF;color:#000000;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:#22D3EE;color:#02131A;"><img width="24" height="24" src="assets/icons/message-circle.svg" alt="" style="height:auto;width:18px;">Conversar no WhatsApp</a></sc-if>
+        <sc-if value="{{ hasMail }}" hint-placeholder-val="{{ true }}"><a class="c3-pilula c3-fq-mail" href="{{ mailHref }}" style="display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.5);border-radius:999px;padding:13px 18px;font-size:15px;font-weight:600;cursor:pointer;" style-hover="background:rgba(255,255,255,0.1);"><img width="24" height="24" src="assets/icons/mail.svg" alt="" style="height:auto;width:18px;filter:invert(1);">Enviar um e-mail</a></sc-if>
       </div>
     </aside>
   </div>
@@ -2378,7 +2441,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
 <!-- 13 FOOTER -->
 <footer id="contato" data-screen-label="13 Footer" style="background:radial-gradient(ellipse 50% 80% at 50% 0%,rgba(37,99,235,0.08) 0%,rgba(37,99,235,0) 70%),#000000;color:#FFFFFF;border-top:1px solid rgba(255,255,255,0.1);padding:clamp(40px,5vw,64px) 0 28px;">
   <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
-    <div style="display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;">
+    <div class="c3-ft-desk" style="display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;">
       <div data-rv style="flex:1 1 220px;max-width:280px;">
         <div style="display:flex;align-items:center;gap:10px;"><img width="344" height="176" loading="lazy" decoding="async" src="assets/c3-symbol.png" alt="" style="width:auto;height:26px;"><span style="font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;letter-spacing:0.04em;">CORE 3</span></div>
         <p style="margin:12px 0 0;font-size:15px;color:#D1D1D1;">Tecnologia com propósito.</p>
@@ -2394,7 +2457,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         </sc-for>
       </div>
     </div>
-    <div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;">
+    <div class="c3-ft-desk" style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;">
       <div style="display:flex;gap:8px;" aria-label="Redes sociais">
         <sc-for list="{{ socials }}" as="so" hint-placeholder-count="0">
           <a class="c3-contorno-sutil" href="{{ so.href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ so.label }}" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:rgba(255,255,255,0.1);"><img width="24" height="24" src="{{ so.icon }}" alt="" style="width:17px;height:17px;filter:{{ so.filter }};"></a>
@@ -2405,6 +2468,31 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         <a href="privacidade.html" style="color:#D1D1D1;font-size:12px;padding:4px 0;text-decoration:underline;">Política de Privacidade</a>
       </div>
     </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <!-- rodapé do celular (prancha 07): 4 grupos recolhíveis, ícones de 48 px, copyright e Política a 14 px -->
+      <div class="c3-ftm">
+        <div class="c3-ftm-marca"><img width="344" height="176" loading="lazy" decoding="async" src="assets/c3-symbol.png" alt=""><span>CORE 3</span></div>
+        <p class="c3-ftm-tag">Tecnologia com propósito.</p>
+        <div class="c3-ftm-grupos">
+          <sc-for list="{{ footColsCel }}" as="c" hint-placeholder-count="4">
+            <details class="c3-ftm-g">
+              <summary>{{ c.title }}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+              <ul><sc-for list="{{ c.links }}" as="l" hint-placeholder-count="3"><li><a href="{{ l.href }}">{{ l.label }}</a></li></sc-for></ul>
+            </details>
+          </sc-for>
+        </div>
+        <div class="c3-ftm-redes" aria-label="Redes sociais">
+          <sc-for list="{{ socials }}" as="so" hint-placeholder-count="0">
+            <a href="{{ so.href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ so.label }}"><img width="24" height="24" src="{{ so.icon }}" alt="" style="filter:{{ so.filter }};"></a>
+          </sc-for>
+          <sc-if value="{{ hasMail }}" hint-placeholder-val="{{ true }}"><a href="{{ mailHref }}" aria-label="E-mail"><img width="24" height="24" src="assets/icons/mail.svg" alt="" style="filter:invert(1);"></a></sc-if>
+        </div>
+        <div class="c3-ftm-pe">
+          <span>© {{ year }} CORE 3. Todos os direitos reservados.</span>
+          <a href="privacidade.html">Política de Privacidade</a>
+        </div>
+      </div>
+    </sc-if>
   </div>
 </footer>
 

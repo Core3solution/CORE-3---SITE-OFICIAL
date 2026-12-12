@@ -452,21 +452,27 @@ class Component extends DCLogic {
     const vw = document.documentElement.clientWidth, pad = Math.min(48, Math.max(20, vw * 0.04)), x = Math.round(Math.max(8, Math.max(0, (vw - 1320) / 2) + pad - 40));
     /* o fio não invade os trilhos de Problemas e Soluções: o trecho do lado do trilho encurta até a borda dele */
     const views = [...document.querySelectorAll('[data-hs-view]')].map(v => { const r = v.getBoundingClientRect(); return [r.top + window.scrollY, r.bottom + window.scrollY]; });
-    const html = [], ys = [], tops = [], cs = [];
+    const html = [], ys = [], tops = [], cs = [], cel = vw < 820;
     for (let i = 1; i < secs.length; i++) {
       const a = dark(secs[i - 1]), b = dark(secs[i]); if (a === b) continue;
       const y = Math.round(secs[i].getBoundingClientRect().top + window.scrollY);
+      /* celular (Emenda B): corte seco e só o traço ciano sobre a divisa (no último pixel antes dela), sem degradê nem fio */
+      if (cel) { ys.push(y); html.push(`<div class="c3-traco" style="top:${y - 1}px"><b></b></div>`); continue; }
       let up = 140, dn = 140; views.forEach(([t, bt]) => { if (bt <= y) up = Math.min(up, y - bt - 8); else if (t >= y) dn = Math.min(dn, t - y - 8); });
       up = Math.max(32, Math.round(up)); dn = Math.max(32, Math.round(dn)); const c = up / (up + dn);
       ys.push(y); tops.push(y - up); cs.push(c);
       html.push(`<div class="c3-divisa" style="top:${a ? y : y - 40}px;background:linear-gradient(${a ? 180 : 0}deg,#05080A,rgba(5,8,10,0))"></div><div class="c3-fio" style="left:${x}px;top:${y - up}px;height:${up + dn}px;--c:${(c * 100).toFixed(1)}%"><i></i><b></b></div>`);
     }
-    box.innerHTML = html.join(''); this.fioYs = ys; this.fioTops = tops; this.fioCs = cs; this.fioEls = [...box.querySelectorAll('.c3-fio')];
+    box.innerHTML = html.join(''); this.fioYs = ys; this.fioTops = tops; this.fioCs = cs; this.fioCel = cel; this.fioEls = [...box.querySelectorAll(cel ? '.c3-traco' : '.c3-fio')];
+    /* o traço que já acendeu continua aceso quando a página muda de altura e as divisas são refeitas */
+    if (cel) { const ac = this.fioAcesos = this.fioAcesos || new Set(); this.fioEls.forEach((el, i) => { if (ac.has(i)) el.setAttribute('data-aceso', ''); }); }
     if (!this.fioRO && 'ResizeObserver' in window) { let t; this.fioRO = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => this.setupFio(), 120); }); this.fioRO.observe(document.body); }
     this.fioScroll();
   }
   fioScroll() {
     if (!this.fioEls) return; const vh = window.innerHeight, sy = window.scrollY;
+    /* celular: o ponto acende uma vez, quando a divisa passa de 60% da tela (com movimento reduzido, aceso desde o início) */
+    if (this.fioCel) { this.fioEls.forEach((el, i) => { if (!el.hasAttribute('data-aceso') && (this.reduce || this.fioYs[i] - sy < vh * 0.6)) { el.setAttribute('data-aceso', ''); this.fioAcesos.add(i); } }); return; }
     this.fioEls.forEach((el, i) => { const rel = this.fioTops[i] - sy; const p = this.reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.9 - rel) / (vh * 0.55)));
       /* acende quando o traço chega ao ponto da divisa */
       el.style.setProperty('--p', p.toFixed(3)); const on = p >= this.fioCs[i]; if (el.hasAttribute('data-aceso') !== on) el.toggleAttribute('data-aceso', on); });

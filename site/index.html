@@ -635,6 +635,14 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* Mobile M0 (só abaixo de 820 px): o fio das divisas fica 40 px antes da margem no desktop; no celular a margem é de 20 px e ele
    colava no texto e passava por cima dos trilhos. Sai o fio, fica o degradê da divisa. O WhatsApp do hero (32 px) ganha área de
    toque de 44 px sem mudar o visual (há 20 px livres acima e abaixo dele). */
+/* Emenda B do celular (prancha mobile 08, aprovada em 12/12): corte seco, sem degradê; na divisa, na margem de 20 px, um traço ciano
+   de 40 px que some para a direita e o ponto de 9 px na ponta. O ponto começa apagado e acende uma vez quando a divisa passa de 60% da
+   tela (só opacidade e escala). Os traços só existem abaixo de 820 px (app.js setupFio): o desktop não ganha nó. */
+.c3-traco{position:absolute;left:var(--cel-m,20px);width:40px;height:1px;background:linear-gradient(90deg,#22D3EE,rgba(34,211,238,0));opacity:.5;transition:opacity .35s cubic-bezier(.23,1,.32,1)}
+.c3-traco>b{position:absolute;left:-1px;top:-4px;width:9px;height:9px;border-radius:50%;background:#22D3EE;box-shadow:0 0 0 5px rgba(34,211,238,0.15);opacity:.3;transform:scale(.55);transition:opacity .35s cubic-bezier(.23,1,.32,1),transform .35s cubic-bezier(.23,1,.32,1)}
+.c3-traco[data-aceso]{opacity:1}
+.c3-traco[data-aceso]>b{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.c3-traco,.c3-traco>b{transition:none}}
 @media (max-width:819.98px){.c3-fio{display:none}.c3-h-wa{position:relative}.c3-h-wa::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}}
 /* toque longo num controle não seleciona o rótulo (texto de conteúdo continua selecionável) */
 button{-webkit-user-select:none;user-select:none}

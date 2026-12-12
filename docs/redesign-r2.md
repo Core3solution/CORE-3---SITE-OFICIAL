@@ -3,12 +3,14 @@
 Registro curto para retomar o trabalho se a sessão for interrompida. Branch `redesign-r2` (criada de `lancamento-v1`).
 Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/2026; ver `LEIA-ME.md` da pasta). Quando prancha e prompt divergem, vale o prompt.
 
-## ESTADO NA PARADA (11/12/2026: M2 parada depois do Hero, esperando o teste no iPhone)
+## ESTADO NA PARADA (12/12/2026: M2 parada depois de Soluções, esperando o teste no iPhone)
 **Tudo na branch `redesign-r2` (PR #6), com push. Nada foi mesclado; `main` e `lancamento-v1` intocadas.**
 
-- **M1 concluída** (`af5f81d`). **M2:** Hero B no site (`70f736e`); propostas para aprovar em `ecf982b` (Operação B-2/B-3 na prancha 04 e a emenda escuro/claro na prancha 08).
-- **Esperando do Gustavo:** (1) ver o Hero na prévia pelo iPhone; (2) aprovar a Operação B-2; (3) escolher a emenda A ou B; (4) aprovar ou cortar os textos novos (lista no relatório de 11/12: Problemas, Soluções, Operação, Segmentos, CLARA, rodapé).
-- **Próximo passo:** Problemas B (prancha 02, quadro B), com `scripts/checks/desktop-igual.mjs` contra o `af5f81d` (retrato "antes" em `%TEMP%/core3-medicoes/hero-antes`; refazer se o TEMP for limpo: `git archive af5f81d site`).
+- **M2 no site:** Hero B (`70f736e`), planeta só no hero (`7b8e1ec`), Problemas B (`4aed663`), Soluções B (`1bbd106`). Checagem da grade `scripts/checks/grade-cel.mjs` (`8324a55`).
+- **CLARA com teclado:** só protótipo, para aprovar antes de implementar: prancha `design/referencias-mobile/09-clara-teclado.html` e `ferramentas/teclado-sim.mjs` (`74008d5`). **Não implementada no site.**
+- **Esperando do Gustavo:** (1) testar Hero, Problemas e Soluções na prévia pelo iPhone; (2) aprovar os prints da CLARA com teclado (`prints/09-clara-teclado-*.webp`); (3) aprovar a margem de 20 px, o espaçamento de 52 px e o planeta só no hero; (4) as aprovações que já estavam pendentes (Operação B-2, emenda A ou B, textos novos).
+- **Próximo passo:** Operação B (prancha 04, B-2 se aprovada), Segmentos B, CLARA A (com a prancha 09), FAQ/rodapé/menu. Em cada seção: `grade-cel.mjs` (0 vazios > 40 px e 0 bordas fora dos 20 px) e `desktop-igual.mjs` contra a base.
+- Base para comparar o desktop: `git archive 5c6e0d8 site` em `%TEMP%/core3-base/5c6e0d8` (refazer se o TEMP for limpo).
 
 **Histórico (10/12, M0 e M1):**
 - **M0 concluída:** `075ec92` (planeta pelo nome, some o retângulo preto) e `4021758` (sem o fio abaixo de 820 px; WhatsApp do hero com 44 px de toque). Desktop provado igual ao `156ff5f` a 1440 e 1024.
@@ -57,6 +59,32 @@ Prova do desktop a cada seção: `scripts/checks/desktop-igual.mjs` (retrato de 
   - Desktop: 1440 com 1062 elementos e 1024 com 1032, 0 diferenças. `verificacao.mjs` a 390, 360, 768 e 1440: menu, Tab (as abas entram depois do WhatsApp), CLARA de ponta a ponta; único erro é o 501 do POST no servidor local.
   - Print: `design/referencias-mobile/prints/m2-hero-antes-depois.webp`.
   - **Precisa do iPhone:** deslize do trilho (headless só valida com eventos de toque sintéticos), a camada fixa do planeta (M0) e o toque nas abas.
+
+- **Exigências do Gustavo depois do teste no iPhone (11/12), valem para toda a M2:** (1) CLARA com teclado: folha presa à área visível real, sem rolagem aninhada, campo e pergunta à vista, Voltar e Enviar acima do teclado, print antes de implementar; (2) nenhuma caixa, slide ou cartão mais alto que o conteúdo, vazios > 40 px reportados a 360/390/412; (3) grade única: uma margem lateral, texto de cartão na mesma borda, mesmo espaçamento e escala de títulos, tabela de desvios por seção; (4) planeta não passa atrás de texto no celular.
+- **Grade (decisão, para aprovar):** margem única de **20 px** (`--cel-m`); faixas de exemplo (recortes de site, painel, oportunidade) vão de ponta a ponta e o texto delas fica na mesma linha de 20 px; bolhas e pílulas contam como ilustração. Seções com **52 px** em cima e embaixo (o hero também, por `hsPadY`). h2 28 px em todas; h3 do celular Inter 22 px. Medido com `scripts/checks/grade-cel.mjs` (`CHECK=scripts/checks/grade-cel.mjs node design/rascunhos-r2/par.mjs <rotulo> 360,390,412x915`).
+- **Trilhos com a altura do slide da vez:** `data-trilho="<chave do estado>"` + `trGo` / `trSync` / `trAltura` (ResizeObserver) no app.js, para Hero B e Problemas B. Antes, o slide mais baixo ficava com o vazio do mais alto (até 206 px).
+- **Planeta só no hero:** abaixo de 820 px o `setupWorld` não cria mais a camada fixa; o planeta fica na faixa de 150 px que fecha o hero. Antes passava atrás de texto em Problemas, Operação (79/31/17) e Diagnóstico; depois, em nenhuma seção. O código do clone fica (volta com uma linha).
+- **Problemas B.** Abas 01-04 (2×2, 48 px, `aria-pressed`), "Problema N de 4" com pontos, trilho com os 4 problemas (`inert` nos de fora), cada um com hoje → "Como resolvemos" → exemplo → CTA, e "Anterior / Próximo: <nome>" no fim (traz as abas de volta à tela). Busca de Clientes estática. Legenda "Vértice Contabilidade. Exemplo ilustrativo." vem da prancha aprovada.
+  - Medido (`scripts/checks/prob-b-cel.mjs`): seção de 1694 a 1954 px (2,0 a 2,3 telas); sobra 0 em todos os slides; um slide visível; deslize por toque 1→2→1 sem rolar a página; sem texto < 14 px, alvo < 44 px ou estouro. Prints `prints/m2-problemas-1..4.webp`.
+- **Soluções B.** Quatro serviços empilhados sobre o branco, sem cartão; "Ver exemplo" (`aria-expanded`) abre o exemplo no lugar: Sites com tipo de site (troca a imagem), Anúncios com a jornada de 4 passos, Atendimento já no estado final com "Simular de novo" (sem disparo automático), Gestão com os 6 módulos. Links `#sol-*` do rodapé abrem e rolam até o serviço. O "Ver como fica no computador" ficou de fora.
+  - Medido (`scripts/checks/sol-b-cel.mjs`): fechada 1,5 tela; Sites aberto 2,5; Anúncios aberto 3,2 (a prancha já previa passar de 2,5); Atendimento 2,2; Gestão 2,4. Prints `prints/m2-solucoes-*.webp`.
+- **Grade, antes (`5c6e0d8`) → depois, a 360/390/412** (desvios = bordas a mais de 1 px dos 20 px, sem contar texto centralizado):
+
+| Seção | Desvios antes | Desvios depois | Vazios > 40 px antes | depois | Topo/base antes → depois |
+|---|---|---|---|---|---|
+| Hero | 0/9 | 0/9 | 50 (só 360) | 0 | 24/0 → 24/0 |
+| Problemas (os 4) | 6/10 | 0/19 | 50 (390) | 0 | 40/40 → 52/52 |
+| Soluções (fechada e cada exemplo) | 7/15 | 0/18 a 0/31 | 146 a 176 | 0 | 40/40 → 52/52 |
+| Operação (ainda antiga) | 5/9 | 5/9 | 64 | 64 | 52/54 |
+| Segmentos (ainda antiga) | 0/8 | 0/8 (1/9 a 412) | 73 (92 a 412) | igual | 52/62 |
+| Diagnóstico (ainda antiga) | 9-10/18 | igual | 0 | 0 | 52/52 |
+| FAQ (ainda antiga) | 8/15 | 8/15 | 0 | 0 | 52/52 |
+| Rodapé (ainda antigo) | 17/34 | 17/34 | 0 | 0 | 41/28 |
+
+  - O que falta nas seções antigas: Operação, passos a 42 px e vazio de 64 px nas colunas vazias do quadro; Segmentos, 73-92 px entre "10h" e "Confirmar horário" no mockup; Diagnóstico, itens e opções a 37 px; FAQ, perguntas a 39 px (padding do cartão); rodapé, topo 41 e base 28. Entram nas próximas seções da M2.
+- **CLARA com teclado (protótipo, prancha 09).** Folha com `height` = `visualViewport.height` e `translate` = `visualViewport.offsetTop` (o teclado do iOS não muda a janela, só a área visível); página travada por trás (`position:fixed` no body, volta ao mesmo ponto ao fechar); só o miolo rola; com o teclado o cabeçalho vira uma linha (sem avatar, 79 → 56 px), a pergunta fica presa no topo do miolo com um degradê embaixo, o campo em foco vai para logo abaixo dela; rodapé com "← Voltar" e "Enviar solicitação" sempre acima do teclado; `enterkeyhint` next/done; `interactive-widget=resizes-visual`.
+  - Teste (`design/referencias-mobile/ferramentas/teclado-sim.mjs`): `visualViewport` falso no Chrome; 390 (797 → 497 px), 360 (720 → 400), 412 (839 → 500) e pior caso de 380 px; teclado fechado, foco no nome, erro "Informe seu nome." com teclado, foco no telefone, foco no e-mail com o Safari deslizando (offsetTop 100). 19 estados passam.
+  - **Só o aparelho confirma:** altura real do teclado e da barra de acessórios (e da barra de preenchimento automático / senhas); se o iOS desliza a tela ao focar (offsetTop) e se a folha acompanha sem tremer; barras do Safari aparecendo e sumindo; travamento do body sem pulo de rolagem; efeito elástico nas pontas do miolo; girar o aparelho com o teclado aberto; teclado numérico do telefone; Chrome do iPhone (WebKit, mesmo comportamento esperado).
 
 ### Mobile M0: bugs objetivos (sem redesenho)
 - **Bug 6, retângulo preto com o planeta (causa encontrada).** O `setupWorld` pegava a primeira imagem `hero-horizon` do `#inicio`. No desktop é o `#c3horizon` (a faixa); no celular, desde a Fase 7, passou a ser a arte do mini-site da CORE 3 dentro do notebook (104×59 px, fundo preto, sem `screen`). O código clonava essa arte e a prendia como camada fixa da página: era o retângulo. Ao mesmo tempo, o "mundo" do celular deixou de funcionar e a arte sumia do mini-site.
@@ -247,6 +275,12 @@ Prova do desktop a cada seção: `scripts/checks/desktop-igual.mjs` (retrato de 
 
 ## DECISÕES TOMADAS SEM O USUÁRIO
 (Modo autônomo, 10/12/2026. Em cada uma, a opção conservadora, a descartada e o motivo.)
+- **M2 (11-12/12), margem de 20 px:** descartado 16 px (o texto do hero hoje mede 20 px, não ~16; e 16 deixa as abas 2×2 apertadas a 360). Descartado 24 px (tira 8 px de linha a 360).
+- **M2, planeta:** limitado ao hero. Descartado: apagar a camada só onde há texto (mais código e o planeta piscaria entre seções).
+- **M2, Atendimento (Soluções B):** começa no estado final, sem disparo automático; "Simular de novo" refaz. Descartado: tocar sozinho ao abrir (mexe o layout enquanto a pessoa lê).
+- **M2, Soluções B:** sem o "Ver como fica no computador" (prancha A-1-2); h3 em Inter 22 como em Problemas. Descartado: h3 em Orbitron.
+- **M2, Problemas B:** um contador só ("Problema N de 4") e "Próximo: <nome>" no fim do slide. Descartado: repetir abas embaixo.
+- **M2, textos do celular duplicados no template:** o bloco do celular repete os textos do desktop dentro do `sc-if isMobile` (como no Hero B), para o desktop não mudar. Custo: ao trocar um texto, trocar nos dois lugares.
 - **Fase 5, zoom de Soluções em telas de 1280–1366 px com altura de 768–800 px:** a varredura mostra zoom 0,78 a 1366×768 e 0,83 a 1280×800 (o modo compacto só vale abaixo de 760 px). **Mantido como está.** Descartado: estender o modo compacto até 800 px de altura. Motivo: a decisão aprovada só fala da altura abaixo de 700 px, e mudar o modo compacto mexe no visual de Soluções. Fica como pendência.
 - **Fase 6, Operação no celular e em telas baixas:** tudo à mostra no estado final (cinco etapas acesas, a Marina em "Fechado"). Descartado: avançar etapas pela rolagem sem prender o bloco. Motivo: no celular a lista fica longe do quadro e a troca por rolagem era a causa do CLS da lista antiga.
 - **Fase 6, quadro de oportunidades:** casos genéricos de climatização para combinar com a Marina da Norte. Descartado: manter os casos de reforma da prancha (banheiro, sala, fachada). Motivo: o prompt pede casos genéricos e sem nicho de arquitetura/reforma.
@@ -269,6 +303,7 @@ Prova do desktop a cada seção: `scripts/checks/desktop-igual.mjs` (retrato de 
 - Não há Playwright no repositório: as medições e capturas usam o Chrome via CDP (`scripts/medir.mjs`), que também gera WebP. Nada foi instalado.
 
 ## Pendências
+- **M2 (12/12):** aprovar a margem de 20 px, o espaçamento de 52 px, o h3 do celular em Inter 22 e o planeta só no hero; aprovar a CLARA com teclado (prancha 09) antes de implementar.
 - Zoom de Soluções com pin a 1366×768 (0,78) e 1280×800 (0,83). Ver "Decisões tomadas sem o usuário".
 - FAQ: título em 4 linhas a 1440/1280 px com o teto de 44 px (ver Fechamento da R1). Decidir: aceitar, ou dar mais largura à coluna do título (ex.: `minmax(380px,1.1fr)` a partir de 1180 px).
 - Rótulos de seção em caixa alta: a prancha 09 não os tem. Decidir: tirar ou manter.

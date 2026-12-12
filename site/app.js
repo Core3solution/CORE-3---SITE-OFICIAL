@@ -11,7 +11,7 @@ class Component extends DCLogic {
   state = {
     isMobile: typeof window !== 'undefined' && window.innerWidth < 820,
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440,
-    menuOpen: false, navActive: '', secActive: 'inicio', heroStep: 0, hsPin: false, solIdx: 0, problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
+    menuOpen: false, navActive: '', secActive: 'inicio', heroStep: 0, hsPin: false, solIdx: 0, smAberto: [false, false, false, false], problem: 0, solTab: 0, siteCat: 0, autoStep: -1, autoRunning: false,
     opStep: 1, opDir: 'vai', segment: 0, piloto: 0, pilotoP: 0.5, pM: 0, pSeen: [], agent: 1, faq: 0, toast: null,
     diagOpen: false, dStep: 0, dDone: false, dErr: '', dSent: false, dSending: false, dFail: false,
     d: { challenge: null, segment: null, size: null, q1: [], q2: null, name: '', company: '', phone: '', email: '', pref: 'WhatsApp', consent: false},
@@ -118,7 +118,7 @@ class Component extends DCLogic {
     this.handleScroll();
     this.ensureObservers();
     this.setupReveal();
-    this.onAnchor = e => { const a = e.target.closest && e.target.closest('a[href^="#sol-"]'); if (!a) return; const i = ['#sol-sites', '#sol-ads', '#sol-auto', '#sol-gestao'].indexOf(a.getAttribute('href')); if (i < 0) return; e.preventDefault(); this.goHs('solucoes', i); };
+    this.onAnchor = e => { const a = e.target.closest && e.target.closest('a[href^="#sol-"]'); if (!a) return; const i = ['#sol-sites', '#sol-ads', '#sol-auto', '#sol-gestao'].indexOf(a.getAttribute('href')); if (i < 0) return; e.preventDefault(); if (this.state.isMobile) { this.smAbrir(i, true); return; } this.goHs('solucoes', i); };
     document.addEventListener('click', this.onAnchor);
     /* Esc fecha o menu do celular e devolve o foco ao botão que o abriu */
     this.onKey = e => { if (e.key !== 'Escape' || !this.state.menuOpen) return; this.setState({ menuOpen: false }); const b = document.querySelector('header button[aria-expanded]'); if (b) b.focus(); };
@@ -162,6 +162,12 @@ class Component extends DCLogic {
     });
   }
   heroGo(i) { this.trGo('heroStep', i); }
+  /* Soluções B do celular: "Ver exemplo" abre e fecha o exemplo do serviço; o link do rodapé (#sol-*) abre e rola até o serviço */
+  smAbrir(i, rolar) {
+    const ab = this.state.smAberto.slice(), abre = rolar ? true : !ab[i]; ab[i] = abre;
+    if (abre && i === 0) this.preloadDemos();
+    this.setState({ smAberto: ab }, () => { if (rolar) this.scrollToId('solm-' + i, 72); });
+  }
   /* Problemas B: "Anterior / Próximo" no fim do slide trocam o problema e trazem as abas de volta para a tela */
   pcPasso(d) {
     const i = Math.max(0, Math.min(3, this.state.problem + d)); if (i === this.state.problem) return;
@@ -658,6 +664,7 @@ class Component extends DCLogic {
     const [, sKey, sBrand, sNote] = this.SITE_CATS[S.siteCat];
     const solShort = S.hsPin && S.vh < 760;
     const ast = S.autoStep;
+    const smA = S.autoStep < 0 ? 3 : S.autoStep;
 
     /* Operação: presa e avançando por rolagem só com tela larga e alta e sem movimento reduzido; senão, tudo à mostra no estado final */
     const opPreso = !this.reduce && S.vw >= 1024 && S.vh >= 700, ost = opPreso ? S.opStep : 5;
@@ -795,6 +802,11 @@ class Component extends DCLogic {
       diagSite: () => this.openDiag({ challenge: 0, intent: 'site', intentChal: 0, q1: [], q2: null }, 1),
       diagAds: () => this.openDiag({ challenge: 0, intent: 'ads', intentChal: 0, q1: [], q2: null }, 1),
       diagAuto: () => this.openDiag({ challenge: 2, intent: 'auto', intentChal: 2, q1: [], q2: null }, 1),
+      /* Soluções B do celular: Atendimento começa no estado final (sem disparo automático); "Simular de novo" refaz a sequência */
+      smAb0: S.smAberto[0], smAb1: S.smAberto[1], smAb2: S.smAberto[2], smAb3: S.smAberto[3], smFe0: !S.smAberto[0], smFe1: !S.smAberto[1], smFe2: !S.smAberto[2], smFe3: !S.smAberto[3],
+      smT0: () => this.smAbrir(0), smT1: () => this.smAbrir(1), smT2: () => this.smAbrir(2), smT3: () => this.smAbrir(3),
+      smOp1: smA >= 0, smOp2: smA >= 1, smOp3: smA >= 2, smPassos: this.AUTO.map(([, label, sub], i) => ({ label, sub, on: i <= smA })),
+      smSim: !this.reduce, smSimLabel: S.autoRunning ? 'Simular atendimento' : 'Simular de novo',
       solTabs, mod, autoSteps, simulateAuto: () => { this.autoUser = true; this.simulateAuto(); },
       /* leitor de tela: um aviso só, no fim, e só quando a pessoa pediu a simulação */
       autoStatus: this.autoUser && S.autoStep >= 3 && !S.autoRunning ? 'Simulação concluída: mensagem recebida, solicitação registrada, agenda atualizada e equipe avisada.' : '', autoLabel: S.autoStep >= 3 && !S.autoRunning ? 'Simular de novo' : 'Simular atendimento',

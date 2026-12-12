@@ -408,6 +408,108 @@ html{scrollbar-color:#1E3A4A #03070C}
 }
 @media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-pc-cta:hover{background:#22D3EE;color:#02131A}.c3-pc-aba:hover,.c3-pc-navb:not(:disabled):hover{border-color:#22D3EE}}
 @media (max-width:819.98px) and (prefers-reduced-motion:reduce){[data-trilho]{transition:none}}
+/* Soluções B do celular (prancha 03-B): serviços empilhados sobre o fundo branco, sem cartão; o exemplo abre no lugar */
+@media (max-width:819.98px){
+  #solucoes [data-hs-abas],#solucoes .c3-so-corpo{display:none!important}
+  .c3-sm{position:relative;z-index:1;margin:28px var(--cel-m) 0;color:#03070C}
+  .c3-sm-bloco{padding:28px 0 20px;border-top:1px solid #E1E4E7}
+  .c3-sm-bloco:last-child{border-bottom:1px solid #E1E4E7}
+  .c3-sm-cap{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:0.14em;text-transform:uppercase;color:#4B5563}
+  .c3-sm-cap b{font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:0.02em;color:#0E7490}
+  .c3-sm-cap2{margin:28px 0 0}
+  .c3-sm-h3{margin:0;font-size:22px;font-weight:700;line-height:1.27;letter-spacing:-0.005em;color:#03070C;text-wrap:balance}
+  .c3-sm-ver{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin-top:12px;padding:0;background:none;border:0;color:#03070C;font:600 16px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .c3-sm-ver svg{flex:none;color:#4B5563;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+  .c3-sm-ver[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .c3-sm-ex{padding:8px 0 4px;animation:c3smIn .16s ease-out both}
+  .c3-sm-ex[hidden]{display:none}
+  .c3-sm-txt{margin:0;font-size:16px;line-height:1.5;color:#4B5563;text-wrap:pretty}
+  .c3-sm-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .c3-sm-checks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5}
+  .c3-sm-checks svg{flex:none;margin-top:3px}
+  .c3-sm-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .c3-sm-chips3{grid-template-columns:repeat(3,1fr)}
+  .c3-sm-chip{min-height:48px;padding:0 10px;border-radius:999px;border:1px solid #D5DADF;background:#FFFFFF;color:#374151;font:600 15px/1.2 Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .c3-sm-chip[aria-pressed="true"],.c3-sm-chip[aria-selected="true"]{background:#03070C;border-color:#03070C;color:#FFFFFF}
+  .c3-sm-selo{display:block;margin:20px 0 8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5563}
+  /* recortes das capturas de 390 px em 1:1, sangrando até a borda da tela e esmaecendo embaixo */
+  .c3-sm-recorte{margin:0 calc(-1 * var(--cel-m));overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+  .c3-sm-rec-site{aspect-ratio:390/478;background:#F3F1EC}
+  .c3-sm-rec-ads{aspect-ratio:390/530;background:#0B2545}
+  .c3-sm-recorte img{display:block;width:100%;max-width:none;height:auto}
+  .c3-sm-leg{margin:12px 0 0;font-size:15px;line-height:1.5;color:#4B5563}
+  .c3-sm-leg strong{color:#03070C;font-weight:600}
+  .c3-sm-jor{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:28px}
+  .c3-sm-et{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:16px;font-weight:700}
+  .c3-sm-et::after{content:"";flex:1;height:1px;background:#E1E4E7}
+  .c3-sm-no{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid #0E7490;color:#0E7490;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+  .c3-sm-fim{background:#0E7490;color:#FFFFFF}
+  .c3-sm-busca{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;border-radius:24px;border:1px solid #D5DADF;font-size:14px;line-height:1.35;color:#374151}
+  .c3-sm-busca svg{flex:none}
+  .c3-sm-ad{margin-top:14px;display:flex;flex-direction:column;gap:4px}
+  .c3-sm-ad span:first-child{font-size:14px;font-weight:600;color:#4B5563}
+  .c3-sm-ad b{font-size:18px;color:#0E7490}
+  .c3-sm-ad span:last-child{font-size:16px;line-height:1.45;color:#374151}
+  .c3-sm-conv{display:flex;flex-direction:column;gap:10px}
+  .c3-sm-conv-at{margin-top:4px}
+  .c3-sm-wa{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#4B5563}
+  .c3-sm-wa>span{width:28px;height:28px;flex:none;border-radius:50%;background:#1FA855;display:flex;align-items:center;justify-content:center}
+  .c3-sm-wa img{width:15px;height:auto;filter:brightness(0) invert(1)}
+  .c3-sm-bal{max-width:84%;padding:10px 14px;font-size:16px;line-height:1.4;transition:opacity .2s,transform .2s}
+  .c3-sm-cli{align-self:flex-start;border-radius:18px 18px 18px 4px;background:#EEF1F3}
+  .c3-sm-emp{align-self:flex-end;border-radius:18px 18px 4px 18px;background:#0E7490;color:#FFFFFF}
+  /* oportunidade: faixa de borda a borda, texto na margem */
+  .c3-sm-opo{margin:0 calc(-1 * var(--cel-m));padding:18px var(--cel-m);display:flex;flex-direction:column;gap:6px;background:#F1FAFC;border-top:1px solid #0E7490;border-bottom:1px solid #0E7490}
+  .c3-sm-opo .c3-sm-cap{margin:0;color:#0E7490}
+  .c3-sm-opo b{font-size:20px;line-height:1.3}
+  .c3-sm-opo-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px;font-size:15px;color:#4B5563}
+  .c3-sm-tag{white-space:nowrap;display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid #D5DADF;font-size:14px;color:#374151}
+  .c3-sm-nota{margin:24px 0 0;font-size:14px;line-height:1.5;color:#4B5563}
+  .c3-sm-cab{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #E1E4E7}
+  .c3-sm-cab .c3-sm-wa>span{width:32px;height:32px}
+  .c3-sm-cab-t{flex:1;font-size:16px;font-weight:600}
+  .c3-sm-cab-t span,.c3-sm-cab-x{font-weight:400;color:#4B5563}
+  .c3-sm-cab-x{font-size:15px}
+  .c3-sm-agenda{align-self:center;display:flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid #9CA3AF;color:#374151;font-size:15px;font-weight:600;transition:opacity .2s,transform .2s}
+  .c3-sm-conv [data-on="false"],.c3-sm-passos li[data-on="false"]{opacity:0;transform:translateY(6px)}
+  .c3-sm-simw{margin:24px 0 12px}
+  .c3-sm-sim{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #03070C;background:#FFFFFF;color:#03070C;font:600 15px/1 Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .c3-sm-passos{list-style:none;margin:20px 0 0;padding:0}
+  .c3-sm-simw+.c3-sm-passos{margin-top:0}
+  .c3-sm-passos li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #E1E4E7;transition:opacity .2s,transform .2s}
+  .c3-sm-passos li:first-child{border-top:1px solid #E1E4E7}
+  .c3-sm-ok{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid #374151;display:flex;align-items:center;justify-content:center}
+  .c3-sm-passos b{display:block;font-size:16px;font-weight:600;line-height:1.4}
+  .c3-sm-passos div span{display:block;font-size:14px;line-height:1.4;color:#4B5563}
+  /* painel de Gestão: faixa escura de borda a borda, texto na margem */
+  .c3-sm-painel{margin:16px calc(-1 * var(--cel-m)) 0;padding:18px var(--cel-m) 8px;background:radial-gradient(ellipse 70% 50% at 100% 0%,rgba(34,211,238,0.10) 0%,rgba(34,211,238,0) 65%),#05090E;color:#FFFFFF}
+  .c3-sm-pcab{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.10)}
+  .c3-sm-pcab span{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+  .c3-sm-pcab span img{width:18px;height:auto;filter:invert(1)}
+  .c3-sm-pcab>img{width:auto;height:12px}
+  .c3-sm-mtit{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .c3-sm-mtit p{margin:0;font-size:18px;font-weight:700}
+  .c3-sm-tag-esc{border-color:rgba(255,255,255,0.22);color:#D7DCE0}
+  .c3-sm-mdesc{margin:2px 0 4px;font-size:15px;line-height:1.45;color:#B4BAC1}
+  .c3-sm-kpi{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .c3-sm-kpi b{font-family:Orbitron,sans-serif;font-size:24px;font-weight:700;color:#67E8F9;font-variant-numeric:tabular-nums}
+  .c3-sm-kpi span{font-size:15px;color:#D7DCE0}
+  .c3-sm-lin{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .c3-sm-lin:last-child{border-bottom:0}
+  .c3-sm-lin div{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:600}
+  .c3-sm-lin div span{font-size:15px;font-weight:400;color:#B4BAC1}
+  .c3-sm-lin p{margin:2px 0 0;font-size:15px;color:#B4BAC1}
+  .c3-sm-barras{display:flex;align-items:flex-end;gap:12px;height:150px;padding:16px 0 12px}
+  .c3-sm-barras div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+  .c3-sm-barras i{display:block;width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#FFFFFF,#6B6B6B)}
+  .c3-sm-barras span{font-size:15px;color:#B4BAC1}
+  .c3-sm-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0;background:none;border:0;color:#0E7490;font:600 16px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;-webkit-tap-highlight-color:transparent}
+  .c3-sm-ver:focus-visible,.c3-sm-chip:focus-visible,.c3-sm-link:focus-visible,.c3-sm-sim:focus-visible{outline:2px solid #0E7490;outline-offset:3px;border-radius:8px}
+}
+@media (max-width:374.98px){.c3-sm-chips3{grid-template-columns:1fr 1fr}}
+@media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-sm-chip:not([aria-pressed="true"]):not([aria-selected="true"]):hover{border-color:#0E7490}.c3-sm-link:hover{color:#03070C}}
+@media (max-width:819.98px) and (prefers-reduced-motion:reduce){.c3-sm-ex{animation:none}.c3-sm-ver svg,.c3-sm-bal,.c3-sm-agenda,.c3-sm-passos li{transition:none}}
+@keyframes c3smIn{from{opacity:0}to{opacity:1}}
 @media (max-width:559.98px){
   .c3-h-btns>*{width:100%;min-height:52px;font-size:16px!important}
 }
@@ -1128,7 +1230,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         </sc-for>
       </div>
     </div>
-    <div style="position:relative;z-index:1;flex:1;min-height:0;margin-top:clamp(12px,2.2vh,24px);display:flex;flex-direction:column;">
+    <div class="c3-so-corpo" style="position:relative;z-index:1;flex:1;min-height:0;margin-top:clamp(12px,2.2vh,24px);display:flex;flex-direction:column;">
     <div data-hs-view style="position:relative;flex:1;min-height:0;display:flex;align-items:center;overflow-x:{{ hsOv }};overflow-y:hidden;scroll-snap-type:{{ hsSnap }};scrollbar-width:none;overscroll-behavior-x:contain;cursor:{{ hsCursor }};">
       <div data-hs-track style="flex:none;will-change:transform;">
       <div data-hs-inner style="display:flex;gap:{{ hsGap }};padding:6px {{ hsPadX }} 26px;width:max-content;align-items:{{ solAlign }};">
@@ -1295,6 +1397,115 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
     </sc-if>
     </div>
     <!-- celular (prancha mobile 03-B): os quatro serviços empilhados, cada um com "Ver exemplo" fechado; o exemplo aberto é o das vistas A da prancha -->
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div class="c3-sm">
+      <div class="c3-sm-bloco" id="solm-0">
+        <p class="c3-sm-cap"><b>01</b>Sites profissionais</p>
+        <h3 class="c3-sm-h3">Sua empresa merece um site à altura do seu negócio.</h3>
+        <button type="button" class="c3-sm-ver" aria-expanded="{{ smAb0 }}" aria-controls="solm-ex-0" onClick="{{ smT0 }}"><span>Ver exemplo: 4 tipos de site</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <div class="c3-sm-ex" id="solm-ex-0" hidden="{{ smFe0 }}">
+          <ul class="c3-sm-checks">
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Design profissional e responsivo.</li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Contato fácil por WhatsApp e formulário.</li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Feito para gerar pedidos de orçamento.</li>
+          </ul>
+          <p class="c3-sm-cap c3-sm-cap2">Tipo de site</p>
+          <div class="c3-sm-chips" role="group" aria-label="Tipo de site">
+            <sc-for list="{{ siteCats }}" as="sc" hint-placeholder-count="4">
+              <button type="button" class="c3-sm-chip" aria-pressed="{{ sc.pressed }}" onClick="{{ sc.onClick }}">{{ sc.label }}</button>
+            </sc-for>
+          </div>
+          <span class="c3-sm-selo" aria-hidden="true">Exemplo ilustrativo</span>
+          <div class="c3-sm-recorte c3-sm-rec-site"><img src="{{ siteImgM }}" width="390" height="844" loading="lazy" decoding="async" alt="{{ siteAltM }}"></div>
+          <p class="c3-sm-leg" aria-live="polite"><strong>{{ siteNote }}</strong> Exemplo ilustrativo com empresa fictícia.</p>
+        </div>
+        <button type="button" class="c3-sm-link" onClick="{{ diagSite }}">Quero criar meu site <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="c3-sm-bloco" id="solm-1">
+        <p class="c3-sm-cap"><b>02</b>Anúncios e tráfego pago</p>
+        <h3 class="c3-sm-h3">Pessoas interessadas encontram o seu negócio.</h3>
+        <button type="button" class="c3-sm-ver" aria-expanded="{{ smAb1 }}" aria-controls="solm-ex-1" onClick="{{ smT1 }}"><span>Ver exemplo: do anúncio à oportunidade</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <div class="c3-sm-ex" id="solm-ex-1" hidden="{{ smFe1 }}">
+          <p class="c3-sm-txt">Campanhas no Google e no Instagram que levam quem procura o seu serviço até o canal de contato certo.</p>
+          <ol class="c3-sm-jor" aria-label="Exemplo de jornada, do anúncio à oportunidade">
+            <li>
+              <div class="c3-sm-et"><span class="c3-sm-no">1</span>Anúncio</div>
+              <div class="c3-sm-busca" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>instalação de ar-condicionado perto de mim</div>
+              <div class="c3-sm-ad"><span>Patrocinado · Google</span><b>Norte Climatização</b><span>Instalação de split com hora marcada. Peça seu orçamento.</span></div>
+            </li>
+            <li>
+              <div class="c3-sm-et"><span class="c3-sm-no">2</span>Página de destino</div>
+              <span class="c3-sm-selo" aria-hidden="true">Exemplo ilustrativo</span>
+              <div class="c3-sm-recorte c3-sm-rec-ads"><img src="assets/demos/demo-servicos-390-v1.webp" width="390" height="844" loading="lazy" decoding="async" alt="Página da Norte Climatização (empresa fictícia) no celular"></div>
+            </li>
+            <li>
+              <div class="c3-sm-et"><span class="c3-sm-no">3</span>Contato</div>
+              <div class="c3-sm-conv">
+                <span class="c3-sm-wa"><span><img src="assets/icons/social-whatsapp.svg" width="24" height="24" alt=""></span>WhatsApp</span>
+                <span class="c3-sm-bal c3-sm-cli">Vi o anúncio. Vocês instalam split?</span>
+                <span class="c3-sm-bal c3-sm-emp">Instalamos! Posso agendar uma visita?</span>
+              </div>
+            </li>
+            <li>
+              <div class="c3-sm-et"><span class="c3-sm-no c3-sm-fim">4</span>Oportunidade</div>
+              <div class="c3-sm-opo"><span class="c3-sm-cap">Nova oportunidade</span><b>Instalação de split</b><span class="c3-sm-opo-l"><span>Origem: Google</span><span class="c3-sm-tag">Etapa: orçamento</span></span></div>
+            </li>
+          </ol>
+          <p class="c3-sm-nota">Exemplo ilustrativo com empresa fictícia. Os resultados variam conforme mercado, oferta e investimento.</p>
+        </div>
+        <button type="button" class="c3-sm-link" onClick="{{ diagAds }}">Quero atrair mais clientes <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="c3-sm-bloco" id="solm-2">
+        <p class="c3-sm-cap"><b>03</b>Atendimento e digitalização</p>
+        <h3 class="c3-sm-h3">Cada pedido recebido, registrado e respondido.</h3>
+        <button type="button" class="c3-sm-ver" aria-expanded="{{ smAb2 }}" aria-controls="solm-ex-2" onClick="{{ smT2 }}"><span>Ver exemplo: simulação de atendimento</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <div class="c3-sm-ex" id="solm-ex-2" hidden="{{ smFe2 }}">
+          <p class="c3-sr">Exemplo ilustrativo: um cliente pede pelo WhatsApp uma avaliação na quinta à tarde e a empresa confirma quinta às 14h.</p>
+          <div class="c3-sm-conv c3-sm-conv-at" aria-hidden="true">
+            <div class="c3-sm-cab"><span class="c3-sm-wa"><span><img src="assets/icons/social-whatsapp.svg" width="24" height="24" alt=""></span></span><span class="c3-sm-cab-t">Cliente A <span>· WhatsApp</span></span><span class="c3-sm-cab-x">Exemplo</span></div>
+            <span class="c3-sm-bal c3-sm-cli" data-on="{{ smOp1 }}">Olá! Quero agendar uma avaliação para quinta à tarde.</span>
+            <span class="c3-sm-bal c3-sm-emp" data-on="{{ smOp2 }}">Recebemos sua solicitação. Quinta às 14h está disponível.</span>
+            <span class="c3-sm-agenda" data-on="{{ smOp3 }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Qui, 14h · agenda atualizada</span>
+          </div>
+          <p class="c3-sr" aria-live="polite">{{ autoStatus }}</p>
+          <sc-if value="{{ smSim }}" hint-placeholder-val="{{ true }}"><div class="c3-sm-simw"><button type="button" class="c3-sm-sim" onClick="{{ simulateAuto }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"></path></svg>{{ smSimLabel }}</button></div></sc-if>
+          <ol class="c3-sm-passos" aria-label="Fluxo de atendimento ilustrativo">
+            <sc-for list="{{ smPassos }}" as="a" hint-placeholder-count="4">
+              <li data-on="{{ a.on }}"><span class="c3-sm-ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03070C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span><div><b>{{ a.label }}</b><span>{{ a.sub }}</span></div></li>
+            </sc-for>
+          </ol>
+        </div>
+        <button type="button" class="c3-sm-link" onClick="{{ diagAuto }}">Quero organizar meu atendimento <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="c3-sm-bloco" id="solm-3">
+        <p class="c3-sm-cap"><b>04</b>Gestão empresarial</p>
+        <h3 class="c3-sm-h3">Sua empresa organizada em um só sistema.</h3>
+        <button type="button" class="c3-sm-ver" aria-expanded="{{ smAb3 }}" aria-controls="solm-ex-3" onClick="{{ smT3 }}"><span>Ver exemplo: painel com 6 módulos</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <div class="c3-sm-ex" id="solm-ex-3" hidden="{{ smFe3 }}">
+          <p class="c3-sm-txt">Clientes, vendas, compras, estoque, financeiro e resultados reunidos para facilitar o controle da operação.</p>
+          <p class="c3-sm-cap c3-sm-cap2">Módulos da empresa</p>
+          <div class="c3-sm-chips c3-sm-chips3" role="tablist" aria-label="Módulos da empresa">
+            <sc-for list="{{ solTabs }}" as="t" hint-placeholder-count="6">
+              <button type="button" class="c3-sm-chip" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.onClick }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+          <div class="c3-sm-painel" role="tabpanel" aria-live="polite">
+            <div class="c3-sm-pcab"><span><img src="assets/icons/layout-dashboard.svg" width="24" height="24" alt="">Minha Empresa</span><img src="assets/c3-symbol.png" width="344" height="176" alt="" loading="lazy" decoding="async"></div>
+            <div class="c3-sm-mtit"><p>{{ mod.label }}</p><span class="c3-sm-tag c3-sm-tag-esc">Exemplo ilustrativo</span></div>
+            <p class="c3-sm-mdesc">{{ mod.desc }}</p>
+            <sc-for list="{{ mod.kpis }}" as="k" hint-placeholder-count="3"><div class="c3-sm-kpi"><b>{{ k.v }}</b><span>{{ k.l }}</span></div></sc-for>
+            <sc-if value="{{ mod.hasRows }}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{ mod.rows }}" as="r" hint-placeholder-count="3"><div class="c3-sm-lin"><div>{{ r.a }}<span>{{ r.c }}</span></div><p>{{ r.b }}</p></div></sc-for>
+            </sc-if>
+            <sc-if value="{{ mod.hasBars }}" hint-placeholder-val="{{ false }}">
+              <div class="c3-sm-barras" role="img" aria-label="Gráfico ilustrativo de Jan a Jun"><sc-for list="{{ mod.bars }}" as="b" hint-placeholder-count="6"><div><i style="height:{{ b.h }}%;"></i><span>{{ b.m }}</span></div></sc-for></div>
+            </sc-if>
+          </div>
+        </div>
+        <button type="button" class="c3-sm-link" onClick="{{ diagGestao }}">Quero organizar minha empresa <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    </sc-if>
   </div>
 </section>
 

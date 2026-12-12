@@ -320,6 +320,94 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-hb-planeta{position:relative;height:150px;margin:8px calc(-1 * var(--hb-x)) 0;overflow:hidden}
 }
 @media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-hb-aba:hover{color:#FFFFFF}}
+/* M2, grade do celular: uma margem lateral (--cel-m) para o texto de todas as seções; fundo de caixa vai de borda a borda, com o texto na mesma margem */
+@media (max-width:819.98px){
+  :root{--cel-m:20px}
+  [data-trilho]{position:relative;transition:height .25s cubic-bezier(.23,1,.32,1)}
+  /* Problemas B (prancha 02-B): o bloco do celular substitui abas, barra, trilho e dica do desktop */
+  #problemas .c3-pb-topo,#problemas .c3-pb-corpo{display:none!important}
+  .c3-pc{position:relative;z-index:1;margin-top:28px}
+  .c3-pc-abas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 var(--cel-m)}
+  .c3-pc-aba{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#C7D0DA;font:600 15px/1 Inter,sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .c3-pc-aba span{opacity:.75;font-variant-numeric:tabular-nums}
+  .c3-pc-aba[aria-pressed="true"]{background:#22D3EE;border-color:#22D3EE;color:#02131A}
+  .c3-pc-aba:focus-visible,.c3-pc-navb:focus-visible,.c3-pc-cta:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+  .c3-pc-ind{display:flex;justify-content:space-between;align-items:center;margin:20px var(--cel-m) 0;font-size:14px;line-height:20px;color:#B4BAC1;font-variant-numeric:tabular-nums}
+  .c3-pc-pts{display:flex;gap:6px}
+  .c3-pc-pts i{width:8px;height:8px;border-radius:4px;background:#4A535B;transition:width .25s cubic-bezier(.23,1,.32,1),background .25s}
+  .c3-pc-pts i[data-on="true"]{width:22px;background:#22D3EE}
+  .c3-pc-trilho{display:flex;align-items:flex-start;margin-top:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .c3-pc-trilho::-webkit-scrollbar{display:none}
+  .c3-pc-slide{flex:0 0 100%;min-width:0;padding:0 var(--cel-m);scroll-snap-align:start;scroll-snap-stop:always}
+  .c3-pc-rot{margin:0 0 12px;font-size:14px;font-weight:600;line-height:1.4;color:#B4BAC1}
+  .c3-pc-h3{margin:0;font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-0.005em;color:#F1F3F5;text-wrap:balance}
+  .c3-pc-txt{margin:12px 0 0;font-size:16px;line-height:1.5;color:#B4BAC1;text-wrap:pretty}
+  .c3-pc-claro{color:#D3DAE1}
+  /* cena e painel: faixa de borda a borda, o texto fica na margem da seção */
+  .c3-pc-det{margin:20px calc(-1 * var(--cel-m)) 0;padding:20px var(--cel-m);background:#0B0F12;border-top:1px solid rgba(255,255,255,0.10);border-bottom:1px solid rgba(255,255,255,0.10)}
+  .c3-pc-busca{display:flex;align-items:center;gap:10px;padding:0 0 14px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.10);font-size:16px;line-height:1.4;color:#C8CDD2}
+  .c3-pc-busca svg{flex:none}
+  .c3-pc-res{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 0}
+  .c3-pc-res b{font-size:16px;font-weight:600;color:#E9ECEF}
+  .c3-pc-res0{padding:0}
+  .c3-pc-sua{margin-top:12px;border-top:1px dashed rgba(255,255,255,0.20)}
+  .c3-pc-sua b{color:#9AA6B2}
+  .c3-pc-tag{flex:none;font-size:15px;color:#9AA3AD;white-space:nowrap}
+  .c3-pc-tag-c{color:#22D3EE}
+  .c3-pc-tag-b{border:1px solid rgba(255,255,255,0.22);border-radius:999px;padding:2px 10px}
+  .c3-pc-sub{margin:4px 0 0;font-size:14px;line-height:1.45;color:#B4BAC1}
+  .c3-pc-det-msg{padding-top:6px;padding-bottom:6px}
+  .c3-pc-msg{padding:14px 0}
+  .c3-pc-msg+.c3-pc-msg{border-top:1px solid rgba(255,255,255,0.08)}
+  .c3-pc-mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#9AA6B2}
+  .c3-pc-mtop .c3-pc-tag{font-weight:400}
+  .c3-pc-msg p{margin:6px 0 0;font-size:16px;line-height:1.4;color:#E3E6E9}
+  .c3-pc-docs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px;padding:4px 0}
+  .c3-pc-docs span{padding:10px 14px;border-radius:10px;background:#141B20;border:1px solid rgba(255,255,255,0.10);font-size:15px;line-height:1.35;color:#C8CDD2}
+  .c3-pc-virada{display:flex;align-items:center;gap:12px;margin:32px 0 16px}
+  .c3-pc-no{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(34,211,238,0.55);background:rgba(34,211,238,0.08)}
+  .c3-pc-vrot{flex:none;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#22D3EE}
+  .c3-pc-fio{flex:1;height:1px;background:linear-gradient(90deg,rgba(34,211,238,0.6),rgba(34,211,238,0))}
+  .c3-pc-sol{color:#FFFFFF}
+  .c3-pc-sol+.c3-pc-txt{margin-top:12px}
+  .c3-pc-ben{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .c3-pc-ben li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;color:#D6DADE}
+  .c3-pc-ben svg{flex:none;margin-top:3px}
+  .c3-pc-vis{margin-top:24px}
+  .c3-pc-vis>.c3-pc-det:first-child{margin-top:0}
+  /* recorte da Vértice em 1:1, sangrando: o topo da captura de 390 px (cabeçalho, título e parágrafo) */
+  .c3-pc-recorte{margin:24px calc(-1 * var(--cel-m)) 0;aspect-ratio:390/374;overflow:hidden;background:#F3F1EC;border-top:1px solid rgba(255,255,255,0.14);border-bottom:1px solid rgba(255,255,255,0.14)}
+  .c3-pc-recorte img{display:block;width:100%;max-width:none;height:auto}
+  .c3-pc-ok{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:15px;line-height:1.45;color:#D6DADE}
+  .c3-pc-ok i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:1px solid rgba(34,211,238,0.6);background:radial-gradient(circle,#22D3EE 0 4px,transparent 4.5px)}
+  .c3-pc-oks{margin-top:20px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.08)}
+  .c3-pc-oks .c3-pc-ok{margin-top:12px}
+  .c3-pc-leg{margin:12px 0 0;font-size:14px;line-height:1.4;color:#9AA3AD}
+  .c3-pc-anuncio{border-color:rgba(34,211,238,0.45);background:#0B1216}
+  .c3-pc-antxt{margin:10px 0 16px;font-size:16px;line-height:1.45;color:#E9ECEF}
+  .c3-pc-falso{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(34,211,238,0.6);color:#22D3EE;font-size:14px;font-weight:600}
+  .c3-pc-liga{display:flex;padding:14px 0}
+  .c3-pc-conversa{display:flex;flex-direction:column;gap:10px}
+  .c3-pc-bal{margin:0;max-width:86%;padding:12px 14px;font-size:16px;line-height:1.4}
+  .c3-pc-bal-e{align-self:flex-start;background:#1B232A;color:#E9ECEF;border-radius:18px 18px 18px 6px}
+  .c3-pc-bal-d{align-self:flex-end;background:#0E7490;color:#FFFFFF;border-radius:18px 18px 6px 18px}
+  .c3-pc-painel{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+  .c3-pc-painel b{font-size:16px;color:#FFFFFF}
+  .c3-pc-painel span{font-size:14px;color:#9AA3AD}
+  .c3-pc-mod{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,0.08)}
+  .c3-pc-mod b{font-size:16px;font-weight:600;color:#E9ECEF}
+  .c3-pc-mod span{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,0.08);overflow:hidden}
+  .c3-pc-mod i{display:block;height:100%;background:#22D3EE;opacity:.8}
+  .c3-pc-cta{margin-top:24px;width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;padding:14px 24px;border:0;border-radius:999px;background:#FFFFFF;color:#000000;font:600 16px/1.3 Inter,sans-serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .c3-pc-cta>span{text-wrap:balance}
+  .c3-pc-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:32px var(--cel-m) 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)}
+  .c3-pc-navb{min-height:48px;min-width:48px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#E9ECEF;font:600 15px/1 Inter,sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .c3-pc-navb:first-child{padding-left:10px}
+  .c3-pc-navb:last-child{padding-right:10px}
+  .c3-pc-navb:disabled{opacity:.4;cursor:default}
+}
+@media (max-width:819.98px) and (hover:hover) and (pointer:fine){.c3-pc-cta:hover{background:#22D3EE;color:#02131A}.c3-pc-aba:hover,.c3-pc-navb:not(:disabled):hover{border-color:#22D3EE}}
+@media (max-width:819.98px) and (prefers-reduced-motion:reduce){[data-trilho]{transition:none}}
 @media (max-width:559.98px){
   .c3-h-btns>*{width:100%;min-height:52px;font-size:16px!important}
 }
@@ -651,7 +739,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
             </sc-for>
           </div>
           <div class="c3-hb-ind" aria-hidden="true"><sc-for list="{{ heroPassos }}" as="s" hint-placeholder-count="4"><i data-on="{{ s.on }}"></i></sc-for><span>{{ heroPos }}</span></div>
-          <div class="c3-hb-trilho" data-hb-trilho aria-hidden="true" tabindex="-1">
+          <div class="c3-hb-trilho" data-hb-trilho data-trilho="heroStep" aria-hidden="true" tabindex="-1">
             <div class="c3-hb-slide">
               <div class="c3-hb-cap">Um anúncio atrai o cliente<span>Exemplo ilustrativo</span></div>
               <div class="c3-hb-ad">
@@ -719,7 +807,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
         <div class="c3-pb-barra" aria-hidden="true" style="align-self:stretch;height:2px;background:rgba(255,255,255,0.12);overflow:hidden;"><div data-hs-bar style="height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0.25);transition:transform .6s cubic-bezier(.23,1,.32,1);background:#22D3EE;"></div></div>
       </div>
     </div>
-    <div style="position:relative;z-index:1;flex:1;min-height:0;margin-top:clamp(12px,2vh,22px);display:flex;flex-direction:column;">
+    <div class="c3-pb-corpo" style="position:relative;z-index:1;flex:1;min-height:0;margin-top:clamp(12px,2vh,22px);display:flex;flex-direction:column;">
     <div data-hs-view style="position:relative;flex:1;min-height:0;display:flex;align-items:center;-webkit-mask-image:{{ probMask }};mask-image:{{ probMask }};overflow-x:{{ hsOv }};overflow-y:hidden;scroll-snap-type:{{ hsSnap }};scrollbar-width:none;overscroll-behavior-x:contain;cursor:{{ hsCursor }};">
       <div data-hs-track style="flex:none;will-change:transform;">
       <div data-hs-inner style="display:flex;gap:{{ hsGap }};padding:4px {{ probPadX }} 8px;width:max-content;align-items:stretch;">
@@ -891,6 +979,140 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <button data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ probNext }}" style="position:absolute;right:{{ hsArrR }};top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ probNextV }};background:rgba(3,7,12,0.72);border:1px solid rgba(34,211,238,0.35);box-shadow:0 8px 20px rgba(0,0,0,0.35);cursor:pointer;" style-hover="border-color:#22D3EE;"><img width="24" height="24" src="assets/icons/chevron-right.svg" alt="" style="width:20px;height:20px;filter:invert(1);"></button>
     </sc-if>
     </div>
+    <!-- celular (prancha mobile 02-B): um problema por vez, em deslize; abas 2x2 e "Anterior / Próximo" no fim do slide. A altura do trilho acompanha o slide da vez (app.js trAltura) -->
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div class="c3-pc">
+      <div class="c3-pc-abas" role="group" aria-label="Escolher problema">
+        <sc-for list="{{ pcAbas }}" as="t" hint-placeholder-count="4">
+          <button type="button" class="c3-pc-aba" aria-pressed="{{ t.on }}" aria-controls="{{ t.id }}" onClick="{{ t.go }}"><span>{{ t.n }}</span>{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <p class="c3-pc-ind" aria-live="polite"><span>{{ pcPos }}</span><span class="c3-pc-pts" aria-hidden="true"><sc-for list="{{ pcAbas }}" as="t" hint-placeholder-count="4"><i data-on="{{ t.on }}"></i></sc-for></span></p>
+      <div class="c3-pc-trilho" data-trilho="problem" role="region" aria-roledescription="carrossel" aria-label="Problemas que resolvemos">
+        <div class="c3-pc-slide" id="pc-slide-0" role="group" aria-roledescription="slide" aria-label="1 de 4: Presença" inert="{{ pcIn0 }}">
+          <p class="c3-pc-rot">Como sua empresa está hoje</p>
+          <h3 class="c3-pc-h3">Sua empresa existe, mas na internet quase ninguém a vê.</h3>
+          <p class="c3-pc-txt">Quem pesquisa encontra só um nome e um telefone, e escolhe a empresa que passa mais confiança.</p>
+          <div class="c3-pc-det" aria-hidden="true">
+            <div class="c3-pc-busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>sua empresa</span></div>
+            <div class="c3-pc-res"><b>Sua empresa</b><span class="c3-pc-tag">sem site</span></div>
+            <p class="c3-pc-sub">Só nome e telefone, sem fotos nem serviços.</p>
+            <div class="c3-pc-res"><b>Concorrente da região</b><span class="c3-pc-tag c3-pc-tag-c">site profissional</span></div>
+            <p class="c3-pc-sub">Serviços, fotos e WhatsApp num clique.</p>
+          </div>
+          <div class="c3-pc-virada" aria-hidden="true"><span class="c3-pc-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span><span class="c3-pc-vrot">Como resolvemos</span><span class="c3-pc-fio"></span></div>
+          <h3 class="c3-pc-h3 c3-pc-sol"><span class="c3-sr">Como resolvemos: </span>Um site profissional que apresenta o seu trabalho.</h3>
+          <p class="c3-pc-txt c3-pc-claro">Criamos sites que mostram sua empresa com clareza, transmitem confiança e facilitam o contato de quem procura seus produtos ou serviços.</p>
+          <ul class="c3-pc-ben">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Mais visibilidade para apresentar sua empresa.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Mais confiança na primeira impressão.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Mais facilidade para receber contatos e orçamentos.</span></li>
+          </ul>
+          <div class="c3-pc-recorte" aria-hidden="true"><img src="assets/demos/demo-institucional-390-v1.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></div>
+          <p class="c3-pc-ok" aria-hidden="true"><i></i>Pedido de orçamento recebido pelo site</p>
+          <p class="c3-pc-leg">Vértice Contabilidade. Exemplo ilustrativo.</p>
+          <button type="button" class="c3-pc-cta" onClick="{{ ps0.onCta }}"><span>{{ ps0.cta }}&nbsp;<span aria-hidden="true">→</span></span></button>
+        </div>
+        <div class="c3-pc-slide" id="pc-slide-1" role="group" aria-roledescription="slide" aria-label="2 de 4: Clientes" inert="{{ pcIn1 }}">
+          <p class="c3-pc-rot">Como sua empresa está hoje</p>
+          <h3 class="c3-pc-h3">Seu negócio é bom. Mas os clientes não chegam até você.</h3>
+          <p class="c3-pc-txt">Quem procura o que você oferece encontra outras empresas primeiro, e o movimento depende de indicação.</p>
+          <div class="c3-pc-det" aria-hidden="true">
+            <div class="c3-pc-busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>dentista perto de mim</span></div>
+            <div class="c3-pc-res"><b>Concorrente A</b><span class="c3-pc-tag">Patrocinado</span></div>
+            <div class="c3-pc-res"><b>Concorrente B</b><span class="c3-pc-tag">Patrocinado</span></div>
+            <div class="c3-pc-res"><b>Concorrente C</b><span class="c3-pc-tag">Avaliações</span></div>
+            <div class="c3-pc-res c3-pc-sua"><b>Sua empresa</b><span class="c3-pc-tag c3-pc-tag-b">não aparece</span></div>
+          </div>
+          <div class="c3-pc-virada" aria-hidden="true"><span class="c3-pc-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span><span class="c3-pc-vrot">Como resolvemos</span><span class="c3-pc-fio"></span></div>
+          <h3 class="c3-pc-h3 c3-pc-sol"><span class="c3-sr">Como resolvemos: </span>Campanhas que levam clientes interessados até você.</h3>
+          <p class="c3-pc-txt c3-pc-claro">Criamos e gerenciamos anúncios no Google e no Instagram para quem já procura o que você oferece, e levamos essas pessoas direto para o seu WhatsApp, site ou loja.</p>
+          <ul class="c3-pc-ben">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Anúncios para quem procura o seu serviço na sua região.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Cada pessoa vai direto para o canal certo.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Você acompanha quantos contatos cada campanha trouxe.</span></li>
+          </ul>
+          <div class="c3-pc-vis" aria-hidden="true">
+            <div class="c3-pc-det c3-pc-anuncio">
+              <div class="c3-pc-res c3-pc-res0"><b>Sua empresa</b><span class="c3-pc-tag">Patrocinado</span></div>
+              <p class="c3-pc-antxt">Atendimento na sua região. Peça um orçamento.</p>
+              <span class="c3-pc-falso">Enviar mensagem</span>
+            </div>
+            <div class="c3-pc-liga"><span class="c3-pc-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span></div>
+            <div class="c3-pc-conversa">
+              <p class="c3-pc-bal c3-pc-bal-e">Vi seu anúncio. Vocês atendem na minha região?</p>
+              <p class="c3-pc-bal c3-pc-bal-d">Atendemos! Posso te enviar um orçamento?</p>
+            </div>
+          </div>
+          <p class="c3-pc-leg">Exemplo ilustrativo.</p>
+          <button type="button" class="c3-pc-cta" onClick="{{ ps1.onCta }}"><span>{{ ps1.cta }}&nbsp;<span aria-hidden="true">→</span></span></button>
+        </div>
+        <div class="c3-pc-slide" id="pc-slide-2" role="group" aria-roledescription="slide" aria-label="3 de 4: Atendimento" inert="{{ pcIn2 }}">
+          <p class="c3-pc-rot">Como sua empresa está hoje</p>
+          <h3 class="c3-pc-h3">Mensagens chegam de todo lado, e algumas ficam sem resposta.</h3>
+          <p class="c3-pc-txt">WhatsApp, Instagram, e-mail e telefone misturados. Pedidos se perdem e o cliente procura outra empresa.</p>
+          <div class="c3-pc-det c3-pc-det-msg" aria-hidden="true">
+            <div class="c3-pc-msg"><div class="c3-pc-mtop"><span>WhatsApp</span><span class="c3-pc-tag c3-pc-tag-b">sem resposta</span></div><p>Orçamento para sexta?</p></div>
+            <div class="c3-pc-msg"><div class="c3-pc-mtop"><span>Instagram</span><span class="c3-pc-tag c3-pc-tag-b">sem resposta</span></div><p>Atendem no sábado?</p></div>
+            <div class="c3-pc-msg"><div class="c3-pc-mtop"><span>E-mail</span><span class="c3-pc-tag c3-pc-tag-b">esquecida</span></div><p>Pedido em anexo.</p></div>
+            <div class="c3-pc-msg"><div class="c3-pc-mtop"><span>Telefone</span><span class="c3-pc-tag c3-pc-tag-b">sem retorno</span></div><p>Ligação perdida.</p></div>
+          </div>
+          <div class="c3-pc-virada" aria-hidden="true"><span class="c3-pc-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span><span class="c3-pc-vrot">Como resolvemos</span><span class="c3-pc-fio"></span></div>
+          <h3 class="c3-pc-h3 c3-pc-sol"><span class="c3-sr">Como resolvemos: </span>Atendimento organizado, sem mensagem esquecida.</h3>
+          <p class="c3-pc-txt c3-pc-claro">Reunimos os contatos num só fluxo, com histórico e responsáveis, para sua equipe responder rápido e acompanhar cada solicitação.</p>
+          <ul class="c3-pc-ben">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Histórico de conversas e solicitações.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Cadastros e etapas organizados em fluxos digitais.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Menos retrabalho e contatos esquecidos.</span></li>
+          </ul>
+          <div class="c3-pc-vis" aria-hidden="true">
+            <div class="c3-pc-conversa">
+              <div class="c3-pc-res c3-pc-res0"><b>Cliente A</b><span class="c3-pc-tag">WhatsApp</span></div>
+              <p class="c3-pc-bal c3-pc-bal-e">Quero um orçamento para sexta.</p>
+              <p class="c3-pc-bal c3-pc-bal-d">Recebido! Envio o orçamento ainda hoje.</p>
+            </div>
+            <div class="c3-pc-oks">
+              <p class="c3-pc-ok"><i></i>Mensagem registrada no histórico</p>
+              <p class="c3-pc-ok"><i></i>Responsável avisado</p>
+              <p class="c3-pc-ok"><i></i>Retorno agendado para sexta</p>
+            </div>
+          </div>
+          <p class="c3-pc-leg">Exemplo ilustrativo.</p>
+          <button type="button" class="c3-pc-cta" onClick="{{ ps2.onCta }}"><span>{{ ps2.cta }}&nbsp;<span aria-hidden="true">→</span></span></button>
+        </div>
+        <div class="c3-pc-slide" id="pc-slide-3" role="group" aria-roledescription="slide" aria-label="4 de 4: Gestão" inert="{{ pcIn3 }}">
+          <p class="c3-pc-rot">Como sua empresa está hoje</p>
+          <h3 class="c3-pc-h3">Planilhas, cadernos e informações espalhadas.</h3>
+          <p class="c3-pc-txt">Vendas num lugar, estoque em outro e o financeiro na cabeça de alguém. Decidir vira palpite.</p>
+          <div class="c3-pc-docs" aria-hidden="true"><span style="transform:rotate(-2.5deg);margin-left:4px;">vendas_final_v3.xlsx</span><span style="transform:rotate(2deg);margin-left:24%;">Caderno de pedidos</span><span style="transform:rotate(1.5deg);margin-left:8%;">Estoque em outra planilha</span><span style="transform:rotate(-2deg);margin-left:27%;">Contas a pagar no papel</span><span style="transform:rotate(-1deg);margin-left:0;">Clientes no celular de alguém</span></div>
+          <div class="c3-pc-virada" aria-hidden="true"><span class="c3-pc-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span><span class="c3-pc-vrot">Como resolvemos</span><span class="c3-pc-fio"></span></div>
+          <h3 class="c3-pc-h3 c3-pc-sol"><span class="c3-sr">Como resolvemos: </span>Sua empresa organizada em um só sistema.</h3>
+          <p class="c3-pc-txt c3-pc-claro">Clientes, vendas, compras, estoque e financeiro no mesmo lugar, para acompanhar o que acontece no seu negócio.</p>
+          <ul class="c3-pc-ben">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Informações centralizadas.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Indicadores mais acessíveis.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Mais clareza para tomar decisões.</span></li>
+          </ul>
+          <div class="c3-pc-vis" aria-hidden="true">
+            <div class="c3-pc-det">
+              <div class="c3-pc-painel"><b>Painel da empresa</b><span>tudo no mesmo lugar</span></div>
+              <div class="c3-pc-mod"><b>Clientes</b><span><i style="width:72%;"></i></span></div>
+              <div class="c3-pc-mod"><b>Vendas</b><span><i style="width:58%;"></i></span></div>
+              <div class="c3-pc-mod"><b>Estoque</b><span><i style="width:84%;"></i></span></div>
+              <div class="c3-pc-mod"><b>Financeiro</b><span><i style="width:46%;"></i></span></div>
+            </div>
+            <p class="c3-pc-ok"><i></i>Mesmas informações para toda a equipe</p>
+          </div>
+          <p class="c3-pc-leg">Exemplo ilustrativo.</p>
+          <button type="button" class="c3-pc-cta" onClick="{{ ps3.onCta }}"><span>{{ ps3.cta }}&nbsp;<span aria-hidden="true">→</span></span></button>
+        </div>
+      </div>
+      <div class="c3-pc-nav">
+        <button type="button" class="c3-pc-navb" onClick="{{ pcPrev }}" disabled="{{ pcPrevOff }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Anterior</button>
+        <button type="button" class="c3-pc-navb" onClick="{{ pcNext }}" disabled="{{ pcNextOff }}">{{ pcNextLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+    </sc-if>
   </div>
 </section>
 
@@ -1072,6 +1294,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
       <button class="c3-fundo-branco c3-controle" data-hs-nav tabindex="-1" aria-hidden="true" onClick="{{ solNext }}" style="position:absolute;right:{{ hsArrR }};top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;visibility:{{ solNextV }};background:#FFFFFF;border:1px solid rgba(14,116,144,0.45);box-shadow:0 8px 20px rgba(3,7,12,0.12);cursor:pointer;" style-hover="border-color:#0E7490;"><img width="24" height="24" src="assets/icons/chevron-right.svg" alt="" style="width:20px;height:20px;"></button>
     </sc-if>
     </div>
+    <!-- celular (prancha mobile 03-B): os quatro serviços empilhados, cada um com "Ver exemplo" fechado; o exemplo aberto é o das vistas A da prancha -->
   </div>
 </section>
 

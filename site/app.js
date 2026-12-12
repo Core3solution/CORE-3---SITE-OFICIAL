@@ -123,8 +123,8 @@ class Component extends DCLogic {
     /* Esc fecha o menu do celular e devolve o foco ao botão que o abriu */
     this.onKey = e => { if (e.key !== 'Escape' || !this.state.menuOpen) return; this.setState({ menuOpen: false }); const b = document.querySelector('header button[aria-expanded]'); if (b) b.focus(); };
     document.addEventListener('keydown', this.onKey);
-    /* Hero B do celular: o deslize no trilho atualiza a aba e os pontos (scroll não sobe, por isso a captura) */
-    this.onHeroTrilho = e => { const t = e.target; if (t && t.hasAttribute && t.hasAttribute('data-hb-trilho')) this.heroSync(t); };
+    /* trilhos do celular (Hero B, Problemas B): o deslize atualiza a aba e os pontos (scroll não sobe, por isso a captura) */
+    this.onHeroTrilho = e => { const t = e.target; if (t && t.dataset && t.dataset.trilho) this.trSync(t); };
     document.addEventListener('scroll', this.onHeroTrilho, { capture: true, passive: true });
     /* a CLARA "digita" a saudação quando a conversa aparece na tela */
     const form = document.getElementById('diagnostico-form');
@@ -135,19 +135,38 @@ class Component extends DCLogic {
     this.obsT = setTimeout(() => this.ensureObservers(), 400);
     if (this.reduce) this.setStatText(1);
   }
-  componentDidUpdate() { this.ensureObservers(); }
-  /* Hero B do celular: aba tocada leva o trilho ao passo (sem suavização com movimento reduzido); durante a ida, os passos do meio não piscam na aba */
-  heroGo(i) {
-    const tr = document.querySelector('[data-hb-trilho]'), s = tr && tr.children[i]; if (!s) return;
-    this.hbAlvo = i; clearTimeout(this.hbT); this.hbT = setTimeout(() => { this.hbAlvo = null; this.heroSync(tr); }, 900);
+  componentDidUpdate() { this.ensureObservers(); this.trAltura(); }
+  /* Trilhos do celular (Hero B e Problemas B): data-trilho = a chave do passo no estado. A aba ou o botão leva o trilho ao slide
+     (sem suavização com movimento reduzido); durante a ida, os passos do meio não piscam na aba */
+  trGo(k, i) {
+    const tr = document.querySelector(`[data-trilho="${k}"]`), s = tr && tr.children[i]; if (!s) return;
+    const A = this.trAlvo = this.trAlvo || {}, T = this.trT = this.trT || {};
+    A[k] = i; clearTimeout(T[k]); T[k] = setTimeout(() => { A[k] = null; this.trSync(tr); }, 900);
     tr.scrollTo({ left: s.offsetLeft, behavior: this.reduce ? 'auto' : 'smooth' });
-    if (i !== this.state.heroStep) this.setState({ heroStep: i });
+    if (i !== this.state[k]) this.setState({ [k]: i });
   }
-  heroSync(tr) {
-    const s = tr.children, passo = s.length > 1 ? s[1].offsetLeft - s[0].offsetLeft : 1;
-    const i = Math.max(0, Math.min(s.length - 1, Math.round(tr.scrollLeft / passo)));
-    if (this.hbAlvo != null) { if (i !== this.hbAlvo) return; this.hbAlvo = null; clearTimeout(this.hbT); }
-    if (i !== this.state.heroStep) this.setState({ heroStep: i });
+  trSync(tr) {
+    const k = tr.dataset.trilho, s = tr.children, passo = s.length > 1 ? s[1].offsetLeft - s[0].offsetLeft : 1;
+    const i = Math.max(0, Math.min(s.length - 1, Math.round(tr.scrollLeft / passo))), A = this.trAlvo || {};
+    if (A[k] != null) { if (i !== A[k]) return; A[k] = null; clearTimeout(this.trT[k]); }
+    if (i !== this.state[k]) this.setState({ [k]: i });
+  }
+  /* a altura do trilho é a do slide da vez: nenhum slide fica com vazio embaixo por causa de um vizinho mais alto */
+  trAltura() {
+    if (!this.state.isMobile) return;
+    document.querySelectorAll('[data-trilho]').forEach(tr => {
+      const s = tr.children[this.state[tr.dataset.trilho] || 0]; if (!s) return;
+      if (!tr.__ro && 'ResizeObserver' in window) { tr.__ro = new ResizeObserver(() => this.trAltura()); [...tr.children].forEach(c => tr.__ro.observe(c)); }
+      const cs = getComputedStyle(tr), h = Math.ceil(s.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom));
+      if (tr.__h !== h) { tr.__h = h; tr.style.height = h + 'px'; }
+    });
+  }
+  heroGo(i) { this.trGo('heroStep', i); }
+  /* Problemas B: "Anterior / Próximo" no fim do slide trocam o problema e trazem as abas de volta para a tela */
+  pcPasso(d) {
+    const i = Math.max(0, Math.min(3, this.state.problem + d)); if (i === this.state.problem) return;
+    this.trGo('problem', i);
+    const ab = document.querySelector('.c3-pc-abas'); if (ab && ab.getBoundingClientRect().top < 64) window.scrollTo({ top: ab.getBoundingClientRect().top + window.scrollY - 64 - 16, behavior: this.reduce ? 'auto' : 'smooth' });
   }
   pickSeg(i, foco) {
     const mudou = i !== this.state.segment;
@@ -737,7 +756,7 @@ class Component extends DCLogic {
         { icon: I('headphones'), title: 'Suporte Contínuo', desc: 'Apoio depois da entrega.', href: '#faq' }
       ],
       hsPos: S.hsPin ? 'sticky' : 'relative', hsTop: S.hsPin ? '64px' : '0', hsPinH: S.hsPin ? 'calc(100vh - 64px)' : 'auto', hsOv: S.hsPin ? 'hidden' : 'auto', hsSnap: S.hsPin ? 'none' : 'x mandatory',
-      hsPadY: S.hsPin ? 'clamp(20px,3.4vh,44px) 0 clamp(14px,2.4vh,28px)' : 'clamp(40px,6vw,72px) 0',
+      hsPadY: S.hsPin ? 'clamp(20px,3.4vh,44px) 0 clamp(14px,2.4vh,28px)' : isMobile ? '52px 0' : 'clamp(40px,6vw,72px) 0', /* celular: o mesmo topo e base das outras seções (52 px) */
       hsGap: isMobile ? '12px' : 'clamp(16px,2vw,28px)',
       hsPadX: isMobile ? '20px' : 'calc(max(clamp(20px,4vw,48px), (100vw - 1224px * var(--hsz,1)) / 2) / var(--hsz,1))',
       /* slide um pouco mais estreito que a tela para o seguinte "espiar" na borda (pista de que arrasta) */
@@ -752,6 +771,11 @@ class Component extends DCLogic {
       probPrevV: S.problem > 0 ? 'visible' : 'hidden', probNextV: S.problem < 3 ? 'visible' : 'hidden',
       solPrevV: S.solIdx > 0 ? 'visible' : 'hidden', solNextV: S.solIdx < 3 ? 'visible' : 'hidden',
       ps0: ps[0], ps1: ps[1], ps2: ps[2], ps3: ps[3],
+      /* Problemas B do celular */
+      pcAbas: ['Presença', 'Clientes', 'Atendimento', 'Gestão'].map((label, i) => ({ label, n: `0${i + 1}`, id: 'pc-slide-' + i, on: S.problem === i, go: () => this.trGo('problem', i) })),
+      pcPos: `Problema ${S.problem + 1} de 4`, pcIn0: S.problem !== 0, pcIn1: S.problem !== 1, pcIn2: S.problem !== 2, pcIn3: S.problem !== 3,
+      pcPrev: () => this.pcPasso(-1), pcNext: () => this.pcPasso(1), pcPrevOff: S.problem === 0, pcNextOff: S.problem === 3,
+      pcNextLabel: S.problem < 3 ? `Próximo: ${['Presença', 'Clientes', 'Atendimento', 'Gestão'][S.problem + 1]}` : 'Próximo',
       scFs: isMobile ? '12px' : '13.5px',
       /* Soluções B: cartões de larguras diferentes (Sites, Anúncios e Gestão largos; Atendimento mais estreito) */
       solW0: isMobile ? 'calc(100vw - 56px)' : (S.hsPin ? 'min(1160px, calc((100vw - 2 * clamp(20px,4vw,48px)) / var(--hsz,1)))' : 'min(1160px, calc((100vw - 160px) / var(--hsz,1)))'),

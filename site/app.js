@@ -138,9 +138,18 @@ class Component extends DCLogic {
     document.addEventListener('keydown', this.onKey);
     this.onPop = () => { if (this.state.flOn) this.flFechar(true); };
     window.addEventListener('popstate', this.onPop);
-    /* trilhos do celular (Hero B, Problemas B): o deslize atualiza a aba e os pontos (scroll não sobe, por isso a captura) */
-    this.onHeroTrilho = e => { const t = e.target; if (t && t.dataset && t.dataset.trilho) this.trSync(t); };
-    document.addEventListener('scroll', this.onHeroTrilho, { capture: true, passive: true });
+    /* trilhos do celular: o deslize atualiza a aba e os pontos (scroll não sobe, por isso a captura). No Safari do iPhone o
+       scroll-snap pode parar no meio: sem dedo no trilho, no scrollend ou após 80 ms sem scroll, o JS assenta no slide mais próximo */
+    const trilho = e => e.target && e.target.closest && e.target.closest('[data-trilho]');
+    const soltou = e => { const t = trilho(e); if (!t || [...e.touches].some(d => t.contains(d.target))) return; t.__trDedo = false; this.trEspera(t); };
+    this.trEv = {
+      scroll: e => { const t = e.target; if (!(t && t.dataset && t.dataset.trilho)) return; this.trSync(t); if (!t.__trDedo) this.trEspera(t); },
+      scrollend: e => { const t = e.target; if (t && t.dataset && t.dataset.trilho) this.trAssentar(t); },
+      /* o dedo manda: para a espera e esquece o destino de um toque em aba ou seta ainda em curso */
+      touchstart: e => { const t = trilho(e); if (!t) return; t.__trDedo = true; clearTimeout(t.__trEsp); const k = t.dataset.trilho; if (this.trAlvo && this.trAlvo[k] != null) { this.trAlvo[k] = null; clearTimeout(this.trT[k]); } },
+      touchend: soltou, touchcancel: soltou
+    };
+    Object.entries(this.trEv).forEach(([n, f]) => document.addEventListener(n, f, { capture: true, passive: true }));
     /* a CLARA "digita" a saudação quando a conversa aparece na tela */
     const form = document.getElementById('diagnostico-form');
     if (this.reduce || !form || !('IntersectionObserver' in window)) this.setState({ chatTyping: false });
@@ -189,6 +198,15 @@ class Component extends DCLogic {
     const i = Math.max(0, Math.min(s.length - 1, Math.round(tr.scrollLeft / passo))), A = this.trAlvo || {};
     if (A[k] != null) { if (i !== A[k]) return; A[k] = null; clearTimeout(this.trT[k]); }
     if (i !== this.state[k]) this.setState({ [k]: i });
+  }
+  trEspera(tr) { clearTimeout(tr.__trEsp); tr.__trEsp = setTimeout(() => this.trAssentar(tr), 80); }
+  /* só no celular e sem dedo no trilho; rolar de lado o trilho não mexe na rolagem da página */
+  trAssentar(tr) {
+    clearTimeout(tr.__trEsp);
+    if (tr.__trDedo || !this.state.isMobile || !tr.clientWidth) return;
+    const s = [...tr.children], x = tr.scrollLeft, k = tr.dataset.trilho, a = this.trAlvo && this.trAlvo[k]; if (s.length < 2) return;
+    const alvo = a != null && s[a] ? s[a] : s.reduce((m, c) => Math.abs(c.offsetLeft - x) < Math.abs(m.offsetLeft - x) ? c : m);
+    if (Math.abs(alvo.offsetLeft - x) > 1) tr.scrollTo({ left: alvo.offsetLeft, behavior: this.reduce ? 'auto' : 'smooth' });
   }
   /* a altura do trilho é a do slide da vez: nenhum slide fica com vazio embaixo por causa de um vizinho mais alto */
   trAltura() {
@@ -443,6 +461,7 @@ class Component extends DCLogic {
     if (this.heroIO) this.heroIO.disconnect();
     if (this.revIO) this.revIO.disconnect();
     (this.hsKill || []).forEach(k => k.kill && k.kill()); document.removeEventListener('click', this.onAnchor); clearTimeout(this.hsT); cancelAnimationFrame(this.glRaf);
+    if (this.trEv) Object.entries(this.trEv).forEach(([n, f]) => document.removeEventListener(n, f, { capture: true }));
     window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); if (this.onHsGest) this.hsGestEv.forEach(t => window.removeEventListener(t, this.onHsGest, { capture: true }));
     clearTimeout(this.toastT); clearTimeout(this.focusT); (this.autoT || []).forEach(clearTimeout);
     cancelAnimationFrame(this.cuRaf); [this.opIO, this.statIO, this.pIO].forEach(o => o && o.disconnect());

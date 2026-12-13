@@ -3,6 +3,12 @@
 Registro curto para retomar o trabalho se a sessão for interrompida. Branch `redesign-r2` (criada de `lancamento-v1`).
 Referências visuais: `design/referencias-r2/` (pranchas escolhidas em 09/12/2026; ver `LEIA-ME.md` da pasta). Quando prancha e prompt divergem, vale o prompt.
 
+## 13/12/2026: trilhos do celular assentam por JS (teste do Gustavo no iPhone)
+- **Sintoma:** Hero, Operação e telas de Segmentos paravam no meio do slide no Safari do iPhone.
+- **Correção (`site/app.js`):** em todo `[data-trilho]`, sem dedo no trilho, o JS rola suave até o slide mais próximo no `scrollend` ou após 80 ms sem `scroll` (o debounce fica mesmo havendo `scrollend`: no Chrome ele não disparou depois do encaixe). Tocar no trilho cancela a espera e o destino de um toque em aba ou seta.
+- **Armadilha:** `site/dc-lite.js` usa `el.__st` para reconhecer nós; gravar outra coisa nesse nome faz o trilho ser recriado e voltar ao slide 1.
+- **Prova:** `scripts/checks/assenta-cel.mjs` (360 e 390, toque emulado, `scroll-snap` desligado para imitar o iOS). Antes, os 7 trilhos paravam 122 a 132 px fora do slide; depois, 0. Só o iPhone confirma: assentamento no fim do impulso real, sem tranco, e junto com a barra do Safari recolhendo.
+
 ## ESTADO NA PARADA (12/12/2026, noite: M2 com todas as seções no site; parada para o relatório e o teste no iPhone)
 - **12/12, noite:** decisões em `docs/mobile-decisoes.md` (`659e678`); "digitando…" ~400 ms (`f8fbfa4`); Operação B-2 (`4b16f33`); Segmentos B (`38fc41a`); menu, FAQ e rodapé (commit "Mobile M2: menu, FAQ e rodapé…"). Desktop 0 diferenças em cada um.
 - **Textos novos que não entraram (aguardam aprovação):** "Etapas da Marina", "Etapa N, <nome>", "Quadro de oportunidades: Marina está em <grupo>" (Operação); "Tela anterior" / "Próxima tela" (setas de Segmentos: usam a legenda da tela de destino).

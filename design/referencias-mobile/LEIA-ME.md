@@ -23,6 +23,13 @@ Redesenho do celular (abaixo de 820 px) da Home da CORE 3. **Só referência**: 
 | Emenda escuro/claro (proposta de 11/12) | [08-emenda-celular.html](08-emenda-celular.html) | A (degradê curto de 24 px, com curva): sem a faixa cinza de hoje e longe do texto. B: corte seco com um traço ciano na divisa. |
 | CLARA A com o teclado aberto (protótipo de 12/12, para aprovar antes de implementar) | [09-clara-teclado.html](09-clara-teclado.html) | Folha presa à área visível real (visualViewport), cabeçalho compacto, pergunta presa no topo, campo em foco abaixo dela, Voltar e Enviar sempre acima do teclado. Prints: `prints/09-clara-teclado-390.webp` e `-360-412.webp`. |
 
+## Pranchas 10 e 11 (13/12/2026, aguardando escolha)
+
+- [10-demos.html](10-demos.html): demos de Soluções em moldura de aparelho (A) ou cartão de 440 px com toque para tela cheia (B). Recomendação: A.
+- [11-solucoes.html](11-solucoes.html): "Nossas soluções" em grafite com blocos (A) ou clara com blocos tingidos (B). Recomendação: A.
+- Gerar de novo: `CHECK=design/referencias-mobile/ferramentas/pranchas-10-11.mjs node design/rascunhos-r2/par.mjs pranchas 390`.
+- Ao implementar a prancha 10, as capturas em `site/assets/demos/` precisam de nome novo (`-v2`), por causa do cache de 1 ano.
+
 ## Medidas finais das pranchas (390 px)
 
 | Prancha | Quadro | Altura | Telas de 844 | Texto < 14 px | Alvos < 44 px | Níveis de caixa | Rolagem aninhada | Carrossel cortado |

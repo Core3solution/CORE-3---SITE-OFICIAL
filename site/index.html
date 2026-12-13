@@ -431,12 +431,13 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-sm-chips3{grid-template-columns:repeat(3,1fr)}
   .c3-sm-chip{min-height:48px;padding:0 10px;border-radius:999px;border:1px solid #D5DADF;background:#FFFFFF;color:#374151;font:600 15px/1.2 Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   .c3-sm-chip[aria-pressed="true"],.c3-sm-chip[aria-selected="true"]{background:#03070C;border-color:#03070C;color:#FFFFFF}
-  .c3-sm-selo{display:block;margin:20px 0 8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5563}
   /* recortes das capturas de 390 px em 1:1, sangrando até a borda da tela e esmaecendo embaixo */
-  .c3-sm-recorte{margin:0 calc(-1 * var(--cel-m));overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
-  .c3-sm-rec-site{aspect-ratio:390/478;background:#F3F1EC}
-  .c3-sm-rec-ads{aspect-ratio:390/530;background:#0B2545}
-  .c3-sm-recorte img{display:block;width:100%;max-width:none;height:auto}
+  /* demo dentro de um aparelho (prancha 10-A): tela de 270x500, captura "tela" de scripts/capturar-demos.mjs */
+  .c3-sm-tel{width:286px;margin:18px auto 0;padding:0 8px 8px;box-sizing:border-box;border-radius:34px;background:#0B0F12;box-shadow:0 18px 40px -18px rgba(3,7,12,.55),0 0 0 1px #2B333B}
+  .c3-sm-tel-barra{margin:0;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#B4BAC1}
+  .c3-sm-tel-barra i{width:8px;height:8px;border-radius:50%;background:#3A444D}
+  .c3-sm-tel img{display:block;width:270px;height:500px;border-radius:26px;background:#F3F1EC}
+  .c3-sm-rec-ads img{background:#0B2545}
   .c3-sm-leg{margin:12px 0 0;font-size:15px;line-height:1.5;color:#4B5563}
   .c3-sm-leg strong{color:#03070C;font-weight:600}
   .c3-sm-jor{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:28px}
@@ -1742,8 +1743,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
               <button type="button" class="c3-sm-chip" aria-pressed="{{ sc.pressed }}" onClick="{{ sc.onClick }}">{{ sc.label }}</button>
             </sc-for>
           </div>
-          <span class="c3-sm-selo" aria-hidden="true">Exemplo ilustrativo</span>
-          <div class="c3-sm-recorte c3-sm-rec-site"><img src="{{ siteImgM }}" width="390" height="844" loading="lazy" decoding="async" alt="{{ siteAltM }}"></div>
+          <div class="c3-sm-tel c3-sm-rec-site"><p class="c3-sm-tel-barra" aria-hidden="true"><i></i>Exemplo ilustrativo</p><img src="{{ siteImgT }}" width="270" height="500" loading="lazy" decoding="async" alt="{{ siteAltM }}"></div>
           <p class="c3-sm-leg" aria-live="polite"><strong>{{ siteNote }}</strong> Exemplo ilustrativo com empresa fictícia.</p>
         </div>
         <button type="button" class="c3-sm-link" onClick="{{ diagSite }}">Quero criar meu site <span aria-hidden="true">→</span></button>
@@ -1762,8 +1762,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
             </li>
             <li>
               <div class="c3-sm-et"><span class="c3-sm-no">2</span>Página de destino</div>
-              <span class="c3-sm-selo" aria-hidden="true">Exemplo ilustrativo</span>
-              <div class="c3-sm-recorte c3-sm-rec-ads"><img src="assets/demos/demo-servicos-390-v1.webp" width="390" height="844" loading="lazy" decoding="async" alt="Página da Norte Climatização (empresa fictícia) no celular"></div>
+              <div class="c3-sm-tel c3-sm-rec-ads"><p class="c3-sm-tel-barra" aria-hidden="true"><i></i>Exemplo ilustrativo</p><img src="assets/demos/demo-servicos-tela-v1.webp" width="270" height="500" loading="lazy" decoding="async" alt="Página da Norte Climatização (empresa fictícia) no celular"></div>
             </li>
             <li>
               <div class="c3-sm-et"><span class="c3-sm-no">3</span>Contato</div>

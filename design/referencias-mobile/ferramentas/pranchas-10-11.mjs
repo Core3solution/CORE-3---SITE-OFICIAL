@@ -2,6 +2,7 @@
 // As opções são injetadas na Home real a 390 px (mesmo texto, mesmo CSS de base) e fotografadas com DPR 2.
 //   CHECK=design/referencias-mobile/ferramentas/pranchas-10-11.mjs node design/rascunhos-r2/par.mjs pranchas 390
 // Saída: design/referencias-mobile/prints/10-demos-*.webp e 11-solucoes-*.webp
+// Retrato de 13/12, antes da implementação da 10-A: rodar contra o commit 2fd283b (SITE=<site antigo>).
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';

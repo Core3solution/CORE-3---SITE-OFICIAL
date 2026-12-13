@@ -18,6 +18,10 @@ Fonte única das decisões do redesenho do celular. O andamento fica em `docs/re
 - Rótulo "Fechar diagnóstico" só para leitor de tela.
 - "Suas respostas (N)" **não** entra (texto novo).
 
+## Decidido em 13/12/2026 (pranchas 10 e 11)
+- Demos de Soluções: **10-A**, moldura de aparelho (implementada).
+- "Nossas soluções": **11-B**, claro em blocos tingidos, com as cores a melhorar (paleta a escolher).
+
 ## Exceção proposta (aguarda confirmação do usuário)
 - Texto decorativo dentro dos mockups de site com piso de 12 px; texto que o usuário precisa ler continua com 14 px ou mais.
 - Aplicado só o que estava abaixo de 12 px e sobe para 12 (selo "Novo" etc.); o resto fica como está.

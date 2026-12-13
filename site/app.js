@@ -790,7 +790,7 @@ class Component extends DCLogic {
   /* ao passar o mouse ou focar as abas do cartão Sites, baixa as outras capturas para a troca não piscar (só uma vez) */
   preloadDemos() {
     if (this.demoPre) return; this.demoPre = true;
-    const w = this.state.isMobile ? [390] : [1440, 390];
+    const w = this.state.isMobile ? ['tela'] : [1440, 390];
     this.SITE_CATS.forEach(([, k]) => w.forEach(x => { const im = new Image(); im.decoding = 'async'; im.src = this.demoSrc(k, x); }));
   }
   simulateAuto() {
@@ -1002,7 +1002,7 @@ class Component extends DCLogic {
       solSteps: ['Sites', 'Anúncios', 'Atendimento', 'Gestão'].map((label, i) => { const on = S.solIdx === i; return { label, n: `0${i + 1}`, pressed: on, line: i <= S.solIdx ? '#03070C' : '#DDE1E4', fg: on ? '#03070C' : '#5B636B', fw: on ? 700 : 500, onClick: () => this.goHs('solucoes', i) }; }),
       probSteps: ['Presença', 'Clientes', 'Atendimento', 'Gestão'].map((label, i) => { const on = S.problem === i; return { label, n: `0${i + 1}`, pressed: on, bg: on ? '#22D3EE' : 'transparent', fg: on ? '#02131A' : '#C7D0DA', bd: on ? '#22D3EE' : 'rgba(255,255,255,0.18)', dotW: on ? '22px' : '8px', dotBg: on ? '#22D3EE' : '#3A4248', onClick: () => this.goHs('problemas', i) }; }),
       siteCats, siteNote: sNote, sitePre: () => this.preloadDemos(), siteCatCols: isMobile ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
-      siteImgD: this.demoSrc(sKey, 1440), siteImgM: this.demoSrc(sKey, 390), siteAltD: `Página inicial da ${sBrand}, empresa fictícia, no computador`, siteAltM: `Página inicial da ${sBrand}, empresa fictícia, no celular`,
+      siteImgD: this.demoSrc(sKey, 1440), siteImgM: this.demoSrc(sKey, 390), siteImgT: this.demoSrc(sKey, 'tela'), siteAltD: `Página inicial da ${sBrand}, empresa fictícia, no computador`, siteAltM: `Página inicial da ${sBrand}, empresa fictícia, no celular`,
       chatOp1: ast >= 0 ? 1 : 0.35, chatOp2: ast >= 1 ? 1 : 0, chatOp3: ast >= 2 ? 1 : 0,
       diagSite: () => this.openDiag({ challenge: 0, intent: 'site', intentChal: 0, q1: [], q2: null }, 1),
       diagAds: () => this.openDiag({ challenge: 0, intent: 'ads', intentChal: 0, q1: [], q2: null }, 1),

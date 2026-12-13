@@ -786,7 +786,7 @@ class Component extends DCLogic {
   }
 
   /* capturas dos sites-demo: o nome leva a versão (cache de 1 ano em assets/) */
-  demoSrc(key, w) { return `assets/demos/demo-${key}-${w}-v1.webp`; }
+  demoSrc(key, w) { return `assets/demos/demo-${key}-${w}-v${w === 'tela' ? 2 : 1}.webp`; }
   /* ao passar o mouse ou focar as abas do cartão Sites, baixa as outras capturas para a troca não piscar (só uma vez) */
   preloadDemos() {
     if (this.demoPre) return; this.demoPre = true;

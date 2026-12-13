@@ -21,7 +21,9 @@ const SIZES = [{ w: 1440, h: 900, mobile: false, max: 120 }, { w: 390, h: 844, m
   .filter(s => !process.argv[3] || String(s.nome || s.w) === process.argv[3]);
 const CSS_TELA = `.menu{display:none!important}h1{font-size:24px!important;line-height:1.15!important;margin:10px 0 12px!important}
   .lead,.hero p,.head p{font-size:14px!important;line-height:1.5!important}.wrap{padding-left:16px!important;padding-right:16px!important}
-  .chips{margin-left:0!important;margin-right:0!important}.hero{padding-top:18px!important}.btn{height:44px!important;font-size:14px!important}`;
+  .chips{margin-left:0!important;margin-right:0!important}.hero{padding-top:18px!important}.btn{height:44px!important;font-size:14px!important}
+  .logo,.status,.mbar,.cart{white-space:nowrap!important}.logo{font-size:18px!important}.status{font-size:12px!important}
+  .cart{justify-content:center!important}.cart>:first-child{display:none!important}`;
 const OUT = resolve('site/assets/demos'); mkdirSync(OUT, { recursive: true });
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const DBG = 9445, sleep = ms => new Promise(r => setTimeout(r, ms));

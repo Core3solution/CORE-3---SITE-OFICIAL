@@ -20,7 +20,7 @@ Fonte única das decisões do redesenho do celular. O andamento fica em `docs/re
 
 ## Decidido em 13/12/2026 (pranchas 10 e 11)
 - Demos de Soluções: **10-A**, moldura de aparelho (implementada).
-- "Nossas soluções": **11-B**, claro em blocos tingidos, com as cores a melhorar (paleta a escolher).
+- "Nossas soluções": **11-B2**, um bloco por serviço com cabeçalho escuro (#07151D, linha ciano) e corpo claro (#EEF8FB) (implementada).
 
 ## Exceção proposta (aguarda confirmação do usuário)
 - Texto decorativo dentro dos mockups de site com piso de 12 px; texto que o usuário precisa ler continua com 14 px ou mais.

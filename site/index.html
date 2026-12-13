@@ -376,8 +376,6 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-pc-vis{margin-top:24px}
   .c3-pc-vis>.c3-pc-det:first-child{margin-top:0}
   /* recorte da Vértice em 1:1, sangrando: o topo da captura de 390 px (cabeçalho, título e parágrafo) */
-  .c3-pc-recorte{margin:24px calc(-1 * var(--cel-m)) 0;aspect-ratio:390/374;overflow:hidden;background:#F3F1EC;border-top:1px solid rgba(255,255,255,0.14);border-bottom:1px solid rgba(255,255,255,0.14)}
-  .c3-pc-recorte img{display:block;width:100%;max-width:none;height:auto}
   .c3-pc-ok{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:15px;line-height:1.45;color:#D6DADE}
   .c3-pc-ok i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:1px solid rgba(34,211,238,0.6);background:radial-gradient(circle,#22D3EE 0 4px,transparent 4.5px)}
   .c3-pc-oks{margin-top:20px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.08)}
@@ -441,6 +439,7 @@ html{scrollbar-color:#1E3A4A #03070C}
   .c3-sm-tel-barra i{width:8px;height:8px;border-radius:50%;background:#3A444D}
   .c3-sm-tel img{display:block;width:270px;height:500px;border-radius:26px;background:#F3F1EC}
   .c3-sm-rec-ads img{background:#0B2545}
+  .c3-pc-tel{margin-top:24px}
   .c3-sm-leg{margin:12px 0 0;font-size:15px;line-height:1.5;color:#4B5563}
   .c3-sm-leg strong{color:#03070C;font-weight:600}
   .c3-sm-jor{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:28px}
@@ -1441,7 +1440,7 @@ html.c3w #inicio>div[aria-hidden]>#c3horizon+div{z-index:auto}
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Mais confiança na primeira impressão.</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Mais facilidade para receber contatos e orçamentos.</span></li>
           </ul>
-          <div class="c3-pc-recorte" aria-hidden="true"><img src="assets/demos/demo-institucional-390-v1.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></div>
+          <div class="c3-sm-tel c3-pc-tel" aria-hidden="true"><p class="c3-sm-tel-barra"><i></i>Exemplo ilustrativo</p><img src="assets/demos/demo-institucional-tela-v2.webp" width="270" height="500" alt="" loading="lazy" decoding="async"></div>
           <p class="c3-pc-ok" aria-hidden="true"><i></i>Pedido de orçamento recebido pelo site</p>
           <p class="c3-pc-leg">Vértice Contabilidade. Exemplo ilustrativo.</p>
           <button type="button" class="c3-pc-cta" onClick="{{ ps0.onCta }}"><span>{{ ps0.cta }}&nbsp;<span aria-hidden="true">→</span></span></button>
